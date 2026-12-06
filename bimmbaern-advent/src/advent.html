@@ -23,7 +23,8 @@
 <div id="stage"></div>
 <script>
 const params = new URLSearchParams(location.search);
-const SUNDAY = +(params.get('n') || 1);
+const NIK = params.get('n') === 'nikolaus';          // Nikolaus-Story (6.12.2026 = 2. Advent)
+const SUNDAY = NIK ? 2 : +(params.get('n') || 1);
 const FORMAT = params.get('f') || '4x5';
 const W = 1080, H = FORMAT === '9x16' ? 1920 : 1350;
 const TALL = FORMAT === '9x16';
@@ -39,7 +40,7 @@ const f1 = v => Math.round(v * 100) / 100;
 const rad = d => d * Math.PI / 180;
 
 /* ---------- content ---------- */
-const WISH = { 1: 'einen schönen', 2: 'einen besinnlichen', 3: 'einen gemütlichen', 4: 'einen frohen' }[SUNDAY];
+const WISH = NIK ? 'einen schönen' : { 1: 'einen schönen', 2: 'einen besinnlichen', 3: 'einen gemütlichen', 4: 'einen frohen' }[SUNDAY];
 
 /* bear sprites: geometry in source units (image is 2480 x 1754 units), hx = x of head centre */
 const SPR = {
@@ -48,6 +49,7 @@ const SPR = {
   tracht:     { src: 'baer_tracht.png',     hx: 1270 },
   garde:      { src: 'baer_garde.png',      hx: 1240 },
   ballett:    { src: 'baer_ballett.png',    hx: 1700 },
+  nikolaus:   { src: 'baer_nikolaus.png',   hx: 560, w: 1106, h: 1422 },
 };
 /* placements: cx = x of head centre, by = y of image bottom edge, s = px per unit */
 const LAYOUT = {
@@ -76,6 +78,8 @@ const LAYOUT = {
         { k: 'ballett', cx: 466, by: 1528, s: .29, shade: .76 }, { k: 'bembel', cx: 772, by: 1528, s: .29, flip: true, shade: .76 }],
   },
 };
+LAYOUT['4x5'].nik = [{ k: 'nikolaus', cx: 560, by: 1236, s: .58 }];
+LAYOUT['9x16'].nik = [{ k: 'nikolaus', cx: 560, by: 1640, s: .66 }];
 const L = LAYOUT[FORMAT];
 const RG = L.ring, CX = W / 2;
 
@@ -281,8 +285,8 @@ function ringTwigs(seed, pal, n, rOff, lenA, lenB, scale, inkW) {
   s += `<text id="wish" x="${CX}" y="${wy}" text-anchor="middle" font-family="PlayfairI" font-style="italic" font-weight="700" font-size="${wfs}" fill="#fff6e2" stroke="${INK}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${WISH}</text>`;
 
   // big golden word
-  const fs = T.bigSize, by = T.bigY;
-  const big = `<tspan font-family="Yeseva" font-size="${fs * .92}">${SUNDAY}.</tspan><tspan dx="${fs * .15}">Advent</tspan>`;
+  const fs = NIK ? T.bigSize * .82 : T.bigSize, by = T.bigY;
+  const big = NIK ? 'Nikolaustag' : `<tspan font-family="Yeseva" font-size="${fs * .92}">${SUNDAY}.</tspan><tspan dx="${fs * .15}">Advent</tspan>`;
   const attrs = `x="${CX}" text-anchor="middle" font-family="Berkshire" font-size="${fs}"`;
   s += `<text ${attrs} y="${by + 15}" dx="10" fill="${INK}" stroke="${INK}" stroke-width="30" stroke-linejoin="round" opacity=".55">${big}</text>`;
   s += `<text ${attrs} y="${by + 12}" dx="8" fill="#7c0f1b" stroke="${INK}" stroke-width="27" stroke-linejoin="round" paint-order="stroke">${big}</text>`;
@@ -305,9 +309,9 @@ function ringTwigs(seed, pal, n, rOff, lenA, lenB, scale, inkW) {
 /* ================= BEARS ================= */
 (function bears() {
   const wrap = document.createElement('div'); wrap.className = 'fill';
-  for (const b of L[SUNDAY]) {
-    const sp = SPR[b.k], w = 2480 * b.s, h = 1754 * b.s;
-    const left = b.flip ? b.cx - (2480 - sp.hx) * b.s : b.cx - sp.hx * b.s, top = b.by - h;
+  for (const b of L[NIK ? 'nik' : SUNDAY]) {
+    const sp = SPR[b.k], iw = sp.w || 2480, w = iw * b.s, h = (sp.h || 1754) * b.s;
+    const left = b.flip ? b.cx - (iw - sp.hx) * b.s : b.cx - sp.hx * b.s, top = b.by - h;
     const d = document.createElement('div'); d.className = 'bear';
     const fade = b.fade ? '-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 98%);mask-image:linear-gradient(to bottom,#000 76%,transparent 98%);' : '';
     d.style.cssText = `left:${left}px;top:${top}px;width:${w}px;height:${h}px;${b.flip ? 'transform:scaleX(-1);' : ''}${fade}`;
