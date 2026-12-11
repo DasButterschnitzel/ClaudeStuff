@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the app actually hands to other apps (security review F-18):
+     - Pictures/ in the app-specific external files dir: photos taken with the camera
+       from an <input type="file"> in the WebView (Capacitor BridgeWebChromeClient).
+     - cache/share/: files the app deliberately writes there before sharing (Share plugin).
+     No access to shared external storage or the whole cache. -->
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <external-path name="my_images" path="." />
-    <cache-path name="my_cache_images" path="." />
+    <external-files-path name="camera_captures" path="Pictures/" />
+    <cache-path name="share_cache" path="share/" />
 </paths>
