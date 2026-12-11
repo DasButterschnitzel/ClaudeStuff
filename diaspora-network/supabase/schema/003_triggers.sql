@@ -607,6 +607,37 @@ drop trigger if exists trg_event_before on public.events;
 create trigger trg_event_before before insert or update on public.events
   for each row execute function public.before_event();
 
+-- Tell people going to / interested in an upcoming event when the organiser
+-- cancels or deletes it. Account deletion notifies in delete_my_account()
+-- (internal context, skipped here); moderation removals use removed_at.
+create or replace function public.notify_event_cancelled()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare ev public.events%rowtype; why text; a record;
+begin
+  if tg_op = 'UPDATE' then
+    if not (old.status = 'scheduled' and new.status = 'cancelled') then return new; end if;
+    ev := new; why := 'cancelled';
+  else
+    if private.is_internal() or old.status <> 'scheduled' then return old; end if;
+    ev := old; why := 'deleted';
+  end if;
+  if ev.removed_at is null and coalesce(ev.ends_at, ev.starts_at + interval '6 hours') > now() then
+    for a in select user_id from public.event_attendees
+              where event_id = ev.id and status in ('going','interested') loop
+      perform private.notify_user(a.user_id, 'event_cancelled', ev.organizer_id, 'event', ev.id,
+                                  jsonb_build_object('event_title', ev.title, 'reason', why));
+    end loop;
+  end if;
+  return coalesce(new, old);
+end $$;
+drop trigger if exists trg_event_cancelled_notify on public.events;
+create trigger trg_event_cancelled_notify after update of status on public.events
+  for each row execute function public.notify_event_cancelled();
+-- BEFORE DELETE: attendee rows are removed by the cascade afterwards.
+drop trigger if exists trg_event_deleted_notify on public.events;
+create trigger trg_event_deleted_notify before delete on public.events
+  for each row execute function public.notify_event_cancelled();
+
 create or replace function public.before_rsvp()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare e record; going integer;

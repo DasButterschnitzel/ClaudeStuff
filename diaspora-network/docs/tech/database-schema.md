@@ -374,6 +374,8 @@ RLS: enabled · policies: `invites_ev_delete` (delete), `invites_ev_insert` (ins
 
 RLS: enabled · policies: `events_delete` (delete), `events_insert` (insert), `events_read` (select), `events_read_anon` (select), `events_update` (update)
 
+Triggers: `trg_event_before` (organiser, protected columns, link blocklist, city-centre pin when no venue pin is given and the event is not online-only), `trg_events_links`, `trg_events_updated_at`, `trg_event_cancelled_notify` (status `scheduled` → `cancelled`) and `trg_event_deleted_notify` (organiser deletes an upcoming event): both send `event_cancelled` to everyone going or interested, with `data.reason` `cancelled` or `deleted` (account deletion sends reason `organiser_left` from `delete_my_account()`; moderation removals do not use this path).
+
 ### `feature_flags`
 
 | column | type | null | default |
@@ -747,7 +749,7 @@ Publication `supabase_realtime` includes `messages`, `notifications`, `comments`
 
 ## Verification
 
-`supabase/test/rls_security_tests.sql` runs **36** adversarial authorization tests in one transaction and always rolls everything back (safe on a live database).
+`supabase/test/rls_security_tests.sql` runs **38** adversarial authorization and behaviour tests (T00–T37) in one transaction and always rolls everything back (safe on a live database). `supabase/test/run_tests.sh` runs it locally; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every change under `diaspora-network/supabase/`.
 
-- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **36 passed, 0 failed**.
-- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-11: **36 passed, 0 failed** — evidence in `docs/qa/rls-cloud-run.md`.
+- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **38 passed, 0 failed** (2026-12-11).
+- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-11: **36 passed, 0 failed** on the suite as it was before T36/T37 — evidence in `docs/qa/rls-cloud-run.md`. The objects T36 (Realtime channel policies) and T37 (event-cancellation trigger) test were applied to the cloud afterwards; a full re-run there is recorded in the same file when done.

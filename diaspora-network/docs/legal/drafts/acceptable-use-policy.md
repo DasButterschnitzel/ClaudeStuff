@@ -44,7 +44,7 @@ You must not post or send content that the Community Guidelines prohibit, even i
 
 You must not:
 1. **Access without permission:** access accounts, data or systems you are not authorised to access, or try to.
-2. **Circumvent protections:** circumvent security measures, rate limits, blocks, bans, privacy settings, account restrictions or community bans, for example by creating new accounts (**ban evasion**).
+2. **Circumvent protections:** circumvent security measures, rate limits, blocks, bans, privacy settings, message settings, account restrictions or community bans, for example by creating new accounts (**ban evasion**), by adding people to group chats to reach someone who declined your message request, or by disguising blocked links (e.g. through redirects or shorteners).
 3. **Scrape or harvest:** use bots, scrapers, crawlers or other automated means to collect content or personal data from Hodi without our written permission. That includes scraping for AI training.
 4. **Profile members:** build lists or profiles of Hodi users, in particular of members of faith, country, heritage or LGBTQ+ communities, or of people's city, nationality or immigration status. Never use Hodi data to target people for discrimination, harassment or enforcement action.
 5. **Automate accounts:** use automated accounts that pretend to be human, or post or message by script, unless we have approved an integration.
@@ -63,7 +63,7 @@ You must not:
 - promote your business where a community's rules allow it.
 
 5.2 You must not:
-- send unsolicited commercial messages (spam), including commercial message requests to people you don't know;
+- send unsolicited commercial messages (spam), including commercial message requests or group invitations to people you don't know;
 - recruit for multi-level marketing or pyramid schemes;
 - advertise prohibited products or services (see the Advertising Policy, section 6);
 - publish content you were paid for, or received other benefits for, without a clear label such as "Ad" or "Paid partnership" (§ 6 DDG, § 5a(4) UWG).
@@ -78,9 +78,9 @@ To protect the community from spam, Hodi enforces limits. The current values are
 | Comments (posts and events) | 30 per 5 minutes |
 | Reactions | 120 per 10 minutes |
 | Messages | 60 per minute |
-| New message requests (to people who don't follow you) | 20 per day |
+| New message requests and group invitations that need acceptance (to people who don't follow you and who accept requests) | 20 per day, combined |
 | Messages before a request is accepted | 3 |
-| Group chats created | 10 per day; up to 100 people per group |
+| Group chats created | 10 per day; up to 100 people per group; only the group's owner and admins can add people |
 | Follows | 100 per hour |
 | Communities created | 3 per day |
 | Community joins | 30 per hour |
@@ -91,7 +91,11 @@ To protect the community from spam, Hodi enforces limits. The current values are
 | Appeals | 5 per day |
 | Feedback messages | 10 per day |
 
-Links to domains on our blocklist (known spam, scam, phishing or malware sites) cannot be posted or sent. If you think a domain was blocked by mistake, contact [DSA_CONTACT_POINT].
+Our staff are not subject to these limits.
+
+**Blocked links.** Links to domains on our blocklist cannot be posted, sent or saved. The blocklist covers, for example, "IP logger" services (which can reveal a person's IP address and approximate location) and known spam, scam, phishing or malware sites. The check applies when content is created **and when it is edited**, in: profiles (display name, bio); posts; comments and event comments; messages; group chat names; communities (name, tagline, description, rules); events (title, description, venue, online and ticket links); business listings (name, description, website, Instagram, address); and announcements. In link fields (such as a website or ticket link), addresses entered without "https://" are caught too. If you think a domain was blocked by mistake, contact [DSA_CONTACT_POINT].
+
+**Age confirmation and account standing.** Posting, commenting, reacting, messaging, RSVPs, joining communities and following people require your 18+ confirmation and an account that is not suspended or banned. Creating communities, events, group chats and business listings, and sending message requests, additionally require an account that is not restricted. See the Moderation and Appeals Policy.
 
 ## 7. AI-generated and manipulated content
 
@@ -123,3 +127,7 @@ Every decision is made by a person. You get a statement of reasons and can appea
 ## 11. Changes
 
 We will update this AUP when necessary. Material changes are announced in advance, as described in the Terms of Service.
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (group invitations count towards the 20/day request limit; admin-only group adds; blocked-link check on every editable field and on edits; 18+ and account-standing requirements; staff exemption from rate limits; circumvention examples).

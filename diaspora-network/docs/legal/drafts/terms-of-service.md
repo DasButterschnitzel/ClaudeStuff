@@ -22,7 +22,7 @@
 
 ## 2. Who can use Hodi
 
-2.1 You must be **at least 18 years old**. When you sign up, you confirm that you are.
+2.1 You must be **at least 18 years old**. When you sign up (or, if you sign in with Google, before you first take part), you confirm that you are. Until you have confirmed it, you can read Hodi but cannot post, comment, react, send messages, RSVP, join communities, follow people or create anything. You cannot withdraw the confirmation yourself once given.
 
 2.2 You may have one personal account. You may use a pseudonym as your display name, but you must not impersonate anyone (section 6).
 
@@ -36,7 +36,7 @@
 
 3.2 The basic Service is **free of charge**. We do not paywall safety or privacy features.
 
-3.3 We store which version of these Terms you accepted and when. The current version is always available at `https://[HODI_DOMAIN]/terms` [CONFIRM: URL], where you can save or print it.
+3.3 We store which version of these Terms you accepted and when. The current version is always available at `https://[HODI_DOMAIN]/terms` [CONFIRM: URL], where you can save or print it. [CONFIRM: the app records acceptance with the version string `2026-12-draft`; replace it with the published version. COUNSEL: acceptance is recorded by the app but not checked by our servers before a user can post; decide whether this is sufficient for contract formation and the Google Play UGC policy]
 
 3.4 The contract language is English. A German version is provided. [LAWYER: which version prevails]
 
@@ -84,11 +84,18 @@
 
 ## 8. Messaging
 
-8.1 You can message people according to their settings. A first message to someone who does not follow you is a **message request** ("Send a Hodi"). You can send up to three messages until they accept ("Karibu"). If they decline, you cannot message them in that conversation again.
+8.1 You can message people according to their settings:
+- if they accept messages from everyone, or they follow you, your message arrives directly;
+- if they accept message requests (the default), a first message is a **message request** ("Send a Hodi"). You can send up to three messages until they accept ("Karibu"). If they decline, you cannot message them in that conversation again;
+- if they accept messages only from people they follow, you cannot message them unless they follow you.
 
-8.2 Messages are encrypted in transit and at rest by our hosting provider. They are **not end-to-end encrypted**.
+You can send up to 20 new message requests per day.
 
-8.3 If you report a message, a copy of that message is shared with our moderators. See our Privacy Policy.
+8.2 **Group chats.** A group chat has at most 100 people. Only its owner and admins can add people. Invitations follow the same rules as direct messages: people who accept messages from everyone, or who follow you, are added directly; people who accept message requests receive an invitation and cannot read the group until they accept; people who accept messages only from people they follow are not added unless they follow you. Invitations that need acceptance count towards your 20 message requests per day. You cannot add someone who has blocked you or whom you have blocked.
+
+8.3 Messages are encrypted in transit and at rest by our hosting provider. They are **not end-to-end encrypted**.
+
+8.4 If you report a message, a copy of that message (its text and any images attached to it) is shared with our moderators. See our Privacy Policy.
 
 ## 9. Communities
 
@@ -117,8 +124,9 @@
 12.1 **Reporting.** Anyone can report content or accounts they believe are illegal or break our rules, using "Report" in the app or via [DSA_CONTACT_POINT]. Reports of illegal content can be submitted as a notice under Art. 16 DSA. See our Content Reporting Policy.
 
 12.2 **Who decides.** **Trained people make all moderation decisions.** We do not use AI or other automated systems to decide on content or accounts. We use automated tools only to:
-- enforce rate limits (for example, on posts, comments, messages and message requests); and
-- block links to domains on our blocklist (spam, scam or malware sites).
+- enforce rate limits (for example, on posts, comments, messages, message requests and group invitations);
+- block links to domains on our blocklist (for example IP loggers, and spam, scam or malware sites) in profiles, posts, comments, messages, group chat names, communities, events and business listings; and
+- check that your account may take an action (18+ confirmation given, no restriction, suspension or ban in force).
 
 These tools stop an action before it happens. They do not result in a sanction on your account.
 
@@ -126,15 +134,17 @@ These tools stop an action before it happens. They do not result in a sanction o
 - remove content or make it unavailable;
 - remove a community, event or business listing;
 - warn you;
-- **restrict** your account (you can still post and reply, but cannot create communities, events, group chats or business listings, or send new message requests);
-- **suspend** your account for a set period (read-only); or
-- **permanently ban** your account.
+- **restrict** your account for a set period or until we lift it (you can still post, comment, react, RSVP, join communities, follow people and send messages where no request is needed, but you cannot create communities, events, group chats or business listings, send new message requests or invite people who have to accept);
+- **suspend** your account for a set period (read-only: no posting, commenting, reacting, messaging, RSVPs other than withdrawing one, joining or following; all your sign-in sessions are ended, so you are signed out on every device); or
+- **permanently ban** your account (read-only like a suspension, without an end date; your sessions are ended).
+
+Even while your account is restricted, suspended or banned, you can sign in, read the statement of reasons, appeal, block and report others, save posts privately, download your data and delete your account. [OWNER/COUNSEL: confirm that banned users should keep read access]
 
 We act proportionately. We take into account the severity, frequency and intent of the violation and the rights of everyone involved, including freedom of expression and non-discrimination. Details are in the Moderation and Appeals Policy.
 
 12.4 **Statement of reasons.** If we take a measure against your content or account, we tell you what we did, why, which rule or law it is based on, and how you can challenge it (Art. 17 DSA).
 
-12.5 **Complaints.** You can appeal free of charge in the app for **at least six months** after a decision. **A different moderator** reviews your appeal. You can also go to a certified out-of-court dispute settlement body (Art. 21 DSA), complain to the Digital Services Coordinator, or go to court.
+12.5 **Complaints.** You can appeal free of charge in the app for **at least six months** after a decision. This also applies if you reported content and disagree with our decision on your report. **A different moderator** reviews your appeal. [OWNER: today the system allows a super administrator to decide an appeal against their own decision, and there is only one moderator; see the Moderation and Appeals Policy] You can also go to a certified out-of-court dispute settlement body (Art. 21 DSA), complain to the Digital Services Coordinator, or go to court.
 
 12.6 **Misuse.** After a prior warning, we may suspend accounts that frequently post manifestly illegal content. We may also stop processing reports from people who frequently submit manifestly unfounded reports (Art. 23 DSA).
 
@@ -142,7 +152,7 @@ We act proportionately. We take into account the severity, frequency and intent 
 
 ## 13. Ending the contract
 
-13.1 **By you.** You can end the contract at any time by deleting your account under **Settings → Data & privacy → Delete account**, or via the web route in our Account Deletion Policy. Deletion takes effect immediately and cannot be undone. Download your data first if you want a copy.
+13.1 **By you.** You can end the contract at any time by deleting your account under **Settings → Data & privacy → Delete account**, or via the web route in our Account Deletion Policy. Deletion takes effect immediately and cannot be undone. Download your data first if you want a copy. Deleting your account also deletes the events you organised and the business listings you own, erases the text of messages you sent, and hands communities you own to another member. Details are in the Account Deletion Policy.
 
 13.2 **By us, with notice.** We may end the contract with [PROPOSED: 4 weeks] notice, given by email or in the app, if there is a valid reason, for example if we discontinue the Service. [LAWYER: ordinary termination right for a free service; notice period]
 
@@ -222,3 +232,7 @@ The Service is currently free. If we offer paid features in the future (for exam
 5. **Art. 14 DSA:** confirm that section 12 together with the Moderation and Appeals Policy is "clear, plain, intelligible, user-friendly and unambiguous", and that it is available in a machine-readable format.
 6. **P2B Regulation (EU) 2019/1150:** relevant for business users of the directory. It is handled in the Business Listing Terms.
 7. **UK:** these Terms are not drafted for UK users (Online Safety Act). UK availability is off.
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (server-side 18+ gate; message rules per recipient setting; group-chat invitations, 100-person cap and admin-only adds; reported-message images; blocked-link scope; exact effects of restriction, suspension and ban, including session revocation and what stays available; reporter appeals; account-deletion effects).

@@ -159,7 +159,8 @@ supabase.from('events').select('*').gte('starts_at', new Date().toISOString()).e
 supabase.from('events').insert({ title, description, category, starts_at, ends_at, mode, venue_name, address, city_id, capacity, visibility, attendee_visibility });
 supabase.from('event_attendees').upsert({ event_id, user_id: me, status: 'going' });   // EVENT_FULL when capacity reached
 supabase.from('event_attendees').select('user_id, status, profiles(username, display_name, avatar_url)').eq('event_id', id); // per attendee_visibility
-supabase.from('events').update({ status: 'cancelled' }).eq('id', id);                    // organizer
+supabase.from('events').update({ status: 'cancelled' }).eq('id', id);                    // organizer; going + interested get event_cancelled (reason 'cancelled')
+supabase.from('events').delete().eq('id', id);                                           // organizer; attendees get event_cancelled (reason 'deleted')
 supabase.from('event_comments').insert({ event_id, body });
 ```
 
@@ -195,7 +196,7 @@ supabase.from('push_tokens').upsert({ token, platform: 'android' });   // FCM to
 // appeal_decision, business_review (render unknown types generically).
 ```
 
-Notification types written by the backend: `follow`, `comment`, `reply`, `reaction`, `message_request`, `group_invite`, `join_request`, `join_approved`, `rsvp`, `business_review`, `report_update`, `moderation`, `appeal_decision`. Push delivery requires an FCM server integration (Edge Function) and the owner's Firebase project — see `docs/tech/deployment.md` (blocked until credentials exist).
+Notification types written by the backend: `follow`, `comment`, `reply`, `reaction`, `message_request`, `group_invite`, `group_added`, `join_request`, `join_approved`, `rsvp`, `event_cancelled` (`data.event_title`, `data.reason` = `cancelled` | `deleted` | `organiser_left`; the event no longer exists unless the reason is `cancelled`), `community_ownership`, `business_review`, `report_update`, `moderation`, `appeal_decision`. Push delivery requires an FCM server integration (Edge Function) and the owner's Firebase project — see `docs/tech/deployment.md` (blocked until credentials exist).
 
 ## 10. Safety, privacy & GDPR
 

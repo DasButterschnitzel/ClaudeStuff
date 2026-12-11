@@ -10,6 +10,7 @@
 > - This policy reflects the backend as implemented in `supabase/schema/001_core.sql` to `006_storage_realtime.sql` (December 2026). Items marked `[CONFIRM: …]` depend on the frontend or on vendor settings that were not verifiable from the repository.
 > - Legal bases follow `docs/legal/compliance-assessment.md`, section 3.1. Open questions L1 (Art. 9 and community membership), L5 (legal basis for moderation data) and L9 (Lovable/Supabase contract chain) must be resolved first.
 > - Art. 21(4) GDPR requires the right to object to be presented clearly and separately. Keep section 11.2 visually distinct.
+> - Re-checked on 2026-12-11 against the hardened backend (`002_helpers.sql`, `003_triggers.sql`, `004_rls.sql`, `005_rpc.sql`, `006_storage_realtime.sql`): server-side 18+ gate, account restrictions and session revocation, group-chat invitations, typing indicators and read receipts, post-image access, blocked links, account deletion and the retention job `run_retention()`. Technical gaps that still affect the wording are listed in `README.md` section 6 and marked `[CONFIRM: …]` here.
 
 ---
 
@@ -46,15 +47,15 @@ You can contact our Data Protection Officer at: [DPO_NAME_AND_CONTACT]
 |---|---|---|
 | Account data | Email address. Password (stored only as a hash by our authentication provider). Username. Display name. | Yes |
 | Google Sign-In data (only if you choose it) | Name, email address, profile picture URL and Google account identifier, as provided by Google | No |
-| Age confirmation | That you confirmed you are 18 or older, and when. **We do not store your date of birth.** | Yes |
-| Agreement records | Which version of the Terms and this Privacy Policy you accepted, when, and from which app type (web or Android) | Yes |
+| Age confirmation | That you confirmed you are 18 or older, and when. The time is set by our server, and you cannot remove the confirmation yourself once given. **We do not store your date of birth.** Until you confirm, you can read Hodi but cannot post, comment, react, send messages, RSVP, join communities or follow people. | Yes |
+| Agreement records | Which version of the Terms and this Privacy Policy you accepted, when, and from which app type (web or Android). The app records this when you sign up. [CONFIRM: the app currently records the version string `2026-12-draft`; it must be replaced by the published version strings] [COUNSEL: acceptance is recorded by the app but not checked by our servers before you can post; decide whether server-side enforcement is needed] | Yes |
 | Profile | Bio, profile photo, cover image, city (chosen from a list of European cities), languages, interests, profile visibility (public or members only), who invited you (if you joined through a referral) | No (except username and display name) |
 | Heritage tags | Up to 10 voluntary cultural or heritage affiliations, e.g. "Ghanaian" or "Afro-German", and who may see them | No. Explicit consent needed (section 6). |
-| Settings | Who may message you, read receipts, typing indicators, whether you appear in people search, who sees your event attendance, notification preferences, language, theme, reduced motion | Defaults apply |
+| Settings | Who may message you or add you to group chats (everyone, requests, or only people you follow), read receipts, typing indicators, whether you appear in people search, who sees your event attendance, notification preferences, language, theme, reduced motion | Defaults apply |
 | Social connections | Who you follow, who follows you, who you block | No |
 | Communities | Communities you create or join, your role, join requests, invites, whether you hide your membership | No |
 | Content | Posts (text, images, image descriptions), comments, reactions, saved posts, reposts | No |
-| Messages | Direct and group messages, community chat messages, image attachments, message requests, edit and "unsend" status, read status | No |
+| Messages | Direct and group messages, community chat messages, image attachments, message requests and group invitations, edit and "unsend" status, read status (when you last read a conversation), mute settings | No |
 | Events | Events you organise (including venue name and address), your RSVPs, invitations, event comments | No |
 | Business listings | Business or organisation details you submit: name, category, description, city, address, phone, website, Instagram handle, opening hours, logo, cover | No |
 | Safety and support | Reports you file, appeals, feedback messages, emails to our contact addresses | No |
@@ -63,17 +64,18 @@ You can contact our Data Protection Officer at: [DPO_NAME_AND_CONTACT]
 
 | Category | Examples |
 |---|---|
-| Notifications | In-app notifications sent to you, e.g. new followers, comments, RSVPs, message requests, moderation decisions, report outcomes |
-| Push notification identifiers (only if you enable push) | A push token for your device or browser and its platform (Android or web), when it was registered and last seen |
+| Notifications | In-app notifications sent to you, e.g. new followers, comments (with a short excerpt of the comment), RSVPs, message requests, group invitations, cancelled events, community ownership handovers, moderation decisions, report outcomes |
+| Push notification identifiers (only if you enable push, once push is available) | A push token for your device or browser and its platform (Android or web), when it was registered and last seen |
 | Activity timestamp | When you were last active (stored privately, updated at most every five minutes). We use it only to count daily, weekly and monthly active users in aggregate. |
 | Rate-limit records | The type of action (for example "post" or "message request") and the time. We use them to enforce limits against spam. |
-| Moderation records | Reports about your content or account, including a copy of the reported content at the time of the report. Decisions taken, with the rule applied and the reasons. Account status (active, restricted, suspended or banned). |
+| Moderation records | Reports about your content or account, including a copy of the reported content at the time of the report (for a reported message: its text, when it was sent and references to images attached to it). Decisions taken, with the rule applied and the reasons. Account status (active, restricted, suspended or banned) and, for a time-limited measure, its end date. When an account is suspended or banned, its active sign-in sessions are ended. |
 | Audit log | A record of administrative actions (for example role changes and moderation actions) with the acting staff account and time |
 | Technical data | When you use Hodi, your device connects to our hosting provider. Its systems process your IP address, browser or device type and request times in technical logs. [CONFIRM: what the hosting provider's API, authentication and storage logs contain, e.g. IP address in authentication logs, and how long they are kept] |
 
 ### 3.3 Data we receive from others (Art. 14 GDPR)
 
-- Other users may mention you in posts or comments, invite you to communities or events, add you to group chats, report your content, or submit a business listing about a business you run.
+- Other users may mention you in posts or comments, invite you to communities or events, add you to or invite you into group chats (according to your message settings, section 7), report your content, or submit a business listing about a business you run.
+- If another user deletes their account, you may receive a notification that an event you planned to attend was cancelled, or that you are now the owner of a community.
 - If you sign in with Google, Google tells us your name, email address and profile picture.
 - Moderators record decisions about your content or account.
 
@@ -128,44 +130,58 @@ Some information on Hodi can reveal racial or ethnic origin or religious beliefs
 - **Heritage tags are optional.** We ask for your **separate, explicit consent** before you can save them. The consent is not bundled with the Terms, and the box is not pre-ticked. Our system refuses to save heritage tags without a current consent record.
 - **Private by default.** Heritage tags are visible only to you unless you choose "members" or "public".
 - **Withdrawal erases them.** You can withdraw consent at any time in Settings. Your heritage tags are then deleted immediately. Withdrawal does not affect the lawfulness of processing before it.
-- **Hidden memberships.** You can hide your membership of any community from member lists, for example a faith community.
+- **Hidden memberships.** You can hide your membership of any community from member lists, for example a faith community. Community owners, admins and moderators can still see you. [CONFIRM: other participants of the community chat can currently still see who takes part in that chat; see README section 6]
 - **No secondary use.** We never use heritage tags, community memberships, the languages you speak or similar signals for advertising or ad targeting, recommendations, or lookalike audiences. We never pass them to advertisers.
 - **No inference.** We do not analyse photos or names to guess ethnicity or religion.
-- **Making something public.** If you set a heritage tag or content to "public", anyone can see it, including people without an account.
+- **Making something public.** If you set your profile to "public", anyone can see it, including people without an account. Heritage tags and posts set to "public" can be seen by everyone signed in to Hodi. [CONFIRM: the backend currently does not show heritage tags, posts or comments to visitors without an account; if the web app ever does, change this to "anyone, including people without an account"]
 
 ## 7. Private messages: confidentiality and its limits
 
 - Messages travel encrypted (TLS) and are stored encrypted at rest by our hosting provider.
 - **Hodi does not offer end-to-end encryption.** Our hosting systems process message content so that messages can be delivered and stored.
 - Database rules make sure only conversation participants can read a conversation in the app. Our admin tools have **no function to browse or read private messages or group chats.**
-- **Reports:** if a participant reports a specific message, the report contains a copy of that message's text and when it was sent. Moderators see only that. [CONFIRM: whether images in a reported message are shared with moderators; currently they are not accessible to staff]
-- **Automated checks:** before a message is sent, our system checks links in it against a list of blocked domains (known spam, scam or malware sites). We do not otherwise analyse message content automatically. [LAWYER: confirm this check is compatible with § 3 TDDDG]
+- **Reports:** if a participant reports a specific message, the report contains a copy of that message's text, when it was sent, and references to any images attached to it. Moderators can open only those images. They see nothing else from the conversation.
+- **Automated checks:** before a message is sent or edited, our system checks links in it against a list of blocked domains (for example "IP logger" sites that can reveal a person's IP address and approximate location, and known spam, scam or malware sites). A message with such a link is not sent. The same check applies to profiles, posts, comments, event comments, communities, events, business listings, group chat names and announcements. We do not otherwise analyse message content automatically. [LAWYER: confirm this check is compatible with § 3 TDDDG]
 - **Infrastructure access:** a small number of technical administrators can access the database at infrastructure level for maintenance and security. They do not use this access to read messages. [CONFIRM: access controls and logging for infrastructure-level access]
 - We may have to disclose data to authorities if legally required (section 8).
-- "Unsend" erases the text of a message you sent. A note that a message was deleted remains for the other participants.
+- "Unsend" erases the text of a message you sent and removes its image attachments from the conversation. A note that a message was deleted remains for the other participants. [CONFIRM: the image files themselves are not yet deleted from storage automatically; a clean-up job is a launch blocker, see README section 6]
+
+**Who can message you, and add you to groups.** You choose this in Settings:
+- **Everyone:** people can message you and add you to group chats directly.
+- **Requests (default):** a first message from someone you don't follow arrives as a **message request**. You can read it and then accept or decline. The sender can send at most three messages until you accept. An invitation to a group chat from someone you don't follow arrives as a **group invitation**. You cannot open the group's messages until you accept. [CONFIRM: the inbox currently also shows invitees the group's latest message and its sender; this must be fixed before launch, see README section 6]
+- **Only people I follow:** only people you follow can message you or add you to group chats.
+
+If you follow someone, they can always message you and add you to groups. Only a group's owner or admins can add people. A group chat has at most 100 people. Blocked people can never message you or add you to a group.
+
+**Typing indicators and read receipts.**
+- Typing indicators are shown only to people who share an active conversation with you, and only if you have not switched them off in Settings. Only active participants of a conversation can use its live channel. [CONFIRM: the app joins this channel in private mode and checks the other person's setting before showing that they are typing]
+- Read receipts are reciprocal. You see when others have read a conversation only if you share your own read receipts, and only from people who share theirs. Other participants cannot read the time you last read a conversation directly.
 
 ## 8. Who receives your data
 
 ### 8.1 Other users and the public
 
 What other people see depends on your settings and on where you post:
-- **Public profiles**, public posts, public communities, public events and approved business listings can be seen by anyone, including people without an account. Search engines may index them. [CONFIRM: indexing and robots settings]
+- **Public profiles**, public communities, public events and approved business listings can be seen by anyone, including people without an account. Search engines may index them. [CONFIRM: indexing and robots settings]
+- **Public posts and comments** can be seen by everyone signed in to Hodi. Followers-only posts are visible to your followers, and community posts to those who can see the community. [CONFIRM: posts are currently not shown to visitors without an account]
 - **Profile photos and cover images** are stored in publicly readable storage. Anyone with the image link can open it, even if your profile is set to members only.
-- **Images in posts** are delivered through signed, time-limited links to signed-in users.
+- **Images in posts** can be opened only by you and by people who can see the post they are attached to. They are delivered through signed, time-limited links.
+- **Images in messages** can be opened only by participants of the conversation, and by moderators if the message is reported.
 - **Members-only** profiles are visible only to signed-in users. People you block cannot see you, and you cannot see them.
 - **Event attendance** visibility follows the organiser's and your settings.
 - **Business listings** you submit become public once approved, including on the map.
+- **The map** shows communities at their city centre (with a small fixed offset), events at their venue or city centre, and approved businesses. It never shows you, other users or anyone's location.
 
 ### 8.2 Service providers (processors)
 
 | Recipient | Role | Data | Location and safeguards |
 |---|---|---|---|
-| Lovable (Lovable Cloud) — [LOVABLE_CONTRACTING_ENTITY] | Processor: hosting of the web app and of the backend through Lovable Cloud | All data stored in Hodi | [CONFIRM: Lovable DPA signed; sub-processor list; data location] [LAWYER: L9] |
-| Supabase (provided through Lovable Cloud) | Processor or sub-processor: database, authentication, file storage, real-time delivery, server functions | All data stored in Hodi | Hosting region: [HOSTING_REGION]. Per Supabase's published DPA, Supabase Pte. Ltd. (Singapore) and Supabase, Inc. (USA) may access data for operations and support. Safeguard: EU Standard Contractual Clauses (Decision (EU) 2021/914) and a transfer impact assessment. [VERIFY] |
-| Google (Firebase Cloud Messaging) — only once push is configured and you enable it | Processor | Push token, Firebase installation ID, notification content | Google LLC (USA) is certified under the EU-US Data Privacy Framework; SCCs are also in place. [CONFIRM: contracting entity under the Firebase terms] Notifications are designed to carry no private message text. [CONFIRM: push payloads contain no message content] |
+| Lovable — [LOVABLE_CONTRACTING_ENTITY] | Processor: builder and hosting of the web app, and provider of Lovable Cloud (our backend) | All data stored in Hodi | [CONFIRM: Lovable DPA signed; sub-processor list; data location] [LAWYER: L9] |
+| Supabase (managed by Lovable as "Lovable Cloud") | Processor or sub-processor: database, authentication, file storage, real-time delivery (messages, notifications, typing indicators), server functions | All data stored in Hodi | Hosting region: [HOSTING_REGION_TO_VERIFY] (the region of our Lovable Cloud database has **not yet been verified**). Per Supabase's published DPA, Supabase Pte. Ltd. (Singapore) and Supabase, Inc. (USA) may access data for operations and support. Safeguard: EU Standard Contractual Clauses (Decision (EU) 2021/914) and a transfer impact assessment. [VERIFY] [COUNSEL: transfer analysis open until the region and contract chain are confirmed] |
+| Google (Firebase Cloud Messaging) — **planned, not active**: only once push is configured and you enable it | Processor | Push token, Firebase installation ID, notification content | Google LLC (USA) is certified under the EU-US Data Privacy Framework; SCCs are also in place. [CONFIRM: contracting entity under the Firebase terms] Notifications are designed to carry no private message text. [CONFIRM: push payloads contain no message content] |
 | Email delivery provider — [EMAIL_DELIVERY_PROVIDER] | Processor | Email address, email content | [CONFIRM: provider, location, DPA] |
-| OpenFreeMap (map tiles) | [LAWYER: processor or independent recipient?] | Your IP address, browser information, and which map area you load (only when you open the map) | [OPENFREEMAP_OPERATOR_DETAILS] [CONFIRM: server location; consider self-hosting tiles in the EU] |
-| Fonts | — | [CONFIRM: self-hosted fonts]. If fonts are self-hosted, no data goes to a font provider. If they are loaded from Google Fonts, Google receives your IP address. In that case this policy must be updated or fonts must be self-hosted. | — |
+| OpenFreeMap (map tiles from `tiles.openfreemap.org`; map data © OpenStreetMap contributors) | [LAWYER: processor or independent recipient?] | Your IP address, browser information, and which map area you load (only when you open the map) | [OPENFREEMAP_OPERATOR_DETAILS] [CONFIRM: server location; consider self-hosting tiles in the EU] |
+| Fonts | — | Our fonts are delivered from our own servers (self-hosted). No font provider receives your data. We do not load fonts from Google Fonts. [CONFIRM: the switch to self-hosted fonts is complete in the production web app and Android build, with no requests to `fonts.googleapis.com` or `fonts.gstatic.com`] | — |
 
 ### 8.3 Independent controllers
 
@@ -182,7 +198,9 @@ We do **not** sell personal data. We do **not** share personal data with adverti
 
 ## 9. International transfers
 
-We aim to store data in the EU ([HOSTING_REGION]). Some providers may access data from outside the EU/EEA (see 8.2). In that case we rely on an adequacy decision (e.g. the EU-US Data Privacy Framework for certified US companies) or on EU Standard Contractual Clauses with additional safeguards. You can request a copy of the safeguards at [PRIVACY_EMAIL].
+We aim to store data in the EU. The hosting region of our backend database is [HOSTING_REGION_TO_VERIFY]; it has not yet been verified. Some providers may access data from outside the EU/EEA (see 8.2). In that case we rely on an adequacy decision (e.g. the EU-US Data Privacy Framework for certified US companies) or on EU Standard Contractual Clauses with additional safeguards. You can request a copy of the safeguards at [PRIVACY_EMAIL].
+
+> [COUNSEL: the international-transfer analysis is **open**. It depends on the verified database region, the Lovable/Supabase contract chain (L9) and the sub-processor lists. Do not publish this section until it is complete.]
 
 ## 10. How long we keep data
 
@@ -193,11 +211,21 @@ We keep data only as long as needed for the purposes above. The main rules are b
 | Account, profile, settings, connections | Until you delete your account |
 | Heritage tags | Until you withdraw consent or delete your account. Erased immediately in both cases. |
 | Posts, comments, reactions | Until you delete them or your account |
-| Messages you sent | Until you unsend them or delete your account. The text is then erased. |
+| Posts and comments removed by moderation | [PROPOSED: deleted 6 months after removal; for posts, not while an appeal is open] |
+| Messages you sent | Until you unsend them or delete your account. The text and image attachments are then removed from the conversation. |
+| Events you organised, business listings you own | Until you delete them or your account (they are deleted with your account) |
+| Notifications | [PROPOSED: read notifications 180 days, all notifications at most 365 days] |
+| Rate-limit records | [PROPOSED: 2 days]; deleted immediately when you delete your account |
 | Push tokens | Until you turn push off, delete your account, or the token expires |
-| Reports, moderation decisions and appeals | [PROPOSED: 12 months after the final decision], then deleted or anonymised. They are unlinked from your account when you delete it. |
+| Reports and moderation decisions | The copy of the reported content: [PROPOSED: cleared 12 months after the report is closed]. The report and decision records themselves: no period decided yet [PROPOSED: 12 months after the final decision]. When you delete your account, your link to them is removed (see the Account Deletion Policy). |
+| Your appeals | Until you delete your account [COUNSEL: whether appeals should be kept like decisions] |
+| Audit log of staff and system actions | [PROPOSED: 3 years] |
+| Feedback you send us | Kept after your account is deleted, without your name; [PROPOSED: deleted 2 years after it is dealt with] |
+| Consent records | Deleted with your account [COUNSEL: whether a minimal proof of consent must be kept] |
 | Technical logs at our hosting provider | [HOSTING_LOG_RETENTION_PERIOD] |
 | Backups | Overwritten after [BACKUP_RETENTION_PERIOD] |
+
+**Status of the automatic deletion periods:** the periods marked [PROPOSED] are built into a deletion job in our backend, but they are proposals that still need sign-off by us and our Data Protection Officer, and **the job does not run automatically yet** (it is not scheduled). Until it is, this data is kept until it is deleted manually or with your account. [CONFIRM: schedule the job daily once periods are approved; remove this paragraph when it runs]
 
 Longer retention applies where the law requires it, for example under an authority order or for tax records once paid features exist.
 
@@ -208,7 +236,8 @@ Longer retention applies where the law requires it, for example under an authori
 You have the right to:
 - **Access** your data (Art. 15) and receive a **copy in a machine-readable format** (Art. 20). In the app: **Settings → Data & privacy → Download my data** (JSON file).
 - **Rectify** inaccurate data (Art. 16). Most data can be edited in your profile and settings.
-- **Erase** your data (Art. 17). In the app: **Settings → Data & privacy → Delete account**, or via the web route described in our Account Deletion Policy.
+- **Erase** your data (Art. 17). In the app: **Settings → Data & privacy → Delete account**, or via the web route described in our Account Deletion Policy. That policy also explains what happens to communities you own (handed over to another member), events you organise (deleted; people who planned to attend upcoming ones are told they are cancelled), messages you sent (text erased) and what we keep without your name.
+- These functions remain available even if your account is restricted, suspended or banned.
 - **Restrict** processing (Art. 18).
 - **Withdraw consent** at any time with effect for the future (Art. 7(3)), for example for heritage tags, push notifications or product emails. It is as easy as giving consent.
 - **Lodge a complaint** with a supervisory authority (section 12).
@@ -228,15 +257,16 @@ The authority responsible for us is: [SUPERVISORY_AUTHORITY]. This is the data p
 ## 13. Automated decision-making
 
 We do not make decisions based solely on automated processing that have legal or similarly significant effects on you (Art. 22 GDPR). **Every moderation decision about your content or account is taken by a person.** Automated tools only:
-- enforce rate limits. For example, you may have to wait before posting again, or before sending more message requests;
-- block content that contains links to domains on our blocklist; and
+- enforce rate limits. For example, you may have to wait before posting again, or before sending more message requests or group invitations;
+- block content that contains links to domains on our blocklist;
+- check that an action is allowed: for example, posting needs your 18+ confirmation, and an account that a moderator has restricted, suspended or banned cannot do certain things (see the Moderation and Appeals Policy); and
 - hide small numbers in public statistics.
 
 These checks do not create a profile of you. We do not use AI to moderate content or to rank feeds. If this changes, we will update this policy first.
 
 ## 14. Is providing data required?
 
-To create an account you must provide an email address and a password (or use Google Sign-In), a username and a display name, confirm that you are 18 or older, and accept the Terms. Without these we cannot provide Hodi. Everything else is optional.
+To create an account you must provide an email address and a password (or use Google Sign-In), a username and a display name, confirm that you are 18 or older, and accept the Terms. Without these we cannot provide Hodi. Without the 18+ confirmation you can only read. Everything else is optional.
 
 ## 15. Adults only
 
@@ -244,7 +274,7 @@ Hodi is only for people aged 18 and over. If we learn that a user is under 18, w
 
 ## 16. Security
 
-We use technical and organisational measures to protect your data. They include: encryption in transit (TLS) and at rest; database rules that restrict every table to the people allowed to see it; separate roles for staff; logging of administrative actions; rate limits; and no third-party trackers. No system is completely secure. If a personal data breach is likely to result in a high risk to you, we will inform you (Art. 34 GDPR). [CONFIRM: EXIF/GPS metadata stripped from uploaded images]
+We use technical and organisational measures to protect your data. They include: encryption in transit (TLS) and at rest; database rules that restrict every table to the people allowed to see it; separate roles for staff; logging of administrative actions; rate limits; ending all sign-in sessions of an account when it is suspended or banned; and no third-party trackers. Messages are **not** end-to-end encrypted (section 7). No system is completely secure. If a personal data breach is likely to result in a high risk to you, we will inform you (Art. 34 GDPR). [CONFIRM: the app removes EXIF/GPS metadata by re-encoding photos before upload; there is no server-side stripping yet (security review F-14)]
 
 ## 17. Cookies and device storage
 
@@ -259,3 +289,7 @@ We will update this policy when our processing changes. We will tell you about s
 Privacy questions: [PRIVACY_EMAIL]
 Data Protection Officer: [DPO_NAME_AND_CONTACT]
 Postal address: [OPERATOR_LEGAL_NAME], [OPERATOR_ADDRESS]
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (server-side 18+ gate; message requests and group invitations; typing indicators and reciprocal read receipts; post- and chat-image access; reported-message images; blocked links on all text fields; visibility of public posts; account deletion effects; proposed retention periods with the not-yet-scheduled `run_retention()` job; self-hosted fonts; OpenFreeMap host; hosting region `[HOSTING_REGION_TO_VERIFY]` and open transfer analysis).

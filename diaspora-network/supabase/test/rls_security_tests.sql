@@ -12,7 +12,7 @@ declare
   grp uuid; sess_ok boolean := false;
   pub_comm uuid; priv_comm uuid; post_pub uuid; post_priv uuid; post_followers uuid; post_x uuid;
   conv uuid; msg uuid; ev uuid; rep uuid; act uuid; app uuid; biz uuid; inv_code text;
-  n integer; b boolean; t text; j jsonb; failed boolean;
+  n integer; b boolean; t text; j jsonb; failed boolean; ev2 uuid; ev3 uuid;
   passed integer := 0;
   results text[] := '{}';
 begin
@@ -549,6 +549,29 @@ begin
   else
     results := array_append(results, 'T36 SKIPPED (no realtime schema)'::text);
   end if;
+
+  -- T37 organiser cancels or deletes an upcoming event: people going/interested are told
+  execute 'set local role authenticated';
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  insert into public.events (title, starts_at, city_id) values ('T37 cancel me', now() + interval '3 days', 'berlin') returning id into ev2;
+  insert into public.events (title, starts_at, city_id) values ('T37 delete me', now() + interval '4 days', 'berlin') returning id into ev3;
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  insert into public.event_attendees (event_id, user_id, status) values (ev2, alice, 'going'), (ev3, alice, 'interested');
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  insert into public.event_attendees (event_id, user_id, status) values (ev2, dave, 'not_going');
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  update public.events set status = 'cancelled' where id = ev2;
+  update public.events set title = 'T37 cancelled, renamed' where id = ev2;
+  delete from public.events where id = ev3;
+  execute 'reset role';
+  select count(*) into n from public.notifications where user_id = alice and type = 'event_cancelled' and entity_id = ev2 and data->>'reason' = 'cancelled';
+  if n <> 1 then raise exception 'FAIL T37: going attendee not told about cancellation (%)', n; end if;
+  select count(*) into n from public.notifications where user_id = alice and type = 'event_cancelled' and entity_id = ev3 and data->>'reason' = 'deleted';
+  if n <> 1 then raise exception 'FAIL T37b: interested attendee not told about deletion (%)', n; end if;
+  select count(*) into n from public.notifications where user_id = dave and type = 'event_cancelled' and entity_id = ev2;
+  if n <> 0 then raise exception 'FAIL T37c: not-going attendee notified'; end if;
+  execute 'set local role authenticated';
+  results := array_append(results, 'T37 event cancellation/deletion notifies going + interested only, once'::text); passed := passed + 1;
 
   -- T23 data export + account deletion
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);

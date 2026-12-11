@@ -39,7 +39,7 @@ Debate ideas as hard as you like. Do not attack people for who they are.
 **Not allowed:**
 - Targeted insults, humiliation, pile-ons and encouraging others to attack someone.
 - Threats of any kind, including "jokes" about hurting someone.
-- Repeated unwanted contact. If someone declines your Hodi (message request), blocks you or ignores you, **leave it**. Do not try again from another account or through their friends.
+- Repeated unwanted contact. If someone declines your Hodi (message request) or your group invitation, blocks you or ignores you, **leave it**. Do not try again from another account, through a group chat, or through their friends.
 - Sexual harassment: unwanted sexual comments, advances or images.
 - Mocking someone's accent, name, hair, body or the way they speak English or German.
 - Stalking someone across Hodi, or using Hodi to find or follow them offline.
@@ -79,7 +79,7 @@ Non-sexual content about health, bodies or breastfeeding in an educational conte
 
 ## 6. Protect children: zero tolerance
 
-- Hodi is for **adults (18+) only**. If you think someone is under 18, report them.
+- Hodi is for **adults (18+) only**. You confirm you're 18 or older before you can post, comment, react, message, RSVP, join communities or follow people. If you think someone is under 18, report them.
 - **Not allowed, ever:** any content that sexualises minors, child sexual abuse material, grooming, or attempts to contact minors for sexual purposes. We remove it, ban the account, and report it to the authorities.
 - Think twice before posting photos of your own children. Never post other people's children without their parents' permission.
 
@@ -114,7 +114,9 @@ We may remove such content, or ask you to correct it. If you share important new
 - Posting ads where they don't belong. Business promotion belongs in the business directory or where a community's rules allow it.
 - **Hidden ads.** If you are paid or receive free products for a post, label it clearly (e.g. "Ad" or "Paid partnership").
 
-Hodi has built-in limits on how fast you can post, comment, message and send requests. If you hit one, slow down. It isn't personal.
+Hodi has built-in limits on how fast you can post, comment, message and send requests or group invitations. If you hit one, slow down. It isn't personal.
+
+**Some links are blocked everywhere.** Links to "IP logger" sites (which can reveal someone's IP address and rough location) and to known spam, scam or malware sites are rejected automatically, wherever you try to put them: your profile, posts, comments, messages, group chat names, communities, events and business listings. If you think a site was blocked by mistake, tell us at [DSA_CONTACT_POINT].
 
 ## 10. Respect privacy: no doxxing, no outing
 
@@ -174,9 +176,11 @@ A person (not an algorithm) looks at every report and makes every decision. We l
 
 1. **Content removed.** The post, comment or message is removed, and you get a note explaining why.
 2. **Warning.** A formal warning goes on your record.
-3. **Restriction.** You can still read, post and reply, but you cannot create communities, events, group chats or business listings, or send new message requests, for a period of time.
-4. **Suspension.** Your account is read-only for a set period (for example 1, 7 or 30 days).
-5. **Permanent ban.**
+3. **Restriction.** You can still read, post, reply, react, RSVP, join and follow, but you cannot create communities, events, group chats or business listings, or send new message requests or group invitations, for a period of time or until we lift it.
+4. **Suspension.** Your account is read-only for a set period (for example 1, 7 or 30 days): no posts, comments, reactions, messages, RSVPs, joins or follows. You are signed out on all your devices.
+5. **Permanent ban.** Like a suspension, but without an end date.
+
+Even when your account is restricted, suspended or banned, you can sign in, read why, appeal, block and report people, save posts for yourself, download your data and delete your account.
 
 **Serious violations lead straight to a ban.** These include child sexual exploitation, credible threats of violence, terrorism, sextortion, organised scams and doxxing that puts someone in danger. We may also report them to the police.
 
@@ -185,11 +189,17 @@ Each time we act, we tell you what we did and why, and how to appeal. You can **
 ## How to report, block and mute
 
 - **Report:** tap ⋯ on any profile, post, comment, message, community, event, event comment or business listing and choose **Report**. Reports are confidential: the person you report is not told who reported them.
-- **Block:** blocked people can't see you or message you, and you won't see them. Any follows between you are removed.
+- **Block:** blocked people can't see you, message you or add you to group chats, and you won't see them. Any follows between you are removed, and pending message requests from them are declined.
 - **Mute:** mute a conversation to stop its notifications.
-- **Message requests:** by default, people you don't follow have to send a request first. You can change this in Settings.
+- **Message requests:** by default, people you don't follow have to send a request first, and can send at most three messages until you say Karibu. You can change this in Settings: everyone, requests, or only people you follow.
+- **Group chats:** only a group's owner or admins can add people, and a group holds at most 100 people. Group invitations follow your message setting: if you accept requests, you get an invitation and can't open the group until you accept; if you only accept people you follow, nobody else can add you.
+- **Typing and read receipts:** others see that you're typing only in a conversation you share, and only if you allow it. Read receipts work both ways: if you switch yours off, you won't see other people's either. Both settings are in Settings.
 - Don't have an account? Contact us at [DSA_CONTACT_POINT].
 
 ---
 
 Thank you for making Hodi a place where people are glad they knocked. **Karibu.**
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (18+ confirmation needed to take part; group invitations, 100-person cap and admin-only adds; blocked links on all fields; what restriction, suspension and ban actually do, incl. sign-out and what stays available; block effects; typing indicators and reciprocal read receipts).
