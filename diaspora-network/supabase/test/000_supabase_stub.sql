@@ -31,3 +31,23 @@ alter default privileges in schema public grant all on sequences to anon, authen
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 grant select, insert, update, delete on storage.objects to anon, authenticated;
 grant select on storage.buckets to anon, authenticated;
+
+-- Minimal stand-in for Supabase Realtime Authorization (realtime.messages + realtime.topic()),
+-- shaped like the real objects, so the channel policies in 006 can be tested locally.
+create schema if not exists realtime;
+create table if not exists realtime.messages (
+  id          uuid primary key default gen_random_uuid(),
+  topic       text not null,
+  extension   text not null,
+  payload     jsonb,
+  event       text,
+  private     boolean default false,
+  inserted_at timestamptz not null default now()
+);
+alter table realtime.messages enable row level security;
+create or replace function realtime.topic() returns text language sql stable as $$
+  select nullif(current_setting('realtime.topic', true), '')::text
+$$;
+grant usage on schema realtime to anon, authenticated, service_role;
+grant select, insert on realtime.messages to anon, authenticated;
+grant execute on function realtime.topic() to anon, authenticated;

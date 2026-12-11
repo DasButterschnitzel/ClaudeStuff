@@ -1,12 +1,13 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// Hodi — Android shell around the shared React/Vite web app.
-// The web bundle (dist/) is shipped inside the APK (no remote URL), so the
-// app starts offline-capable and only talks to the shared Supabase backend.
+// Hodi — Android shell around the shared web app (TanStack Start + React 19,
+// built from the Lovable project with `bun run build:mobile`).
+// The static SPA bundle (dist-mobile/) is shipped inside the APK (no remote URL),
+// so the app shell starts offline and only talks to the shared Supabase backend.
 const config: CapacitorConfig = {
   appId: 'media.butterweiche.hodi',
   appName: 'Hodi',
-  webDir: 'dist',
+  webDir: 'dist-mobile',
   android: {
     // Only allow https and the app's own origin; no cleartext traffic.
     allowMixedContent: false,
@@ -15,7 +16,8 @@ const config: CapacitorConfig = {
   },
   server: {
     androidScheme: 'https',
-    // Deep links (https://joinhodi.com/...) are handled via App Links in AndroidManifest.
+    // Deep links: custom scheme media.butterweiche.hodi:// (auth callback, events).
+    // Verified https App Links need a domain the owner controls (not decided yet).
   },
   plugins: {
     SplashScreen: {

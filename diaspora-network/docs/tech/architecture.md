@@ -61,12 +61,14 @@ This mirrors the target picture: Android app + Lovable web app → one shared ba
 ## 4. Security model (summary)
 
 - Clients hold only the publishable key; every request runs as `anon` or `authenticated` with the user's JWT.
-- RLS on all 37 tables; least-privilege `EXECUTE` grants on functions; server-only functions (`notify_user`, `write_audit`, `enforce_rate_limit`, `_apply_moderation`, `bootstrap_super_admin`, `purge_demo_data`) are not callable by clients.
+- The database schema is maintained in this repository (`supabase/schema/*.sql`), not by Lovable's agent or its drizzle migrations (the Lovable repo's `drizzle/` is empty). Schema changes = edit the SQL, run the local test suite, apply to Lovable Cloud, rerun the suite there.
+- RLS on all 37 tables; least-privilege `EXECUTE` grants on functions. RLS helper predicates and internal writers (`is_staff`, `is_blocked_between`, `notify_user`, `write_audit`, `enforce_rate_limit`, `_apply_moderation`, …) live in a `private` schema that the Data API does not expose; server-only RPCs (`bootstrap_super_admin`, `purge_demo_data`, `run_retention`) are not executable by any client role. `anon` can execute exactly two RPCs: `get_city_activity` and `get_map_items`.
 - Protected columns and counters are enforced by triggers; trusted writes use a transaction-local `app.internal` flag that only server code can set; anonymous callers are never treated as trusted.
 - Blocking, rate limits, link blocklist, account restrictions and consent checks are enforced in the database.
 - Private buckets use signed URLs; chat media is readable only by conversation participants.
 - Android: HTTPS only (`androidScheme: https`, cleartext disabled, mixed content off), WebView debugging off in release, no location permission, minimal permissions (INTERNET, POST_NOTIFICATIONS).
-- 27 automated authorization tests (`supabase/test/rls_security_tests.sql`).
+- 36 automated adversarial authorization tests (`supabase/test/rls_security_tests.sql`), passing locally and on the live Lovable Cloud database (`docs/qa/rls-cloud-run.md`).
+- Suspension/ban revokes the user's sessions (refresh tokens); the 18+ self-declaration is required server-side before any participation.
 
 Details: `docs/trust-safety/security-review.md`, `docs/tech/database-schema.md`.
 

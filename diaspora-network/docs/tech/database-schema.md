@@ -1,13 +1,13 @@
 # Hodi — Database schema reference
 
-> Generated on 2026-12-11 from the schema files in `supabase/schema/` after applying them to a clean PostgreSQL 16 database (`supabase/test/000_supabase_stub.sql` stands in for Supabase internals locally). Source of truth = the SQL files; regenerate this document after schema changes (queries in `docs/tech/README.md`).
+> Generated on 2026-12-11 (functions section regenerated after the security hardening the same day) from the schema files in `supabase/schema/` after applying them to a clean PostgreSQL 16 database (`supabase/test/000_supabase_stub.sql` stands in for Supabase internals locally). Source of truth = the SQL files; regenerate this document after schema changes (queries in `docs/tech/README.md`).
 
 ## Files and apply order
 
 | # | File | Purpose |
 |---|---|---|
 | 1 | `001_core.sql` | Extensions (`pg_trgm`), enums, all 37 tables, indexes, constraints |
-| 2 | `002_helpers.sql` | `SECURITY DEFINER` predicates used by RLS (`is_staff`, `can_view_community_content`, `is_blocked_between`, …), rate limiter, audit + notification writers |
+| 2 | `002_helpers.sql` | Creates the non-exposed `private` schema with the `SECURITY DEFINER` predicates used by RLS (`private.is_staff`, `private.can_view_community_content`, `private.is_blocked_between`, …), rate limiter, audit + notification writers, blocked-link trigger |
 | 3 | `003_triggers.sql` | Business rules enforced in the database: signup bootstrap, protected columns, counters, membership sync, message-request limits, RSVP capacity, report snapshots, consent enforcement |
 | 4 | `004_rls.sql` | Row Level Security on every table + all policies |
 | 5 | `005_rpc.sql` | Client-callable RPCs (messaging, communities, feed, map, search, GDPR export/delete, moderation, admin) and least-privilege `EXECUTE` grants |
@@ -20,7 +20,7 @@ All files are idempotent (`create … if not exists`, `create or replace`, `drop
 ## Design principles
 
 1. **Never rely on the frontend for authorization.** Every table has RLS enabled; writes that need business rules go through triggers or `SECURITY DEFINER` RPCs that re-check the caller (`auth.uid()`).
-2. **Protected columns.** Clients cannot write counters (`member_count`, `comment_count`, `going_count`…), moderation fields (`removed_at`, `is_verified`, `is_featured`), ownership (`author_id`, `organizer_id`) or `is_demo`. `BEFORE` triggers overwrite them unless the write comes from a trusted internal context (`public.is_internal()`: an RPC that set `app.internal = on`, or a server context with no end-user JWT role — anon callers are never trusted).
+2. **Protected columns.** Clients cannot write counters (`member_count`, `comment_count`, `going_count`…), moderation fields (`removed_at`, `is_verified`, `is_featured`), ownership (`author_id`, `organizer_id`) or `is_demo`. `BEFORE` triggers overwrite them unless the write comes from a trusted internal context (`private.is_internal()`: an RPC that set `app.internal = on`, or a server context with no end-user JWT role — anon callers are never trusted).
 3. **Data minimisation.** No phone number column for users. Heritage tags live in a separate table (`profile_heritage`) that requires an explicit consent record (`heritage_affiliations`) and is private by default; consent withdrawal deletes them. `last_active_at` lives in owner-only `user_settings`.
 4. **Messaging confidentiality.** Staff have no RLS path to `messages`. Message content reaches moderators only as a snapshot inside a report filed by a participant.
 5. **Blocking is enforced server-side** in RLS (profiles, posts, comments), triggers (messages, comments, reactions, follows) and RPCs (DM start, inbox, search).
@@ -648,17 +648,15 @@ RLS: enabled · policies: `roles_read` (select)
 RLS: enabled · policies: `settings_own_read` (select), `settings_own_update` (update)
 
 
-## Functions (RPC + helpers)
+## Functions
 
-`definer` = `SECURITY DEFINER` with a pinned `search_path`; every definer RPC checks the caller itself. "server only" = no client role can execute it.
+`definer` = `SECURITY DEFINER` with a pinned `search_path`; every definer RPC re-checks the caller itself (`auth.uid()`, roles from `user_roles`). "server only" = no client role can execute it (run as `postgres`/service role, e.g. from the SQL editor or a scheduled job). Trigger functions are not listed.
+
+### Client API (`public` schema, exposed through the Data API)
 
 | function | returns | security | executable by |
 |---|---|---|---|
-| `_apply_moderation(p_target_type report_target, p_target_id uuid, p_action moderation_action_type, p_policy text, p_reason text, p_report uuid, p_suspend_days integer)` | uuid | definer | — (server only) |
-| `_require_auth()` | uuid | invoker | authenticated |
-| `_require_staff()` | uuid | definer | authenticated |
-| `account_status_of(_uid uuid)` | account_status | definer | anon, authenticated |
-| `add_group_members(p_conversation uuid, p_members uuid[])` | void | definer | authenticated |
+| `add_group_members(p_conversation uuid, p_members uuid[])` | integer | definer | authenticated |
 | `admin_list_users(p_query text, p_limit integer, p_offset integer)` | TABLE(id uuid, username text, display_name text, avatar_url text, city_id text, is_verified boolean, is_demo boolean, created_at timestamp with time zone, last_active_at timestamp with time zone, status account_status, restriction_until timestamp with time zone, roles app_role[]) | definer | authenticated |
 | `admin_review_business(p_business uuid, p_status business_status, p_note text)` | void | definer | authenticated |
 | `admin_set_featured(p_kind text, p_id uuid, p_featured boolean)` | void | definer | authenticated |
@@ -666,24 +664,53 @@ RLS: enabled · policies: `settings_own_read` (select), `settings_own_update` (u
 | `admin_set_verified(p_kind text, p_id uuid, p_verified boolean)` | void | definer | authenticated |
 | `admin_stats()` | jsonb | definer | authenticated |
 | `bootstrap_super_admin(p_email text)` | void | definer | — (server only) |
-| `can_admin_community(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
-| `can_create(_uid uuid)` | boolean | definer | authenticated |
-| `can_moderate_community(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
-| `can_post(_uid uuid)` | boolean | definer | authenticated |
-| `can_view_attendee(_event uuid, _attendee uuid, _viewer uuid)` | boolean | definer | anon, authenticated |
-| `can_view_community_content(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
-| `chat_path_conversation(_name text)` | uuid | invoker | anon, authenticated |
-| `community_role_of(_cid uuid, _uid uuid)` | community_role | definer | anon, authenticated |
-| `contains_blocked_link(_text text)` | boolean | definer | authenticated |
 | `create_group_conversation(p_title text, p_members uuid[])` | uuid | definer | authenticated |
 | `delete_my_account()` | void | definer | authenticated |
-| `enforce_rate_limit(_uid uuid, _action text, _max integer, _window interval)` | void | definer | — (server only) |
 | `export_my_data()` | jsonb | definer | authenticated |
 | `get_city_activity()` | TABLE(city_id text, name text, country_code character, lat double precision, lng double precision, communities bigint, upcoming_events bigint, members bigint) | definer | anon, authenticated |
 | `get_feed(p_tab text, p_before timestamp with time zone, p_limit integer, p_city text, p_community uuid, p_author uuid)` | SETOF posts | invoker | authenticated |
 | `get_inbox()` | TABLE(conversation_id uuid, type conversation_type, title text, avatar_url text, community_id uuid, my_status participant_status, muted_until timestamp with time zone, last_message_at timestamp with time zone, last_message_body text, last_message_sender uuid, unread_count bigint, other_user_id uuid, other_username text, other_display_name text, other_avatar_url text, other_is_verified boolean) | definer | authenticated |
 | `get_map_items(p_kinds text[])` | TABLE(kind text, id uuid, title text, subtitle text, category text, slug text, city_id text, lat double precision, lng double precision, starts_at timestamp with time zone, member_count integer, is_featured boolean) | invoker | anon, authenticated |
 | `get_read_receipts(p_conversation uuid)` | TABLE(user_id uuid, last_read_at timestamp with time zone) | definer | authenticated |
+| `join_community_with_invite(p_code text)` | uuid | definer | authenticated |
+| `leave_conversation(p_conversation uuid)` | void | definer | authenticated |
+| `manage_community_member(p_community uuid, p_user uuid, p_action text)` | void | definer | authenticated |
+| `mark_conversation_read(p_conversation uuid)` | void | invoker | authenticated |
+| `mod_resolve_appeal(p_appeal uuid, p_reverse boolean, p_note text)` | void | definer | authenticated |
+| `mod_resolve_report(p_report uuid, p_action moderation_action_type, p_policy text, p_reason text, p_suspend_days integer)` | uuid | definer | authenticated |
+| `mod_set_report_status(p_report uuid, p_status report_status)` | void | definer | authenticated |
+| `mod_take_action(p_target_type report_target, p_target_id uuid, p_action moderation_action_type, p_policy text, p_reason text, p_suspend_days integer)` | uuid | definer | authenticated |
+| `purge_demo_data()` | jsonb | definer | — (server only) |
+| `respond_message_request(p_conversation uuid, p_accept boolean)` | void | definer | authenticated |
+| `run_retention()` | jsonb | definer | — (server only) |
+| `search_all(p_query text)` | jsonb | definer | authenticated |
+| `set_membership_hidden(p_community uuid, p_hidden boolean)` | void | definer | authenticated |
+| `start_direct_conversation(p_other uuid)` | uuid | definer | authenticated |
+| `touch_last_active()` | void | definer | authenticated |
+| `typing_allowed(p_user uuid)` | boolean | definer | authenticated |
+
+### Internal helpers (`private` schema, NOT exposed through the Data API)
+
+These are called by RLS policies, triggers and the RPCs above. `EXECUTE` is granted to `authenticated`/`anon` only where a policy evaluated as that role must call the function; the `private` schema is not in the Data API's exposed schemas, so none of them can be called over HTTP (`/rest/v1/rpc/...`). Test T32 asserts that no helper is left in `public`.
+
+| function | returns | security | executable by (inside SQL only) |
+|---|---|---|---|
+| `_apply_moderation(p_target_type report_target, p_target_id uuid, p_action moderation_action_type, p_policy text, p_reason text, p_report uuid, p_suspend_days integer)` | uuid | definer | — (server only) |
+| `_require_auth()` | uuid | invoker | authenticated |
+| `_require_staff()` | uuid | definer | authenticated |
+| `account_status_of(_uid uuid)` | account_status | definer | anon, authenticated |
+| `add_people_to_group(_conv uuid, _inviter uuid, _members uuid[], _title text)` | integer | definer | — (server only) |
+| `can_admin_community(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
+| `can_create(_uid uuid)` | boolean | definer | authenticated |
+| `can_moderate_community(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
+| `can_post(_uid uuid)` | boolean | definer | authenticated |
+| `can_view_attendee(_event uuid, _attendee uuid, _viewer uuid)` | boolean | definer | anon, authenticated |
+| `can_view_community_content(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
+| `chat_path_conversation(_name text)` | uuid | invoker | authenticated |
+| `community_role_of(_cid uuid, _uid uuid)` | community_role | definer | anon, authenticated |
+| `contains_blocked_link(_text text)` | boolean | definer | authenticated |
+| `enforce_rate_limit(_uid uuid, _action text, _max integer, _window interval)` | void | definer | — (server only) |
+| `group_invite_status(_inviter uuid, _invitee uuid)` | participant_status | definer | — (server only) |
 | `has_any_membership(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
 | `has_role(_uid uuid, _role app_role)` | boolean | definer | anon, authenticated |
 | `is_admin(_uid uuid)` | boolean | definer | anon, authenticated |
@@ -695,43 +722,32 @@ RLS: enabled · policies: `settings_own_read` (select), `settings_own_update` (u
 | `is_following(_follower uuid, _followee uuid)` | boolean | definer | anon, authenticated |
 | `is_internal()` | boolean | invoker | anon, authenticated |
 | `is_staff(_uid uuid)` | boolean | definer | anon, authenticated |
-| `join_community_with_invite(p_code text)` | uuid | definer | authenticated |
-| `leave_conversation(p_conversation uuid)` | void | definer | authenticated |
-| `manage_community_member(p_community uuid, p_user uuid, p_action text)` | void | definer | authenticated |
-| `mark_conversation_read(p_conversation uuid)` | void | invoker | authenticated |
-| `mod_resolve_appeal(p_appeal uuid, p_reverse boolean, p_note text)` | void | definer | authenticated |
-| `mod_resolve_report(p_report uuid, p_action moderation_action_type, p_policy text, p_reason text, p_suspend_days integer)` | uuid | definer | authenticated |
-| `mod_set_report_status(p_report uuid, p_status report_status)` | void | definer | authenticated |
-| `mod_take_action(p_target_type report_target, p_target_id uuid, p_action moderation_action_type, p_policy text, p_reason text, p_suspend_days integer)` | uuid | definer | authenticated |
 | `notify_user(_user uuid, _type text, _actor uuid, _entity_type text, _entity_id uuid, _data jsonb)` | void | definer | — (server only) |
-| `purge_demo_data()` | jsonb | definer | — (server only) |
-| `respond_message_request(p_conversation uuid, p_accept boolean)` | void | definer | authenticated |
-| `search_all(p_query text)` | jsonb | definer | authenticated |
-| `set_membership_hidden(p_community uuid, p_hidden boolean)` | void | definer | authenticated |
-| `start_direct_conversation(p_other uuid)` | uuid | definer | authenticated |
-| `touch_last_active()` | void | definer | authenticated |
-| `typing_allowed(p_user uuid)` | boolean | definer | authenticated |
 | `write_audit(_action text, _entity_type text, _entity_id text, _details jsonb)` | void | definer | — (server only) |
 
 ## Storage buckets
 
 | bucket | public | limit | MIME | write | read |
 |---|---|---|---|---|---|
-| `avatars` | yes | 5 MB | jpeg/png/webp | own folder `<uid>/…` | everyone |
-| `covers` | yes | 8 MB | jpeg/png/webp | own folder | everyone |
-| `post-media` | no | 10 MB | jpeg/png/webp/gif | own folder | signed-in users via signed URLs |
-| `chat-media` | no | 10 MB | jpeg/png/webp/gif | active participants of `<conversation_id>/…` | participants only (signed URLs) |
+| `avatars` | yes | 5 MB | jpeg/png/webp | own folder `<uid>/…` | anyone with the public URL; listing only within the own folder (T29) |
+| `covers` | yes | 8 MB | jpeg/png/webp | own folder | as avatars |
+| `post-media` | no | 10 MB | jpeg/png/webp/gif | own folder | the uploader, plus anyone who can see the post that attaches the file (`post_media.storage_path`), via signed URLs (T35) |
+| `chat-media` | no | 10 MB | jpeg/png/webp/gif | active participants of `<conversation_id>/…` | participants only (signed URLs); staff only for files attached to a reported message |
 
 ## Realtime
 
-Publication `supabase_realtime` includes `messages`, `conversation_participants`, `notifications`, `comments`, `event_attendees`. Realtime `postgres_changes` respects RLS, so a client only receives rows it can `select`. Typing indicators use broadcast channels (`typing:<conversation_id>`); the client checks `typing_allowed()`.
+Publication `supabase_realtime` includes `messages`, `notifications`, `comments`, `event_attendees`. `conversation_participants` is deliberately **not** published (its rows carry other participants' read state; clients refetch `get_inbox()` instead). Realtime `postgres_changes` respects RLS, so a client only receives rows it can `select`. Typing indicators use broadcast channels (`conversation:<conversation_id>`); the client first checks `typing_allowed(p_user)`, which requires an active shared conversation and respects the other user's `show_typing` setting.
 
 ## Retention-relevant behaviour
 
-- Account deletion (`delete_my_account()`): deletes `auth.users` row → cascades to profile and all personal rows; message bodies the user sent are nulled; an audit row stores only an md5 hash of the id.
-- `rate_limit_events` rows are only needed for the sliding windows; purge > 7 days with a scheduled job (see deployment guide).
+- Account deletion (`delete_my_account()`): deletes the `auth.users` row → cascades to profile and all personal rows; message bodies the user sent are nulled; rate-limit rows are deleted; communities the user owned are handed to the next admin, else moderator, else longest-standing member (who is notified with `community_ownership`); upcoming events the user organised are deleted and their attendees receive an `event_cancelled` notification; an audit row stores only an md5 hash of the id.
+- Suspension/ban (`mod_take_action` / `mod_resolve_report`): also deletes the user's `auth.sessions` rows so refresh tokens stop working immediately (access tokens expire with their normal JWT lifetime).
+- `run_retention()` (server only; periods are **proposals** pending owner/DPO sign-off, see `docs/legal/drafts/data-retention-policy.md`): deletes `rate_limit_events` > 2 days, read notifications > 180 days and all notifications > 365 days, clears report evidence snapshots 12 months after a report was closed, purges removed posts/comments 6 months after removal (posts only if no appeal is open), audit logs > 3 years and closed feedback > 2 years. It must be scheduled daily once `pg_cron` is enabled on the project (not installed on Lovable Cloud as of 2026-12-11; see the launch checklist).
 - Reports/moderation actions survive account deletion with the user reference set to null (DSA record keeping).
 
 ## Verification
 
-`supabase/test/rls_security_tests.sql` runs 27 adversarial authorization tests in one transaction and rolls everything back (safe on a live DB). Last local result (PostgreSQL 16, clean build of 001–008): **27 passed, 0 failed**.
+`supabase/test/rls_security_tests.sql` runs **36** adversarial authorization tests in one transaction and always rolls everything back (safe on a live database).
+
+- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **36 passed, 0 failed**.
+- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-11: **36 passed, 0 failed** — evidence in `docs/qa/rls-cloud-run.md`.

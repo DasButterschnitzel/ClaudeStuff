@@ -193,21 +193,21 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 
 ## 6. Open findings
 
-Status as of 2026-12-11. IDs are stable; other documents refer to them.
+Status as of 2026-12-11 (second pass, after the hardening round; every fix below is covered by an automated test that passes locally and on the live Lovable Cloud database, see `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
-| F-01 | Group chat creation and adding members fail with a type error | **High** (functional) | Open |
-| F-02 | Group invitations bypass DM policy, cold-DM limit and the 3-message cap | Medium (latent until F-01 is fixed) | Open |
-| F-03 | Helper functions reveal hidden memberships, RSVPs, blocks, staff identity and account standing | Medium | Open |
-| F-04 | Link blocklist not applied to several fields | Medium | Open |
+| F-01 | Group chat creation and adding members fail with a type error | **High** (functional) | **Fixed** 2026-12-11 (T31) |
+| F-02 | Group invitations bypass DM policy, cold-DM limit and the 3-message cap | Medium (latent until F-01 is fixed) | **Fixed** 2026-12-11 (T31) |
+| F-03 | Helper functions reveal hidden memberships, RSVPs, blocks, staff identity and account standing | Medium | **Fixed** 2026-12-11 (T32) |
+| F-04 | Link blocklist not applied to several fields | Medium | **Fixed** 2026-12-11 (T33) |
 | F-05 | Approved business listings could be edited without re-review | Medium | **Fixed** 2026-12-11 (residual in F-04) |
 | F-06 | Message reports lacked images; staff could not review image abuse | Medium | **Fixed** 2026-12-11 |
-| F-07 | Suspended and banned users can still react, RSVP, join and save; bans don't end sessions | Low–Medium | Open |
-| F-08 | Post images readable by any signed-in user regardless of post visibility | Low | Open |
-| F-09 | Account-deletion side effects | Low | Partly fixed 2026-12-11 |
-| F-10 | 18+ and Terms acceptance not enforced server-side | Low | Open |
-| F-11 | Realtime broadcast (typing) channels not authorised | Low | Open |
+| F-07 | Suspended and banned users can still react, RSVP, join and save; bans don't end sessions | Low–Medium | **Fixed** 2026-12-11 (T34, T20b); saving posts still allowed (private, no effect on others) |
+| F-08 | Post images readable by any signed-in user regardless of post visibility | Low | **Fixed** 2026-12-11 (T35) |
+| F-09 | Account-deletion side effects | Low | Partly fixed 2026-12-11 (attendees now notified, T23g) |
+| F-10 | 18+ and Terms acceptance not enforced server-side | Low | **18+ fixed** 2026-12-11 (T30); Terms acceptance still client-recorded |
+| F-11 | Realtime broadcast (typing) channels not authorised | Low | **Fixed in the database** 2026-12-11 (T36); client must join with `private: true` |
 | F-12 | Custom-scheme deep links can be claimed by other apps | Low | Open (needs domain) |
 | F-13 | RSVP capacity check is not concurrency-safe | Info | Open |
 | F-14 | EXIF/GPS metadata only stripped client-side | Low | Open |
@@ -219,18 +219,27 @@ Status as of 2026-12-11. IDs are stable; other documents refer to them.
 | F-20 | Notification excerpts outlive deleted or removed comments | Info | Open |
 | F-21 | Moderation `reason` text is readable by the reporter | Info | Process control |
 
-### F-01 Group chats fail (High, functional)
+### F-01 Group chats fail (High, functional) — fixed
+
+**Fixed 2026-12-11:** status values are cast to `participant_status`; group creation and adding members are covered by T31. Original finding:
+
 
 - **Where:** `005_rpc.sql` `create_group_conversation`, `add_group_members`.
 - **What:** inserting participants uses a `CASE` expression returning `text` into the `participant_status` enum column. Any call that adds at least one member fails with `column "status" is of type participant_status but expression is of type text`; `add_group_members` always fails. Creating a group with no members works. Verified locally 2026-12-11. No test covers group chats. The `group_chats` flag is on.
 - **Fix:** cast the expression (`::public.participant_status`) and add tests for group creation, adding members, request status and leaving.
 
-### F-02 Group invitations bypass messaging safety (Medium, latent)
+### F-02 Group invitations bypass messaging safety (Medium, latent) — fixed
+
+**Fixed 2026-12-11** (`private.group_invite_status`, `private.add_people_to_group`): an invitee who follows the inviter or allows messages from everyone joins as `active`; with `requests` they get an invitation (`request`) that counts against the cold-DM limit (20/day) and they **cannot read the group** until they accept; with `following_only` they are not added at all; blocked users are skipped; groups are capped at 100 people on creation and when adding (`GROUP_FULL`); only group owners/admins can add people. Tested in T31. Original finding:
+
 
 - **What (verified with a locally patched copy of the function):** once F-01 is fixed, any active user can add a stranger, including one with DM policy `following_only`, to a group; the stranger joins in `request` status, receives a `group_invite` notification, and the creator can post unlimited messages that the request-status member can read. The cold-DM limit (20/day) and the 3-message cap of direct requests do not apply. `add_group_members` has no 100-member cap (creation allows 100 invitees plus the creator).
 - **Fix:** apply `dm_policy` to invitations (`following_only` → refuse; `requests` → invitation only), count invitations against `message_request`, hide group messages from request-status members until they accept (or apply the 3-message cap), enforce the cap in `add_group_members`. Add tests.
 
-### F-03 Helper functions leak private relationships (Medium)
+### F-03 Helper functions leak private relationships (Medium) — fixed
+
+**Fixed 2026-12-11** with option (1): all predicates and internal writers moved to a `private` schema that PostgREST does not expose; `typing_allowed` (the only predicate-like RPC left in `public`) answers only about people the caller shares an active conversation with. `anon` can execute only `get_city_activity` and `get_map_items`. T32 asserts no helper remains in `public`. Original finding:
+
 
 - **Where:** RLS helper functions in `002_helpers.sql` and `005_rpc.sql` are `SECURITY DEFINER`, take arbitrary user and object ids, and are executable by `anon` and `authenticated` (they must be, because policies call them), and PostgREST exposes them as RPCs.
 - **What (verified locally as `anon` and as an unrelated user):**
@@ -242,7 +251,10 @@ Status as of 2026-12-11. IDs are stable; other documents refer to them.
 - **Impact:** anyone who knows or enumerates user ids (they appear in public content and API responses) can learn special-category-adjacent facts (faith or origin community membership, attendance at sensitive events), targets moderators and learns who blocked whom. This undermines the hidden-membership and attendee-privacy promises.
 - **Fix options:** (1) move the predicates to a non-exposed schema (e.g. `private`) and reference them from policies there — PostgREST does not expose it; or (2) make every predicate answer only about `auth.uid()` (e.g. `am_i_member(community)`) and require the caller to be one of the parties; (3) keep `has_role`/`is_staff` callable only for `auth.uid()`. Then revoke `EXECUTE` from `anon` where not needed and add tests that call each predicate as `anon` and as an unrelated user.
 
-### F-04 Link blocklist gaps (Medium)
+### F-04 Link blocklist gaps (Medium) — fixed
+
+**Fixed 2026-12-11:** a generic trigger (`private.reject_blocked_links`) checks changed values on insert and update of profiles (display name, bio), communities (name, tagline, description, rules), events (title, description, venue, online and ticket URLs), businesses (name, description, website, Instagram, address), group titles, comment edits and announcements; bare domains are matched too. Event comments cannot be edited. Tested in T33. Original finding:
+
 
 - **Where:** `contains_blocked_link` is called for new posts and post edits, new comments, new events (description), new event comments, messages and message edits.
 - **What (verified locally):** links to blocked domains are **accepted** in comment edits, profile bios, event description edits, event `ticket_url` and `online_url`, community descriptions and rules. Business fields (website, description, Instagram) and group titles are not checked either; business edits now return to staff review (F-05), which limits that path.
@@ -256,13 +268,19 @@ Previously an owner could change the name, website or description of an approved
 
 Previously the message-report snapshot held only text and staff had no way to see a reported image. Now the snapshot includes attachment paths and `hodi_chat_media_reported` lets staff open exactly those images. Removing a message remains irreversible (text erased) by design; the snapshot preserves the evidence.
 
-### F-07 Restrictions incomplete (Low–Medium)
+### F-07 Restrictions incomplete (Low–Medium) — fixed
+
+**Fixed 2026-12-11:** reactions, RSVPs (except withdrawing with `not_going`), community joins (incl. invite codes) and follows now require `can_post`; suspensions and bans delete the user's `auth.sessions`, so refresh tokens stop working (access tokens expire at their normal JWT lifetime). Blocking, reporting and appealing remain possible by design. Saving posts is still allowed (private bookmark, no effect on others). Tested in T34 and T20b. Original finding:
+
 
 - **What (verified locally):** a **banned** user can still add reactions, RSVP, join communities and save posts (these paths do not call `can_post`); posting is correctly refused. A ban does not revoke sessions or block sign-in at the Auth level. (Reporting and appealing remain possible, which is intended.)
 - **Impact:** banned harassers can keep reacting to a target's posts, appear in attendee lists and join communities.
 - **Fix:** add `can_post` (or a dedicated `can_interact`) to `before_reaction`, `before_rsvp`, `before_member_insert` and the saved-posts insert policy; on `ban`, also ban the Auth user (server-side admin API from an Edge Function) and document the "read-only" vs "no sign-in" decision in the Moderation Policy. Add tests.
 
-### F-08 Post images readable by any signed-in user (Low)
+### F-08 Post images readable by any signed-in user (Low) — fixed
+
+**Fixed 2026-12-11:** the `post-media` read policy allows the uploader, plus anyone who can see a post whose `post_media.storage_path` is the object (post RLS applies inside the check). Deleting storage objects when posts are purged remains a follow-up (orphan cleanup, B14). Tested in T35. Original finding:
+
 
 - **What (verified locally):** the `post-media` read policy allows any `authenticated` user to read any object. Paths are random UUIDs, so exploitation needs the path, but paths leak through API responses to anyone who could once see the post (followers-only, community posts, later removed posts).
 - **Fix:** read policy that resolves the object to its `post_media` row and applies the post's visibility (or serve via an Edge Function issuing signed URLs after a visibility check). Delete storage objects when a post is deleted or purged.
@@ -272,15 +290,21 @@ Previously the message-report snapshot held only text and staff had no way to se
 Fixed on 2026-12-11: replies by other users no longer disappear when a parent comment's author deletes their account (`comments.parent_id` now `on delete set null`); rate-limit rows and audit actor ids are removed; the deletion audit entry no longer stores a hash of the user id (a hash of a known UUID is re-identifiable); owned communities are handed over. Remaining:
 
 - `consent_records` are deleted with the account, so proof of consent is lost (compliance proposal: keep for life of consent + 3 years; PRD Q4) [COUNSEL].
-- Events organised by the user, including community events, are deleted without notifying attendees.
+- ~~Events organised by the user are deleted without notifying attendees~~ — fixed 2026-12-11: attendees of upcoming events receive an `event_cancelled` notification (T23g).
 - Chat image **files** (and post images not deleted by the client) stay in storage as orphans.
 - Report snapshots keep the deleted user's reported content until `run_retention()` clears them (12 months after closure).
 
-### F-10 18+ and Terms not enforced server-side (Low)
+### F-10 18+ and Terms not enforced server-side (Low) — 18+ fixed
+
+**18+ fixed 2026-12-11:** `profiles.age_confirmed_at` is set from the signup metadata or a one-time client update, always replaced by server time, and can never be cleared; `can_post` (posting, comments, reactions, RSVPs, joins, follows) requires it (T30). **Still open:** acceptance of the current Terms version is recorded by the client in `consent_records` but not required server-side. Original finding:
+
 
 Consent rows and `age_confirmed_at` are written by the client; a user who skips the client step can still post (verified locally). Google Play's UGC policy expects acceptance of terms before users can create content. Fix: a `can_post` condition requiring current `terms` and `age_18_plus` consents (with versions), plus a test.
 
-### F-11 Realtime broadcast channels not authorised (Low)
+### F-11 Realtime broadcast channels not authorised (Low) — fixed in the database
+
+**Fixed 2026-12-11:** Realtime Authorization policies on `realtime.messages` (`hodi_conversation_channel_read` / `_write`) allow broadcast and presence on topic `conversation:<id>` only for active participants of that conversation; malformed topics grant nothing (T36, which runs against the real `realtime.messages` on Lovable Cloud). **Remaining:** the client must join with `{ config: { private: true } }` (requested from Lovable in step 2C), and if the project exposes the Realtime setting "Allow public access", the owner should turn it off so public channels cannot be used at all. Original finding:
+
 
 Typing indicators use broadcast channels named `typing:<conversation_id>`; the schema defines no Realtime authorization for broadcast, and `typing_allowed` is checked by the client. Anyone who knows a conversation id could listen to or spoof typing events. Fix: Supabase Realtime private channels with policies on `realtime.messages` limited to participants, or drop the feature until then.
 

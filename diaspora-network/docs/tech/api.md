@@ -10,12 +10,14 @@ Hodi has no custom REST server. Web and Android clients talk to the shared Supab
 
 Only the project URL and the **publishable (anon) key** are shipped to clients. The `service_role` key is never used in client code. All examples assume a signed-in session unless marked *public*.
 
+Helper predicates used by RLS (`is_staff`, `has_role`, `is_blocked_between`, …) live in the `private` schema, which the Data API does not expose: clients cannot call them. Roles are read from the `user_roles` table (own rows only). The callable surface is exactly the `public` functions listed in `database-schema.md` → Functions.
+
 Errors raised by the database carry a machine-readable prefix in `error.message`; clients should map them to friendly copy:
 
 | prefix | meaning | suggested UI copy |
 |---|---|---|
 | `RATE_LIMITED` | sliding-window limit hit | "You're doing that a lot. Try again in a few minutes." |
-| `ACCOUNT_RESTRICTED` | suspended/restricted account | "Your account can't do this right now. See Settings → Account status." |
+| `ACCOUNT_RESTRICTED` | suspended/restricted/banned account, or the 18+ declaration is missing | "Your account can't do this right now. See Settings → Account status." |
 | `BLOCKED` | a block exists between users | "You can't interact with this account." |
 | `BLOCKED_LINK` | link to a blocked domain | "That link isn't allowed on Hodi." |
 | `CONSENT_REQUIRED` | heritage tags without consent | open the consent sheet |
@@ -23,9 +25,10 @@ Errors raised by the database carry a machine-readable prefix in `error.message`
 | `EVENT_FULL` / `EVENT_ENDED` / `EVENT_UNAVAILABLE` | RSVP not possible | "This event is full / over / no longer available." |
 | `REQUEST_PENDING` | message request not yet accepted, or 3-message cap reached | "Wait for them to say Karibu." |
 | `DM_CLOSED` | recipient's DM policy or a declined request | "This person isn't accepting messages from you." |
-| `MEMBERS_ONLY` / `NOT_A_PARTICIPANT` | not a member / participant | "Join the community first." |
+| `MEMBERS_ONLY` / `NOT_A_PARTICIPANT` | not a member / participant | "Join the community first." / "You're not in this conversation." |
+| `GROUP_FULL` | a group chat would exceed 100 people | "Groups can have up to 100 people." |
 | `INVALID_INVITE` | expired or used-up invite code | "This invite link has expired." |
-| `INVALID…` / `NOT_FOUND` | bad input / missing row | generic validation message |
+| `INVALID` / `INVALID_ACTION` / `NOT_FOUND` | bad input / unknown action / missing row | generic validation message |
 | `FORBIDDEN` / `UNAUTHENTICATED` | missing rights / no session | generic / redirect to sign-in |
 
 ## 1. Auth
@@ -34,7 +37,9 @@ Errors raised by the database carry a machine-readable prefix in `error.message`
 // Sign up — no phone number. 18+ and terms consent are recorded right after.
 const { data, error } = await supabase.auth.signUp({
   email, password,
-  options: { data: { username, display_name }, emailRedirectTo: `${origin}/auth/callback` },
+  // age_confirmed: only when the 18+ box is ticked; the server stamps profiles.age_confirmed_at
+  // (write-once, server time). Posting, reacting, joining, RSVPs and follows need it.
+  options: { data: { username, display_name, age_confirmed: 'true' }, emailRedirectTo: `${origin}/auth/callback` },
 });
 // after the session exists (email confirmed):
 await supabase.from('consent_records').insert([
@@ -125,17 +130,22 @@ supabase.from('messages').insert({ conversation_id: id, body, reply_to_id });
 supabase.from('messages').update({ body: null }).eq('id', messageId);      // unsend (own message)
 await supabase.rpc('mark_conversation_read', { p_conversation: id });
 const { data: receipts } = await supabase.rpc('get_read_receipts', { p_conversation: id }); // reciprocal setting
-await supabase.rpc('create_group_conversation', { p_title, p_members: [a, b, c] });
-await supabase.rpc('add_group_members', { p_conversation, p_members });
+// Groups: max 100 people (GROUP_FULL). Each invitee gets the same consent rules as a DM:
+// 'active' if they follow the inviter or allow everyone, a 'request' otherwise (they can't read
+// the group until they accept), and nobody is added whose dm_policy is 'following_only'
+// unless they follow the inviter. Blocked users are skipped silently.
+const { data: groupId } = await supabase.rpc('create_group_conversation', { p_title, p_members: [a, b, c] });
+const { data: added } = await supabase.rpc('add_group_members', { p_conversation, p_members }); // integer: how many were added (owners/admins only)
 await supabase.rpc('leave_conversation', { p_conversation });
 supabase.from('conversation_participants').update({ muted_until }).match({ conversation_id, user_id: me });
 
-// Realtime: new messages (RLS-filtered)
+// Realtime: new messages (RLS-filtered). conversation_participants is NOT published: refetch get_inbox().
 supabase.channel(`conv:${id}`)
   .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `conversation_id=eq.${id}` }, onMessage)
   .subscribe();
-// Typing (ephemeral broadcast; respect show_typing via rpc('typing_allowed'))
-const ch = supabase.channel(`typing:${id}`); ch.send({ type: 'broadcast', event: 'typing', payload: { user: me } });
+// Typing (ephemeral broadcast). Only show the other person's typing if rpc('typing_allowed', { p_user: other })
+// is true (requires an active shared conversation and their show_typing setting).
+const ch = supabase.channel(`conversation:${id}`); ch.send({ type: 'broadcast', event: 'typing', payload: { user: me } });
 ```
 
 Attachments: upload to `chat-media/<conversation_id>/<uuid>.<ext>` (participants only), insert `message_attachments`, display with `createSignedUrl(path, 3600)`.
@@ -180,6 +190,9 @@ supabase.from('notifications').select('*').order('created_at', { ascending: fals
 supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
 supabase.channel('notif').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${me}` }, cb).subscribe();
 supabase.from('push_tokens').upsert({ token, platform: 'android' });   // FCM token from @capacitor/push-notifications
+// notifications.type: follow, comment, reply, reaction, rsvp, join_request, join_approved, message_request,
+// group_invite, group_added, event_cancelled, community_ownership, report_update, moderation,
+// appeal_decision, business_review (render unknown types generically).
 ```
 
 Notification types written by the backend: `follow`, `comment`, `reply`, `reaction`, `message_request`, `group_invite`, `join_request`, `join_approved`, `rsvp`, `business_review`, `report_update`, `moderation`, `appeal_decision`. Push delivery requires an FCM server integration (Edge Function) and the owner's Firebase project — see `docs/tech/deployment.md` (blocked until credentials exist).
@@ -201,7 +214,7 @@ Before `delete_my_account`, the client removes the user's files from `avatars/<u
 
 ## 11. Staff / Admin Center (`/admin`)
 
-All of these are `SECURITY DEFINER` and check `is_staff`/`is_admin` server-side; hiding the UI is not the protection.
+All of these are `SECURITY DEFINER` and check the caller's role server-side (`private.is_staff` / `private.has_role`); hiding the UI is not the protection. A moderator can never resolve an appeal against their own decision (only a different moderator, or a super admin).
 
 ```ts
 supabase.rpc('admin_stats');                                     // users, DAU proxies, open reports, pending businesses...
@@ -220,7 +233,7 @@ supabase.from('announcements').insert({ title, body, city_id: null });
 supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100);
 ```
 
-Server-only (SQL console / service role): `bootstrap_super_admin(email)`, `purge_demo_data()`.
+Server-only (SQL console / service role): `bootstrap_super_admin(email)`, `purge_demo_data()`, `run_retention()`.
 
 ## 12. Pagination & limits
 

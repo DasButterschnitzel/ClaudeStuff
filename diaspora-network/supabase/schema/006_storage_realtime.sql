@@ -95,3 +95,41 @@ begin
 end $$;
 alter table public.messages replica identity full;
 alter table public.notifications replica identity full;
+
+-- ---------------------------------------------------------------------
+-- Realtime Authorization for broadcast/presence (typing indicators, F-11).
+-- Clients join  supabase.channel(`conversation:${id}`, { config: { private: true } })
+-- and only ACTIVE participants of that conversation may receive or send on it.
+-- (Message rows themselves arrive via postgres_changes, which applies table RLS.)
+-- Skipped where the Realtime schema is absent.
+-- ---------------------------------------------------------------------
+create or replace function private.topic_conversation(_topic text)
+returns uuid language plpgsql immutable as $$
+begin
+  if _topic like 'conversation:%' then
+    return substr(_topic, 14)::uuid;
+  end if;
+  return null;
+exception when others then
+  return null;
+end $$;
+revoke all on function private.topic_conversation(text) from public;
+grant execute on function private.topic_conversation(text) to authenticated, service_role;
+
+do $rt$
+begin
+  if to_regclass('realtime.messages') is null or to_regprocedure('realtime.topic()') is null then
+    raise notice 'realtime.messages / realtime.topic() not present: Realtime authorization policies skipped';
+    return;
+  end if;
+  execute 'drop policy if exists hodi_conversation_channel_read on realtime.messages';
+  execute 'drop policy if exists hodi_conversation_channel_write on realtime.messages';
+  execute $p$create policy hodi_conversation_channel_read on realtime.messages
+             for select to authenticated
+             using (realtime.messages.extension in ('broadcast', 'presence')
+                    and private.is_conversation_participant(private.topic_conversation(realtime.topic()), auth.uid(), false))$p$;
+  execute $p$create policy hodi_conversation_channel_write on realtime.messages
+             for insert to authenticated
+             with check (realtime.messages.extension in ('broadcast', 'presence')
+                         and private.is_conversation_participant(private.topic_conversation(realtime.topic()), auth.uid(), false))$p$;
+end $rt$;

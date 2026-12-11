@@ -526,6 +526,30 @@ begin
   if n <> 0 then raise exception 'FAIL T35c: outsider reads private-community image'; end if;
   results := array_append(results, 'T35 post images follow post visibility'::text); passed := passed + 1;
 
+  -- T36 Realtime channel authorization (typing/presence on conversation:<id>)
+  if to_regclass('realtime.messages') is not null and to_regprocedure('realtime.topic()') is not null then
+    perform set_config('realtime.topic', 'conversation:' || grp, true);
+    perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+    insert into realtime.messages (topic, extension, payload, event) values ('conversation:' || grp, 'broadcast', '{"typing":true}', 'typing');
+    select count(*) into n from realtime.messages where topic = 'conversation:' || grp;
+    if n < 1 then raise exception 'FAIL T36: group member cannot read own channel'; end if;
+    perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+    select count(*) into n from realtime.messages where topic = 'conversation:' || grp;
+    if n <> 0 then raise exception 'FAIL T36b: outsider can listen to a conversation channel'; end if;
+    failed := false;
+    begin insert into realtime.messages (topic, extension, payload, event) values ('conversation:' || grp, 'broadcast', '{}', 'typing');
+    exception when others then failed := true; end;
+    if not failed then raise exception 'FAIL T36c: outsider can send on a conversation channel'; end if;
+    perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+    perform set_config('realtime.topic', 'conversation:not-a-uuid', true);
+    select count(*) into n from realtime.messages;
+    if n <> 0 then raise exception 'FAIL T36d: malformed topic grants access'; end if;
+    perform set_config('realtime.topic', '', true);
+    results := array_append(results, 'T36 realtime typing channels: participants only'::text); passed := passed + 1;
+  else
+    results := array_append(results, 'T36 SKIPPED (no realtime schema)'::text);
+  end if;
+
   -- T23 data export + account deletion
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
   j := public.export_my_data();
