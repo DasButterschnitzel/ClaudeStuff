@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hodi</string>
+    <string name="title_activity_main">Hodi</string>
+    <string name="package_name">media.butterweiche.hodi</string>
+    <string name="custom_url_scheme">media.butterweiche.hodi</string>
+</resources>

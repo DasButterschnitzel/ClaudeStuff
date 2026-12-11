@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Debug builds install side by side with the release app -->
+    <string name="app_name">Hodi Dev</string>
+    <string name="title_activity_main">Hodi Dev</string>
+</resources>
