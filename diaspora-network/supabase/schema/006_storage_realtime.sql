@@ -3,7 +3,7 @@
 -- Path conventions:
 --   avatars/<user_id>/<file>            public read
 --   covers/<user_id>/<file>             public read (profile/community/event/business covers)
---   post-media/<user_id>/<file>         signed URLs, any signed-in user may read
+--   post-media/<user_id>/<file>         signed URLs, readable by those who can see the post
 --   chat-media/<conversation_id>/<file> signed URLs, conversation participants only
 -- =====================================================================
 
@@ -25,8 +25,11 @@ begin
 end $$;
 
 -- Public image buckets: anyone may read; users write only into their own folder.
-create policy hodi_public_read on storage.objects for select to anon, authenticated
-  using (bucket_id in ('avatars','covers'));
+-- Public buckets serve files by URL without any policy. The SELECT policy
+-- only governs listing, so users may list their own folder but nobody can
+-- enumerate everyone's avatars.
+create policy hodi_public_read on storage.objects for select to authenticated
+  using (bucket_id in ('avatars','covers') and (storage.foldername(name))[1] = auth.uid()::text);
 create policy hodi_public_insert on storage.objects for insert to authenticated
   with check (bucket_id in ('avatars','covers') and (storage.foldername(name))[1] = auth.uid()::text);
 create policy hodi_public_update on storage.objects for update to authenticated
@@ -34,17 +37,21 @@ create policy hodi_public_update on storage.objects for update to authenticated
 create policy hodi_public_delete on storage.objects for delete to authenticated
   using (bucket_id in ('avatars','covers') and (storage.foldername(name))[1] = auth.uid()::text);
 
--- Post media: readable by signed-in users (unguessable paths, signed URLs);
--- written only into the author's folder.
+-- Post media: an image is readable by whoever may see the post it is
+-- attached to (post_media and posts RLS apply inside the subquery), plus
+-- the uploader's own folder (needed between upload and publishing).
+-- Written only into the author's folder.
 create policy hodi_post_media_read on storage.objects for select to authenticated
-  using (bucket_id = 'post-media');
+  using (bucket_id = 'post-media'
+         and ((storage.foldername(name))[1] = auth.uid()::text
+              or exists (select 1 from public.post_media pm where pm.storage_path = objects.name)));
 create policy hodi_post_media_insert on storage.objects for insert to authenticated
   with check (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy hodi_post_media_delete on storage.objects for delete to authenticated
   using (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
 
 -- Chat media: only participants of the conversation in the first path segment.
-create or replace function public.chat_path_conversation(_name text)
+create or replace function private.chat_path_conversation(_name text)
 returns uuid language plpgsql immutable as $$
 begin
   return ((storage.foldername(_name))[1])::uuid;
@@ -53,19 +60,33 @@ end $$;
 
 create policy hodi_chat_media_read on storage.objects for select to authenticated
   using (bucket_id = 'chat-media'
-         and public.is_conversation_participant(public.chat_path_conversation(name), auth.uid()));
+         and private.is_conversation_participant(private.chat_path_conversation(name), auth.uid()));
 create policy hodi_chat_media_insert on storage.objects for insert to authenticated
   with check (bucket_id = 'chat-media'
-              and public.is_conversation_participant(public.chat_path_conversation(name), auth.uid(), false));
+              and private.is_conversation_participant(private.chat_path_conversation(name), auth.uid(), false));
 create policy hodi_chat_media_delete on storage.objects for delete to authenticated
   using (bucket_id = 'chat-media' and owner = auth.uid());
+-- Staff may view a chat image only when a participant reported the message
+-- it belongs to (the path is recorded in the report snapshot).
+create policy hodi_chat_media_reported on storage.objects for select to authenticated
+  using (bucket_id = 'chat-media' and private.is_staff(auth.uid())
+         and exists (select 1 from public.reports r
+                      where r.target_type = 'message'
+                        and r.snapshot -> 'attachments' ? storage.objects.name));
 
 -- ---------- Realtime -------------------------------------------------
 -- postgres_changes respect RLS, so subscribers only receive rows they may read.
 do $$
+begin
+  alter publication supabase_realtime drop table public.conversation_participants;
+exception when others then null;
+end $$;
+do $$
 declare t text;
 begin
-  foreach t in array array['messages','conversation_participants','notifications','comments','event_attendees'] loop
+  -- conversation_participants is deliberately NOT published (column
+  -- privileges hide last_read_at; clients refetch get_inbox on new messages).
+  foreach t in array array['messages','notifications','comments','event_attendees'] loop
     begin
       execute format('alter publication supabase_realtime add table public.%I', t);
     exception when duplicate_object then null;
@@ -73,5 +94,4 @@ begin
   end loop;
 end $$;
 alter table public.messages replica identity full;
-alter table public.conversation_participants replica identity full;
 alter table public.notifications replica identity full;

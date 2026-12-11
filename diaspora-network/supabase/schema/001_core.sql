@@ -283,7 +283,7 @@ create table if not exists public.comments (
   id         uuid primary key default gen_random_uuid(),
   post_id    uuid not null references public.posts(id) on delete cascade,
   author_id  uuid not null references public.profiles(id) on delete cascade,
-  parent_id  uuid references public.comments(id) on delete cascade,
+  parent_id  uuid references public.comments(id) on delete set null,  -- replies survive a deleted parent
   body       text not null check (char_length(body) between 1 and 2000),
   is_demo    boolean not null default false,
   removed_at timestamptz,

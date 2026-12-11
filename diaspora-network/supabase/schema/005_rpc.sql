@@ -4,17 +4,17 @@
 -- explicitly before doing anything.
 -- =====================================================================
 
-create or replace function public._require_auth()
+create or replace function private._require_auth()
 returns uuid language plpgsql stable as $$
 begin
   if auth.uid() is null then raise exception 'UNAUTHENTICATED' using errcode = 'P0001'; end if;
   return auth.uid();
 end $$;
 
-create or replace function public._require_staff()
+create or replace function private._require_staff()
 returns uuid language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.is_staff(auth.uid()) then raise exception 'FORBIDDEN: staff only' using errcode = 'P0001'; end if;
+  if not private.is_staff(auth.uid()) then raise exception 'FORBIDDEN: staff only' using errcode = 'P0001'; end if;
   return auth.uid();
 end $$;
 
@@ -23,7 +23,7 @@ end $$;
 -- ---------------------------------------------------------------------
 create or replace function public.join_community_with_invite(p_code text)
 returns uuid language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth(); inv record;
+declare me uuid := private._require_auth(); inv record;
 begin
   select * into inv from public.community_invites where code = p_code;
   if not found or (inv.expires_at is not null and inv.expires_at < now())
@@ -33,7 +33,10 @@ begin
   if exists (select 1 from public.community_members where community_id = inv.community_id and user_id = me and status = 'banned') then
     raise exception 'FORBIDDEN: you cannot join this community' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(me, 'join_community', 30, interval '1 hour');
+  if not private.can_post(me) then
+    raise exception 'ACCOUNT_RESTRICTED: your account cannot join communities right now' using errcode = 'P0001';
+  end if;
+  perform private.enforce_rate_limit(me, 'join_community', 30, interval '1 hour');
   perform set_config('app.internal', 'on', true);
   insert into public.community_members (community_id, user_id, role, status)
   values (inv.community_id, me, 'member', 'active')
@@ -48,9 +51,9 @@ end $$;
 create or replace function public.manage_community_member(p_community uuid, p_user uuid, p_action text)
 returns void language plpgsql security definer set search_path = public as $$
 declare
-  me uuid := public._require_auth();
-  my_role public.community_role := public.community_role_of(p_community, me);
-  staff boolean := public.is_staff(me);
+  me uuid := private._require_auth();
+  my_role public.community_role := private.community_role_of(p_community, me);
+  staff boolean := private.is_staff(me);
   target record;
 begin
   select * into target from public.community_members where community_id = p_community and user_id = p_user;
@@ -104,13 +107,13 @@ begin
       update public.community_members set role = 'admin' where community_id = p_community and role = 'owner';
       update public.community_members set role = 'owner' where community_id = p_community and user_id = p_user;
   end case;
-  perform public.write_audit('community.' || p_action, 'community', p_community::text, jsonb_build_object('user', p_user));
+  perform private.write_audit('community.' || p_action, 'community', p_community::text, jsonb_build_object('user', p_user));
   perform set_config('app.internal', '', true);
 end $$;
 
 create or replace function public.set_membership_hidden(p_community uuid, p_hidden boolean)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth();
+declare me uuid := private._require_auth();
 begin
   perform set_config('app.internal', 'on', true);
   update public.community_members set is_hidden = p_hidden where community_id = p_community and user_id = me;
@@ -124,7 +127,7 @@ grant execute on function public.set_membership_hidden(uuid, boolean) to authent
 create or replace function public.start_direct_conversation(p_other uuid)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare
-  me uuid := public._require_auth();
+  me uuid := private._require_auth();
   conv uuid;
   policy text;
   recipient_status public.participant_status;
@@ -133,10 +136,10 @@ begin
   if not exists (select 1 from public.profiles where id = p_other) then
     raise exception 'NOT_FOUND' using errcode = 'P0001';
   end if;
-  if public.is_blocked_between(me, p_other) then
+  if private.is_blocked_between(me, p_other) then
     raise exception 'BLOCKED: you cannot message this person' using errcode = 'P0001';
   end if;
-  if not public.can_post(me) then
+  if not private.can_post(me) then
     raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001';
   end if;
 
@@ -154,16 +157,16 @@ begin
   end if;
 
   select dm_policy into policy from public.user_settings where user_id = p_other;
-  if policy = 'following_only' and not public.is_following(p_other, me) then
+  if policy = 'following_only' and not private.is_following(p_other, me) then
     raise exception 'DM_CLOSED: this person only accepts messages from people they follow' using errcode = 'P0001';
   end if;
   recipient_status := case
-    when policy = 'everyone' or public.is_following(p_other, me) then 'active'
+    when policy = 'everyone' or private.is_following(p_other, me) then 'active'
     else 'request' end;
   -- Cold outreach (requests) is rate limited more strictly; restricted accounts cannot cold-DM.
   if recipient_status = 'request' then
-    if not public.can_create(me) then raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001'; end if;
-    perform public.enforce_rate_limit(me, 'message_request', 20, interval '1 day');
+    if not private.can_create(me) then raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001'; end if;
+    perform private.enforce_rate_limit(me, 'message_request', 20, interval '1 day');
   end if;
 
   perform set_config('app.internal', 'on', true);
@@ -171,58 +174,93 @@ begin
   insert into public.conversation_participants (conversation_id, user_id, status) values (conv, me, 'active');
   insert into public.conversation_participants (conversation_id, user_id, status) values (conv, p_other, recipient_status);
   if recipient_status = 'request' then
-    perform public.notify_user(p_other, 'message_request', me, 'conversation', conv);
+    perform private.notify_user(p_other, 'message_request', me, 'conversation', conv);
   end if;
   perform set_config('app.internal', '', true);
   return conv;
+end $$;
+
+-- Group invites follow the same consent rules as direct messages:
+--   * invitee follows the inviter, or accepts DMs from everyone -> joins
+--   * invitee accepts message requests -> 'request' (sees only the group
+--     title until they accept; counts against the daily request limit)
+--   * invitee only accepts people they follow -> skipped
+-- Blocked pairs are always skipped. Groups hold at most 100 people.
+create or replace function private.group_invite_status(_inviter uuid, _invitee uuid)
+returns public.participant_status language sql stable security definer set search_path = public as $$
+  select case
+    when private.is_following(_invitee, _inviter) then 'active'::public.participant_status
+    when s.dm_policy = 'everyone' then 'active'::public.participant_status
+    when s.dm_policy = 'following_only' then null
+    else 'request'::public.participant_status end
+    from public.user_settings s where s.user_id = _invitee;
+$$;
+
+create or replace function private.add_people_to_group(_conv uuid, _inviter uuid, _members uuid[], _title text)
+returns integer language plpgsql security definer set search_path = public as $$
+declare m uuid; st public.participant_status; cur public.participant_status; added integer := 0; total integer;
+begin
+  foreach m in array coalesce(_members, '{}') loop
+    continue when m is null or m = _inviter or private.is_blocked_between(_inviter, m);
+    st := private.group_invite_status(_inviter, m);
+    continue when st is null;                                   -- unknown user or closed DMs
+    select status into cur from public.conversation_participants where conversation_id = _conv and user_id = m;
+    continue when cur in ('active', 'request', 'declined');     -- already in, invited, or said no
+    -- someone who left is only re-added with their consent
+    if cur = 'left' then st := 'request'; end if;
+    select count(*) into total from public.conversation_participants
+     where conversation_id = _conv and status in ('active', 'request');
+    if total >= 100 then raise exception 'GROUP_FULL: groups are limited to 100 people' using errcode = 'P0001'; end if;
+    if st = 'request' then
+      if not private.can_create(_inviter) then raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001'; end if;
+      perform private.enforce_rate_limit(_inviter, 'message_request', 20, interval '1 day');
+    end if;
+    insert into public.conversation_participants (conversation_id, user_id, status)
+    values (_conv, m, st)
+    on conflict (conversation_id, user_id) do update set status = excluded.status, joined_at = now();
+    perform private.notify_user(m, case when st = 'request' then 'group_invite' else 'group_added' end, _inviter,
+                                'conversation', _conv, jsonb_build_object('title', _title));
+    added := added + 1;
+  end loop;
+  return added;
 end $$;
 
 create or replace function public.create_group_conversation(p_title text, p_members uuid[])
 returns uuid language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth(); conv uuid; m uuid;
+declare me uuid := private._require_auth(); conv uuid; t text := left(trim(coalesce(p_title, '')), 80);
 begin
-  if not public.can_create(me) then raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001'; end if;
-  if p_title is null or char_length(trim(p_title)) < 1 then raise exception 'INVALID: title required' using errcode = 'P0001'; end if;
-  if cardinality(p_members) > 100 then raise exception 'INVALID: groups are limited to 100 people' using errcode = 'P0001'; end if;
-  perform public.enforce_rate_limit(me, 'create_group', 10, interval '1 day');
+  if not private.can_create(me) then raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001'; end if;
+  if char_length(t) < 1 then raise exception 'INVALID: title required' using errcode = 'P0001'; end if;
+  if cardinality(p_members) > 99 then raise exception 'GROUP_FULL: groups are limited to 100 people' using errcode = 'P0001'; end if;
+  perform private.enforce_rate_limit(me, 'create_group', 10, interval '1 day');
   perform set_config('app.internal', 'on', true);
-  insert into public.conversations (type, title, created_by) values ('group', left(trim(p_title), 80), me) returning id into conv;
+  insert into public.conversations (type, title, created_by) values ('group', t, me) returning id into conv;
   insert into public.conversation_participants (conversation_id, user_id, role, status) values (conv, me, 'owner', 'active');
-  foreach m in array coalesce(p_members, '{}') loop
-    continue when m = me or public.is_blocked_between(me, m);
-    continue when not exists (select 1 from public.profiles where id = m);
-    insert into public.conversation_participants (conversation_id, user_id, status)
-    values (conv, m, case when public.is_following(m, me) then 'active' else 'request' end)
-    on conflict do nothing;
-    perform public.notify_user(m, 'group_invite', me, 'conversation', conv, jsonb_build_object('title', p_title));
-  end loop;
+  perform private.add_people_to_group(conv, me, p_members, t);
   perform set_config('app.internal', '', true);
   return conv;
 end $$;
 
+-- Returns how many people were added or invited.
+drop function if exists public.add_group_members(uuid, uuid[]);
 create or replace function public.add_group_members(p_conversation uuid, p_members uuid[])
-returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth(); m uuid;
+returns integer language plpgsql security definer set search_path = public as $$
+declare me uuid := private._require_auth(); t text; n integer;
 begin
-  if not exists (select 1 from public.conversation_participants cp join public.conversations c on c.id = cp.conversation_id
-                  where cp.conversation_id = p_conversation and cp.user_id = me and cp.status = 'active'
-                    and cp.role in ('owner','admin') and c.type = 'group') then
-    raise exception 'FORBIDDEN' using errcode = 'P0001';
-  end if;
+  select c.title into t from public.conversation_participants cp join public.conversations c on c.id = cp.conversation_id
+   where cp.conversation_id = p_conversation and cp.user_id = me and cp.status = 'active'
+     and cp.role in ('owner','admin') and c.type = 'group';
+  if not found then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
+  if not private.can_post(me) then raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001'; end if;
   perform set_config('app.internal', 'on', true);
-  foreach m in array coalesce(p_members, '{}') loop
-    continue when m = me or public.is_blocked_between(me, m);
-    insert into public.conversation_participants (conversation_id, user_id, status)
-    values (p_conversation, m, case when public.is_following(m, me) then 'active' else 'request' end)
-    on conflict (conversation_id, user_id) do update set status =
-      case when public.conversation_participants.status = 'left' then excluded.status else public.conversation_participants.status end;
-  end loop;
+  n := private.add_people_to_group(p_conversation, me, p_members, t);
   perform set_config('app.internal', '', true);
+  return n;
 end $$;
 
 create or replace function public.respond_message_request(p_conversation uuid, p_accept boolean)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth();
+declare me uuid := private._require_auth();
 begin
   perform set_config('app.internal', 'on', true);
   update public.conversation_participants
@@ -235,7 +273,7 @@ end $$;
 
 create or replace function public.leave_conversation(p_conversation uuid)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth(); ctype public.conversation_type;
+declare me uuid := private._require_auth(); ctype public.conversation_type;
 begin
   select type into ctype from public.conversations where id = p_conversation;
   if ctype = 'community' then
@@ -269,7 +307,7 @@ language sql stable security definer set search_path = public as $$
          (select count(*) from public.messages m
            where m.conversation_id = c.id and m.created_at > coalesce(me.last_read_at, 'epoch')
              and m.sender_id is distinct from auth.uid() and m.deleted_at is null
-             and not public.is_blocked_between(auth.uid(), m.sender_id)),
+             and not private.is_blocked_between(auth.uid(), m.sender_id)),
          op.id, op.username, op.display_name, op.avatar_url, op.is_verified
     from public.conversation_participants me
     join public.conversations c on c.id = me.conversation_id
@@ -280,10 +318,10 @@ language sql stable security definer set search_path = public as $$
     left join lateral (
       select m.body, m.sender_id from public.messages m
        where m.conversation_id = c.id and m.deleted_at is null
-         and not public.is_blocked_between(auth.uid(), m.sender_id)
+         and not private.is_blocked_between(auth.uid(), m.sender_id)
        order by m.created_at desc limit 1) lm on true
    where me.user_id = auth.uid() and me.status in ('active','request')
-     and not (c.type = 'direct' and op.id is not null and public.is_blocked_between(auth.uid(), op.id))
+     and not (c.type = 'direct' and op.id is not null and private.is_blocked_between(auth.uid(), op.id))
    order by coalesce(c.last_message_at, c.created_at) desc;
 $$;
 
@@ -295,7 +333,7 @@ language sql stable security definer set search_path = public as $$
     from public.conversation_participants cp
     join public.user_settings s on s.user_id = cp.user_id
    where cp.conversation_id = p_conversation
-     and public.is_conversation_participant(p_conversation, auth.uid(), false)
+     and private.is_conversation_participant(p_conversation, auth.uid(), false)
      and cp.user_id <> auth.uid()
      and s.show_read_receipts
      and coalesce((select show_read_receipts from public.user_settings where user_id = auth.uid()), false);
@@ -304,7 +342,12 @@ $$;
 -- Typing indicators are only shown for users who allow them.
 create or replace function public.typing_allowed(p_user uuid)
 returns boolean language sql stable security definer set search_path = public as $$
-  select coalesce((select show_typing from public.user_settings where user_id = p_user), false);
+  -- answers only about people the caller shares an active conversation with
+  select coalesce((select show_typing from public.user_settings where user_id = p_user), false)
+     and exists (select 1 from public.conversation_participants a
+                   join public.conversation_participants b on b.conversation_id = a.conversation_id
+                  where a.user_id = auth.uid() and a.status = 'active'
+                    and b.user_id = p_user and b.status = 'active');
 $$;
 
 -- ---------------------------------------------------------------------
@@ -324,7 +367,7 @@ returns setof public.posts language sql stable security invoker as $$
        when 'following' then
          p.author_id = auth.uid()
          or exists (select 1 from public.follows f where f.follower_id = auth.uid() and f.followee_id = p.author_id)
-         or (p.community_id is not null and public.is_community_member(p.community_id, auth.uid()))
+         or (p.community_id is not null and private.is_community_member(p.community_id, auth.uid()))
        when 'local' then
          p.city_id = coalesce(p_city, (select city_id from public.profiles where id = auth.uid()))
          and (p.visibility = 'public'
@@ -332,7 +375,7 @@ returns setof public.posts language sql stable security invoker as $$
                                                          where c.id = p.community_id and c.visibility = 'public')))
        when 'community' then p.community_id = p_community
        when 'profile' then p.author_id = p_author and (p.community_id is null or p.author_id = auth.uid()
-                             or public.can_view_community_content(p.community_id, auth.uid()))
+                             or private.can_view_community_content(p.community_id, auth.uid()))
        else
          p.visibility = 'public'
          or (p.community_id is not null and exists (select 1 from public.communities c
@@ -389,7 +432,7 @@ grant execute on function public.get_city_activity() to anon;
 
 create or replace function public.search_all(p_query text)
 returns jsonb language plpgsql stable security definer set search_path = public as $$
-declare me uuid := public._require_auth(); q text := trim(coalesce(p_query, ''));
+declare me uuid := private._require_auth(); q text := trim(coalesce(p_query, ''));
 begin
   if char_length(q) < 2 then return jsonb_build_object('profiles','[]'::jsonb,'communities','[]'::jsonb,'events','[]'::jsonb,'businesses','[]'::jsonb); end if;
   q := '%' || replace(replace(q, '%', ''), '_', '\_') || '%';
@@ -398,12 +441,12 @@ begin
         select p.id, p.username, p.display_name, p.avatar_url, p.city_id, p.is_verified
           from public.profiles p join public.user_settings s on s.user_id = p.id
          where (p.username ilike q or p.display_name ilike q)
-           and (s.discoverable or p.id = me) and not public.is_blocked_between(me, p.id)
+           and (s.discoverable or p.id = me) and not private.is_blocked_between(me, p.id)
          order by p.is_verified desc, p.display_name limit 8) x), '[]'::jsonb),
     'communities', coalesce((select jsonb_agg(x) from (
         select c.id, c.slug, c.name, c.tagline, c.category, c.visibility, c.city_id, c.member_count, c.avatar_url, c.is_verified
           from public.communities c
-         where c.removed_at is null and (c.visibility in ('public','private') or public.has_any_membership(c.id, me))
+         where c.removed_at is null and (c.visibility in ('public','private') or private.has_any_membership(c.id, me))
            and (c.name ilike q or c.tagline ilike q or c.description ilike q)
          order by c.member_count desc limit 8) x), '[]'::jsonb),
     'events', coalesce((select jsonb_agg(x) from (
@@ -431,7 +474,7 @@ $$;
 -- ---------------------------------------------------------------------
 create or replace function public.export_my_data()
 returns jsonb language plpgsql stable security definer set search_path = public as $$
-declare me uuid := public._require_auth();
+declare me uuid := private._require_auth();
 begin
   return jsonb_build_object(
     'exported_at', now(),
@@ -448,6 +491,18 @@ begin
     'comments', (select coalesce(jsonb_agg(to_jsonb(c) order by created_at), '[]') from public.comments c where author_id = me),
     'reactions', (select coalesce(jsonb_agg(to_jsonb(r)), '[]') from public.reactions r where user_id = me),
     'saved_posts', (select coalesce(jsonb_agg(post_id), '[]') from public.saved_posts where user_id = me),
+    'post_media', (select coalesce(jsonb_agg(jsonb_build_object('post_id', pm.post_id, 'bucket', 'post-media', 'path', pm.storage_path, 'alt_text', pm.alt_text)), '[]')
+                     from public.post_media pm join public.posts p on p.id = pm.post_id where p.author_id = me),
+    'event_comments', (select coalesce(jsonb_agg(to_jsonb(ec) order by created_at), '[]') from public.event_comments ec where author_id = me),
+    'conversations', (select coalesce(jsonb_agg(jsonb_build_object('conversation_id', cp.conversation_id, 'type', cv.type, 'title', cv.title,
+                        'role', cp.role, 'status', cp.status, 'joined_at', cp.joined_at, 'last_read_at', cp.last_read_at, 'muted_until', cp.muted_until)), '[]')
+                        from public.conversation_participants cp join public.conversations cv on cv.id = cp.conversation_id where cp.user_id = me),
+    'message_attachments_sent', (select coalesce(jsonb_agg(jsonb_build_object('message_id', a.message_id, 'bucket', 'chat-media', 'path', a.storage_path)), '[]')
+                        from public.message_attachments a join public.messages m on m.id = a.message_id where m.sender_id = me),
+    'community_invites_created', (select coalesce(jsonb_agg(jsonb_build_object('community_id', community_id, 'created_at', created_at, 'uses', uses)), '[]')
+                        from public.community_invites where created_by = me),
+    'feedback', (select coalesce(jsonb_agg(jsonb_build_object('category', category, 'body', body, 'created_at', created_at)), '[]') from public.feedback where user_id = me),
+    'files_note', 'Images are listed by storage path. Download them from the app while signed in (avatars/covers are public URLs; post and chat images via signed links).',
     'messages_sent', (select coalesce(jsonb_agg(jsonb_build_object('conversation_id', conversation_id, 'body', body, 'created_at', created_at) order by created_at), '[]')
                         from public.messages where sender_id = me),
     'events_organised', (select coalesce(jsonb_agg(to_jsonb(e)), '[]') from public.events e where organizer_id = me),
@@ -470,12 +525,42 @@ end $$;
 -- admin cleanup job.
 create or replace function public.delete_my_account()
 returns void language plpgsql security definer set search_path = public, auth as $$
-declare me uuid := public._require_auth();
+declare me uuid := private._require_auth(); c record; heir uuid;
 begin
   perform set_config('app.internal', 'on', true);
+  -- messages stay for the other participants but lose text and attachments
+  delete from public.message_attachments where message_id in (select id from public.messages where sender_id = me);
   update public.messages set body = null, deleted_at = now() where sender_id = me;
+  -- content the user organised goes with them; people going to an upcoming
+  -- event are told it is cancelled
+  for c in select a.user_id, e.id as event_id, e.title from public.events e
+             join public.event_attendees a on a.event_id = e.id
+            where e.organizer_id = me and a.user_id <> me and a.status in ('going','interested')
+              and e.removed_at is null and e.status = 'scheduled' and e.starts_at > now() loop
+    perform private.notify_user(c.user_id, 'event_cancelled', null, 'event', c.event_id,
+                                jsonb_build_object('event_title', c.title, 'reason', 'organiser_left'));
+  end loop;
+  delete from public.events where organizer_id = me;
+  delete from public.businesses where owner_id = me or (owner_id is null and submitted_by = me);
+  -- communities they own: hand over to the longest-standing admin > moderator > member, else delete
+  for c in select community_id from public.community_members where user_id = me and role = 'owner' loop
+    select user_id into heir from public.community_members
+     where community_id = c.community_id and user_id <> me and status = 'active'
+     order by case role when 'admin' then 1 when 'moderator' then 2 else 3 end, joined_at
+     limit 1;
+    if heir is null then
+      delete from public.communities where id = c.community_id;
+    else
+      update public.community_members set role = 'owner' where community_id = c.community_id and user_id = heir;
+      update public.communities set created_by = heir where id = c.community_id;
+      perform private.notify_user(heir, 'community_ownership', null, 'community', c.community_id, '{}'::jsonb);
+    end if;
+  end loop;
+  -- remove the remaining raw identifiers that have no foreign key
+  delete from public.rate_limit_events where user_id = me;
+  update public.audit_logs set actor_id = null where actor_id = me;
   insert into public.audit_logs(actor_id, action, entity_type, entity_id, details)
-  values (null, 'account.deleted', 'profile', md5(me::text), jsonb_build_object('at', now()));
+  values (null, 'account.deleted', 'profile', null, jsonb_build_object('at', now()));
   delete from auth.users where id = me;
   perform set_config('app.internal', '', true);
 end $$;
@@ -485,12 +570,12 @@ end $$;
 -- a statement of reasons (DSA Art. 17), notifies the affected user, and
 -- is appealable (DSA Art. 20). No decision is automated.
 -- ---------------------------------------------------------------------
-create or replace function public._apply_moderation(
+create or replace function private._apply_moderation(
   p_target_type public.report_target, p_target_id uuid, p_action public.moderation_action_type,
   p_policy text, p_reason text, p_report uuid, p_suspend_days integer)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare
-  me uuid := public._require_staff();
+  me uuid := private._require_staff();
   target_user uuid;
   act uuid;
   until_ts timestamptz;
@@ -525,7 +610,7 @@ begin
     end case;
   elsif p_action in ('restrict','suspend','ban','lift_restriction') then
     if target_user is null then raise exception 'NOT_FOUND: no account to act on' using errcode = 'P0001'; end if;
-    if public.is_staff(target_user) and not public.has_role(me, 'super_admin') then
+    if private.is_staff(target_user) and not private.has_role(me, 'super_admin') then
       raise exception 'FORBIDDEN: staff accounts can only be actioned by a super admin' using errcode = 'P0001';
     end if;
     until_ts := case when p_action in ('restrict','suspend') and p_suspend_days is not null
@@ -537,6 +622,16 @@ begin
             until_ts, p_reason, me, now())
     on conflict (user_id) do update set status = excluded.status, until = excluded.until,
       reason = excluded.reason, updated_by = excluded.updated_by, updated_at = now();
+    -- End active sessions (refresh tokens) so every device signs in again and
+    -- sees the restriction. Signing in stays possible: the person must be able
+    -- to read the statement of reasons and appeal (DSA Art. 17/20). RLS keeps
+    -- suspended/banned accounts read-only regardless.
+    if p_action in ('suspend','ban') then
+      begin
+        delete from auth.sessions where user_id = target_user;
+      exception when undefined_table or insufficient_privilege then null;
+      end;
+    end if;
   end if;
 
   insert into public.moderation_actions (moderator_id, action, target_type, target_id, target_user_id, report_id,
@@ -545,31 +640,39 @@ begin
   returning id into act;
 
   if p_action <> 'dismiss_report' then
-    perform public.notify_user(target_user, 'moderation', null, 'moderation_action', act,
+    perform private.notify_user(target_user, 'moderation', null, 'moderation_action', act,
+      -- Statement of reasons (DSA Art. 17(3)): decision + scope/duration, facts,
+      -- automation used, ground, redress.
       jsonb_build_object('action', p_action, 'policy_ground', p_policy, 'reason', p_reason,
-                         'target_type', p_target_type, 'expires_at', until_ts, 'appealable', true));
+                         'target_type', p_target_type, 'target_id', p_target_id,
+                         'expires_at', until_ts, 'territorial_scope', 'all regions where Hodi is available',
+                         'triggered_by', case when p_report is null then 'own_initiative' else 'user_notice' end,
+                         'automated_detection', false, 'automated_decision', false,
+                         'appealable', true,
+                         'redress', 'You can appeal this decision free of charge in Settings > Account status within 6 months. '
+                                    || 'You may also turn to a certified out-of-court dispute settlement body (DSA Art. 21) or to the courts.'));
   end if;
-  perform public.write_audit('moderation.' || p_action, p_target_type::text, p_target_id::text,
+  perform private.write_audit('moderation.' || p_action, p_target_type::text, p_target_id::text,
                              jsonb_build_object('moderation_action', act, 'report', p_report, 'policy', p_policy));
   perform set_config('app.internal', '', true);
   return act;
 end $$;
-revoke execute on function public._apply_moderation(public.report_target, uuid, public.moderation_action_type, text, text, uuid, integer) from public, anon, authenticated;
+revoke execute on function private._apply_moderation(public.report_target, uuid, public.moderation_action_type, text, text, uuid, integer) from public, anon, authenticated;
 
 create or replace function public.mod_resolve_report(
   p_report uuid, p_action public.moderation_action_type, p_policy text, p_reason text, p_suspend_days integer default null)
 returns uuid language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_staff(); r record; act uuid;
+declare me uuid := private._require_staff(); r record; act uuid;
 begin
   select * into r from public.reports where id = p_report;
   if not found then raise exception 'NOT_FOUND' using errcode = 'P0001'; end if;
-  act := public._apply_moderation(r.target_type, r.target_id, p_action, p_policy, p_reason, p_report, p_suspend_days);
+  act := private._apply_moderation(r.target_type, r.target_id, p_action, p_policy, p_reason, p_report, p_suspend_days);
   perform set_config('app.internal', 'on', true);
   update public.reports set status = case when p_action = 'dismiss_report' then 'dismissed' else 'actioned' end::public.report_status,
          assigned_to = me, resolution_note = p_reason
    where id = p_report;
   -- Inform the reporter of the outcome (DSA Art. 16(5)) without exposing private details.
-  perform public.notify_user(r.reporter_id, 'report_update', null, 'report', p_report,
+  perform private.notify_user(r.reporter_id, 'report_update', null, 'report', p_report,
     jsonb_build_object('outcome', case when p_action = 'dismiss_report' then 'no_violation_found' else 'action_taken' end));
   perform set_config('app.internal', '', true);
   return act;
@@ -580,13 +683,13 @@ create or replace function public.mod_take_action(
   p_policy text, p_reason text, p_suspend_days integer default null)
 returns uuid language plpgsql security definer set search_path = public as $$
 begin
-  perform public._require_staff();
-  return public._apply_moderation(p_target_type, p_target_id, p_action, p_policy, p_reason, null, p_suspend_days);
+  perform private._require_staff();
+  return private._apply_moderation(p_target_type, p_target_id, p_action, p_policy, p_reason, null, p_suspend_days);
 end $$;
 
 create or replace function public.mod_set_report_status(p_report uuid, p_status public.report_status)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_staff();
+declare me uuid := private._require_staff();
 begin
   perform set_config('app.internal', 'on', true);
   update public.reports set status = p_status, assigned_to = me where id = p_report;
@@ -595,28 +698,33 @@ end $$;
 
 create or replace function public.mod_resolve_appeal(p_appeal uuid, p_reverse boolean, p_note text)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_staff(); a record; act record;
+declare me uuid := private._require_staff(); a record; act record;
 begin
   select * into a from public.appeals where id = p_appeal and status = 'open';
   if not found then raise exception 'NOT_FOUND: open appeal not found' using errcode = 'P0001'; end if;
   select * into act from public.moderation_actions where id = a.moderation_action_id;
-  if act.moderator_id = me and not public.has_role(me, 'super_admin') then
+  if act.moderator_id = me and not private.has_role(me, 'super_admin') then
     raise exception 'FORBIDDEN: appeals must be reviewed by a different moderator' using errcode = 'P0001';
   end if;
   if p_reverse then
     if act.action = 'remove_content' then
-      perform public._apply_moderation(act.target_type, act.target_id, 'restore_content', act.policy_ground,
+      perform private._apply_moderation(act.target_type, act.target_id, 'restore_content', act.policy_ground,
                                        'Reversed on appeal: ' || coalesce(p_note, ''), act.report_id, null);
     elsif act.action in ('restrict','suspend','ban') then
-      perform public._apply_moderation('user', act.target_user_id, 'lift_restriction', act.policy_ground,
+      perform private._apply_moderation('user', act.target_user_id, 'lift_restriction', act.policy_ground,
                                        'Reversed on appeal: ' || coalesce(p_note, ''), act.report_id, null);
+    elsif act.action = 'dismiss_report' and act.report_id is not null then
+      -- the reporter's complaint succeeded: the report goes back to the queue
+      perform set_config('app.internal', 'on', true);
+      update public.reports set status = 'open', resolution_note = 'Reopened on appeal: ' || coalesce(p_note, '')
+       where id = act.report_id;
     end if;
   end if;
   perform set_config('app.internal', 'on', true);
   update public.appeals set status = case when p_reverse then 'reversed' else 'upheld' end::public.appeal_status,
          resolver_id = me, resolution_note = p_note, resolved_at = now()
    where id = p_appeal;
-  perform public.notify_user(a.user_id, 'appeal_decision', null, 'appeal', p_appeal,
+  perform private.notify_user(a.user_id, 'appeal_decision', null, 'appeal', p_appeal,
     jsonb_build_object('outcome', case when p_reverse then 'reversed' else 'upheld' end, 'note', p_note));
   perform set_config('app.internal', '', true);
 end $$;
@@ -627,7 +735,7 @@ end $$;
 create or replace function public.admin_stats()
 returns jsonb language plpgsql stable security definer set search_path = public as $$
 begin
-  perform public._require_staff();
+  perform private._require_staff();
   return jsonb_build_object(
     'users_total', (select count(*) from public.profiles where not is_demo),
     'users_demo', (select count(*) from public.profiles where is_demo),
@@ -655,10 +763,10 @@ returns table (id uuid, username text, display_name text, avatar_url text, city_
                status public.account_status, restriction_until timestamptz, roles public.app_role[])
 language plpgsql stable security definer set search_path = public as $$
 begin
-  perform public._require_staff();
+  perform private._require_staff();
   return query
   select p.id, p.username, p.display_name, p.avatar_url, p.city_id, p.is_verified, p.is_demo, p.created_at,
-         s.last_active_at, public.account_status_of(p.id), r.until,
+         s.last_active_at, private.account_status_of(p.id), r.until,
          array(select ur.role from public.user_roles ur where ur.user_id = p.id)
     from public.profiles p
     left join public.user_settings s on s.user_id = p.id
@@ -670,12 +778,12 @@ end $$;
 
 create or replace function public.admin_set_role(p_user uuid, p_role public.app_role, p_grant boolean)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := public._require_auth();
+declare me uuid := private._require_auth();
 begin
-  if p_role in ('admin','super_admin') and not public.has_role(me, 'super_admin') then
+  if p_role in ('admin','super_admin') and not private.has_role(me, 'super_admin') then
     raise exception 'FORBIDDEN: super admin only' using errcode = 'P0001';
   end if;
-  if p_role = 'moderator' and not public.is_admin(me) then
+  if p_role = 'moderator' and not private.is_admin(me) then
     raise exception 'FORBIDDEN: admin only' using errcode = 'P0001';
   end if;
   if p_role = 'user' then raise exception 'INVALID' using errcode = 'P0001'; end if;
@@ -685,14 +793,14 @@ begin
     if p_user = me and p_role = 'super_admin' then raise exception 'INVALID: cannot remove your own super admin role' using errcode = 'P0001'; end if;
     delete from public.user_roles where user_id = p_user and role = p_role;
   end if;
-  perform public.write_audit(case when p_grant then 'role.grant' else 'role.revoke' end, 'profile', p_user::text,
+  perform private.write_audit(case when p_grant then 'role.grant' else 'role.revoke' end, 'profile', p_user::text,
                              jsonb_build_object('role', p_role));
 end $$;
 
 create or replace function public.admin_set_verified(p_kind text, p_id uuid, p_verified boolean)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_admin(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
+  if not private.is_admin(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
   perform set_config('app.internal', 'on', true);
   case p_kind
     when 'profile' then update public.profiles set is_verified = p_verified where id = p_id;
@@ -700,7 +808,7 @@ begin
     when 'business' then update public.businesses set is_verified = p_verified where id = p_id;
     else raise exception 'INVALID' using errcode = 'P0001';
   end case;
-  perform public.write_audit('verify.' || p_kind, p_kind, p_id::text, jsonb_build_object('verified', p_verified));
+  perform private.write_audit('verify.' || p_kind, p_kind, p_id::text, jsonb_build_object('verified', p_verified));
   perform set_config('app.internal', '', true);
 end $$;
 
@@ -708,26 +816,26 @@ create or replace function public.admin_review_business(p_business uuid, p_statu
 returns void language plpgsql security definer set search_path = public as $$
 declare owner uuid; bname text;
 begin
-  perform public._require_staff();
+  perform private._require_staff();
   perform set_config('app.internal', 'on', true);
   update public.businesses set status = p_status where id = p_business returning owner_id, name into owner, bname;
-  perform public.notify_user(owner, 'business_review', null, 'business', p_business,
+  perform private.notify_user(owner, 'business_review', null, 'business', p_business,
                              jsonb_build_object('status', p_status, 'name', bname, 'note', p_note));
-  perform public.write_audit('business.' || p_status, 'business', p_business::text, jsonb_build_object('note', p_note));
+  perform private.write_audit('business.' || p_status, 'business', p_business::text, jsonb_build_object('note', p_note));
   perform set_config('app.internal', '', true);
 end $$;
 
 create or replace function public.admin_set_featured(p_kind text, p_id uuid, p_featured boolean)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_admin(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
+  if not private.is_admin(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
   perform set_config('app.internal', 'on', true);
   case p_kind
     when 'event' then update public.events set is_featured = p_featured where id = p_id;
     when 'business' then update public.businesses set is_featured = p_featured where id = p_id;
     else raise exception 'INVALID' using errcode = 'P0001';
   end case;
-  perform public.write_audit('featured.' || p_kind, p_kind, p_id::text, jsonb_build_object('featured', p_featured));
+  perform private.write_audit('featured.' || p_kind, p_kind, p_id::text, jsonb_build_object('featured', p_featured));
   perform set_config('app.internal', '', true);
 end $$;
 
@@ -750,7 +858,7 @@ returns jsonb language plpgsql security definer set search_path = public, auth a
 declare n_users integer; n_comm integer; n_events integer; n_biz integer;
 begin
   -- Only a super admin, or a trusted server context (SQL console / service role).
-  if not (public.has_role(auth.uid(), 'super_admin')
+  if not (private.has_role(auth.uid(), 'super_admin')
           or (auth.uid() is null and coalesce(auth.role(), '') not in ('anon', 'authenticated'))) then
     raise exception 'FORBIDDEN' using errcode = 'P0001';
   end if;
@@ -769,6 +877,7 @@ grant execute on function public.manage_community_member(uuid, uuid, text) to au
 grant execute on function public.start_direct_conversation(uuid) to authenticated;
 grant execute on function public.create_group_conversation(text, uuid[]) to authenticated;
 grant execute on function public.add_group_members(uuid, uuid[]) to authenticated;
+grant execute on function public.typing_allowed(uuid) to authenticated;
 grant execute on function public.respond_message_request(uuid, boolean) to authenticated;
 grant execute on function public.leave_conversation(uuid) to authenticated;
 grant execute on function public.mark_conversation_read(uuid) to authenticated;
@@ -784,9 +893,43 @@ revoke execute on function public.delete_my_account() from anon;
 revoke execute on function public.export_my_data() from anon;
 
 -- ---------------------------------------------------------------------
+-- Retention job (server-only). Periods are PROPOSALS pending owner/DPO
+-- sign-off (docs/legal/drafts/data-retention-policy.md). Schedule daily,
+-- e.g. with pg_cron:  select cron.schedule('hodi-retention', '17 3 * * *', 'select public.run_retention()');
+-- ---------------------------------------------------------------------
+create or replace function public.run_retention()
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare n_rl int; n_notif int; n_snap int; n_posts int; n_comments int; n_audit int; n_fb int;
+begin
+  if not (auth.uid() is null and coalesce(auth.role(), '') not in ('anon', 'authenticated')) then
+    raise exception 'FORBIDDEN' using errcode = 'P0001';
+  end if;
+  perform set_config('app.internal', 'on', true);
+  delete from public.rate_limit_events where created_at < now() - interval '2 days'; get diagnostics n_rl = row_count;
+  delete from public.notifications where (read_at is not null and created_at < now() - interval '180 days')
+                                      or created_at < now() - interval '365 days'; get diagnostics n_notif = row_count;
+  -- evidence copies are cleared 12 months after a report was closed
+  update public.reports set snapshot = null
+   where snapshot is not null and status in ('actioned','dismissed') and updated_at < now() - interval '12 months';
+  get diagnostics n_snap = row_count;
+  -- removed content is purged 6 months after removal unless an appeal is still open
+  delete from public.posts p where p.removed_at < now() - interval '6 months'
+     and not exists (select 1 from public.moderation_actions ma join public.appeals ap on ap.moderation_action_id = ma.id
+                      where ma.target_type = 'post' and ma.target_id = p.id and ap.status = 'open');
+  get diagnostics n_posts = row_count;
+  delete from public.comments c where c.removed_at < now() - interval '6 months'; get diagnostics n_comments = row_count;
+  delete from public.audit_logs where created_at < now() - interval '3 years'; get diagnostics n_audit = row_count;
+  delete from public.feedback where status = 'done' and created_at < now() - interval '2 years'; get diagnostics n_fb = row_count;
+  perform set_config('app.internal', '', true);
+  return jsonb_build_object('rate_limit_events', n_rl, 'notifications', n_notif, 'report_snapshots_cleared', n_snap,
+                            'removed_posts', n_posts, 'removed_comments', n_comments, 'audit_logs', n_audit, 'feedback', n_fb);
+end $$;
+
+-- ---------------------------------------------------------------------
 -- Least-privilege EXECUTE grants. PostgreSQL grants EXECUTE to PUBLIC by
--- default; remove that for every function in this schema, then grant back
--- exactly what each role needs. (Every RPC also checks auth itself — this
+-- default; remove that for every function in both schemas, then grant back
+-- exactly what each role needs. (`private` is not exposed by the Data API at
+-- all; its grants matter only for RLS policies and triggers.) (Every RPC also checks auth itself — this
 -- is defence in depth.)
 -- ---------------------------------------------------------------------
 do $grants$
@@ -795,12 +938,13 @@ begin
   for f in
     select p.oid::regprocedure as sig, p.proname
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-     where n.nspname = 'public' and p.prokind = 'f'
+     where n.nspname in ('public', 'private') and p.prokind = 'f'
        and pg_get_function_result(p.oid) <> 'trigger'
   loop
     execute format('revoke execute on function %s from public, anon', f.sig);
     if f.proname in ('enforce_rate_limit', 'write_audit', 'notify_user', '_apply_moderation',
-                     'bootstrap_super_admin', 'purge_demo_data') then
+                     'group_invite_status', 'add_people_to_group',
+                     'bootstrap_super_admin', 'purge_demo_data', 'run_retention') then
       execute format('revoke execute on function %s from authenticated', f.sig);
     else
       execute format('grant execute on function %s to authenticated', f.sig);

@@ -5,7 +5,7 @@
 -- DEFINER functions (RPCs), which may set protected columns.
 -- =====================================================================
 
-create or replace function public.is_internal()
+create or replace function private.is_internal()
 returns boolean language sql stable as $$
   -- Trusted contexts only: an RPC that explicitly switched app.internal on,
   -- or a caller with no end-user JWT role at all (service_role key, SQL
@@ -53,9 +53,11 @@ begin
                     nullif(trim(new.raw_user_meta_data->>'name'), ''),
                     final_username);
 
-  insert into public.profiles (id, username, display_name, avatar_url, is_demo)
+  insert into public.profiles (id, username, display_name, avatar_url, age_confirmed_at, is_demo)
   values (new.id, final_username, substr(dname, 1, 60),
           nullif(new.raw_user_meta_data->>'avatar_url', ''),
+          -- 18+ self-declaration ticked on the sign-up form
+          case when coalesce(new.raw_user_meta_data->>'age_confirmed', '') = 'true' then now() end,
           -- is_demo comes only from server-controlled app metadata (never from
           -- client-supplied user metadata), so users cannot flag themselves.
           coalesce((new.raw_app_meta_data->>'is_demo')::boolean, false));
@@ -74,11 +76,14 @@ create or replace function public.protect_profile()
 returns trigger language plpgsql as $$
 begin
   new.username := lower(new.username);
-  if public.is_internal() or public.is_admin(auth.uid()) then return new; end if;
+  if private.is_internal() or private.is_admin(auth.uid()) then return new; end if;
   new.id := old.id;
   new.is_verified := old.is_verified;
   new.is_demo := old.is_demo;
   new.created_at := old.created_at;
+  -- the 18+ declaration is write-once and timestamped by the server
+  if old.age_confirmed_at is not null then new.age_confirmed_at := old.age_confirmed_at;
+  elsif new.age_confirmed_at is not null then new.age_confirmed_at := now(); end if;
   if old.referred_by is not null then new.referred_by := old.referred_by; end if;
   if new.referred_by = new.id then new.referred_by := null; end if;
   return new;
@@ -125,10 +130,14 @@ create trigger trg_consent_after after insert on public.consent_records
 create or replace function public.before_follow()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if public.is_blocked_between(new.follower_id, new.followee_id) then
+  if private.is_internal() then return new; end if;
+  if not private.can_post(new.follower_id) then
+    raise exception 'ACCOUNT_RESTRICTED: your account cannot follow people right now' using errcode = 'P0001';
+  end if;
+  if private.is_blocked_between(new.follower_id, new.followee_id) then
     raise exception 'BLOCKED: you cannot follow this account' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(new.follower_id, 'follow', 100, interval '1 hour');
+  perform private.enforce_rate_limit(new.follower_id, 'follow', 100, interval '1 hour');
   return new;
 end $$;
 drop trigger if exists trg_follow_before on public.follows;
@@ -138,7 +147,7 @@ create trigger trg_follow_before before insert on public.follows
 create or replace function public.after_follow()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  perform public.notify_user(new.followee_id, 'follow', new.follower_id, 'profile', new.follower_id);
+  perform private.notify_user(new.followee_id, 'follow', new.follower_id, 'profile', new.follower_id);
   return new;
 end $$;
 drop trigger if exists trg_follow_after on public.follows;
@@ -169,11 +178,11 @@ create or replace function public.before_community()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if tg_op = 'INSERT' then
-    if public.is_internal() then return new; end if;
-    if not public.can_create(auth.uid()) then
+    if private.is_internal() then return new; end if;
+    if not private.can_create(auth.uid()) then
       raise exception 'ACCOUNT_RESTRICTED: your account cannot create communities right now' using errcode = 'P0001';
     end if;
-    perform public.enforce_rate_limit(auth.uid(), 'create_community', 3, interval '1 day');
+    perform private.enforce_rate_limit(auth.uid(), 'create_community', 3, interval '1 day');
     new.created_by := auth.uid();
     new.is_verified := false;
     new.is_demo := false;
@@ -182,13 +191,13 @@ begin
     return new;
   end if;
   -- UPDATE
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.id := old.id;
   new.created_by := old.created_by;
   new.member_count := old.member_count;
   new.is_demo := old.is_demo;
   new.created_at := old.created_at;
-  if not public.is_staff(auth.uid()) then
+  if not private.is_staff(auth.uid()) then
     new.is_verified := old.is_verified;
     new.removed_at := old.removed_at;
   end if;
@@ -222,7 +231,7 @@ create or replace function public.before_member_insert()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare c record;
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   select visibility, requires_approval, removed_at into c from public.communities where id = new.community_id;
   if not found or c.removed_at is not null then
     raise exception 'NOT_FOUND: community not found' using errcode = 'P0001';
@@ -230,7 +239,10 @@ begin
   if c.visibility = 'hidden' then
     raise exception 'INVITE_ONLY: this community can only be joined with an invite link' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(auth.uid(), 'join_community', 30, interval '1 hour');
+  if not private.can_post(auth.uid()) then
+    raise exception 'ACCOUNT_RESTRICTED: your account cannot join communities right now' using errcode = 'P0001';
+  end if;
+  perform private.enforce_rate_limit(auth.uid(), 'join_community', 30, interval '1 hour');
   new.user_id := auth.uid();
   new.role := 'member';
   new.joined_at := now();
@@ -244,7 +256,7 @@ create trigger trg_member_before_insert before insert on public.community_member
 create or replace function public.block_member_update()
 returns trigger language plpgsql as $$
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   raise exception 'FORBIDDEN: use the membership functions to change roles or status' using errcode = 'P0001';
 end $$;
 drop trigger if exists trg_member_before_update on public.community_members;
@@ -260,6 +272,7 @@ declare
   cname text;
   prev text := coalesce(current_setting('app.internal', true), '');
 begin
+  perform set_config('app.internal', 'on', true);
   update public.communities
      set member_count = (select count(*) from public.community_members
                           where community_id = cid and status = 'active')
@@ -267,7 +280,6 @@ begin
 
   select id into conv from public.conversations where community_id = cid;
   select name into cname from public.communities where id = cid;
-  perform set_config('app.internal', 'on', true);
 
   if tg_op in ('INSERT','UPDATE') and new.status = 'active' then
     if conv is not null then
@@ -283,11 +295,11 @@ begin
   if tg_op = 'INSERT' and new.status = 'pending' then
     for admin_id in select user_id from public.community_members
                      where community_id = cid and status = 'active' and role in ('owner','admin','moderator') loop
-      perform public.notify_user(admin_id, 'join_request', new.user_id, 'community', cid,
+      perform private.notify_user(admin_id, 'join_request', new.user_id, 'community', cid,
                                  jsonb_build_object('community_name', cname));
     end loop;
   elsif tg_op = 'UPDATE' and old.status = 'pending' and new.status = 'active' then
-    perform public.notify_user(new.user_id, 'join_approved', auth.uid(), 'community', cid,
+    perform private.notify_user(new.user_id, 'join_approved', auth.uid(), 'community', cid,
                                jsonb_build_object('community_name', cname));
   end if;
 
@@ -303,13 +315,13 @@ create or replace function public.before_post()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if tg_op = 'INSERT' then
-    if public.is_internal() then return new; end if;
+    if private.is_internal() then return new; end if;
     new.author_id := auth.uid();
-    if not public.can_post(new.author_id) then
+    if not private.can_post(new.author_id) then
       raise exception 'ACCOUNT_RESTRICTED: your account cannot post right now' using errcode = 'P0001';
     end if;
-    perform public.enforce_rate_limit(new.author_id, 'post', 10, interval '10 minutes');
-    if public.contains_blocked_link(new.body) then
+    perform private.enforce_rate_limit(new.author_id, 'post', 10, interval '10 minutes');
+    if private.contains_blocked_link(new.body) then
       raise exception 'BLOCKED_LINK: this post contains a link that is not allowed' using errcode = 'P0001';
     end if;
     if new.city_id is null and new.community_id is null then
@@ -328,7 +340,7 @@ begin
     return new;
   end if;
   -- UPDATE
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.id := old.id;
   new.author_id := old.author_id;
   new.community_id := old.community_id;
@@ -337,18 +349,18 @@ begin
   new.is_demo := old.is_demo;
   new.created_at := old.created_at;
   new.shared_post_id := old.shared_post_id;
-  if not public.is_staff(auth.uid()) then
+  if not private.is_staff(auth.uid()) then
     new.removed_at := old.removed_at;
     new.removed_reason := old.removed_reason;
   end if;
   if new.is_pinned is distinct from old.is_pinned
-     and not (old.community_id is not null and public.can_moderate_community(old.community_id, auth.uid())) then
+     and not (old.community_id is not null and private.can_moderate_community(old.community_id, auth.uid())) then
     new.is_pinned := old.is_pinned;
   end if;
   if new.body is distinct from old.body then
     if auth.uid() <> old.author_id then new.body := old.body;
     else
-      if public.contains_blocked_link(new.body) then
+      if private.contains_blocked_link(new.body) then
         raise exception 'BLOCKED_LINK: this post contains a link that is not allowed' using errcode = 'P0001';
       end if;
       new.edited_at := now();
@@ -369,31 +381,31 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare p record;
 begin
   if tg_op = 'UPDATE' then
-    if public.is_internal() then return new; end if;
+    if private.is_internal() then return new; end if;
     new.id := old.id; new.post_id := old.post_id; new.author_id := old.author_id;
     new.parent_id := old.parent_id; new.is_demo := old.is_demo; new.created_at := old.created_at;
-    if not public.is_staff(auth.uid()) then new.removed_at := old.removed_at; end if;
+    if not private.is_staff(auth.uid()) then new.removed_at := old.removed_at; end if;
     if new.body is distinct from old.body and auth.uid() <> old.author_id then new.body := old.body; end if;
     return new;
   end if;
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.author_id := auth.uid();
   new.is_demo := false;
   new.removed_at := null;
-  if not public.can_post(new.author_id) then
+  if not private.can_post(new.author_id) then
     raise exception 'ACCOUNT_RESTRICTED: your account cannot comment right now' using errcode = 'P0001';
   end if;
   select author_id, community_id into p from public.posts where id = new.post_id;
-  if public.is_blocked_between(new.author_id, p.author_id) then
+  if private.is_blocked_between(new.author_id, p.author_id) then
     raise exception 'BLOCKED: you cannot comment on this post' using errcode = 'P0001';
   end if;
-  if p.community_id is not null and not public.is_community_member(p.community_id, new.author_id) then
+  if p.community_id is not null and not private.is_community_member(p.community_id, new.author_id) then
     raise exception 'MEMBERS_ONLY: join the community to comment' using errcode = 'P0001';
   end if;
-  if public.contains_blocked_link(new.body) then
+  if private.contains_blocked_link(new.body) then
     raise exception 'BLOCKED_LINK: this comment contains a link that is not allowed' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(new.author_id, 'comment', 30, interval '5 minutes');
+  perform private.enforce_rate_limit(new.author_id, 'comment', 30, interval '5 minutes');
   return new;
 end $$;
 drop trigger if exists trg_comment_before on public.comments;
@@ -409,12 +421,12 @@ begin
   if tg_op = 'INSERT' then
     update public.posts set comment_count = comment_count + 1 where id = new.post_id
       returning author_id into post_author;
-    perform public.notify_user(post_author, 'comment', new.author_id, 'post', new.post_id,
+    perform private.notify_user(post_author, 'comment', new.author_id, 'post', new.post_id,
                                jsonb_build_object('comment_id', new.id, 'excerpt', left(new.body, 120)));
     if new.parent_id is not null then
       select author_id into parent_author from public.comments where id = new.parent_id;
       if parent_author is distinct from post_author then
-        perform public.notify_user(parent_author, 'reply', new.author_id, 'post', new.post_id,
+        perform private.notify_user(parent_author, 'reply', new.author_id, 'post', new.post_id,
                                    jsonb_build_object('comment_id', new.id, 'excerpt', left(new.body, 120)));
       end if;
     end if;
@@ -433,14 +445,17 @@ create or replace function public.before_reaction()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare a uuid;
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.user_id := auth.uid();
+  if not private.can_post(new.user_id) then
+    raise exception 'ACCOUNT_RESTRICTED: your account cannot react right now' using errcode = 'P0001';
+  end if;
   select author_id into a from public.posts where id = new.post_id;
-  if public.is_blocked_between(new.user_id, a) then
+  if private.is_blocked_between(new.user_id, a) then
     raise exception 'BLOCKED: you cannot react to this post' using errcode = 'P0001';
   end if;
   if tg_op = 'INSERT' then
-    perform public.enforce_rate_limit(new.user_id, 'reaction', 120, interval '10 minutes');
+    perform private.enforce_rate_limit(new.user_id, 'reaction', 120, interval '10 minutes');
   end if;
   return new;
 end $$;
@@ -457,7 +472,7 @@ begin
     update public.posts set reaction_count = reaction_count + 1 where id = new.post_id returning author_id into a;
     if not exists (select 1 from public.notifications
                     where user_id = a and type = 'reaction' and actor_id = new.user_id and entity_id = new.post_id) then
-      perform public.notify_user(a, 'reaction', new.user_id, 'post', new.post_id, jsonb_build_object('reaction', new.type));
+      perform private.notify_user(a, 'reaction', new.user_id, 'post', new.post_id, jsonb_build_object('reaction', new.type));
     end if;
   elsif tg_op = 'DELETE' then
     update public.posts set reaction_count = greatest(reaction_count - 1, 0) where id = old.post_id;
@@ -475,7 +490,7 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare ctype public.conversation_type; other uuid; other_status public.participant_status;
 begin
   if tg_op = 'UPDATE' then
-    if public.is_internal() then return new; end if;
+    if private.is_internal() then return new; end if;
     if auth.uid() is distinct from old.sender_id then
       raise exception 'FORBIDDEN' using errcode = 'P0001';
     end if;
@@ -484,7 +499,7 @@ begin
     if old.deleted_at is not null then return old; end if;
     if new.deleted_at is not null then new.body := null; new.deleted_at := now();
     elsif new.body is distinct from old.body then
-      if public.contains_blocked_link(new.body) then
+      if private.contains_blocked_link(new.body) then
         raise exception 'BLOCKED_LINK: this message contains a link that is not allowed' using errcode = 'P0001';
       end if;
       new.edited_at := now();
@@ -492,20 +507,20 @@ begin
     return new;
   end if;
 
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.sender_id := auth.uid();
   new.is_demo := false; new.deleted_at := null; new.edited_at := null;
-  if not public.can_post(new.sender_id) then
+  if not private.can_post(new.sender_id) then
     raise exception 'ACCOUNT_RESTRICTED: your account cannot send messages right now' using errcode = 'P0001';
   end if;
-  if not public.is_conversation_participant(new.conversation_id, new.sender_id, false) then
+  if not private.is_conversation_participant(new.conversation_id, new.sender_id, false) then
     raise exception 'NOT_A_PARTICIPANT: accept the message request first' using errcode = 'P0001';
   end if;
   select type into ctype from public.conversations where id = new.conversation_id;
   if ctype = 'direct' then
     select user_id, status into other, other_status from public.conversation_participants
      where conversation_id = new.conversation_id and user_id <> new.sender_id limit 1;
-    if public.is_blocked_between(new.sender_id, other) or other_status = 'declined' then
+    if private.is_blocked_between(new.sender_id, other) or other_status = 'declined' then
       raise exception 'BLOCKED: you cannot message this person' using errcode = 'P0001';
     end if;
     -- While a request is pending, the requester may send at most 3 messages.
@@ -514,10 +529,10 @@ begin
       raise exception 'REQUEST_PENDING: wait until your message request is accepted' using errcode = 'P0001';
     end if;
   end if;
-  if public.contains_blocked_link(new.body) then
+  if private.contains_blocked_link(new.body) then
     raise exception 'BLOCKED_LINK: this message contains a link that is not allowed' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(new.sender_id, 'message', 60, interval '1 minute');
+  perform private.enforce_rate_limit(new.sender_id, 'message', 60, interval '1 minute');
   return new;
 end $$;
 drop trigger if exists trg_message_before on public.messages;
@@ -540,7 +555,7 @@ create trigger trg_message_after after insert on public.messages
 create or replace function public.protect_participant()
 returns trigger language plpgsql as $$
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   if auth.uid() is distinct from old.user_id then
     raise exception 'FORBIDDEN' using errcode = 'P0001';
   end if;
@@ -558,26 +573,26 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare c record;
 begin
   if tg_op = 'INSERT' then
-    if public.is_internal() then return new; end if;
+    if private.is_internal() then return new; end if;
     new.organizer_id := auth.uid();
-    if not public.can_create(new.organizer_id) then
+    if not private.can_create(new.organizer_id) then
       raise exception 'ACCOUNT_RESTRICTED: your account cannot create events right now' using errcode = 'P0001';
     end if;
-    if new.community_id is not null and not public.can_moderate_community(new.community_id, new.organizer_id) then
+    if new.community_id is not null and not private.can_moderate_community(new.community_id, new.organizer_id) then
       raise exception 'FORBIDDEN: only community admins and moderators can create community events' using errcode = 'P0001';
     end if;
-    perform public.enforce_rate_limit(new.organizer_id, 'create_event', 10, interval '1 day');
-    if public.contains_blocked_link(new.description) then
+    perform private.enforce_rate_limit(new.organizer_id, 'create_event', 10, interval '1 day');
+    if private.contains_blocked_link(new.description) then
       raise exception 'BLOCKED_LINK: this event contains a link that is not allowed' using errcode = 'P0001';
     end if;
     new.going_count := 0; new.interested_count := 0;
     new.is_featured := false; new.is_demo := false; new.removed_at := null;
   else
-    if public.is_internal() then return new; end if;
+    if private.is_internal() then return new; end if;
     new.id := old.id; new.organizer_id := old.organizer_id; new.community_id := old.community_id;
     new.going_count := old.going_count; new.interested_count := old.interested_count;
     new.is_demo := old.is_demo; new.created_at := old.created_at;
-    if not public.is_staff(auth.uid()) then
+    if not private.is_staff(auth.uid()) then
       new.is_featured := old.is_featured; new.removed_at := old.removed_at;
     end if;
   end if;
@@ -596,8 +611,11 @@ create or replace function public.before_rsvp()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare e record; going integer;
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.user_id := auth.uid();
+  if new.status <> 'not_going' and not private.can_post(new.user_id) then
+    raise exception 'ACCOUNT_RESTRICTED: your account cannot RSVP right now' using errcode = 'P0001';
+  end if;
   select status, capacity, starts_at, ends_at, removed_at into e from public.events where id = new.event_id;
   if e.status = 'cancelled' or e.removed_at is not null then
     raise exception 'EVENT_UNAVAILABLE: this event is cancelled' using errcode = 'P0001';
@@ -612,7 +630,7 @@ begin
     end if;
   end if;
   if tg_op = 'INSERT' then
-    perform public.enforce_rate_limit(new.user_id, 'rsvp', 60, interval '1 hour');
+    perform private.enforce_rate_limit(new.user_id, 'rsvp', 60, interval '1 hour');
   end if;
   return new;
 end $$;
@@ -632,7 +650,7 @@ begin
   where id = eid returning organizer_id, title into org, etitle;
   perform set_config('app.internal', prev, true);
   if tg_op = 'INSERT' and new.status = 'going' then
-    perform public.notify_user(org, 'rsvp', new.user_id, 'event', eid, jsonb_build_object('event_title', etitle));
+    perform private.notify_user(org, 'rsvp', new.user_id, 'event', eid, jsonb_build_object('event_title', etitle));
   end if;
   return coalesce(new, old);
 end $$;
@@ -643,15 +661,15 @@ create trigger trg_rsvp_after after insert or update or delete on public.event_a
 create or replace function public.before_event_comment()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.author_id := auth.uid(); new.is_demo := false; new.removed_at := null;
-  if not public.can_post(new.author_id) then
+  if not private.can_post(new.author_id) then
     raise exception 'ACCOUNT_RESTRICTED: your account cannot comment right now' using errcode = 'P0001';
   end if;
-  if public.contains_blocked_link(new.body) then
+  if private.contains_blocked_link(new.body) then
     raise exception 'BLOCKED_LINK: this comment contains a link that is not allowed' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(new.author_id, 'comment', 30, interval '5 minutes');
+  perform private.enforce_rate_limit(new.author_id, 'comment', 30, interval '5 minutes');
   return new;
 end $$;
 drop trigger if exists trg_event_comment_before on public.event_comments;
@@ -664,22 +682,29 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare c record;
 begin
   if tg_op = 'INSERT' then
-    if public.is_internal() then return new; end if;
-    if not public.can_create(auth.uid()) then
+    if private.is_internal() then return new; end if;
+    if not private.can_create(auth.uid()) then
       raise exception 'ACCOUNT_RESTRICTED' using errcode = 'P0001';
     end if;
-    perform public.enforce_rate_limit(auth.uid(), 'submit_business', 5, interval '1 day');
+    perform private.enforce_rate_limit(auth.uid(), 'submit_business', 5, interval '1 day');
     new.submitted_by := auth.uid();
     new.owner_id := auth.uid();
-    new.status := case when public.is_staff(auth.uid()) then new.status else 'pending' end;
+    new.status := case when private.is_staff(auth.uid()) then new.status else 'pending' end;
     new.is_verified := false; new.is_featured := false; new.is_demo := false;
   else
-    if public.is_internal() then return new; end if;
+    if private.is_internal() then return new; end if;
     new.id := old.id; new.submitted_by := old.submitted_by; new.is_demo := old.is_demo;
     new.created_at := old.created_at;
-    if not public.is_staff(auth.uid()) then
+    if not private.is_staff(auth.uid()) then
       new.status := old.status; new.is_verified := old.is_verified;
       new.is_featured := old.is_featured; new.owner_id := old.owner_id;
+      -- material changes to an approved listing go back to review
+      if old.status = 'approved' and (new.name, new.category, coalesce(new.description, ''), coalesce(new.website, ''),
+            coalesce(new.instagram, ''), coalesce(new.address, ''), coalesce(new.phone, ''))
+         is distinct from (old.name, old.category, coalesce(old.description, ''), coalesce(old.website, ''),
+            coalesce(old.instagram, ''), coalesce(old.address, ''), coalesce(old.phone, '')) then
+        new.status := 'pending';
+      end if;
     end if;
   end if;
   if new.city_id is not null and (new.lat is null or new.lng is null) then
@@ -698,16 +723,16 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare snap jsonb; owner uuid;
 begin
   if tg_op = 'UPDATE' then
-    if public.is_internal() then return new; end if;
-    if not public.is_staff(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
+    if private.is_internal() then return new; end if;
+    if not private.is_staff(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
     new.reporter_id := old.reporter_id; new.target_type := old.target_type; new.target_id := old.target_id;
     new.snapshot := old.snapshot; new.created_at := old.created_at;
     return new;
   end if;
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.reporter_id := auth.uid();
   new.status := 'open'; new.assigned_to := null; new.resolution_note := null;
-  perform public.enforce_rate_limit(new.reporter_id, 'report', 20, interval '1 hour');
+  perform private.enforce_rate_limit(new.reporter_id, 'report', 20, interval '1 hour');
 
   case new.target_type
     when 'post' then
@@ -725,11 +750,12 @@ begin
       -- only what the reporter chose to submit).
       if not exists (select 1 from public.messages m
                       where m.id = new.target_id
-                        and public.is_conversation_participant(m.conversation_id, new.reporter_id)) then
+                        and private.is_conversation_participant(m.conversation_id, new.reporter_id)) then
         raise exception 'NOT_FOUND' using errcode = 'P0001';
       end if;
-      select sender_id, jsonb_build_object('body', body, 'conversation_id', conversation_id, 'created_at', created_at)
-        into owner, snap from public.messages where id = new.target_id;
+      select m.sender_id, jsonb_build_object('body', m.body, 'conversation_id', m.conversation_id, 'created_at', m.created_at,
+               'attachments', coalesce((select jsonb_agg(a.storage_path) from public.message_attachments a where a.message_id = m.id), '[]'::jsonb))
+        into owner, snap from public.messages m where m.id = new.target_id;
     when 'user' then
       select id, jsonb_build_object('username', username, 'display_name', display_name, 'bio', bio, 'avatar_url', avatar_url)
         into owner, snap from public.profiles where id = new.target_id;
@@ -757,17 +783,22 @@ create or replace function public.before_appeal()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if tg_op = 'UPDATE' then
-    if public.is_internal() then return new; end if;
-    if not public.is_staff(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
+    if private.is_internal() then return new; end if;
+    if not private.is_staff(auth.uid()) then raise exception 'FORBIDDEN' using errcode = 'P0001'; end if;
     return new;
   end if;
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.user_id := auth.uid(); new.status := 'open'; new.resolver_id := null; new.resolution_note := null; new.resolved_at := null;
-  if not exists (select 1 from public.moderation_actions
-                  where id = new.moderation_action_id and target_user_id = new.user_id) then
-    raise exception 'NOT_FOUND: you can only appeal decisions about your own account or content' using errcode = 'P0001';
+  -- Internal complaint handling (DSA Art. 20) is open to the affected user
+  -- AND to the person who filed the notice that led to the decision.
+  if not exists (select 1 from public.moderation_actions ma
+                  where ma.id = new.moderation_action_id
+                    and (ma.target_user_id = new.user_id
+                         or exists (select 1 from public.reports r
+                                     where r.id = ma.report_id and r.reporter_id = new.user_id))) then
+    raise exception 'NOT_FOUND: you can only appeal decisions about your own content or your own reports' using errcode = 'P0001';
   end if;
-  perform public.enforce_rate_limit(new.user_id, 'appeal', 5, interval '1 day');
+  perform private.enforce_rate_limit(new.user_id, 'appeal', 5, interval '1 day');
   return new;
 end $$;
 drop trigger if exists trg_appeal_before on public.appeals;
@@ -778,7 +809,7 @@ create trigger trg_appeal_before before insert or update on public.appeals
 create or replace function public.force_owner_user_id()
 returns trigger language plpgsql as $$
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.user_id := auth.uid();
   return new;
 end $$;
@@ -795,9 +826,9 @@ end $$;
 create or replace function public.before_feedback()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.user_id := auth.uid(); new.status := 'new';
-  perform public.enforce_rate_limit(new.user_id, 'feedback', 10, interval '1 day');
+  perform private.enforce_rate_limit(new.user_id, 'feedback', 10, interval '1 day');
   return new;
 end $$;
 drop trigger if exists trg_feedback_before on public.feedback;
@@ -807,7 +838,7 @@ create trigger trg_feedback_before before insert on public.feedback
 create or replace function public.protect_notification()
 returns trigger language plpgsql as $$
 begin
-  if public.is_internal() then return new; end if;
+  if private.is_internal() then return new; end if;
   new.id := old.id; new.user_id := old.user_id; new.type := old.type; new.actor_id := old.actor_id;
   new.entity_type := old.entity_type; new.entity_id := old.entity_id; new.data := old.data;
   new.created_at := old.created_at;
@@ -816,3 +847,40 @@ end $$;
 drop trigger if exists trg_notification_protect on public.notifications;
 create trigger trg_notification_protect before update on public.notifications
   for each row execute function public.protect_notification();
+
+-- ---------- Attachment rows disappear with unsent / removed messages ----
+create or replace function public.after_message_erased()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.body is null and old.body is not null then
+    delete from public.message_attachments where message_id = new.id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_message_erased on public.messages;
+create trigger trg_message_erased after update of body on public.messages
+  for each row execute function public.after_message_erased();
+
+-- ---------- Blocked links on every user-editable text / URL field -------
+-- (posts, comments on insert and messages are also checked in their own
+-- triggers; these cover profile/community/event/business fields, group
+-- titles and comment edits)
+do $$
+declare r record;
+begin
+  for r in select * from (values
+      ('profiles',      'insert or update', array['display_name','bio']),
+      ('communities',   'insert or update', array['name','tagline','description','rules']),
+      ('events',        'insert or update', array['title','description','venue_name','online_url','ticket_url']),
+      ('businesses',    'insert or update', array['name','description','website','instagram','address']),
+      ('conversations', 'insert or update', array['title']),
+      ('comments',      'update',           array['body']),
+      ('announcements', 'insert or update', array['title','body'])
+    ) as t(tbl, ops, cols)
+  loop
+    execute format('drop trigger if exists trg_%1$s_links on public.%1$s', r.tbl);
+    execute format('create trigger trg_%1$s_links before %2$s on public.%1$s
+                    for each row execute function private.reject_blocked_links(%3$s)',
+                   r.tbl, r.ops, (select string_agg(quote_literal(c), ', ') from unnest(r.cols) c));
+  end loop;
+end $$;

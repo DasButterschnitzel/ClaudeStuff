@@ -8,7 +8,8 @@
 do $tests$
 declare
   alice uuid := gen_random_uuid(); bob uuid := gen_random_uuid(); carol uuid := gen_random_uuid();
-  dave uuid := gen_random_uuid(); erin uuid := gen_random_uuid();
+  dave uuid := gen_random_uuid(); erin uuid := gen_random_uuid(); frank uuid := gen_random_uuid();
+  grp uuid; sess_ok boolean := false;
   pub_comm uuid; priv_comm uuid; post_pub uuid; post_priv uuid; post_followers uuid; post_x uuid;
   conv uuid; msg uuid; ev uuid; rep uuid; act uuid; app uuid; biz uuid; inv_code text;
   n integer; b boolean; t text; j jsonb; failed boolean;
@@ -17,11 +18,11 @@ declare
 begin
   -- ---------- setup (as postgres / service context) ----------
   insert into auth.users (id, email, raw_user_meta_data) values
-    (alice, 'alice-' || alice || '@test.invalid', '{"username":"Alice_T","display_name":"Alice"}'),
-    (bob,   'bob-'   || bob   || '@test.invalid', '{"username":"bob_t","display_name":"Bob"}'),
-    (carol, 'carol-' || carol || '@test.invalid', '{"username":"carol_t","display_name":"Carol"}'),
-    (dave,  'dave-'  || dave  || '@test.invalid', '{"username":"dave_mod","display_name":"Dave"}'),
-    (erin,  'erin-'  || erin  || '@test.invalid', '{"username":"erin_admin","display_name":"Erin"}');
+    (alice, 'alice-' || alice || '@test.invalid', '{"username":"Alice_T","display_name":"Alice","age_confirmed":"true"}'),
+    (bob,   'bob-'   || bob   || '@test.invalid', '{"username":"bob_t","display_name":"Bob","age_confirmed":"true"}'),
+    (carol, 'carol-' || carol || '@test.invalid', '{"username":"carol_t","display_name":"Carol","age_confirmed":"true"}'),
+    (dave,  'dave-'  || dave  || '@test.invalid', '{"username":"dave_mod","display_name":"Dave","age_confirmed":"true"}'),
+    (erin,  'erin-'  || erin  || '@test.invalid', '{"username":"erin_admin","display_name":"Erin","age_confirmed":"true"}');
   insert into public.user_roles (user_id, role) values (dave, 'moderator'), (erin, 'moderator'), (erin, 'admin');
   update public.profiles set city_id = 'berlin' where id in (alice, bob, carol);
 
@@ -77,6 +78,8 @@ begin
   insert into public.community_members (community_id, user_id) values (pub_comm, bob);
   select status::text into t from public.community_members where community_id = pub_comm and user_id = bob;
   if t <> 'active' then raise exception 'FAIL T05: public join not active (%)', t; end if;
+  select member_count into n from public.communities where id = pub_comm;
+  if n <> 2 then raise exception 'FAIL T05c: member_count not maintained on join (%)', n; end if;
   insert into public.community_members (community_id, user_id, role, status) values (priv_comm, bob, 'owner', 'active');
   select role::text || '/' || status::text into t from public.community_members where community_id = priv_comm and user_id = bob;
   if t <> 'member/pending' then raise exception 'FAIL T05b: private join not forced to member/pending (%)', t; end if;
@@ -189,7 +192,7 @@ begin
   if not failed then raise exception 'FAIL T14d: blocked user can follow'; end if;
   -- probing third-party blocks is not possible
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
-  if public.is_blocked_between(bob, carol) then raise exception 'FAIL T14e: third party can probe blocks'; end if;
+  if private.is_blocked_between(bob, carol) then raise exception 'FAIL T14e: third party can probe blocks'; end if;
   results := array_append(results, 'T14 blocking stops messages, profile view, DMs, follows; blocks not probeable'::text); passed := passed + 1;
 
   -- T15 rate limiting (alice already made 3 posts; limit 10 / 10 min)
@@ -281,9 +284,19 @@ begin
   if j ? 'users_total' is false then raise exception 'FAIL T19b: admin_stats broken'; end if;
   results := array_append(results, 'T19 admin RPCs staff-only'::text); passed := passed + 1;
 
-  -- T20 suspension blocks writing
+  -- T20 suspension blocks writing and ends sessions
+  execute 'reset role';
+  begin insert into auth.sessions (id, user_id) values (gen_random_uuid(), carol); sess_ok := true;
+  exception when others then sess_ok := false; end;
+  execute 'set local role authenticated';
   perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
   perform public.mod_take_action('user', carol, 'suspend', 'Community Guidelines §5 Spam', 'Suspended 7 days for spam.', 7);
+  if sess_ok then
+    execute 'reset role';
+    select count(*) into n from auth.sessions where user_id = carol;
+    execute 'set local role authenticated';
+    if n <> 0 then raise exception 'FAIL T20b: sessions survive suspension'; end if;
+  end if;
   perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
   failed := false;
   begin insert into public.posts (body) values ('I am suspended');
@@ -346,6 +359,173 @@ begin
   if n <> 1 then raise exception 'FAIL T26d: participant cannot read chat media'; end if;
   results := array_append(results, 'T26 storage: own-folder writes, chat media participants-only'::text); passed := passed + 1;
 
+  -- T27 read receipts cannot be bypassed through the participants table
+  perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin select last_read_at::text into t from public.conversation_participants where conversation_id = conv and user_id = bob;
+  exception when insufficient_privilege then failed := true; end;
+  if not failed then raise exception 'FAIL T27: other participants can read last_read_at directly'; end if;
+  select count(*) into n from public.conversation_participants where conversation_id = conv;
+  if n < 1 then raise exception 'FAIL T27b: participants list not readable'; end if;
+  results := array_append(results, 'T27 read receipts only via reciprocal RPC (column privileges)'::text); passed := passed + 1;
+
+  -- T28 reporter can appeal a dismissal; reversal reopens the report (DSA Art. 20)
+  perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
+  -- carol is suspended (T20) but reporting/appealing must stay possible? reports need can_post -> use alice
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  insert into public.reports (target_type, target_id, reason, details) values ('user', dave, 'spam', 'test dismissal') returning id into rep;
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  act := public.mod_resolve_report(rep, 'dismiss_report', 'Community Guidelines', 'No violation found.');
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.moderation_actions where id = act;
+  if n <> 1 then raise exception 'FAIL T28: reporter cannot see decision on own report'; end if;
+  insert into public.appeals (moderation_action_id, body) values (act, 'Please look again, this is spam.') returning id into app;
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  perform public.mod_resolve_appeal(app, true, 'Agree, reopening.');
+  execute 'reset role';
+  select status::text into t from public.reports where id = rep;
+  execute 'set local role authenticated';
+  if t <> 'open' then raise exception 'FAIL T28b: report not reopened (%)', t; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin insert into public.appeals (moderation_action_id, body) values (act, 'I am not involved in this at all.');
+  exception when others then failed := true; end;
+  if not failed then raise exception 'FAIL T28c: unrelated user appealed'; end if;
+  results := array_append(results, 'T28 notice submitters can appeal decisions on their reports'::text); passed := passed + 1;
+
+  -- T29 avatars cannot be enumerated by listing the bucket
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  select count(*) into n from storage.objects where bucket_id = 'avatars' and name like carol::text || '/%';
+  if n <> 0 then raise exception 'FAIL T29: other users avatars listable'; end if;
+  results := array_append(results, 'T29 public buckets not listable beyond own folder'::text); passed := passed + 1;
+
+
+  -- T30 18+ self-declaration required before posting; write-once, server-timestamped
+  execute 'reset role';
+  insert into auth.users (id, email, raw_user_meta_data) values
+    (frank, 'frank-' || frank || '@test.invalid', '{"username":"frank_t","display_name":"Frank"}');
+  execute 'set local role authenticated';
+  perform set_config('request.jwt.claims', json_build_object('sub', frank, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin insert into public.posts (body) values ('not confirmed yet');
+  exception when others then failed := (sqlerrm like 'ACCOUNT_RESTRICTED%'); end;
+  if not failed then raise exception 'FAIL T30: posted without the 18+ declaration'; end if;
+  update public.profiles set age_confirmed_at = '2001-01-01' where id = frank;
+  select age_confirmed_at > now() - interval '1 minute' into b from public.profiles where id = frank;
+  if not coalesce(b, false) then raise exception 'FAIL T30b: 18+ declaration not server-timestamped'; end if;
+  update public.profiles set age_confirmed_at = null where id = frank;
+  select age_confirmed_at is not null into b from public.profiles where id = frank;
+  if not b then raise exception 'FAIL T30c: 18+ declaration could be cleared'; end if;
+  insert into public.posts (body) values ('now I can post');
+  results := array_append(results, 'T30 18+ declaration gates posting; write-once, server-timestamped'::text); passed := passed + 1;
+
+  -- T31 group chats: consent rules, invitees cannot read history before accepting, admin-only adds, size cap
+  insert into public.follows (follower_id, followee_id) values (frank, erin);           -- frank follows erin -> joins directly
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  update public.user_settings set dm_policy = 'everyone', show_typing = true where user_id = dave;   -- dave accepts anyone
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  update public.user_settings set dm_policy = 'following_only' where user_id = alice;  -- alice: only people she follows
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  grp := public.create_group_conversation('Test group', array[dave, frank, alice, carol]);
+  select string_agg(u || '=' || st, ',' order by u) into t from (
+    select case cp.user_id when dave then 'dave' when frank then 'frank' when alice then 'alice' when carol then 'carol' else 'erin' end u,
+           cp.status::text st
+      from public.conversation_participants cp where cp.conversation_id = grp) x;
+  if t <> 'carol=request,dave=active,erin=active,frank=active' then raise exception 'FAIL T31: wrong group statuses (%)', t; end if;
+  insert into public.messages (conversation_id, body) values (grp, 'welcome to the group');
+  perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.messages where conversation_id = grp;
+  if n <> 0 then raise exception 'FAIL T31b: pending group invitee reads group messages'; end if;
+  select my_status::text into t from public.get_inbox() where conversation_id = grp;
+  if t is distinct from 'request' then raise exception 'FAIL T31c: group invite not in inbox (%)', t; end if;
+  perform public.respond_message_request(grp, true);
+  select count(*) into n from public.messages where conversation_id = grp;
+  if n <> 1 then raise exception 'FAIL T31d: accepted invitee cannot read group'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin perform public.add_group_members(grp, array[bob]);
+  exception when others then failed := true; end;
+  if not failed then raise exception 'FAIL T31e: non-admin member added people'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  n := public.add_group_members(grp, array[alice]);
+  if n <> 0 then raise exception 'FAIL T31f: added someone who only accepts people they follow'; end if;
+  failed := false;
+  begin grp := public.create_group_conversation('Too big', array(select gen_random_uuid() from generate_series(1, 100)));
+  exception when others then failed := (sqlerrm like 'GROUP_FULL%'); end;
+  if not failed then raise exception 'FAIL T31g: group size cap not enforced'; end if;
+  results := array_append(results, 'T31 group chats: DM consent rules, no history before accepting, admin-only adds, 100 cap'::text); passed := passed + 1;
+
+  -- T32 internal helpers are not part of the public API; typing status only for shared conversations
+  select count(*) into n from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
+   where ns.nspname = 'public' and p.proname in ('is_staff','has_role','is_community_member','has_any_membership',
+         'is_blocked_between','is_event_attendee','can_view_attendee','is_following','enforce_rate_limit','notify_user','is_internal');
+  if n <> 0 then raise exception 'FAIL T32: % helper(s) still in the exposed public schema', n; end if;
+  if not public.typing_allowed(dave) then raise exception 'FAIL T32b: typing status hidden from a fellow group member'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  if public.typing_allowed(dave) then raise exception 'FAIL T32c: typing status visible to a stranger'; end if;
+  results := array_append(results, 'T32 helper predicates not exposed via the API; typing status scoped'::text); passed := passed + 1;
+
+  -- T33 blocked links rejected on every edit path
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin update public.profiles set bio = 'see https://grabify.link/abc' where id = alice;
+  exception when others then failed := (sqlerrm like 'BLOCKED_LINK%'); end;
+  if not failed then raise exception 'FAIL T33: blocked link in bio'; end if;
+  failed := false;
+  begin update public.communities set description = 'join www.iplogger.org now' where id = pub_comm;
+  exception when others then failed := (sqlerrm like 'BLOCKED_LINK%'); end;
+  if not failed then raise exception 'FAIL T33b: blocked link in community description'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin update public.businesses set website = 'https://2no.co/x' where id = biz;
+  exception when others then failed := (sqlerrm like 'BLOCKED_LINK%'); end;
+  if not failed then raise exception 'FAIL T33c: blocked link in business website'; end if;
+  failed := false;
+  begin update public.comments set body = 'edited: https://grabify.link/zz' where post_id = post_pub and author_id = bob;
+  exception when others then failed := (sqlerrm like 'BLOCKED_LINK%'); end;
+  if not failed then raise exception 'FAIL T33d: blocked link via comment edit'; end if;
+  update public.profiles set bio = 'Karibu! https://example.org' where id = bob;   -- ordinary links still fine
+  results := array_append(results, 'T33 blocked links rejected in bios, descriptions, URLs and edits'::text); passed := passed + 1;
+
+  -- T34 suspended accounts cannot react, RSVP, join or follow, but can still block and report
+  perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin insert into public.reactions (post_id, type) values (post_pub, 'love');
+  exception when others then failed := (sqlerrm like 'ACCOUNT_RESTRICTED%'); end;
+  if not failed then raise exception 'FAIL T34: suspended user reacted'; end if;
+  failed := false;
+  begin insert into public.event_attendees (event_id, user_id, status) values (ev, carol, 'interested');
+  exception when others then failed := (sqlerrm like 'ACCOUNT_RESTRICTED%'); end;
+  if not failed then raise exception 'FAIL T34b: suspended user RSVPd'; end if;
+  failed := false;
+  begin insert into public.community_members (community_id, user_id) values (pub_comm, carol);
+  exception when others then failed := (sqlerrm like 'ACCOUNT_RESTRICTED%'); end;
+  if not failed then raise exception 'FAIL T34c: suspended user joined a community'; end if;
+  failed := false;
+  begin insert into public.follows (follower_id, followee_id) values (carol, alice);
+  exception when others then failed := true; end;
+  if not failed then raise exception 'FAIL T34d: suspended user followed someone'; end if;
+  insert into public.blocks (blocker_id, blocked_id) values (carol, dave);
+  insert into public.reports (target_type, target_id, reason, details) values ('user', frank, 'spam', 'still able to report');
+  results := array_append(results, 'T34 suspended: no reactions/RSVPs/joins/follows; blocking and reporting still work'::text); passed := passed + 1;
+
+  -- T35 post images readable only by people who can see the post
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  insert into public.post_media (post_id, storage_path) values (post_priv, alice::text || '/faith.png');
+  execute 'reset role';
+  insert into storage.objects (bucket_id, name, owner) values
+    ('post-media', alice::text || '/faith.png', alice), ('post-media', alice::text || '/draft.png', alice);
+  execute 'set local role authenticated';
+  select count(*) into n from storage.objects where bucket_id = 'post-media' and name like alice::text || '/%';
+  if n <> 2 then raise exception 'FAIL T35: uploader cannot read own files (%)', n; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  select count(*) into n from storage.objects where bucket_id = 'post-media' and name like alice::text || '/%';
+  if n <> 1 then raise exception 'FAIL T35b: community member should see exactly the attached image (%)', n; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', frank, 'role', 'authenticated')::text, true);
+  select count(*) into n from storage.objects where bucket_id = 'post-media' and name like alice::text || '/%';
+  if n <> 0 then raise exception 'FAIL T35c: outsider reads private-community image'; end if;
+  results := array_append(results, 'T35 post images follow post visibility'::text); passed := passed + 1;
+
   -- T23 data export + account deletion
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
   j := public.export_my_data();
@@ -357,7 +537,23 @@ begin
   if n <> 0 then raise exception 'FAIL T23b: account not deleted'; end if;
   select count(*) into n from public.messages where conversation_id = conv and sender_id is null and body is null;
   if n < 1 then raise exception 'FAIL T23c: deleted user messages not erased'; end if;
-  results := array_append(results, 'T23 GDPR export + deletion (messages erased)'::text); passed := passed + 1;
+  select count(*) into n from public.rate_limit_events where user_id = bob;
+  if n <> 0 then raise exception 'FAIL T23d: rate-limit rows keep deleted user id'; end if;
+  -- alice deletes her account: her communities pass to the next admin/member
+  execute 'set local role authenticated';
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  insert into public.community_members (community_id, user_id) values (pub_comm, dave);
+  insert into public.event_attendees (event_id, user_id, status) values (ev, dave, 'interested');
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  perform public.delete_my_account();
+  execute 'reset role';
+  select count(*) into n from public.community_members where community_id = pub_comm and user_id = dave and role = 'owner';
+  if n <> 1 then raise exception 'FAIL T23e: community not handed over to remaining member'; end if;
+  select count(*) into n from public.events where id = ev;
+  if n <> 0 then raise exception 'FAIL T23f: deleted organiser events remain'; end if;
+  select count(*) into n from public.notifications where user_id = dave and type = 'event_cancelled' and entity_id = ev;
+  if n <> 1 then raise exception 'FAIL T23g: attendees not told the event is cancelled'; end if;
+  results := array_append(results, 'T23 GDPR export + deletion (messages erased, ids scrubbed, communities handed over, events removed)'::text); passed := passed + 1;
 
   -- T24 anonymous visitors
   execute 'set local role anon';
@@ -382,7 +578,7 @@ begin
   begin j := public.admin_stats();
   exception when others then failed := true; end;
   if not failed then raise exception 'FAIL T24g: anon can call admin_stats'; end if;
-  if public.is_internal() then raise exception 'FAIL T24h: anon treated as internal/trusted (app.internal=%, role=%, uid=%)', current_setting('app.internal', true), auth.role(), auth.uid(); end if;
+  if private.is_internal() then raise exception 'FAIL T24h: anon treated as internal/trusted (app.internal=%, role=%, uid=%)', current_setting('app.internal', true), auth.role(), auth.uid(); end if;
   failed := false;
   begin insert into public.feature_flags (key, enabled) values ('evil_flag', true);
   exception when others then failed := true; end;
