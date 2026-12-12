@@ -1,6 +1,6 @@
 # Hodi Brand and Visual Asset Register
 
-**Date:** 2026-12-11 · **Scope:** every brand and visual asset in `docs/brand/`, plus the third-party fonts, icons, map data and UI libraries that shape what users see.
+**Date:** 2026-12-11, updated 2026-12-12 (QA screenshots, QA test images, pitch deck, app fonts) · **Scope:** every brand and visual asset in `docs/brand/`, the business and QA documents that contain images, plus the third-party fonts, icons, map data and UI libraries that shape what users see.
 **Rule:** nothing ships unless it is listed here with a known origin and licence. Licences of third-party items were checked against their licence files on 2026-12-11 (sources in §5). This register is a working record, **not legal advice**; have counsel confirm before launch.
 
 **Legend**
@@ -51,7 +51,7 @@ All are from Google Fonts / the `google/fonts` repository. The SIL Open Font Lic
 | Space Grotesk | © 2020 The Space Grotesk Project Authors | SIL OFL 1.1 | Yes | Only in `design-directions.html` (rejected Direction C) | Not part of the brand. |
 | Space Mono | © 2016 The Space Mono Project Authors | SIL OFL 1.1 | Yes | Only in `design-directions.html` (Direction C labels, swatch codes) | Not part of the brand. |
 
-**Delivery note (GDPR):** loading fonts from Google's servers sends visitors' IP addresses to Google. A German court (LG München I, judgment of 20 January 2022, 3 O 17493/20) found this unlawful without consent. **Self-host the font files in the production web app and the Android app** (the OFL allows it). The internal `design-directions.html` links Google Fonts for convenience; self-host before publishing it anywhere public.
+**Delivery note (GDPR):** loading fonts from Google's servers sends visitors' IP addresses to Google. A German court (LG München I, judgment of 20 January 2022, 3 O 17493/20) found this unlawful without consent. **Self-host the font files in the production web app and the Android app** (the OFL allows it). **Status 2026-12-12:** the Lovable web app and the Android bundle self-host the fonts through `@fontsource` npm packages (OFL font files plus their licence files); a search of the 2C source, the `dist-mobile` build and the Android app's web assets on 2026-12-12 found no reference to fonts.googleapis.com or fonts.gstatic.com (network requests were not logged during QA). The internal `design-directions.html` links Google Fonts for convenience; self-host before publishing it anywhere public.
 
 ## 4. Third-party icons, map data and libraries
 
@@ -73,6 +73,10 @@ All are from Google Fonts / the `google/fonts` repository. The SIL Open Font Lic
 |---|---|---|---|---|
 | Demo personas, communities, events, posts, comments and businesses (`supabase/schema/008_demo_seed.sql`) | Generated in this project (AI-assisted); **fictional** | Operator-owned | Yes, for previews and screenshots, clearly labelled | 8 "(demo)" personas on `@demo.invalid` with no passwords, 7 communities, 6 events, 12 posts and 6 "Sample:" businesses, all `is_demo = true`. Venues are named "Demo …". Any resemblance to real people or businesses is unintended. **Purge before launch:** `select public.purge_demo_data();`. Store screenshots that show demo content must not suggest real users or traction. |
 | Mockup content in `design-directions.html` and the feature graphic | Generated in this project; taken from the demo seed | Operator-owned | Yes | Shown with "Demo" badges. Dates (19/20 Dec) are illustrative. |
+| QA screenshots `docs/qa/screenshots/*.png` (47 files) | Captured in this project on 2026-12-12 with Playwright (Pixel 7 emulation) from the Hodi web build against the live Lovable Cloud backend | Operator-owned | Internal and investor use only; **not** for store listings or marketing | They show the 8 fictional demo personas and 3 temporary QA accounts ("QA Amara" etc., bio "QA test account. Not a real person."). The QA accounts were deleted through the app's own account deletion after the run. A screenshot that showed a QA sign-in email was left out. Map tiles in `55-map.png` need the OpenFreeMap / OpenStreetMap attribution if the image is ever reused outside the QA report. |
+| QA test images (`qa-avatar.png`, `qa-photo.png`, 480 × 480, kept in the session scratchpad, not in the repo) | Generated in this project with a script: flat brand-colour square, white frame, text "QA TEST" | Operator-owned | Yes (test data only) | No people, no faces. Uploaded during QA as avatar and post image; removed with the QA accounts. |
+| Pitch deck `docs/business/hodi-pitch-deck.pptx` / `.pdf` | Generated in this project (AI-assisted), built by a script from `pitch-deck.md` | Operator-owned | Yes, for investor conversations, after the owner reviews every claim | Uses the Hodi mark (§1), lucide icons rendered to PNG (ISC, see §4) and system fonts. No photos, no people, no partner logos, no invented traction. |
+| Financial model `docs/business/hodi-financial-model.xlsx` | Generated in this project (AI-assisted) | Operator-owned | Yes, as a planning model | Every number is an assumption and is marked as one; no actual revenue or users. |
 
 ## 6. Sources checked (2026-12-11)
 
