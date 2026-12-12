@@ -2,7 +2,7 @@
 
 **Purpose:** a two-page overview for the owner: what Hodi is, what exists today, the main risks and the decisions only the owner can take.
 
-**Status as of 2026-12-11.** Pre-launch. Hodi has **no users, no revenue, no team beyond the owner, no partners and no investors**. Market figures are estimates or cited statistics from `docs/research/market-research.md` (sources accessed 2026-12). Financial figures are model outputs from assumptions, not forecasts. Nothing in this document is legal advice.
+**Status as of 2026-12-12.** Pre-launch. Hodi has **no users, no revenue, no team beyond the owner, no partners and no investors**. Market figures are estimates or cited statistics from `docs/research/market-research.md` (sources accessed 2026-12). Financial figures are model outputs from assumptions, not forecasts. Nothing in this document is legal advice.
 
 ---
 

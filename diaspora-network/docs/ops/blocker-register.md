@@ -2,7 +2,7 @@
 
 **Purpose:** every open blocker and owner action that stands between today's state and a closed beta, a public launch in Germany, or a Google Play release, with who has to act and what happens next.
 
-**Status as of 2026-12-11.**
+**Status as of 2026-12-12.**
 
 **Legend**
 

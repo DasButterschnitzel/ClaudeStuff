@@ -2,7 +2,7 @@
 
 **Purpose:** project README for Hodi: what it is, how this repository is organised, how to run the backend tests, how it relates to the Lovable project, and where every document lives.
 
-**Status as of 2026-12-11.** Pre-launch. The backend is built and tested; the web app is being wired to it in Lovable; the Android app is a shell. Nothing is published. There are no users, no revenue, no team beyond the owner, no partners and no investors.
+**Status as of 2026-12-12.** Pre-launch. The backend is built and tested (44/44 authorization tests on the live database); the web app is wired to it in Lovable and passed 12 browser journeys; an Android debug APK is built but not yet run on a device. Nothing is published. Start with the handover: [`docs/ops/handover.md`](docs/ops/handover.md). There are no users, no revenue, no team beyond the owner, no partners and no investors.
 
 ---
 
@@ -15,7 +15,7 @@
 - **Admin:** "Butterweiche Media Admin Center" at `/admin` (reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback, audit log, stats).
 - **Privacy stance:** no phone numbers; message requests ("Send a Hodi" → "Karibu"); the map never shows people; heritage tags are optional and consent-gated; messages are TLS-encrypted in transit and encrypted at rest by the provider, **not end-to-end encrypted**.
 
-Start with [`docs/executive-summary.md`](docs/executive-summary.md).
+Start with [`docs/ops/handover.md`](docs/ops/handover.md), then [`docs/executive-summary.md`](docs/executive-summary.md).
 
 ## Repository layout
 
@@ -32,7 +32,7 @@ diaspora-network/
 │   └── package.json           Capacitor dependencies
 ├── supabase/
 │   ├── schema/                001_core.sql … 008_demo_seed.sql (apply in order; idempotent)
-│   └── test/                  000_supabase_stub.sql, rls_security_tests.sql (T00–T42), run_tests.sh
+│   └── test/                  000_supabase_stub.sql, rls_security_tests.sql (T00–T43), run_tests.sh
 └── docs/
     ├── executive-summary.md
     ├── brand/  business/  growth/  launch/  legal/  ops/
@@ -102,6 +102,7 @@ The script `app/scripts/build-android.sh <path-to-web-project> [debug|release|al
 
 | Area | Document | Contents |
 |---|---|---|
+| Handover | [`docs/ops/handover.md`](docs/ops/handover.md) | Final handover in the brief's output format, field by field with status |
 | Overview | [`docs/executive-summary.md`](docs/executive-summary.md) | What Hodi is, what exists, risks, owner decisions |
 | Project management | [`docs/ops/execution-log.md`](docs/ops/execution-log.md) | Phases 1–15 with status and evidence |
 | | [`docs/ops/decision-log.md`](docs/ops/decision-log.md) | Decisions D01–D18 |

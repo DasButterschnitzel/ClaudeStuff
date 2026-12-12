@@ -2,7 +2,7 @@
 
 **Purpose:** the step-by-step list to get from today's build to a closed beta, a public launch in Germany and a Google Play release, grouped by area.
 
-**Status as of 2026-12-11.** Items are ticked `[x]` **only** where the project facts record them as done. Everything else is open. Nothing has been published.
+**Status as of 2026-12-12.** Items are ticked `[x]` **only** where the project facts record them as done. Everything else is open. Nothing has been published.
 
 Tags: **(CB)** needed before the closed beta · **(PL)** before the public launch · **(PR)** before a Google Play release · **(OWNER)** needs the owner's approval, account or payment (decision D18). IDs point to [`../ops/blocker-register.md`](../ops/blocker-register.md) (OB-xx, B-xx) and `docs/trust-safety/security-review.md` (F-xx).
 
