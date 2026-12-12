@@ -111,9 +111,9 @@
 | Phase 1: all pages and routes as a designed UI shell with a temporary dev toggle, no backend wiring (edit 22:23Z "Added Doorway design system") | COMPLETE | Lovable edit history |
 | Owner's logo inserted (`BuiltByButterweiche` component, edit 23:28Z) | COMPLETE | Lovable edit history |
 | Lovable Cloud enabled; external schema applied (Lovable's agent writes no DDL, `drizzle/` untouched) | COMPLETE | `docs/tech/deployment.md` §2; decision D04 |
-| Step 2A sent 23:40Z: auth, guards, onboarding, profiles, settings, legal pages, self-hosted fonts | PARTIAL (in progress) | Lovable message history; result not yet reviewed |
-| Step 2B: feed, communities, events, calendar, map, businesses, search | NOT_STARTED (prepared, sent after 2A) | — |
-| Step 2C: messaging, notifications, Admin Center, native integration, PWA | NOT_STARTED (prepared, sent after 2B) | — |
+| Step 2A sent 23:40Z: auth, guards, onboarding, profiles, settings, legal pages, self-hosted fonts | COMPLETE | Lovable edit `4e1883b` (23:58Z); reviewed; Lovable's unit tests 30/30; used as the source of the Android dry run (`android-build.md` §7.1) |
+| Step 2B: feed, communities, events, calendar, map, businesses, search | COMPLETE (not yet browser-tested) | Lovable edit `b495f34`; Lovable reports 45 unit tests passing and a successful `build:mobile`. Its review led to backend fixes F-26–F-28 (`security-review.md` §6), applied to the cloud and tested (T40–T42). Not browser-tested by Lovable: image uploads, business submission, pin, block/report from a post, member admin, event comments, dark map, phone layout. |
+| Step 2C: messaging, notifications, Admin Center, native integration, PWA, `/delete-account` page | PARTIAL (in progress) | Sent 2026-12-12 (Lovable records 07:53Z); result not yet reviewed |
 | Publish the web app (production URL) | APPROVAL_REQUIRED | Not published. The preview URL is the owner's private preview. `docs/tech/deployment.md` §5 |
 
 ### Phase 10: Android: PARTIAL
@@ -146,8 +146,8 @@
 
 | Step | Status | Notes and evidence |
 |---|---|---|
-| Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql`: **38 passed** (T00–T37) at the end of 2026-12-11 on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`). After the 2026-12-12 fixes the suite has 40 tests (T00–T39); **40 passed** in both runs when re-run while this log was prepared. |
-| Same suite on Lovable Cloud (PostgreSQL 17) | PARTIAL | **36/36 passed** on the suite before T36 (`docs/qa/rls-cloud-run.md`). The objects tested by T31c2 and T36–T39 were applied to the cloud afterwards (`docs/tech/database-schema.md`, Verification); a full cloud re-run is pending. |
+| Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql`: **38 passed** (T00–T37) at the end of 2026-12-11 on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`). After the 2026-12-12 fixes the suite has 43 tests (T00–T42); **43 passed** in both runs. |
+| Same suite on Lovable Cloud (PostgreSQL 17) | COMPLETE | **43/43 passed** on 2026-12-12, the full current suite including the Realtime test T36 (`docs/qa/rls-cloud-run.md`); earlier run 36/36 on 2026-12-11. |
 | CI workflow on schema changes | COMPLETE (added) | `.github/workflows/hodi-db-security-tests.yml` (PostgreSQL 16 service; suite run twice for idempotency) |
 | Browser QA of the web app with screenshots | NOT_STARTED | Waits for Lovable steps 2A–2C. `docs/qa/screenshots/` holds nothing yet; `testing-report.md` (cited by `docs/qa/rls-cloud-run.md`) is not written. |
 | Android QA on a device | NOT_STARTED | No APK yet; no emulator or physical device in the environment |
@@ -199,3 +199,9 @@ Earlier steps of the day (tool discovery, research, competitor analysis, naming,
 | 00:05 (2026-12-12) | Commit `d7317eb`: inbox and hidden-membership leaks closed (F-22, F-23), blocked-accounts list (F-25), legal drafts synced with the SQL, pitch deck `.pptx` / `.pdf`, first version of the `docs/ops/` documents; suite at 40 tests, fixes applied on Lovable Cloud | git history |
 | 00:08 (2026-12-12) | Commit `511fdb8`: test counts and group-chat status aligned across security review, roadmap and strategy | git history |
 | 00:11 (2026-12-12) | Commit `252441b`: Android build script and guide; first drafts of README, executive summary and launch checklist | git history |
+| 00:15 (2026-12-12) | Commit `316c47d`: cross-document inconsistencies resolved | git history |
+| 00:27 (2026-12-12) | Commit `b3c49aa`: Android pipeline dry run on the step-2A web app recorded (`android-build.md` §7.1) | git history |
+| 2026-12-12 | Lovable step 2B finished (edit `b495f34`); review found F-26–F-28; fixes applied to Lovable Cloud (user-approved queries) | Lovable edit history, `security-review.md` §6 |
+| 07:53 (2026-12-12) | Lovable step 2C sent | Lovable message history |
+| 07:57 (2026-12-12) | Commit `f2bc8ed`: hidden meeting links, search fixes, event-invite notifications (T40–T42); `@capacitor/filesystem` added to the Android project | git history |
+| 2026-12-12 | Full authorization suite on Lovable Cloud: **43/43 passed** | `docs/qa/rls-cloud-run.md` |

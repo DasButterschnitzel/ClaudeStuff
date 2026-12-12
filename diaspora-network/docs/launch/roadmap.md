@@ -36,7 +36,7 @@ Later                                  █████████████�
 
 | Workstream | Items | Status on 2026-12-11 |
 |---|---|---|
-| Backend | Schema, RLS, triggers, RPCs, storage, realtime (`supabase/schema/`) | Implemented; 40 tests pass locally and in CI; applied to and tested on Lovable Cloud (`docs/qa/rls-cloud-run.md`) |
+| Backend | Schema, RLS, triggers, RPCs, storage, realtime (`supabase/schema/`) | Implemented; 43 tests pass locally, in CI and on Lovable Cloud (full run 2026-12-12, `docs/qa/rls-cloud-run.md`) |
 | Backend fixes | F-01 group chats, F-02 group invitation safety, F-03 helper-function leaks, F-04 blocklist coverage, F-07 restrictions, F-10 consent precondition (`security-review.md` §6), each with tests | Done 2026-12-11/12 except the Terms part of F-10 (server-side Terms acceptance) |
 | Web app / PWA | All MVP areas in `prd.md` §6 built in Lovable on the shared backend; error mapping (§5.1); demo labels | In progress (frontend not in this repository) |
 | Android | Capacitor shell (`app/`), release build, signing, Play internal testing track | Shell exists; push blocked on the owner's Firebase project |

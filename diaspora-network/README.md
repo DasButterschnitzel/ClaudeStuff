@@ -32,7 +32,7 @@ diaspora-network/
 │   └── package.json           Capacitor dependencies
 ├── supabase/
 │   ├── schema/                001_core.sql … 008_demo_seed.sql (apply in order; idempotent)
-│   └── test/                  000_supabase_stub.sql, rls_security_tests.sql (T00–T39), run_tests.sh
+│   └── test/                  000_supabase_stub.sql, rls_security_tests.sql (T00–T42), run_tests.sh
 └── docs/
     ├── executive-summary.md
     ├── brand/  business/  growth/  launch/  legal/  ops/
@@ -45,7 +45,7 @@ The **web app source is not in this repository**: it lives in the Lovable projec
 
 ## Backend tests
 
-`supabase/test/rls_security_tests.sql` is an adversarial authorization suite (40 tests, T00–T39, as of 2026-12-12). It impersonates users the way PostgREST does and tries to break the rules: self-verification, reading other people's DMs, seeing private communities, bypassing blocks, reading heritage data without consent, staff browsing messages, and more. It runs as one `DO` block that always ends with `RAISE EXCEPTION 'TEST RESULT: n passed'`, so all test data is rolled back; a failing check raises `FAIL Txx`.
+`supabase/test/rls_security_tests.sql` is an adversarial authorization suite (43 tests, T00–T42, as of 2026-12-12). It impersonates users the way PostgREST does and tries to break the rules: self-verification, reading other people's DMs, seeing private communities, bypassing blocks, reading heritage data without consent, staff browsing messages, and more. It runs as one `DO` block that always ends with `RAISE EXCEPTION 'TEST RESULT: n passed'`, so all test data is rolled back; a failing check raises `FAIL Txx`.
 
 **Run locally** (PostgreSQL 15 or later with `psql`, `createdb`, `dropdb` and the `pg_trgm` extension; developed on PostgreSQL 16):
 
@@ -56,12 +56,12 @@ PGUSER=postgres supabase/test/run_tests.sh [db]     # default database name: hod
 
 - The script **drops and recreates** the database named `[db]`; use a throwaway name.
 - It loads `supabase/test/000_supabase_stub.sql` (stands in for Supabase's `auth`, `storage` and `realtime` internals), applies `supabase/schema/0*.sql`, runs the suite, re-applies every schema file and runs the suite again (idempotency check).
-- Expected output: `TEST RESULT: 40 passed`, twice, and no `FAIL` line (verified 2026-12-12).
+- Expected output: `TEST RESULT: 43 passed`, twice, and no `FAIL` line (verified 2026-12-12).
 - With peer authentication on a local socket, run it as the `postgres` OS user (for example `sudo -u postgres` with the script's absolute path), or set `PGHOST=localhost` and a password for a local throwaway server.
 
 **CI:** `.github/workflows/hodi-db-security-tests.yml` runs the same script on a PostgreSQL 16 service container for every push or pull request that touches `diaspora-network/supabase/**` (and on manual dispatch).
 
-**Against the live database:** apply changed schema files to Lovable Cloud and run the suite there as described in [`docs/tech/deployment.md`](docs/tech/deployment.md) §2. Last cloud run: 36/36 on the suite before T36 ([`docs/qa/rls-cloud-run.md`](docs/qa/rls-cloud-run.md)); the later fixes are applied on the cloud, but a full re-run there is pending.
+**Against the live database:** apply changed schema files to Lovable Cloud and run the suite there as described in [`docs/tech/deployment.md`](docs/tech/deployment.md) §2. Last cloud run: **43/43** on 2026-12-12, the full current suite ([`docs/qa/rls-cloud-run.md`](docs/qa/rls-cloud-run.md)).
 
 ## How the Lovable project relates
 
@@ -87,7 +87,7 @@ The script `app/scripts/build-android.sh <path-to-web-project> [debug|release|al
 | Component | Status | Evidence |
 |---|---|---|
 | Backend schema (37 tables, RLS on all, 102 policies, RPCs, triggers, storage and Realtime policies) | Done; applied to Lovable Cloud | `supabase/schema/`, `docs/tech/database-schema.md` |
-| Authorization tests | 40/40 locally (2026-12-12); 36/36 on Lovable Cloud on the suite before T36 (2026-12-11); full cloud re-run pending | `supabase/test/`, `docs/qa/rls-cloud-run.md` |
+| Authorization tests | 43/43 locally, in CI and on the live Lovable Cloud database (2026-12-12) | `supabase/test/`, `docs/qa/rls-cloud-run.md` |
 | CI | Workflow added | `.github/workflows/hodi-db-security-tests.yml` |
 | Web app / PWA | UI shell done; backend wiring in progress (Lovable steps 2A–2C); not published | `docs/ops/execution-log.md` |
 | Android | Capacitor shell, icons, splash, hardening and build script done; no Hodi APK built yet; nothing on Google Play | `app/`, `docs/tech/android-build.md` |

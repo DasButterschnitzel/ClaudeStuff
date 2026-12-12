@@ -28,7 +28,7 @@ The main **release blockers** are not in the code: authentication settings (emai
 ## 2. Method
 
 1. Read the schema, helper functions, triggers, RLS policies, RPCs, storage and realtime configuration, and the Android project files.
-2. Applied the schema to a scratch PostgreSQL 16 database using the repository's stub (`supabase/test/000_supabase_stub.sql`, which emulates `auth.uid()`, `auth.role()`, the `anon`/`authenticated` roles, `storage.objects` and `storage.foldername`) and ran `supabase/test/rls_security_tests.sql`: **30 passed** (the suite at the time of the review; it has since grown to 40 tests, all passing, see §8).
+2. Applied the schema to a scratch PostgreSQL 16 database using the repository's stub (`supabase/test/000_supabase_stub.sql`, which emulates `auth.uid()`, `auth.role()`, the `anon`/`authenticated` roles, `storage.objects` and `storage.foldername`) and ran `supabase/test/rls_security_tests.sql`: **30 passed** (the suite at the time of the review; it has since grown to 43 tests, all passing locally and on Lovable Cloud, see §8).
 3. Ran additional, throw-away probe scripts (not committed; each ran in one transaction that was rolled back) to confirm or reject suspected gaps. Results are quoted in the findings as "verified locally 2026-12-11".
 4. Queried the catalog for RLS coverage, function grants and `search_path` pinning (§5).
 
@@ -193,7 +193,7 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 
 ## 6. Open findings
 
-Status as of 2026-12-12 (third pass, after syncing the legal drafts with the code; every fix below is covered by an automated test; all 40 tests pass locally, every fix is applied on the live Lovable Cloud database, and the cloud test runs are recorded in `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
+Status as of 2026-12-12 (fourth pass, after reviewing the web app's phase 2B report; every fix below is covered by an automated test; all 43 tests pass locally and, in a full run on 2026-12-12, on the live Lovable Cloud database — `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
@@ -222,6 +222,9 @@ Status as of 2026-12-12 (third pass, after syncing the legal drafts with the cod
 | F-23 | Hidden community memberships visible through the community chat (participant list, read receipts) | Medium | **Fixed** 2026-12-12 (T39) for lists and receipts; messages a hidden member sends still show their name |
 | F-24 | A super admin can decide an appeal against their own decision | Low | Open — accepted while only one staff member exists; remove the exception when a second reviewer exists (B4) |
 | F-25 | Blocked accounts could not be listed by name for unblocking | Info (functional) | **Fixed** 2026-12-12 (`get_my_blocked_accounts()`, T38) |
+| F-26 | Online meeting links readable by anyone who can read the event, signed-out visitors included | Medium | **Fixed** 2026-12-12 (column privileges + `get_event_online_url()`, T40) |
+| F-27 | Search showed events organised by people the searcher blocked or was blocked by | Low | **Fixed** 2026-12-12 (T41) |
+| F-28 | Private-event invitations sent no notification and had no rate limit | Info (functional) | **Fixed** 2026-12-12 (`notify_event_invite`, T42) |
 
 ### F-01 Group chats fail (High, functional) — fixed
 
@@ -372,6 +375,18 @@ Found while syncing the legal drafts with the code. `get_inbox()` is `SECURITY D
 
 Profiles RLS hides blocked users from the blocker too, so Settings → Blocked accounts could only show "@unknown". **Fixed 2026-12-12:** `get_my_blocked_accounts()` returns id, username, display name, avatar and block date for the caller's own blocks only (never who blocked the caller; not callable by `anon`). Test T38.
 
+### F-26 Online meeting links exposed (Medium) — fixed
+
+Found while reviewing the web app's events pages. `events.online_url` (the video-call link of an online event) was an ordinary column, so anyone allowed to read the event row — for public events every signed-in member and every signed-out visitor through the anonymous key — could read the link without RSVPing. Organisers reasonably expect only attendees to get it; a leaked link invites gate-crashing and harassment ("zoom-bombing"). **Fixed 2026-12-12:** `anon` and `authenticated` have `SELECT` on every `events` column except `online_url` (a `select *` on events now fails, so clients name their columns); `get_event_online_url(p_event)` returns the link to the organiser, event managers and staff, and to signed-in attendees whose RSVP is `going` or `interested` on a scheduled, not-removed event, unless a block separates them from the organiser. Writing the link on insert/update is unchanged. Test T40. Residual: anyone can RSVP "interested" to a public event and then read the link — organisers who need a closed call should make the event private (invitation only) or use the call provider's waiting room.
+
+### F-27 Search ignored blocks for events (Low) — fixed
+
+`search_all()` filtered blocked people out of profile results but not events they organised. **Fixed 2026-12-12:** event results skip organisers on either side of a block. Every search section also returns `is_demo`, so the app can label demo content in search results as everywhere else. Test T41.
+
+### F-28 Private-event invitations (Info, functional) — fixed
+
+Organisers could insert `event_invites` rows (RLS already limited this to event managers and refused blocked invitees), but the invitee was never told and nothing limited invitation volume. **Fixed 2026-12-12:** trigger `notify_event_invite` sends an `event_invite` notification (event title and start time in `data`) for scheduled, not-removed events and enforces 100 invitations per user per day (`RATE_LIMITED`). Test T42 also confirms that only event managers (organiser, community moderators, staff) can invite and that the private event becomes visible to the invitee only.
+
 ---
 
 ## 7. Release blockers and open risks
@@ -418,7 +433,7 @@ Profiles RLS hides blocked users from the blocker too, so Settings → Blocked a
 
 ## 8. Test evidence
 
-`supabase/test/rls_security_tests.sql` runs as a single `DO` block on top of `000_supabase_stub.sql` and the schema; it ends with an exception (`TEST RESULT: n passed`) so all test data is rolled back. Run on 2026-12-12 against the working tree: **40 passed, 0 failed** (clean build, then again after re-applying all schema files). `supabase/test/run_tests.sh` does both runs; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every schema change.
+`supabase/test/rls_security_tests.sql` runs as a single `DO` block on top of `000_supabase_stub.sql` and the schema; it ends with an exception (`TEST RESULT: n passed`) so all test data is rolled back. Run on 2026-12-12 against the working tree: **43 passed, 0 failed** (clean build, then again after re-applying all schema files). The same 43 tests passed on the live Lovable Cloud database on 2026-12-12 (`docs/qa/rls-cloud-run.md`). `supabase/test/run_tests.sh` does both runs; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every schema change.
 
 How to run (local PostgreSQL 16 or later):
 
@@ -426,7 +441,7 @@ How to run (local PostgreSQL 16 or later):
 createdb hodi_test
 for f in supabase/test/000_supabase_stub.sql supabase/schema/00{1,2,3,4,5,6,7,8}_*.sql; do
   psql -v ON_ERROR_STOP=1 -d hodi_test -f "$f"; done
-psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESULT: 40 passed"
+psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESULT: 43 passed"
 # or: PGUSER=postgres supabase/test/run_tests.sh hodi_test
 ```
 
@@ -472,6 +487,9 @@ psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESUL
 | T37 | Organiser cancels or deletes an event: going/interested attendees notified once |
 | T38 | Blocked-accounts list returns only the caller's own blocks (F-25) |
 | T39 | Hidden memberships stay hidden in community chat participant lists and read receipts (F-23) |
+| T40 | Online meeting links: not readable from the table; `get_event_online_url()` gives them to the organiser and to going/interested attendees only; not callable signed out (F-26) |
+| T41 | Search results carry the demo flag and hide events of blocked organisers (F-27) |
+| T42 | Private-event invitations: organiser-only, invitee notified, event visible only to invitees (F-28) |
 
 **Not covered by tests (add before beta):** message-request 3-message cap and `DM_CLOSED` (verified only by local probes), `get_map_items(null)` and k-anonymity (verified only by local probes), business re-review on edit (verified only by local probe).
 

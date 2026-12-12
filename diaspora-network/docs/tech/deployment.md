@@ -39,7 +39,7 @@ supabase/schema/008_demo_seed.sql       DEMO content (is_demo = true) — never 
 4. Run `supabase/test/rls_security_tests.sql` against Lovable Cloud. It is one `DO` block that always ends with `RAISE EXCEPTION 'TEST RESULT …'`, so all test data is rolled back; a failing check raises `FAIL Txx`.
 5. Ask Lovable's agent to regenerate `src/integrations/supabase/types.ts` if tables or RPC signatures changed.
 
-Verified on 2026-12-11: full schema applied to Lovable Cloud (PostgreSQL 17), 36/36 tests passed there (`docs/qa/rls-cloud-run.md`). Applied there afterwards and checked object by object: the Realtime channel policies (T36), event-cancellation notifications (T37), `get_my_blocked_accounts()` (T38), hidden-membership filtering in community chats and the masked inbox preview for group invitations (T39, T31c2). The suite now has 40 tests; all pass locally and in CI. A full 40-test run on the cloud is still to do.
+Verified on 2026-12-11: full schema applied to Lovable Cloud (PostgreSQL 17), 36/36 tests passed there. Applied afterwards: the Realtime channel policies (T36), event-cancellation notifications (T37), `get_my_blocked_accounts()` (T38), hidden-membership filtering in community chats and the masked inbox preview for group invitations (T39, T31c2), and on 2026-12-12 the hidden meeting links with `get_event_online_url()` (T40), the search fixes (T41) and event-invite notifications (T42). Full run of the current suite on the cloud on 2026-12-12: **43/43 passed** (`docs/qa/rls-cloud-run.md`).
 
 **Do not** let Lovable's agent create migrations for this project (`drizzle/` is intentionally empty); a migration it generates would not know the external schema. The project knowledge in Lovable states this rule.
 

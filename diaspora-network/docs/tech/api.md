@@ -158,13 +158,20 @@ Messages are encrypted in transit (TLS) and at rest by the hosting provider. **T
 ## 6. Events
 
 ```ts
-supabase.from('events').select('*').gte('starts_at', new Date().toISOString()).eq('city_id', city).order('starts_at').range(0, 19);
-supabase.from('events').insert({ title, description, category, starts_at, ends_at, mode, venue_name, address, city_id, capacity, visibility, attendee_visibility });
+// online_url is not selectable (column privileges): name the columns, select('*') fails with 42501
+const EVENT_COLUMNS = 'id, title, description, cover_url, category, starts_at, ends_at, timezone, mode, venue_name, address, city_id, lat, lng, ticket_url, price_info, capacity, community_id, organizer_id, visibility, attendee_visibility, status, going_count, interested_count, is_featured, is_demo, removed_at, created_at, updated_at';
+supabase.from('events').select(EVENT_COLUMNS).gte('starts_at', new Date().toISOString()).eq('city_id', city).order('starts_at').range(0, 19);
+supabase.rpc('get_event_online_url', { p_event: id });  // text | null: organiser, event managers, staff, and going/interested attendees only
+supabase.from('events').insert({ title, description, category, starts_at, ends_at, mode, venue_name, address, city_id, capacity, visibility, attendee_visibility, online_url }).select(EVENT_COLUMNS);
 supabase.from('event_attendees').upsert({ event_id, user_id: me, status: 'going' });   // EVENT_FULL when capacity reached
 supabase.from('event_attendees').select('user_id, status, profiles(username, display_name, avatar_url)').eq('event_id', id); // per attendee_visibility
 supabase.from('events').update({ status: 'cancelled' }).eq('id', id);                    // organizer; going + interested get event_cancelled (reason 'cancelled')
 supabase.from('events').delete().eq('id', id);                                           // organizer; attendees get event_cancelled (reason 'deleted')
 supabase.from('event_comments').insert({ event_id, body });
+// private events: event managers invite people; the invitee gets an event_invite notification
+supabase.from('event_invites').insert({ event_id, user_id, invited_by: me });   // blocked people refused; 100/day → RATE_LIMITED
+supabase.from('event_invites').select('user_id, created_at').eq('event_id', id);  // managers see all, invitees their own row
+supabase.from('event_invites').delete().eq('event_id', id).eq('user_id', user);
 ```
 
 `.ics` export is generated client-side from the event row (no server endpoint).
@@ -174,7 +181,7 @@ supabase.from('event_comments').insert({ event_id, body });
 ```ts
 supabase.rpc('get_map_items', { p_kinds: ['community', 'event', 'business'] }); // public; no user locations ever
 supabase.rpc('get_city_activity');                                              // public; member counts < 10 shown as 0
-supabase.rpc('search_all', { p_query: 'afrobeats' });                           // profiles (discoverable only), communities, events, businesses
+supabase.rpc('search_all', { p_query: 'afrobeats' });                           // profiles (discoverable only), communities, events, businesses; every row has is_demo; blocked people and their events left out
 supabase.from('cities').select('*').order('name');                              // public
 ```
 
@@ -195,11 +202,11 @@ supabase.from('notifications').update({ read_at: new Date().toISOString() }).is(
 supabase.channel('notif').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${me}` }, cb).subscribe();
 supabase.from('push_tokens').upsert({ token, platform: 'android' });   // FCM token from @capacitor/push-notifications
 // notifications.type: follow, comment, reply, reaction, rsvp, join_request, join_approved, message_request,
-// group_invite, group_added, event_cancelled, community_ownership, report_update, moderation,
+// group_invite, group_added, event_cancelled, event_invite, community_ownership, report_update, moderation,
 // appeal_decision, business_review (render unknown types generically).
 ```
 
-Notification types written by the backend: `follow`, `comment`, `reply`, `reaction`, `message_request`, `group_invite`, `group_added`, `join_request`, `join_approved`, `rsvp`, `event_cancelled` (`data.event_title`, `data.reason` = `cancelled` | `deleted` | `organiser_left`; the event no longer exists unless the reason is `cancelled`), `community_ownership`, `business_review`, `report_update`, `moderation`, `appeal_decision`. Push delivery requires an FCM server integration (Edge Function) and the owner's Firebase project — see `docs/tech/deployment.md` (blocked until credentials exist).
+Notification types written by the backend: `follow`, `comment`, `reply`, `reaction`, `message_request`, `group_invite`, `group_added`, `join_request`, `join_approved`, `rsvp`, `event_cancelled` (`data.event_title`, `data.reason` = `cancelled` | `deleted` | `organiser_left`; the event no longer exists unless the reason is `cancelled`), `event_invite` (`entity_id` = event, `data.event_title`, `data.starts_at`), `community_ownership`, `business_review`, `report_update`, `moderation`, `appeal_decision`. Push delivery requires an FCM server integration (Edge Function) and the owner's Firebase project — see `docs/tech/deployment.md` (blocked until credentials exist).
 
 ## 10. Safety, privacy & GDPR
 
