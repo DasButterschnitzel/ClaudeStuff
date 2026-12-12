@@ -1,6 +1,6 @@
 # Hodi — testing report
 
-Status: **in progress** (2026-12-12). Sections 1–3 are complete; the browser journeys (section 4) run after Lovable step 2C and are filled in below as they are done. Nothing in this file is a projection: every result was observed, and anything not run is marked as such.
+Status: **web QA complete** (2026-12-12). Sections 1–4 and 6 are complete; Android (section 5) has been built but not run on a device. Nothing in this file is a projection: every result was observed, and anything not run is marked as such.
 
 ## 1. Test setup
 
@@ -10,6 +10,7 @@ Status: **in progress** (2026-12-12). Sections 1–3 are complete; the browser j
 | Clients used | `fetch` against the public REST, Auth and Storage endpoints with the publishable (anonymous) key; Playwright Chromium for the browser journeys |
 | Test accounts | Three accounts created for QA only, flagged `is_demo = true`, on reserved `example.com` addresses (no email is sent): `qa_amara` and `qa_kofi` (members), `qa_mod` (moderator). Passwords exist only in the tester's environment, never in this repository. The accounts are deleted after QA (section 6). |
 | Not used | Real users' data. The database held no real (non-demo) accounts when QA started. |
+| Web build under test | Lovable project at commit `70da29dc` (end of step 2C), built with `bun run build:mobile` (the same static bundle the Android app ships) and served on `127.0.0.1`; the Lovable preview URL is not reachable from the test environment. Chromium with Playwright's Pixel 7 profile (412 × 915 CSS px, touch); not a real phone. |
 
 ## 2. Database authorization suite (live database)
 
@@ -52,18 +53,62 @@ The database suite impersonates users inside SQL. These checks go through the re
 
 The checks that need a real conversation between two members (B01–B05: a moderator who is not a participant cannot read, write, detect or list a private conversation) run after the browser messaging journey in section 4.
 
+### 3.2 Messaging and chat images (live backend)
+
+Run on 2026-12-12 at 08:57 UTC on the real conversation created in journey 6 below (`qa_amara` ↔ `qa_kofi`, after Kofi answered Karibu): **14 passed, 0 failed**. B06–B12 exercise the F-29 fix through the real Storage API.
+
+| ID | Check | Result | HTTP |
+|---|---|---|---|
+| B01 | Participant reads the conversation | PASS | 200 |
+| B02 | Moderator (staff, not a participant) reads nothing of the private conversation | PASS | 200, empty |
+| B03 | Non-participant cannot post into the conversation | PASS | 400 |
+| B04 | Non-participant cannot see that the conversation exists | PASS | 200, empty |
+| B05 | Non-participant cannot list the conversation's images | PASS | 200, empty |
+| B06 | Participant uploads a chat image into the conversation folder | PASS | 200 |
+| B07 | The other participant cannot open an upload that is not attached to a message | PASS | 400 |
+| B08 | Sender attaches the upload to a photo-only message | PASS | 201 |
+| B09 | The other participant opens the attached image (signed URL; bytes match) | PASS | 200 |
+| B10 | A participant cannot attach someone else's upload to their own message | PASS | 403 |
+| B11a | Unsending the photo-only message removes its attachment row | PASS | 200, empty |
+| B11b | The other participant can no longer open the unsent image | PASS | 400 |
+| B12 | The uploader can still delete their own unsent image | PASS | 200 |
+
 ## 4. Browser journeys
 
-Not run yet: they need the web app after Lovable step 2C (messages, notifications, Admin Center). Planned journeys, all on a phone viewport (Pixel 7) against the live backend, with screenshots in [`screenshots/`](screenshots/):
+Run on 2026-12-12 between 08:46 and 09:09 UTC with the three QA accounts, against the live backend. Screenshots: [`screenshots/`](screenshots/) (47 images, reduced to 540 px wide; none shows an email address). "Pass" means the behaviour was observed in the page and, where stated, confirmed on the server.
 
-1. Signed-out visitor: landing, public community and event pages, protected pages redirect to sign-in.
-2. Sign-in, onboarding, edit profile.
-3. Post to the feed, react, comment.
-4. Join a community; create an event; RSVP; online meeting link shown only after RSVP.
-5. Map and search.
-6. Two-account messaging: `qa_amara` says Hodi to `qa_kofi`, Kofi sees a request, accepts with Karibu, replies; Amara sees the reply.
-7. Block and report from a conversation; the moderator handles the report in the Admin Center with a statement of reasons.
-8. Settings: data export, privacy settings, account deletion page.
+| # | Journey | Result | Evidence |
+|---|---|---|---|
+| 1 | **Signed out:** landing, draft legal pages, public account-deletion page, event list (demo events labelled "Demo"), sign-in; an invite link while signed out is kept for after sign-up | Pass | `01`–`06` |
+| 2 | **Sign-in and onboarding:** email + password sign-in; an account without recorded Terms consent gets the "Two quick things" screen (18+, Terms); onboarding in 6 steps: city, languages and interests, photo and bio (photo upload), who can message you (requests is the default), heritage (optional, explicit consent, skipped), communities nearby (joined one) | Pass | `07`, `10`–`15` |
+| 3 | **Pending invite after onboarding:** the invite opened while signed out was resumed automatically after onboarding (here an invalid code, answered with "This invite link has expired") | Pass (see Q2, F-30) | `04` |
+| 4 | **Feed:** composer with picture; the app asks for an image description before posting; post appears at the top; another member reacts (Fire) and comments; the author is notified of both | Pass | `16`–`18`, `31`, `32`, `40` |
+| 5 | **Report and moderation:** Kofi reports the post (reason Spam, details); the moderator sees it in the Admin Center with the stored snapshot, starts review and removes it with policy ground and statement of reasons; the post disappears for others; the author sees the decision, the rule, the statement and "Made by a human moderator", and appeals; the reporter gets "Update on your report"; the moderator who decided cannot decide the appeal: the server refuses with "A different moderator must review this appeal" | Pass | `33`, `35`–`38`, `40`, `41`, `43`–`45` |
+| 6 | **Two-account messaging:** Amara finds `@qa_kofi` and says Hodi; the banner says up to 3 messages until Karibu; Kofi sees it under Requests with a preview, opens it (Karibu / Decline / Block / Report) and answers Karibu; while Kofi types, Amara sees "QA Kofi is typing…"; Kofi's reply arrives live on Amara's open screen; Amara's next message shows "Seen" | Pass (see Q1) | `21`, `23`–`26`, `28` |
+| 7 | **Unauthorised access in the browser:** a member opening `/admin` and `/admin/users` gets "This door is for staff only" (403 page); the moderator opening the URL of the private conversation gets "This conversation isn't available" | Pass | `46`, `47` |
+| 8 | **Events:** Amara creates an online event with a meeting link; Kofi sees "The link is shown once you're going or interested" and no link in the page; after "Interested" the link appears; signed out, the page holds no link (checked in the HTML) | Pass | `51`, `53`, `54`, `63` |
+| 9 | **Map, search, communities, calendar, discover:** map with city-level pins for communities, events and businesses and the notice that people are never shown; search for "Afrobeats" returns the demo community; community page with Chat tab; personal calendar; Discover for Berlin | Pass | `55`, `56`, `58`–`60` |
+| 10 | **Data export:** Settings → Download my data gives `hodi-data-export-2026-12-12.json` (8.5 kB, 30 sections) with the member's own posts and sent messages, and no other member's message text or email address | Pass | (file not committed: it holds the QA account's email) |
+| 11 | **Blocking:** Kofi blocks Amara from her profile (confirmation says she is not told); Amara can no longer open Kofi's profile and the conversation disappears for her; Kofi's Settings list her under Blocked accounts with Unblock | Pass | `61` |
+| 12 | **Account deletion on the web** (`/delete-account`, the page linked from Google Play): signed in more than 10 minutes ago, so the password is asked again ("Confirm it's me"), then "Type DELETE"; afterwards the app is signed out and the password no longer works (GoTrue 400). Done for all three QA accounts; database results in section 6 | Pass | `03`, `64`, `65` |
+
+Console: no application errors except React warning #418 (hydration mismatch, Q3). No failed network requests except the expected ones: the refused appeal decision (400), the invalid invite code (400) and the sign-out call after account deletion (403, the user no longer exists). Hosts contacted: the Lovable Cloud backend, and `tiles.openfreemap.org` for map tiles (documented in the draft privacy and cookie policies).
+
+### 4.1 Findings from the browser journeys
+
+Security findings get IDs in [`../trust-safety/security-review.md`](../trust-safety/security-review.md) §6; the others are product defects for the web app.
+
+| ID | Finding | Severity | Status |
+|---|---|---|---|
+| F-30 | A community invite opened while signed out is stored in `localStorage` **without expiry** and used at the next sign-in on that device, so on a shared device the next person to sign in is joined to someone else's community without being asked. | Low | Open: expire it (e.g. 24 h), and confirm before joining |
+| F-31 | Unsending a chat image clears the message but leaves the file in storage. Since F-29 nobody but the uploader can open it, but the file is kept. The uploader is allowed to delete it, so the app should do that on unsend. | Low (data minimisation) | Open: client change; server-side clean-up is B14 |
+| Q1 | The "Waiting for … to say Karibu" banner stays on the sender's screen after the other person accepted and replied (until reload). | Minor | Open |
+| Q2 | An invite code that does not exist is reported as "This invite link has expired". | Minor | Open |
+| Q3 | The static mobile bundle holds the prerendered landing page; started on any other path (deep link, reload) React logs error #418 and renders on the client. Harmless, but it fills logs. | Minor | Open |
+| Q4 | Admin report detail shows the snapshot's "Created at" as a raw ISO timestamp. | Minor | Open |
+| Q5 | The "Two quick things" consent screen after sign-in can be left by opening another page. The 18+ declaration is still enforced by the database (T30); Terms acceptance is not enforced server-side (open finding F-10). | Minor (see F-10) | Open |
+| Q6 | The appeals queue shows Uphold / Reverse to the moderator whose decision is appealed; the server refuses correctly, but the buttons could be hidden. | Minor | Open |
+| Q7 | If attaching an image fails after the message was created, the message stays as an empty photo-only message. | Minor | Open |
 
 ## 5. Android
 
@@ -71,4 +116,9 @@ Debug APK, unsigned release APK and AAB were built from the step-2A web app and 
 
 ## 6. Clean-up
 
-To be done after section 4: delete the three QA accounts and everything they created (posts, messages, conversations, uploads), then confirm that the database again holds 0 non-demo accounts.
+Done on 2026-12-12 at about 09:10 UTC; the database was checked afterwards with one read-only query.
+
+- All three QA accounts were deleted **through the app** (journey 12), which also tested deletion: the post with its image, reaction and comment, the avatar, the online event, the community membership (member count back to 4) and all notifications of the QA accounts are gone; the five chat messages were kept as erased rows (no sender, no text) and their attachment rows are gone; the moderation record and the report stayed without names, as the deletion page says.
+- Result of the check: **8 auth users (all demo), 0 non-demo profiles, 0 QA accounts, 0 storage objects created during QA**.
+- Then removed by hand (one statement, approved in the Lovable tool): the now-empty QA conversation, and the anonymised QA report and its moderation action, so that pre-launch moderation statistics hold no test cases. Four audit-log entries (one moderation action, three account deletions; no personal data) were kept.
+- Still in storage: one `chat-media` file left by Lovable's own test chat on 2026-12-12 night (its conversation was deleted earlier). Since F-29 no member can open it; it needs the Storage API or the clean-up job (B14).

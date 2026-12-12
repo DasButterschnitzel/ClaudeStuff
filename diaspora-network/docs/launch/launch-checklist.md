@@ -125,7 +125,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [x] CI workflow runs the suite on schema changes (`.github/workflows/hodi-db-security-tests.yml`)
 - [x] 36/36 on Lovable Cloud for the suite before T36/T37 (2026-12-11)
 - [x] Full run of the current suite on Lovable Cloud: 44/44 on 2026-12-12 (`docs/qa/rls-cloud-run.md`)
-- [ ] Browser QA of every PRD acceptance criterion with screenshots in `docs/qa/screenshots/` and a `docs/qa/testing-report.md` (CB; OB-26)
+- [ ] Browser QA of every PRD acceptance criterion with screenshots in `docs/qa/screenshots/` and a `docs/qa/testing-report.md` (CB; OB-26). **Partly done 2026-12-12:** 12 core journeys passed on the web build, see `docs/qa/testing-report.md`; still open: every remaining PRD criterion, a real Android device, Google sign-in, push.
 - [ ] Android QA of the APK on a real device against the shared backend (CB; OB-26)
 - [ ] Email flows (confirmation, password reset) tested end to end with the custom SMTP sender (CB)
 - [ ] WCAG 2.1 AA audit and performance budgets on a mid-range Android phone (`docs/product/prd.md` §8–§9) (CB/PL)
