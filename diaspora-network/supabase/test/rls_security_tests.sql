@@ -12,7 +12,7 @@ declare
   grp uuid; sess_ok boolean := false;
   pub_comm uuid; priv_comm uuid; post_pub uuid; post_priv uuid; post_followers uuid; post_x uuid;
   conv uuid; msg uuid; ev uuid; rep uuid; act uuid; app uuid; biz uuid; inv_code text;
-  n integer; b boolean; t text; j jsonb; failed boolean; ev2 uuid; ev3 uuid;
+  n integer; b boolean; t text; j jsonb; failed boolean; ev2 uuid; ev3 uuid; ev4 uuid;
   passed integer := 0;
   results text[] := '{}';
 begin
@@ -618,6 +618,60 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
   delete from public.community_members where community_id = pub_comm and user_id = dave;
   results := array_append(results, 'T39 hidden memberships stay hidden in community chat participant lists'::text); passed := passed + 1;
+
+  -- T40 the meeting link of an online event is only for people going/interested and the organiser
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  insert into public.events (title, starts_at, mode, online_url) values ('T40 online meetup', now() + interval '5 days', 'online', 'https://meet.example.invalid/t40') returning id into ev2;
+  if public.get_event_online_url(ev2) is distinct from 'https://meet.example.invalid/t40' then raise exception 'FAIL T40: organiser cannot read the meeting link'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin perform online_url from public.events where id = ev2;
+  exception when insufficient_privilege then failed := true; end;
+  if not failed then raise exception 'FAIL T40b: meeting link readable directly from the events table'; end if;
+  select count(*) into n from public.events where id = ev2;
+  if n <> 1 then raise exception 'FAIL T40c: public online event not readable without its link'; end if;
+  if public.get_event_online_url(ev2) is not null then raise exception 'FAIL T40d: meeting link given to someone without an RSVP'; end if;
+  insert into public.event_attendees (event_id, user_id, status) values (ev2, bob, 'not_going');
+  if public.get_event_online_url(ev2) is not null then raise exception 'FAIL T40e: meeting link given to someone not going'; end if;
+  update public.event_attendees set status = 'interested' where event_id = ev2 and user_id = bob;
+  if public.get_event_online_url(ev2) is distinct from 'https://meet.example.invalid/t40' then raise exception 'FAIL T40f: interested attendee cannot read the meeting link'; end if;
+  execute 'set local role anon';
+  perform set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true);
+  failed := false;
+  begin perform public.get_event_online_url(ev2);
+  exception when others then failed := true; end;
+  if not failed then raise exception 'FAIL T40g: anon can call get_event_online_url'; end if;
+  execute 'set local role authenticated';
+  results := array_append(results, 'T40 online meeting links only for organiser and going/interested'::text); passed := passed + 1;
+
+  -- T41 search: Demo flag present; events of someone I blocked are not found (carol blocked dave in T35)
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  insert into public.events (title, starts_at, city_id) values ('T41 zebra findable', now() + interval '6 days', 'berlin') returning id into ev3;
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  if jsonb_array_length(public.search_all('T41 zebra')->'events') <> 1 then raise exception 'FAIL T41: event not found by search'; end if;
+  if not ((public.search_all('T41 zebra')->'events'->0) ? 'is_demo') then raise exception 'FAIL T41b: search results lack is_demo'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
+  if jsonb_array_length(public.search_all('T41 zebra')->'events') <> 0 then raise exception 'FAIL T41c: search shows events of a blocked organiser'; end if;
+  results := array_append(results, 'T41 search carries the Demo flag and respects blocks'::text); passed := passed + 1;
+
+  -- T42 private event invitations: invitee is notified and can see the event; others cannot
+  -- (bob is a regular member; dave and erin are staff, who may see every event)
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  insert into public.events (title, starts_at, city_id, visibility) values ('T42 private dinner', now() + interval '7 days', 'berlin', 'private') returning id into ev4;
+  insert into public.event_invites (event_id, user_id, invited_by) values (ev4, alice, erin);
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  failed := false;
+  begin insert into public.event_invites (event_id, user_id, invited_by) values (ev4, bob, bob);
+  exception when others then failed := true; end;
+  if not failed then raise exception 'FAIL T42: non-organiser can invite to a private event'; end if;
+  select count(*) into n from public.events where id = ev4;
+  if n <> 0 then raise exception 'FAIL T42b: uninvited user sees a private event'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.events where id = ev4;
+  if n <> 1 then raise exception 'FAIL T42c: invitee cannot see the private event'; end if;
+  select count(*) into n from public.notifications where user_id = alice and type = 'event_invite' and entity_id = ev4 and data->>'event_title' = 'T42 private dinner';
+  if n <> 1 then raise exception 'FAIL T42d: invitee not notified (%)', n; end if;
+  results := array_append(results, 'T42 private event invitations: organiser-only, invitee notified and admitted'::text); passed := passed + 1;
 
   -- T23 data export + account deletion
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);

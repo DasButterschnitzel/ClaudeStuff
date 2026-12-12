@@ -888,6 +888,25 @@ begin
   end if;
   return new;
 end $$;
+-- Invitations to private events: the invitee is told (type event_invite);
+-- an organiser can send at most 100 invitations a day.
+create or replace function public.notify_event_invite()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare ev public.events%rowtype;
+begin
+  if private.is_internal() then return new; end if;
+  perform private.enforce_rate_limit(auth.uid(), 'event_invite', 100, interval '1 day');
+  select * into ev from public.events where id = new.event_id;
+  if found and ev.removed_at is null and ev.status = 'scheduled' then
+    perform private.notify_user(new.user_id, 'event_invite', new.invited_by, 'event', new.event_id,
+                                jsonb_build_object('event_title', ev.title, 'starts_at', ev.starts_at));
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_event_invite_notify on public.event_invites;
+create trigger trg_event_invite_notify after insert on public.event_invites
+  for each row execute function public.notify_event_invite();
+
 drop trigger if exists trg_message_erased on public.messages;
 create trigger trg_message_erased after update of body on public.messages
   for each row execute function public.after_message_erased();

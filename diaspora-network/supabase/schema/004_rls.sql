@@ -305,3 +305,15 @@ create policy feedback_update on public.feedback for update to authenticated
 -- get_read_receipts(); my own values come from get_inbox()).
 revoke select on public.conversation_participants from anon, authenticated;
 grant select (conversation_id, user_id, role, status, joined_at) on public.conversation_participants to authenticated;
+
+-- events.online_url (the meeting link of online and hybrid events) is only for
+-- the organiser, event managers, staff and people going or interested; they
+-- read it with get_event_online_url(). All other columns stay readable under
+-- the events RLS policies. Clients must therefore name their columns
+-- (`select *` on events is refused with 42501).
+revoke select on public.events from anon, authenticated;
+grant select (id, title, description, cover_url, category, starts_at, ends_at, timezone, mode,
+              venue_name, address, city_id, lat, lng, ticket_url, price_info, capacity,
+              community_id, organizer_id, visibility, attendee_visibility, status,
+              going_count, interested_count, is_featured, is_demo, removed_at, created_at, updated_at)
+  on public.events to anon, authenticated;

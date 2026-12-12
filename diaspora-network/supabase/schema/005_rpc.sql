@@ -441,26 +441,27 @@ begin
   q := '%' || replace(replace(q, '%', ''), '_', '\_') || '%';
   return jsonb_build_object(
     'profiles', coalesce((select jsonb_agg(x) from (
-        select p.id, p.username, p.display_name, p.avatar_url, p.city_id, p.is_verified
+        select p.id, p.username, p.display_name, p.avatar_url, p.city_id, p.is_verified, p.is_demo
           from public.profiles p join public.user_settings s on s.user_id = p.id
          where (p.username ilike q or p.display_name ilike q)
            and (s.discoverable or p.id = me) and not private.is_blocked_between(me, p.id)
          order by p.is_verified desc, p.display_name limit 8) x), '[]'::jsonb),
     'communities', coalesce((select jsonb_agg(x) from (
-        select c.id, c.slug, c.name, c.tagline, c.category, c.visibility, c.city_id, c.member_count, c.avatar_url, c.is_verified
+        select c.id, c.slug, c.name, c.tagline, c.category, c.visibility, c.city_id, c.member_count, c.avatar_url, c.is_verified, c.is_demo
           from public.communities c
          where c.removed_at is null and (c.visibility in ('public','private') or private.has_any_membership(c.id, me))
            and (c.name ilike q or c.tagline ilike q or c.description ilike q)
          order by c.member_count desc limit 8) x), '[]'::jsonb),
     'events', coalesce((select jsonb_agg(x) from (
-        select e.id, e.title, e.starts_at, e.city_id, e.venue_name, e.cover_url, e.category, e.going_count
+        select e.id, e.title, e.starts_at, e.city_id, e.venue_name, e.cover_url, e.category, e.going_count, e.is_demo
           from public.events e
          where e.removed_at is null and e.status = 'scheduled' and e.visibility = 'public'
+           and not private.is_blocked_between(me, e.organizer_id)
            and coalesce(e.ends_at, e.starts_at) > now() - interval '6 hours'
            and (e.title ilike q or e.description ilike q or e.venue_name ilike q)
          order by e.starts_at limit 8) x), '[]'::jsonb),
     'businesses', coalesce((select jsonb_agg(x) from (
-        select b.id, b.slug, b.name, b.category, b.city_id, b.logo_url, b.is_verified, b.is_featured
+        select b.id, b.slug, b.name, b.category, b.city_id, b.logo_url, b.is_verified, b.is_featured, b.is_demo
           from public.businesses b
          where b.status = 'approved' and (b.name ilike q or b.description ilike q)
          order by b.is_verified desc, b.name limit 8) x), '[]'::jsonb));
@@ -937,6 +938,20 @@ language sql stable security definer set search_path = public as $$
     from public.blocks b left join public.profiles p on p.id = b.blocked_id
    where b.blocker_id = auth.uid()
    order by b.created_at desc;
+$$;
+
+-- Meeting link of an online/hybrid event, for the organiser, event managers,
+-- staff and people whose RSVP is going or interested. Everyone else gets null.
+create or replace function public.get_event_online_url(p_event uuid)
+returns text language sql stable security definer set search_path = public as $$
+  select e.online_url from public.events e
+   where e.id = p_event and auth.uid() is not null
+     and ( private.is_event_manager(e.id, auth.uid())
+        or ( e.removed_at is null and e.status = 'scheduled'
+             and not private.is_blocked_between(auth.uid(), e.organizer_id)
+             and exists (select 1 from public.event_attendees a
+                          where a.event_id = e.id and a.user_id = auth.uid()
+                            and a.status in ('going','interested'))));
 $$;
 
 -- ---------------------------------------------------------------------

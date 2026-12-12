@@ -468,7 +468,7 @@ create index if not exists businesses_name_trgm on public.businesses using gin (
 create table if not exists public.notifications (
   id          uuid primary key default gen_random_uuid(),
   user_id     uuid not null references public.profiles(id) on delete cascade,
-  type        text not null,  -- follow, comment, reaction, join_request, join_approved, rsvp, moderation, report_update, announcement, message_request
+  type        text not null,  -- follow, comment, reply, reaction, join_request, join_approved, rsvp, moderation, report_update, announcement, message_request, group_invite, group_added, event_cancelled, event_invite, community_ownership, business_review, appeal_decision
   actor_id    uuid references public.profiles(id) on delete set null,
   entity_type text,
   entity_id   uuid,
