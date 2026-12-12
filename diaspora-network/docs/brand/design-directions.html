@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Hodi — Visual direction study (A Doorway · B Night Market · C Textile Grid)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   Hodi — design direction study. Self-contained: inline CSS, inline SVG.
+   All people, names and content shown are fictional demo data.
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#FBF6EE;--sand:#F1E7D8;--ink:#15110E;--ink6:#655A50;--border:#E6DACA;--stone:#8C7D6D;
+  --indigo:#2D2A86;--ember:#E8552E;--ember6:#C2401C;--ember4:#F0643A;--saffron:#F5B700;--palm:#1D7A5A;--clay:#B5532F;--error:#B42318;
+  --night:#0F0D14;--night2:#1A1722;--night3:#242030;--cream:#F6EFE6;--creamm:#B9AFA3;--itint:#8E8BF0;
+  --f-d:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --f-b:'Instrument Sans','Noto Sans',ui-sans-serif,system-ui,sans-serif;
+  --f-s:'Instrument Serif',Georgia,serif;
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.5}
+.page{width:1440px;margin:0 auto;overflow:hidden}
+.wrap{padding-left:64px;padding-right:64px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:15px;height:15px}
+.ic.lg{width:22px;height:22px}
+em{font-style:normal}
+
+/* ---------- shared patterns ---------- */
+.pat-indigo{background-color:var(--indigo);
+  background-image:
+    radial-gradient(circle,rgba(251,246,238,.20) 1.6px,transparent 2.1px),
+    linear-gradient(rgba(251,246,238,.07) 1px,transparent 1px);
+  background-size:16px 16px,100% 32px}
+.pat-paper{background-color:var(--paper);
+  background-image:radial-gradient(circle,rgba(45,42,134,.10) 1.4px,transparent 1.9px);
+  background-size:18px 18px}
+.arcs{background-image:repeating-radial-gradient(circle at 50% 115%,transparent 0 22px,rgba(251,246,238,.10) 22px 23.5px)}
+
+/* ---------- page chrome (set in the chosen Doorway system) ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;height:88px;border-bottom:1px solid var(--border)}
+.lockup{display:inline-flex;align-items:center;gap:12px}
+.lockup .mk{width:40px;height:40px}
+.wm{font-family:var(--f-d);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;color:var(--ink);margin-top:-4px}
+.meta{display:flex;gap:28px;align-items:center;font-size:14px;color:var(--ink6)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--stone);border-radius:999px;padding:6px 14px;color:var(--ink);font-weight:500}
+.pill .d{width:8px;height:8px;border-radius:50%;background:var(--saffron)}
+
+.overline{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink6)}
+.sec{padding-top:112px;padding-bottom:40px}
+.sec-h{display:grid;grid-template-columns:120px 1fr 420px;align-items:end;gap:24px;margin-bottom:48px}
+.sec-n{font-family:var(--f-d);font-weight:800;font-size:15px;letter-spacing:.08em;color:var(--ember6);padding-bottom:12px;border-bottom:2px solid var(--ember6);align-self:end;width:56px}
+.sec-h h2{font-family:var(--f-d);font-weight:800;font-size:52px;line-height:1.02;letter-spacing:-.025em}
+.sec-h h2 em{font-family:var(--f-s);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ember6)}
+.sec-h p{font-size:16px;color:var(--ink6);line-height:1.55}
+
+/* ---------- cover ---------- */
+.cover{display:grid;grid-template-columns:600px 1fr;gap:56px;padding-top:88px;padding-bottom:40px;align-items:center}
+.cover h1{font-family:var(--f-d);font-weight:800;font-size:88px;line-height:.96;letter-spacing:-.035em;margin:22px 0 28px}
+.cover h1 em{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--ember);letter-spacing:-.01em;font-size:1.08em}
+.lede{font-size:19px;line-height:1.6;color:#3b332c;max-width:560px}
+.lede i{font-family:var(--f-s);font-size:1.12em}
+.decision{margin-top:36px;display:inline-flex;align-items:center;gap:16px;background:var(--indigo);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;font-size:16px}
+.decision b{font-weight:600}
+.decision span{background:var(--saffron);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.door{display:flex;flex-direction:column;gap:16px}
+.door .frame{height:420px;border-radius:999px 999px 26px 26px;position:relative;overflow:hidden}
+.door figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;color:var(--ink6);padding:0 4px;min-height:58px}
+.door figcaption b{font-family:var(--f-d);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.chosen{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--saffron);color:var(--ink);border-radius:999px;padding:4px 10px}
+.door-a .frame{outline:0}
+.door-a .inner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:62%;height:64%;border-radius:999px 999px 0 0;background:var(--ember);box-shadow:0 0 0 12px var(--paper)}
+.door-a .sdot{position:absolute;left:50%;bottom:22%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--saffron)}
+.door-a .step{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--sand)}
+.door-b .frame{background:#0B0B10}
+.door-b .ring{position:absolute;left:50%;transform:translateX(-50%);border-radius:999px 999px 0 0;border:3px solid;border-bottom:0}
+.door-b .r1{bottom:-2px;width:78%;height:76%;border-color:#FF5C4D;box-shadow:0 0 18px rgba(255,92,77,.8),inset 0 0 18px rgba(255,92,77,.6)}
+.door-b .r2{bottom:-2px;width:56%;height:64%;border-color:#C8FF3D;box-shadow:0 0 18px rgba(200,255,61,.7),inset 0 0 14px rgba(200,255,61,.5)}
+.door-b .r3{bottom:-2px;width:34%;height:44%;border-color:#8B7CFF;box-shadow:0 0 18px rgba(139,124,255,.8),inset 0 0 14px rgba(139,124,255,.6)}
+.door-b .tag{position:absolute;top:40px;left:0;right:0;text-align:center;font-family:'Anton',sans-serif;font-size:28px;letter-spacing:.04em;color:#F4F1EA;text-shadow:0 0 12px rgba(255,92,77,.9)}
+.door-c .frame{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;background:#FFF6E5}
+
+/* ---------- textile-grid blocks (Direction C) ---------- */
+.blk{position:relative;overflow:hidden}
+.q-tl{background:radial-gradient(circle at 0 0,var(--c1) 0 70.7%,var(--c2) 70.8%)}
+.q-br{background:radial-gradient(circle at 100% 100%,var(--c1) 0 70.7%,var(--c2) 70.8%)}
+.q-tr{background:radial-gradient(circle at 100% 0,var(--c1) 0 70.7%,var(--c2) 70.8%)}
+.q-bl{background:radial-gradient(circle at 0 100%,var(--c1) 0 70.7%,var(--c2) 70.8%)}
+.tri{background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%)}
+.tri2{background:linear-gradient(45deg,var(--c1) 50%,var(--c2) 50%)}
+.str{background:repeating-linear-gradient(90deg,var(--c1) 0 12%,var(--c2) 12% 25%)}
+.strh{background:repeating-linear-gradient(0deg,var(--c1) 0 12%,var(--c2) 12% 25%)}
+.dot{background:radial-gradient(circle,var(--c1) 0 34%,var(--c2) 35%)}
+.half{background:radial-gradient(circle at 50% 100%,var(--c1) 0 50%,var(--c2) 50.5%)}
+.sol{background:var(--c1)}
+.R{--c1:#D7263D}.Y{--c1:#FFC300}.B{--c1:#1B3FAB}.G{--c1:#0E8A4A}.K{--c1:#111111}.W{--c1:#FFF6E5}
+.r{--c2:#D7263D}.y{--c2:#FFC300}.b{--c2:#1B3FAB}.g{--c2:#0E8A4A}.k{--c2:#111111}.w{--c2:#FFF6E5}
+
+/* ---------- side-by-side phones ---------- */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cmp-col{display:flex;flex-direction:column;align-items:center}
+.stage{position:relative;width:100%;height:760px;display:flex;align-items:center;justify-content:center}
+.stage .bgarch{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:380px;height:690px;border-radius:999px 999px 28px 28px}
+.cmp-a .bgarch{background:var(--sand)}
+.cmp-b .bgarch{background:#1B1A22}
+.cmp-c .bgarch{background:#FFE7B8}
+.phone{position:relative;width:332px;height:690px;border-radius:50px;padding:10px;background:#15110E;box-shadow:0 50px 80px -40px rgba(21,17,14,.55),0 0 0 1.5px #3b332d inset}
+.screen{width:312px;height:670px;border-radius:40px;overflow:hidden;background:var(--bg);color:var(--tx);font-family:var(--fb);display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#0a0807;z-index:3}
+.sbar{height:46px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font:600 13px var(--fb);color:var(--tx)}
+.sbar .bat{display:inline-flex;gap:5px;align-items:center}
+.sbar .bat i{display:inline-block;width:22px;height:11px;border-radius:3px;border:1.5px solid currentColor;position:relative}
+.sbar .bat i:after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px;flex:none}
+.appbar .acts{display:flex;gap:14px;color:var(--tx)}
+.ptabs{display:flex;gap:6px;padding:2px 16px 12px;flex:none}
+.ptab{font-size:12.5px;font-weight:600;padding:7px 13px;color:var(--mu);white-space:nowrap}
+.feedcol{flex:1;overflow:hidden;padding:2px 12px 12px;display:flex;flex-direction:column;gap:12px}
+.feedcol > *{flex:none}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);padding:2px 4px 0}
+.botnav{height:66px;flex:none;display:flex;justify-content:space-around;align-items:center;padding-bottom:6px;border-top:1px solid var(--bd);background:var(--sf);color:var(--mu);font-size:10px;font-weight:600}
+.botnav span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.botnav .on{color:var(--tx)}
+.cmp-cap{margin-top:28px;width:380px}
+.cmp-cap .nm{display:flex;align-items:baseline;justify-content:space-between}
+.cmp-cap h3{font-family:var(--f-d);font-weight:800;font-size:30px;letter-spacing:-.02em}
+.cmp-cap h3 small{font-family:var(--f-b);font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--ink6);margin-right:8px;vertical-align:6px}
+.score{font-family:var(--f-d);font-weight:800;font-size:22px;letter-spacing:-.01em}
+.score small{font-family:var(--f-b);font-weight:500;font-size:13px;color:var(--ink6)}
+.cmp-cap p{font-size:15px;color:#3b332c;margin:8px 0 14px;line-height:1.5}
+.chips{display:flex;gap:6px}
+.chips i{display:block;width:100%;height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(21,17,14,.10)}
+.cmp-cap .fonts{font-size:13px;color:var(--ink6);margin-top:10px}
+.verdict{margin-top:12px;font-size:13px;font-weight:600;display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:6px 12px}
+.v-yes{background:var(--indigo);color:#fff}
+.v-no{background:var(--sand);color:var(--ink)}
+
+/* =====================================================================
+   THEMES — shared component skeleton, three personalities
+   ===================================================================== */
+.t-a{--bg:#FBF6EE;--sf:#FFFFFF;--sf2:#F1E7D8;--tx:#15110E;--mu:#655A50;--bd:#E6DACA;--ctl:#8C7D6D;--pr:#C2401C;--onpr:#FFFFFF;--se:#2D2A86;--onse:#FFFFFF;--ac:#E8552E;--ac2:#F5B700;--rc:20px;--rb:999px;--fd:'Bricolage Grotesque',sans-serif;--fb:'Instrument Sans','Noto Sans',sans-serif}
+.t-b{--bg:#0B0B10;--sf:#17161F;--sf2:#211F2B;--tx:#F4F1EA;--mu:#8A8796;--bd:#2A2835;--ctl:#5C596A;--pr:#C8FF3D;--onpr:#0B0B10;--se:#FF5C4D;--onse:#0B0B10;--ac:#FF5C4D;--ac2:#8B7CFF;--rc:14px;--rb:10px;--fd:'Anton',Impact,sans-serif;--fb:'DM Sans','Noto Sans',sans-serif}
+.t-c{--bg:#FFF6E5;--sf:#FFFFFF;--sf2:#FFE7B8;--tx:#111111;--mu:#5A5045;--bd:#111111;--ctl:#111111;--pr:#D7263D;--onpr:#FFFFFF;--se:#1B3FAB;--onse:#FFFFFF;--ac:#FFC300;--ac2:#0E8A4A;--rc:0px;--rb:0px;--fd:'Space Grotesk',sans-serif;--fb:'Space Grotesk','Noto Sans',sans-serif}
+
+/* avatar */
+.av{width:38px;height:40px;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.t-a .av{border-radius:999px 999px 10px 10px;background:var(--sf2);color:var(--se);font-family:var(--fd);font-weight:800}
+.t-a .av.k{background:var(--se);color:#fff}
+.t-b .av{border-radius:50%;width:38px;height:38px;background:#211F2B;color:#C8FF3D;font-family:'Anton';font-weight:400;font-size:17px;box-shadow:0 0 0 1.5px #C8FF3D,0 0 14px rgba(200,255,61,.45)}
+.t-b .av.k{color:#FF5C4D;box-shadow:0 0 0 1.5px #FF5C4D,0 0 14px rgba(255,92,77,.5)}
+.t-c .av{width:38px;height:38px;background:var(--se);color:#fff;font-family:var(--fd);border:2px solid #111}
+.t-c .av.k{background:var(--ac);color:#111}
+
+/* demo badge */
+.demo{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px 1px;margin-left:6px;vertical-align:2px;line-height:1.4}
+.t-a .demo{background:var(--ac2);color:var(--tx);border-radius:999px}
+.t-b .demo{background:#8B7CFF;color:#0B0B10;border-radius:4px}
+.t-c .demo{background:var(--ac);color:#111;border:1.5px solid #111}
+
+/* feed card */
+.feed{background:var(--sf);border-radius:var(--rc);padding:16px 16px 12px;color:var(--tx);font-family:var(--fb)}
+.feed-h{display:flex;align-items:center;gap:10px}
+.who{flex:1;line-height:1.25;font-size:14px;min-width:0}
+.who b{font-weight:600}
+.who small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.feed p{font-size:14.5px;line-height:1.5;margin:12px 0 12px}
+.ctag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;margin-bottom:12px}
+.feed-f{display:flex;gap:16px;align-items:center;color:var(--mu);font-size:13px;font-weight:500;padding-top:10px;border-top:1px solid var(--bd)}
+.feed-f span{display:inline-flex;align-items:center;gap:6px}
+.feed-f .sp{flex:1}
+.t-a .feed{border:1px solid var(--bd);box-shadow:0 18px 40px -28px rgba(45,42,134,.35)}
+.t-a .ctag{background:var(--sf2);color:var(--mu);border-radius:999px}
+.t-a .feed-f .on{color:var(--pr)}
+.t-b .feed{border:1px solid #2A2835;box-shadow:0 0 0 1px rgba(255,92,77,.12),0 0 40px -14px rgba(255,92,77,.45)}
+.t-b .who b{font-weight:700}
+.t-b .ctag{background:#211F2B;color:#C8FF3D;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.t-b .feed-f .on{color:#FF5C4D;filter:drop-shadow(0 0 6px rgba(255,92,77,.8))}
+.t-c .feed{border:2px solid #111;box-shadow:5px 5px 0 #111;padding-top:0}
+.t-c .feed .band{height:10px;margin:0 -16px 14px;display:grid;grid-template-columns:repeat(8,1fr)}
+.t-c .ctag{background:#1B3FAB;color:#fff}
+.t-c .feed-f{border-top:2px solid #111}
+.t-c .feed-f .on{color:#D7263D}
+
+/* event card */
+.event{background:var(--sf);border-radius:var(--rc);overflow:hidden;color:var(--tx);font-family:var(--fb)}
+.ev-art{height:150px;position:relative;overflow:hidden}
+.ev-body{padding:14px 16px 16px}
+.ev-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.event h4{font-family:var(--fd);font-size:21px;line-height:1.12;margin:6px 0 10px;font-weight:700;letter-spacing:-.01em}
+.ev-meta{list-style:none;display:grid;gap:6px;font-size:13px;color:var(--mu)}
+.ev-meta li{display:flex;gap:8px;align-items:center}
+.ev-f{display:flex;align-items:center;gap:8px;margin-top:14px}
+.price{font-weight:700;font-size:14px;margin-right:auto}
+.ev-date{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev-date small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ev-date b{font-size:26px;font-weight:800;margin:3px 0 2px}
+/* A */
+.t-a .event{border:1px solid var(--bd);box-shadow:0 18px 40px -28px rgba(45,42,134,.35)}
+.t-a .ev-art{background:var(--sf2)}
+.t-a .ev-art .win{position:absolute;right:18px;bottom:0;width:150px;height:132px;border-radius:999px 999px 0 0}
+.t-a .ev-art .win .door{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:64px;height:84px;border-radius:999px 999px 0 0;background:var(--ac);box-shadow:0 0 0 6px var(--sf2)}
+.t-a .ev-art .win .door:after{content:"";position:absolute;left:50%;bottom:16px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ac2)}
+.t-a .ev-date{left:16px;top:16px;width:58px;height:74px;border-radius:999px 999px 12px 12px;background:var(--sf);color:var(--tx);padding-top:6px;box-shadow:0 6px 14px -8px rgba(21,17,14,.4)}
+.t-a .ev-date b{font-family:var(--fd)}
+.t-a .ev-date small{color:var(--pr)}
+.t-a .ev-art .lab{position:absolute;left:16px;bottom:14px;font-size:11px;color:var(--mu);font-weight:500}
+/* B */
+.t-b .event{border:1px solid #2A2835;box-shadow:0 0 40px -16px rgba(200,255,61,.35)}
+.t-b .ev-art{background:radial-gradient(120% 90% at 85% 0%,rgba(139,124,255,.45),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(255,92,77,.45),transparent 60%),#0B0B10}
+.t-b .ev-art .lines{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(244,241,234,.06) 18px 19px)}
+.t-b .ev-date{left:16px;bottom:12px;align-items:flex-start}
+.t-b .ev-date b{font-family:'Anton';font-weight:400;font-size:54px;color:#C8FF3D;text-shadow:0 0 18px rgba(200,255,61,.7);margin:0}
+.t-b .ev-date small{color:#F4F1EA;letter-spacing:.2em;margin-top:2px}
+.t-b .ev-art .age{position:absolute;right:14px;top:14px;font-family:'Anton';font-size:15px;color:#FF5C4D;border:1.5px solid #FF5C4D;border-radius:6px;padding:2px 8px 1px;box-shadow:0 0 12px rgba(255,92,77,.6)}
+.t-b .event h4{font-weight:400;text-transform:uppercase;font-size:25px;line-height:1.02;letter-spacing:.01em}
+.t-b .ev-cat{color:#FF5C4D}
+/* C */
+.t-c .event{border:2px solid #111;box-shadow:5px 5px 0 #111}
+.t-c .ev-art{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);border-bottom:2px solid #111}
+.t-c .ev-date{left:12px;top:12px;width:64px;height:68px;background:#FFC300;color:#111;border:2px solid #111}
+.t-c .ev-date b{font-family:'Space Grotesk';font-weight:700}
+.t-c .event h4{font-weight:700}
+
+/* chat */
+.chat{background:var(--sf);border-radius:var(--rc);padding:14px 14px 12px;font-family:var(--fb);color:var(--tx);display:flex;flex-direction:column;gap:9px}
+.chat-h{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.req{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.bub{max-width:86%;padding:10px 13px;font-size:14px;line-height:1.45}
+.bub.in{align-self:flex-start}
+.bub.out{align-self:flex-end}
+.sys{align-self:center;font-size:11.5px;font-weight:600;padding:5px 11px;display:inline-flex;gap:6px;align-items:center}
+.seen{align-self:flex-end;font-size:11px;color:var(--mu);margin-top:-4px}
+.composer{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;color:var(--mu);font-size:13.5px;margin-top:2px}
+.composer > span:first-child{flex:1}
+.send{width:34px;height:34px;display:grid;place-items:center;background:var(--pr);color:var(--onpr);flex:none}
+.t-a .chat{border:1px solid var(--bd);box-shadow:0 18px 40px -28px rgba(45,42,134,.35)}
+.t-a .bub.in{background:var(--sf2);border-radius:20px 20px 20px 6px}
+.t-a .bub.out{background:var(--se);color:#fff;border-radius:20px 20px 6px 20px}
+.t-a .sys{background:#FFF3CC;color:var(--tx);border-radius:999px}
+.t-a .sys .k{font-family:var(--f-s);font-style:italic;font-size:14px;font-weight:400}
+.t-a .composer{border:1.5px solid var(--ctl);border-radius:999px}
+.t-a .send{border-radius:50%}
+.t-b .chat{border:1px solid #2A2835}
+.t-b .bub.in{background:#211F2B;border-radius:14px 14px 14px 4px}
+.t-b .bub.out{background:#FF5C4D;color:#0B0B10;border-radius:14px 14px 4px 14px;box-shadow:0 0 22px -4px rgba(255,92,77,.7);font-weight:500}
+.t-b .sys{color:#C8FF3D;border:1px solid rgba(200,255,61,.5);border-radius:6px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;text-shadow:0 0 8px rgba(200,255,61,.6)}
+.t-b .composer{background:#211F2B;border-radius:10px}
+.t-b .send{border-radius:8px;box-shadow:0 0 14px rgba(200,255,61,.6)}
+.t-c .chat{border:2px solid #111;box-shadow:5px 5px 0 #111}
+.t-c .chat-h{border-bottom:2px solid #111}
+.t-c .bub.in{background:#FFF6E5;border:2px solid #111}
+.t-c .bub.out{background:#1B3FAB;color:#fff;border:2px solid #111;box-shadow:3px 3px 0 #FFC300}
+.t-c .sys{background:#FFC300;color:#111;border:2px solid #111}
+.t-c .composer{border:2px solid #111}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--rb);font:600 15px/1 var(--fb);white-space:nowrap;border:0}
+.btn.sm{height:36px;padding:0 15px;font-size:13.5px}
+.btn.xs{height:32px;padding:0 13px;font-size:12.5px}
+.btn.p{background:var(--pr);color:var(--onpr)}
+.btn.s{background:var(--se);color:var(--onse)}
+.btn.o{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ctl)}
+.btn.g{background:transparent;color:var(--tx);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.btn.d{background:transparent;color:var(--err);box-shadow:inset 0 0 0 1.5px var(--err)}
+.btn.x{opacity:1;background:var(--dis-bg);color:var(--dis-fg);cursor:not-allowed}
+.btn.icon{width:48px;padding:0}
+.t-a{--err:#B42318;--dis-bg:#EFE6D8;--dis-fg:#7D7064}
+.t-a .btn.focus{outline:3px solid var(--se);outline-offset:3px}
+.t-b{--err:#FF6B6B;--dis-bg:#1E1D26;--dis-fg:#6E6B7B}
+.t-b .btn{font-family:'Anton';font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+.t-b .btn.sm,.t-b .btn.xs{font-size:14px}
+.t-b .btn.p{box-shadow:0 0 24px -2px rgba(200,255,61,.65)}
+.t-b .btn.s{box-shadow:0 0 24px -2px rgba(255,92,77,.65)}
+.t-b .btn.o{box-shadow:inset 0 0 0 1.5px #8B7CFF,0 0 16px -4px rgba(139,124,255,.8);color:#F4F1EA}
+.t-b .btn.focus{outline:3px solid #F4F1EA;outline-offset:3px}
+.t-c{--err:#B3122A;--dis-bg:#EDE3D0;--dis-fg:#6B6156}
+.t-c .btn{border:2px solid #111;font-weight:700}
+.t-c .btn.p,.t-c .btn.s{box-shadow:4px 4px 0 #111}
+.t-c .btn.o{box-shadow:4px 4px 0 #FFC300;background:#fff}
+.t-c .btn.d{box-shadow:none;border-color:var(--err)}
+.t-c .btn.g{border-color:transparent}
+.t-c .btn.x{border-color:#B9AD99}
+.t-c .btn.focus{outline:3px solid #1B3FAB;outline-offset:3px}
+.bset{background:var(--sf);border-radius:var(--rc);padding:18px;display:grid;gap:14px;color:var(--tx);font-family:var(--fb)}
+.t-a .bset{border:1px solid var(--bd)}
+.t-b .bset{border:1px solid #2A2835}
+.t-c .bset{border:2px solid #111;box-shadow:5px 5px 0 #111}
+.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bset .cap{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:-4px}
+.darkchip{display:flex;gap:10px;align-items:center;background:#0F0D14;border-radius:16px;padding:10px}
+.darkchip .btn.p{background:#F0643A;color:#15110E}
+.darkchip .btn.o{color:#F6EFE6;box-shadow:inset 0 0 0 1.5px #756D82}
+
+/* =====================================================================
+   BOARDS
+   ===================================================================== */
+.board{padding:96px 64px 88px;position:relative}
+.board-a{background:var(--paper);border-top:1px solid var(--border)}
+.board-b{background:#0B0B10;color:#F4F1EA}
+.board-c{background:#FFF6E5;color:#111}
+.bh{display:grid;grid-template-columns:1fr 560px;gap:56px;align-items:end;margin-bottom:48px}
+.bh .kick{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.bh h2{font-size:120px;line-height:.9;margin-top:16px}
+.bh .concept{font-size:18px;line-height:1.6}
+.kw{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.kw span{font-size:13px;font-weight:600;padding:6px 12px}
+.status{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px}
+.row1{display:grid;grid-template-columns:400px 1fr;gap:32px;align-items:stretch}
+.side{display:grid;gap:24px;align-content:start}
+.panel{padding:22px}
+.ptitle{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}
+.sw div{font-size:11.5px;line-height:1.3}
+.sw i{display:block;height:62px;margin-bottom:8px}
+.sw b{display:block;font-weight:600;font-size:12px}
+.sw code{font-family:'Space Mono',ui-monospace,monospace;font-size:10.5px;opacity:.85}
+.spec .aa{font-size:96px;line-height:.9;margin-bottom:8px}
+.spec .fam{display:grid;gap:3px;font-size:13px;margin-bottom:14px}
+.spec .fam b{font-weight:600}
+.spec .sample{font-size:28px;line-height:1.1;margin-bottom:8px}
+.spec .body{font-size:14px;line-height:1.55}
+.row2{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;align-items:start}
+.spec-l{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
+.row3{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:24px;margin-top:48px}
+.pc h3{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.pc ul{list-style:none;display:grid;gap:10px}
+.pc li{font-size:14.5px;line-height:1.5;padding-left:20px;position:relative}
+.pc li:before{position:absolute;left:0;top:0;font-weight:700}
+.pros li:before{content:"+"}
+.cons li:before{content:"–"}
+.risk li{padding-left:0}
+.risk li:before{content:none}
+.sev{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;margin-right:8px;vertical-align:1px}
+.cnote{margin-top:32px;padding-top:18px;font-size:13px;display:flex;gap:28px;flex-wrap:wrap}
+.cnote b{font-weight:600}
+
+/* browser frame */
+.browser{border-radius:18px;overflow:hidden;height:100%;min-height:560px;display:flex;flex-direction:column}
+.b-bar{height:38px;flex:none;display:flex;align-items:center;gap:7px;padding:0 16px}
+.b-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.b-bar .url{margin-left:18px;flex:0 0 340px;height:24px;border-radius:8px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ---- Board A specifics ---- */
+.board-a .bh h2{font-family:var(--f-d);font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.board-a .bh h2 em{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--ember);letter-spacing:-.02em}
+.board-a .kick{color:var(--ember6)}
+.board-a .status{background:var(--saffron);color:var(--ink);border-radius:999px}
+.board-a .concept{color:#3b332c}
+.board-a .kw span{background:var(--sand);border-radius:999px;color:var(--ink)}
+.board-a .panel{background:#fff;border:1px solid var(--border);border-radius:20px}
+.board-a .ptitle,.board-a .spec-l{color:var(--ink6)}
+.board-a .sw i{border-radius:999px 999px 10px 10px;box-shadow:inset 0 0 0 1px rgba(21,17,14,.08)}
+.board-a .spec .aa{font-family:var(--f-d);font-weight:800;letter-spacing:-.04em}
+.board-a .spec .aa em{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--ember)}
+.board-a .spec .sample{font-family:var(--f-d);font-weight:800;letter-spacing:-.02em}
+.board-a .spec .sample em{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--ember6)}
+.board-a .browser{background:#fff;border:1px solid var(--border);box-shadow:0 40px 80px -50px rgba(45,42,134,.45)}
+.board-a .b-bar{background:var(--sand)}
+.board-a .b-bar i{background:#D9CBB6}
+.board-a .b-bar .url{background:#fff;color:var(--ink6)}
+.board-a .pc h3{color:var(--ink)}
+.board-a .pros li:before{color:var(--palm)}
+.board-a .cons li:before{color:var(--ember6)}
+.board-a .risk{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px}
+.board-a .cnote{border-top:1px solid var(--border);color:var(--ink6)}
+.board-a .cnote b{color:var(--ink)}
+.sev.h{background:#FDE4E1;color:#8F1C13}
+.sev.m{background:#FFF1C2;color:#5C4400}
+.sev.l{background:#DDF1E8;color:#145A42}
+
+.hero-a{flex:1;display:flex;flex-direction:column;background:var(--paper);position:relative;overflow:hidden}
+.hero-a .pat{position:absolute;inset:0;opacity:.9}
+.ha-nav{position:relative;display:flex;align-items:center;gap:36px;padding:20px 36px}
+.ha-nav .lockup .mk{width:30px;height:30px}
+.ha-nav .wm{font-size:26px}
+.ha-nav ul{list-style:none;display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--ink);margin-left:20px}
+.ha-nav .r{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px;font-weight:500}
+.ha-main{position:relative;flex:1;display:grid;grid-template-columns:1fr 360px;gap:20px;padding:14px 36px 36px 36px;align-items:center}
+.ha-over{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink6);background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px 6px 8px}
+.ha-over i{width:20px;height:20px;border-radius:50%;background:var(--saffron);display:block}
+.ha-over b{font-family:var(--f-s);font-style:italic;font-weight:400;font-size:15px;color:var(--ink)}
+.hero-a h3{font-family:var(--f-d);font-weight:800;font-size:64px;line-height:.98;letter-spacing:-.035em;margin:20px 0 18px;color:var(--ink)}
+.hero-a h3 em{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--ember);letter-spacing:-.01em;font-size:1.06em}
+.ha-sub{font-size:16px;line-height:1.55;color:#3b332c;max-width:420px}
+.ha-btns{display:flex;gap:12px;margin-top:26px}
+.ha-note{display:flex;gap:8px;align-items:center;margin-top:18px;font-size:13px;color:var(--ink6)}
+.ha-art{position:relative;height:410px}
+.ha-art .big{position:absolute;right:6px;top:0;width:300px;height:390px;border-radius:999px 999px 26px 26px;overflow:hidden}
+.ha-art .big .inner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:156px;height:228px;border-radius:999px 999px 0 0;background:var(--ember);box-shadow:0 0 0 10px var(--paper)}
+.ha-art .big .inner:after{content:"";position:absolute;left:50%;bottom:44px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--saffron)}
+.ha-art .big .step{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--sand)}
+.float{position:absolute;background:#fff;border-radius:18px;box-shadow:0 22px 40px -20px rgba(21,17,14,.45),0 0 0 1px rgba(21,17,14,.05)}
+.f1{left:-30px;bottom:26px;width:252px;padding:14px}
+.f1 .t{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3}
+.f1 .t small{display:block;color:var(--ink6);font-size:11.5px}
+.f1 .bb{display:flex;gap:8px;margin-top:12px}
+.f2{left:4px;top:34px;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:999px;font-size:12.5px;font-weight:600}
+.f2 .cal{width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--ember6);display:grid;place-items:center}
+.f2 small{display:block;font-weight:500;color:var(--ink6);font-size:11px}
+
+/* ---- Board B specifics ---- */
+.board-b .bh h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;color:#F4F1EA;text-shadow:0 0 34px rgba(255,92,77,.55)}
+.board-b .bh h2 span{color:#C8FF3D;text-shadow:0 0 30px rgba(200,255,61,.6)}
+.board-b .kick{color:#FF5C4D}
+.board-b .status{background:#211F2B;color:#B4B1BF;border:1px solid #3A3747;border-radius:6px}
+.board-b .concept{color:#CFCBD6;font-family:'DM Sans'}
+.board-b .kw span{background:#17161F;border:1px solid #2A2835;border-radius:6px;color:#F4F1EA;font-family:'DM Sans'}
+.board-b .panel{background:#141319;border:1px solid #2A2835;border-radius:14px}
+.board-b .ptitle,.board-b .spec-l{color:#8A8796}
+.board-b .sw i{border-radius:8px;box-shadow:inset 0 0 0 1px rgba(244,241,234,.12)}
+.board-b .sw .glow-c{box-shadow:0 0 22px rgba(255,92,77,.55)}
+.board-b .sw .glow-l{box-shadow:0 0 22px rgba(200,255,61,.5)}
+.board-b .sw .glow-u{box-shadow:0 0 22px rgba(139,124,255,.6)}
+.board-b .spec .aa{font-family:'Anton';font-weight:400;text-transform:uppercase;color:#F4F1EA}
+.board-b .spec .aa span{color:#FF5C4D;text-shadow:0 0 20px rgba(255,92,77,.8)}
+.board-b .spec .fam,.board-b .spec .body{font-family:'DM Sans';color:#CFCBD6}
+.board-b .spec .sample{font-family:'Anton';font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.board-b .browser{background:#0B0B10;border:1px solid #2A2835;box-shadow:0 0 80px -30px rgba(255,92,77,.45)}
+.board-b .b-bar{background:#141319}
+.board-b .b-bar i{background:#2E2C39}
+.board-b .b-bar .url{background:#0B0B10;color:#8A8796}
+.board-b .pc{font-family:'DM Sans'}
+.board-b .pc h3{color:#F4F1EA}
+.board-b .pros li:before{color:#C8FF3D}
+.board-b .cons li:before{color:#FF5C4D}
+.board-b .pc li{color:#DAD6E0}
+.board-b .risk{background:#141319;border:1px solid #2A2835;border-radius:14px;padding:22px}
+.board-b .cnote{border-top:1px solid #2A2835;color:#A9A5B3;font-family:'DM Sans'}
+.board-b .cnote b{color:#F4F1EA}
+.board-b .sev.h{background:#4A1714;color:#FFB4AB}
+.board-b .sev.m{background:#3D3410;color:#FFE08A}
+.board-b .sev.l{background:#12352A;color:#9BE3C3}
+
+.hero-b{flex:1;position:relative;overflow:hidden;background:radial-gradient(60% 60% at 80% 30%,rgba(139,124,255,.22),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(255,92,77,.25),transparent 70%),#0B0B10;color:#F4F1EA;font-family:'DM Sans';display:flex;flex-direction:column}
+.hb-nav{display:flex;align-items:center;gap:30px;padding:20px 36px;font-size:13px;font-weight:500;color:#CFCBD6}
+.logo-b{font-family:'Anton';font-size:30px;letter-spacing:.04em;color:#F4F1EA;display:inline-flex;align-items:flex-start;gap:3px}
+.logo-b i{width:9px;height:9px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 10px #C8FF3D;margin-top:5px}
+.hb-nav .links{display:flex;gap:24px;margin-left:16px;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;font-weight:700}
+.hb-nav .btn{margin-left:auto}
+.hb-main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:10px;padding:0 36px;align-items:center}
+.hero-b h3{font-family:'Anton';font-weight:400;font-size:104px;line-height:.9;text-transform:uppercase;letter-spacing:.005em}
+.hero-b h3 span{color:#FF5C4D;text-shadow:0 0 28px rgba(255,92,77,.85),0 0 4px rgba(255,92,77,.9)}
+.hb-sub{display:flex;gap:22px;align-items:center;margin-top:24px}
+.hb-sub p{font-size:15px;line-height:1.5;color:#CFCBD6;max-width:280px}
+.flyers{position:relative;height:370px}
+.flyer{position:absolute;width:210px;padding:16px;border-radius:12px;background:#17161F;border:1px solid #2A2835}
+.flyer small{font-size:10.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.flyer b{display:block;font-family:'Anton';font-weight:400;font-size:28px;line-height:.95;text-transform:uppercase;margin:8px 0 10px}
+.flyer span{font-size:12px;color:#A9A5B3}
+.fl1{right:0;top:0;transform:rotate(4deg);box-shadow:0 0 0 1.5px #FF5C4D,0 0 30px rgba(255,92,77,.45)}
+.fl1 small{color:#FF5C4D}
+.fl2{right:70px;top:196px;transform:rotate(-5deg);box-shadow:0 0 0 1.5px #C8FF3D,0 0 30px rgba(200,255,61,.35)}
+.fl2 small{color:#C8FF3D}
+.marquee{height:44px;flex:none;background:#C8FF3D;color:#0B0B10;display:flex;align-items:center;gap:18px;white-space:nowrap;font-family:'Anton';font-size:20px;letter-spacing:.06em;padding-left:20px;margin-top:14px;box-shadow:0 0 30px rgba(200,255,61,.45)}
+
+/* ---- Board C specifics ---- */
+.board-c .bh h2{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.05em;color:#111}
+.board-c .bh h2 span{background:#FFC300;padding:0 10px;box-shadow:6px 6px 0 #111}
+.board-c .kick{color:#D7263D;font-family:'Space Grotesk'}
+.board-c .status{background:#fff;color:#111;border:2px solid #111}
+.board-c .concept{color:#2a2520;font-family:'Space Grotesk'}
+.board-c .kw span{background:#fff;border:2px solid #111;color:#111;font-family:'Space Grotesk'}
+.board-c .panel{background:#fff;border:2px solid #111;box-shadow:6px 6px 0 #111}
+.board-c .ptitle,.board-c .spec-l{color:#5A5045;font-family:'Space Mono'}
+.board-c .sw i{border:2px solid #111}
+.board-c .spec .aa{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.05em}
+.board-c .spec .fam,.board-c .spec .body{font-family:'Space Grotesk'}
+.board-c .spec .sample{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.03em}
+.board-c .browser{background:#fff;border:2px solid #111;box-shadow:8px 8px 0 #111;border-radius:0}
+.board-c .b-bar{background:#fff;border-bottom:2px solid #111}
+.board-c .b-bar i{border:2px solid #111;background:#FFF6E5}
+.board-c .b-bar .url{background:#FFF6E5;border:2px solid #111;border-radius:0;color:#5A5045;font-family:'Space Mono'}
+.board-c .pc{font-family:'Space Grotesk'}
+.board-c .pros li:before{color:#0E8A4A}
+.board-c .cons li:before{color:#D7263D}
+.board-c .risk{background:#fff;border:2px solid #111;padding:22px;box-shadow:6px 6px 0 #111}
+.board-c .cnote{border-top:2px solid #111;color:#5A5045;font-family:'Space Grotesk'}
+.board-c .cnote b{color:#111}
+.board-c .sev{border:1.5px solid #111}
+
+.hero-c{flex:1;display:flex;flex-direction:column;background:#FFF6E5;font-family:'Space Grotesk';color:#111}
+.hc-stripe{height:12px;flex:none;display:grid;grid-template-columns:repeat(12,1fr)}
+.hc-nav{display:flex;align-items:center;gap:30px;padding:18px 36px;font-size:14px;font-weight:500;border-bottom:2px solid #111}
+.logo-c{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:26px;letter-spacing:-.04em}
+.logo-c .g4{width:28px;height:28px;display:grid;grid-template-columns:1fr 1fr;border:2px solid #111}
+.hc-nav .links{display:flex;gap:24px;margin-left:16px}
+.hc-nav .btn{margin-left:auto}
+.hc-main{flex:1;display:grid;grid-template-columns:1fr 380px;gap:28px;padding:30px 36px 34px;align-items:center}
+.hero-c h3{font-weight:700;font-size:58px;line-height:1;letter-spacing:-.05em}
+.hero-c h3 mark{background:#FFC300;color:#111;padding:0 6px}
+.hero-c p{font-size:16px;line-height:1.5;color:#2a2520;margin:18px 0 26px;max-width:400px}
+.hc-btns{display:flex;gap:14px}
+.hc-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);width:380px;height:380px;border:2px solid #111;box-shadow:8px 8px 0 #111}
+
+/* ---------- scoring ---------- */
+.scoring{padding-top:112px;padding-bottom:40px;border-top:1px solid var(--border)}
+.sgrid{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:start}
+table.st{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-size:14.5px}
+.st th,.st td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.st thead th{background:var(--sand);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink6)}
+.st thead th.ca{background:var(--indigo);color:#fff}
+.st td.n{text-align:center;width:128px}
+.st th.n{text-align:center}
+.st .cr b{display:block;font-weight:600;font-size:15px}
+.st .cr small{display:block;color:var(--ink6);font-size:13px;margin-top:3px;line-height:1.45}
+.st .w{color:var(--ink6);font-weight:600;width:80px}
+.dots{display:inline-flex;gap:4px;margin-bottom:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--border)}
+.dots i.f{background:var(--ink)}
+.st td.ca .dots i.f{background:var(--indigo)}
+.st td.n b{display:block;font-family:var(--f-d);font-weight:800;font-size:20px}
+.st td.n small{display:block;font-size:12px;color:var(--ink6);line-height:1.35;margin-top:2px}
+.st td.ca{background:#F4F2FF}
+.st tfoot td{background:var(--sand);font-weight:600;border-bottom:0}
+.st tfoot td.n b{font-size:30px}
+.st tfoot td.ca{background:var(--indigo);color:#fff}
+.st tfoot td.ca small{color:#D9D8FF}
+.dec{background:var(--indigo);color:#fff;border-radius:999px 999px 28px 28px;padding:96px 40px 40px;position:relative;overflow:hidden}
+.dec .pat{position:absolute;inset:0;opacity:.6}
+.dec > *{position:relative}
+.dec .mk{width:64px;height:64px;margin:0 auto 20px;display:block;border-radius:15px;box-shadow:0 0 0 2px rgba(251,246,238,.35)}
+.dec .overline{color:#C9C7F7;text-align:center}
+.dec h3{font-family:var(--f-d);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;text-align:center;margin:12px 0 22px}
+.dec h3 em{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--saffron)}
+.dec ol{list-style:none;counter-reset:n;display:grid;gap:12px}
+.dec li{counter-increment:n;font-size:14.5px;line-height:1.5;padding-left:34px;position:relative;color:#ECEBFF}
+.dec li b{color:#fff;font-weight:600}
+.dec li:before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--saffron);color:var(--ink);font-size:12px;font-weight:700;display:grid;place-items:center}
+.keep{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.keep > div{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px}
+.keep h4{font-family:var(--f-d);font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.keep p{font-size:14.5px;color:#3b332c;line-height:1.55}
+.method{margin-top:24px;font-size:13px;color:var(--ink6);line-height:1.55;max-width:980px}
+
+/* ---------- footer ---------- */
+.foot{margin-top:96px;padding-top:36px;padding-bottom:48px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 360px;gap:40px;font-size:13px;color:var(--ink6);line-height:1.6}
+.foot b{color:var(--ink);font-weight:600}
+.cobrand{display:flex;align-items:center;gap:14px;justify-self:end;align-self:start}
+.cobrand .slot{width:150px;height:48px;border:1.5px dashed var(--stone);border-radius:10px;display:grid;place-items:center;font-size:10px;text-align:center;line-height:1.25;color:var(--ink6);padding:4px}
+.cobrand .by{font-size:13px;color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<!-- Icon sprite. Paths follow the lucide icon set (ISC licence, lucide.dev); see asset-register.md -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hodi-mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#2D2A86"/><path d="M168 404V246a88 88 0 0 1 176 0v158" fill="none" stroke="#F0643A" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="36" fill="#F5B700"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar wrap">
+  <div class="lockup"><svg class="mk" aria-label="Hodi"><use href="#hodi-mark"/></svg><span class="wm">hodi</span></div>
+  <div class="meta">
+    <span>Visual direction study</span>
+    <span>v1 · 11 December 2026</span>
+    <span class="pill"><span class="d"></span>Internal · for owner &amp; investor review</span>
+  </div>
+</header>
+
+<!-- ================= COVER ================= -->
+<section class="cover wrap">
+  <div>
+    <p class="overline">Brand identity · Design directions</p>
+    <h1>Three ways to open the <em>door.</em></h1>
+    <p class="lede">In Swahili, <i>“Hodi!”</i> is what you call at a friend’s door: <i>may I come in?</i> The host answers <i>“Karibu”</i>, welcome. We built three visual directions for that moment as working interface, not moodboards: a landing page, a feed card, an event card, a chat and a button set for each one.</p>
+    <div class="decision"><b>Recommended: Direction A, Doorway</b><span>4.70 / 5 weighted</span></div>
+  </div>
+  <div class="doors">
+    <figure class="door door-a">
+      <div class="frame pat-indigo"><div class="frame arcs" style="position:absolute;inset:0;border-radius:0"></div><div class="inner"></div><div class="sdot"></div><div class="step"></div></div>
+      <figcaption><b>A · Doorway</b><span class="chosen">Chosen</span></figcaption>
+    </figure>
+    <figure class="door door-b">
+      <div class="frame"><div class="tag">TONIGHT</div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+      <figcaption><b>B · Night Market</b><span>Explored</span></figcaption>
+    </figure>
+    <figure class="door door-c">
+      <div class="frame">
+        <div class="blk q-br R y"></div><div class="blk sol K"></div><div class="blk tri B w"></div>
+        <div class="blk str Y k"></div><div class="blk q-tl G w"></div><div class="blk dot W r"></div>
+        <div class="blk tri2 R b"></div><div class="blk half Y g"></div><div class="blk q-tr K y"></div>
+        <div class="blk sol B"></div><div class="blk strh W r"></div><div class="blk q-bl Y k"></div>
+      </div>
+      <figcaption><b>C · Textile Grid</b><span>Explored</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 01 SIDE BY SIDE ================= -->
+<section class="sec wrap" id="side-by-side">
+  <div class="sec-h">
+    <div class="sec-n">01</div>
+    <h2>Same screen, three <em>voices.</em></h2>
+    <p>The local feed for Hamburg, with identical demo content in each direction. It shows how each system copes with practical content (a newcomer Q&amp;A, a Bürgeramt tip), not only with a party.</p>
+  </div>
+  <div class="compare">
+    <!-- A -->
+    <div class="cmp-col cmp-a">
+      <div class="stage"><div class="bgarch"></div>
+        <div class="phone"><div class="screen t-a"><div class="notch"></div>
+          <div class="sbar"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="appbar"><div class="lockup"><svg class="mk" style="width:28px;height:28px"><use href="#hodi-mark"/></svg><span class="wm" style="font-size:24px">hodi</span></div><div class="acts"><svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-bell"/></svg></div></div>
+          <div class="ptabs"><span class="ptab">Following</span><span class="ptab" style="background:#2D2A86;color:#fff;border-radius:999px">Hamburg</span><span class="ptab">Discover</span></div>
+          <div class="feedcol">
+            <div class="lbl">This week near you</div>
+            <article class="event"><div class="ev-art" style="height:104px"><div class="ev-date" style="top:12px;height:66px;width:52px"><small>Sun</small><b style="font-size:22px">20</b><small>Dec</small></div><div class="win pat-indigo" style="width:120px;height:96px;right:14px"><div class="door" style="width:50px;height:62px"></div></div></div>
+              <div class="ev-body" style="padding:12px 14px 14px"><div class="ev-cat">Meetup · Free</div><h4 style="font-size:17px;margin:4px 0 8px">Newcomer Q&amp;A: Anmeldung, insurance, housing</h4><ul class="ev-meta" style="font-size:12px"><li><svg class="ic sm"><use href="#i-pin"/></svg>Demo community centre, St. Georg</li></ul></div></article>
+            <article class="feed" style="padding:14px 14px 10px"><div class="feed-h"><div class="av">F</div><div class="who"><b>Fatou</b><span class="demo">Demo</span><small>Newcomers Help Desk · 3 h</small></div></div>
+              <p style="font-size:13.5px;margin:10px 0">PSA: the Bürgeramt appointment portal releases new slots early in the morning. Check before 8 am!</p>
+              <div class="feed-f" style="font-size:12px"><span class="on"><svg class="ic sm"><use href="#i-heart"/></svg>4</span><span><svg class="ic sm"><use href="#i-msg"/></svg>1</span><span class="sp"></span><svg class="ic sm"><use href="#i-bookmark"/></svg></div></article>
+          </div>
+          <div class="botnav"><span class="on"><svg class="ic"><use href="#i-home"/></svg>Home</span><span><svg class="ic"><use href="#i-users"/></svg>Communities</span><span><svg class="ic"><use href="#i-map"/></svg>Map</span><span><svg class="ic"><use href="#i-cal"/></svg>Events</span><span><svg class="ic"><use href="#i-msg"/></svg>Chats</span></div>
+        </div></div>
+      </div>
+      <div class="cmp-cap">
+        <div class="nm"><h3><small>A</small>Doorway</h3><span class="score">4.70<small> / 5</small></span></div>
+        <p>Warm paper, a deep indigo frame, an ember doorway and a saffron dot: the person who just said “Hodi”. Editorial and grown-up; the arch carries the welcome.</p>
+        <div class="chips"><i style="background:#FBF6EE"></i><i style="background:#15110E"></i><i style="background:#2D2A86"></i><i style="background:#E8552E"></i><i style="background:#C2401C"></i><i style="background:#F5B700"></i><i style="background:#1D7A5A"></i></div>
+        <div class="fonts">Bricolage Grotesque · Instrument Sans · <i style="font-family:var(--f-s)">Instrument Serif</i></div>
+        <span class="verdict v-yes"><svg class="ic sm"><use href="#i-check"/></svg>Chosen direction</span>
+      </div>
+    </div>
+    <!-- B -->
+    <div class="cmp-col cmp-b">
+      <div class="stage"><div class="bgarch"></div>
+        <div class="phone" style="background:#000"><div class="screen t-b"><div class="notch"></div>
+          <div class="sbar"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="appbar"><span class="logo-b" style="font-size:26px">HODI<i></i></span><div class="acts"><svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-bell"/></svg></div></div>
+          <div class="ptabs"><span class="ptab" style="text-transform:uppercase;letter-spacing:.08em;font-size:11px">Following</span><span class="ptab" style="background:#C8FF3D;color:#0B0B10;border-radius:8px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;box-shadow:0 0 16px rgba(200,255,61,.5)">Hamburg</span><span class="ptab" style="text-transform:uppercase;letter-spacing:.08em;font-size:11px">Discover</span></div>
+          <div class="feedcol">
+            <div class="lbl">Tonight &amp; this week</div>
+            <article class="event"><div class="ev-art" style="height:104px"><div class="lines"></div><div class="ev-date" style="bottom:10px"><b style="font-size:42px">20.12</b><small>Sunday · 17:00</small></div></div>
+              <div class="ev-body" style="padding:12px 14px 14px"><div class="ev-cat">Meetup · Free</div><h4 style="font-size:20px;margin:4px 0 8px">Newcomer Q&amp;A: Anmeldung, insurance, housing</h4><ul class="ev-meta" style="font-size:12px"><li><svg class="ic sm"><use href="#i-pin"/></svg>Demo community centre, St. Georg</li></ul></div></article>
+            <article class="feed" style="padding:14px 14px 10px"><div class="feed-h"><div class="av">F</div><div class="who"><b>Fatou</b><span class="demo">Demo</span><small>Newcomers Help Desk · 3 h</small></div></div>
+              <p style="font-size:13.5px;margin:10px 0">PSA: the Bürgeramt appointment portal releases new slots early in the morning. Check before 8 am!</p>
+              <div class="feed-f" style="font-size:12px"><span class="on"><svg class="ic sm"><use href="#i-heart"/></svg>4</span><span><svg class="ic sm"><use href="#i-msg"/></svg>1</span><span class="sp"></span><svg class="ic sm"><use href="#i-bookmark"/></svg></div></article>
+          </div>
+          <div class="botnav"><span class="on" style="color:#C8FF3D"><svg class="ic"><use href="#i-home"/></svg>HOME</span><span><svg class="ic"><use href="#i-users"/></svg>CREWS</span><span><svg class="ic"><use href="#i-map"/></svg>MAP</span><span><svg class="ic"><use href="#i-cal"/></svg>EVENTS</span><span><svg class="ic"><use href="#i-msg"/></svg>CHATS</span></div>
+        </div></div>
+      </div>
+      <div class="cmp-cap">
+        <div class="nm"><h3><small>B</small>Night Market</h3><span class="score">2.30<small> / 5</small></span></div>
+        <p>Near-black canvas, electric coral and lime, condensed poster type and neon glow. Strong energy, but a practical help desk post ends up looking like a club flyer.</p>
+        <div class="chips"><i style="background:#0B0B10"></i><i style="background:#17161F"></i><i style="background:#FF5C4D"></i><i style="background:#C8FF3D"></i><i style="background:#8B7CFF"></i><i style="background:#F4F1EA"></i><i style="background:#8A8796"></i></div>
+        <div class="fonts"><span style="font-family:Anton;letter-spacing:.04em">ANTON</span> · DM Sans</div>
+        <span class="verdict v-no">Not chosen: too narrow, neon accessibility</span>
+      </div>
+    </div>
+    <!-- C -->
+    <div class="cmp-col cmp-c">
+      <div class="stage"><div class="bgarch"></div>
+        <div class="phone"><div class="screen t-c"><div class="notch"></div>
+          <div class="sbar"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="appbar"><span class="logo-c" style="font-size:22px"><span class="g4" style="width:24px;height:24px"><i class="blk q-br R y"></i><i class="blk sol K"></i><i class="blk sol B"></i><i class="blk q-tl G w"></i></span>hodi</span><div class="acts"><svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-bell"/></svg></div></div>
+          <div class="ptabs"><span class="ptab">Following</span><span class="ptab" style="background:#1B3FAB;color:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111">Hamburg</span><span class="ptab">Discover</span></div>
+          <div class="feedcol" style="padding-right:16px">
+            <div class="lbl">This week near you</div>
+            <article class="event"><div class="ev-art" style="height:96px">
+              <div class="blk q-br R y"></div><div class="blk sol K"></div><div class="blk tri B w"></div><div class="blk str Y k"></div><div class="blk q-tl G w"></div><div class="blk dot W r"></div>
+              <div class="blk tri2 R b"></div><div class="blk half Y g"></div><div class="blk q-tr K y"></div><div class="blk sol B"></div><div class="blk strh W r"></div><div class="blk q-bl Y k"></div>
+              <div class="ev-date" style="width:52px;height:58px;top:10px;left:10px"><small>Sun</small><b style="font-size:20px">20</b><small>Dec</small></div></div>
+              <div class="ev-body" style="padding:12px 14px 14px"><div class="ev-cat">Meetup · Free</div><h4 style="font-size:17px;margin:4px 0 8px">Newcomer Q&amp;A: Anmeldung, insurance, housing</h4><ul class="ev-meta" style="font-size:12px"><li><svg class="ic sm"><use href="#i-pin"/></svg>Demo community centre, St. Georg</li></ul></div></article>
+            <article class="feed" style="padding:0 14px 10px"><div class="band"><i class="blk sol R"></i><i class="blk sol Y"></i><i class="blk sol B"></i><i class="blk sol G"></i><i class="blk sol K"></i><i class="blk sol R"></i><i class="blk sol Y"></i><i class="blk sol B"></i></div><div class="feed-h"><div class="av">F</div><div class="who"><b>Fatou</b><span class="demo">Demo</span><small>Newcomers Help Desk · 3 h</small></div></div>
+              <p style="font-size:13.5px;margin:10px 0">PSA: the Bürgeramt appointment portal releases new slots early in the morning. Check before 8 am!</p>
+              <div class="feed-f" style="font-size:12px"><span class="on"><svg class="ic sm"><use href="#i-heart"/></svg>4</span><span><svg class="ic sm"><use href="#i-msg"/></svg>1</span><span class="sp"></span><svg class="ic sm"><use href="#i-bookmark"/></svg></div></article>
+          </div>
+          <div class="botnav" style="border-top:2px solid #111"><span class="on"><svg class="ic"><use href="#i-home"/></svg>Home</span><span><svg class="ic"><use href="#i-users"/></svg>Communities</span><span><svg class="ic"><use href="#i-map"/></svg>Map</span><span><svg class="ic"><use href="#i-cal"/></svg>Events</span><span><svg class="ic"><use href="#i-msg"/></svg>Chats</span></div>
+        </div></div>
+      </div>
+      <div class="cmp-cap">
+        <div class="nm"><h3><small>C</small>Textile Grid</h3><span class="score">2.90<small> / 5</small></span></div>
+        <p>Bold colour blocking in strong primaries, abstracted from cloth. Memorable, but noisy around user content and easily read as a stereotype.</p>
+        <div class="chips"><i style="background:#FFF6E5"></i><i style="background:#111111"></i><i style="background:#D7263D"></i><i style="background:#FFC300"></i><i style="background:#1B3FAB"></i><i style="background:#0E8A4A"></i><i style="background:#FFE7B8"></i></div>
+        <div class="fonts" style="font-family:'Space Grotesk'">Space Grotesk · Space Mono</div>
+        <span class="verdict v-no">Not chosen: stereotype &amp; appropriation risk</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 DIRECTION A ================= -->
+<section class="board board-a t-a" id="direction-a">
+  <div class="bh">
+    <div>
+      <div class="kick"><span>02 · Direction A</span><span class="status">Chosen</span></div>
+      <h2>Door<em>way</em></h2>
+    </div>
+    <div>
+      <p class="concept">The door is the brand. A warm paper world, a deep indigo frame, an ember doorway and a saffron dot: the person who just called “Hodi”. Editorial type gives grown-up warmth, and the arch carries the welcome into avatars, media, sheets and motion.</p>
+      <div class="kw"><span>Warm</span><span>Editorial</span><span>Grown-up</span><span>A little playful</span><span>Region-neutral</span></div>
+    </div>
+  </div>
+
+  <div class="row1">
+    <div class="side">
+      <div class="panel">
+        <div class="ptitle"><span>Palette</span><span>WCAG checked</span></div>
+        <div class="sw">
+          <div><i style="background:#FBF6EE"></i><b>Paper</b><code>#FBF6EE</code></div>
+          <div><i style="background:#15110E"></i><b>Ink</b><code>#15110E</code></div>
+          <div><i style="background:#2D2A86"></i><b>Indigo</b><code>#2D2A86</code></div>
+          <div><i style="background:#F1E7D8"></i><b>Sand</b><code>#F1E7D8</code></div>
+          <div><i style="background:#E8552E"></i><b>Ember</b><code>#E8552E</code></div>
+          <div><i style="background:#C2401C"></i><b>Ember-600</b><code>#C2401C</code></div>
+          <div><i style="background:#F5B700"></i><b>Saffron</b><code>#F5B700</code></div>
+          <div><i style="background:#1D7A5A"></i><b>Palm</b><code>#1D7A5A</code></div>
+        </div>
+      </div>
+      <div class="panel spec">
+        <div class="ptitle"><span>Type</span><span>SIL OFL 1.1</span></div>
+        <div class="aa">Aa <em>Aa</em></div>
+        <div class="fam"><span><b>Bricolage Grotesque</b> 700 / 800, display, −0.02em</span><span><b>Instrument Sans</b> 400 / 500 / 600, UI &amp; body</span><span><b>Instrument Serif</b> italic, one word per headline</span></div>
+        <div class="sample">Karibu, <em>neighbour.</em></div>
+        <p class="body">Communities, events and conversations for African and diaspora communities across Europe, without handing out your phone number.</p>
+      </div>
+    </div>
+
+    <div class="browser">
+      <div class="b-bar"><i></i><i></i><i></i><span class="url"><svg class="ic sm"><use href="#i-lock"/></svg>hodi · web preview</span></div>
+      <div class="hero-a">
+        <div class="pat pat-paper"></div>
+        <nav class="ha-nav">
+          <div class="lockup"><svg class="mk"><use href="#hodi-mark"/></svg><span class="wm">hodi</span></div>
+          <ul><li>Communities</li><li>Events</li><li>Map</li><li>For organisers</li></ul>
+          <div class="r"><span>Log in</span><span class="btn p sm">Say Hodi</span></div>
+        </nav>
+        <div class="ha-main">
+          <div>
+            <span class="ha-over"><i></i><b>Hodi</b> is Swahili for “May I come in?”</span>
+            <h3>Say Hodi.<br>Find your <em>people.</em></h3>
+            <p class="ha-sub">Communities, events and conversations for African and diaspora communities across Europe, and for everyone who wants to connect with them.</p>
+            <div class="ha-btns"><span class="btn p">Say Hodi <svg class="ic"><use href="#i-arrow"/></svg></span><span class="btn o">Explore events</span></div>
+            <p class="ha-note"><svg class="ic sm"><use href="#i-lock"/></svg>No phone number needed. You decide who can message you.</p>
+          </div>
+          <div class="ha-art">
+            <div class="big pat-indigo"><div class="arcs" style="position:absolute;inset:0"></div><div class="inner"></div><div class="step"></div></div>
+            <div class="float f2"><span class="cal"><svg class="ic sm"><use href="#i-cal"/></svg></span><span>Sat 19 Dec · Supper club<small>Munich Food &amp; Culture Club</small></span></div>
+            <div class="float f1">
+              <div class="t"><div class="av k">K</div><div><b>Kwame</b> sent you a Hodi<small>Frankfurt Afrobeats Collective</small></div></div>
+              <div class="bb"><span class="btn s xs">Karibu</span><span class="btn o xs">Not now</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <div class="spec-l"><span>Feed card</span><span>Arch avatar</span></div>
+      <article class="feed">
+        <div class="feed-h"><div class="av">A</div><div class="who"><b>Amara</b><span class="demo">Demo</span><small>Berlin · 30 min · Public</small></div><svg class="ic" style="color:var(--mu)"><use href="#i-more"/></svg></div>
+        <p>First week on Hodi. Love that I can find events without joining 40 group chats.</p>
+        <span class="ctag"><svg class="ic sm"><use href="#i-pin"/></svg>Berlin · Local</span>
+        <div class="feed-f"><span class="on"><svg class="ic"><use href="#i-heart"/></svg>3</span><span><svg class="ic"><use href="#i-msg"/></svg>1</span><span><svg class="ic"><use href="#i-share"/></svg></span><span class="sp"></span><svg class="ic"><use href="#i-bookmark"/></svg></div>
+      </article>
+    </div>
+    <div>
+      <div class="spec-l"><span>Event card</span><span>No-image cover</span></div>
+      <article class="event">
+        <div class="ev-art"><div class="ev-date"><small>Sat</small><b>19</b><small>Dec</small></div><div class="win pat-indigo"><div class="door"></div></div></div>
+        <div class="ev-body">
+          <div class="ev-cat">Food · In person</div>
+          <h4>Supper club: West African street food</h4>
+          <ul class="ev-meta"><li><svg class="ic sm"><use href="#i-clock"/></svg>19:00 – 23:00</li><li><svg class="ic sm"><use href="#i-pin"/></svg>Demo kitchen, Glockenbach · Munich</li><li><svg class="ic sm"><use href="#i-users"/></svg>Munich Food &amp; Culture Club</li></ul>
+          <div class="ev-f"><span class="price">35 € incl. food</span><span class="btn p xs">Going</span><span class="btn o xs">Interested</span></div>
+        </div>
+      </article>
+    </div>
+    <div>
+      <div class="spec-l"><span>Chat · message request</span><span>Hodi → Karibu</span></div>
+      <div class="chat">
+        <div class="chat-h"><div class="av k">K</div><div class="who"><b>Kwame</b><span class="demo">Demo</span><small>Frankfurt · follows you</small></div><span class="req">Request</span></div>
+        <div class="bub in">Hodi! Saw you just moved to Frankfurt. The Afrobeats Collective runs a beginners’ dance class on Thursday, if you fancy it.</div>
+        <div class="sys"><svg class="ic sm"><use href="#i-door"/></svg>You said <span class="k">Karibu</span> · request accepted</div>
+        <div class="bub out">Karibu! Count me in. Do I need to bring anything?</div>
+        <div class="seen">Seen 21:04</div>
+        <div class="composer"><span>Write a message…</span><span class="send"><svg class="ic sm"><use href="#i-send"/></svg></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="spec-l"><span>Buttons</span><span>48 px targets</span></div>
+      <div class="bset">
+        <div class="cap">Primary · Secondary</div>
+        <div class="brow"><span class="btn p">Say Hodi</span><span class="btn s">Karibu</span></div>
+        <div class="cap">Outline · Text · Icon</div>
+        <div class="brow"><span class="btn o">Explore events</span><span class="btn g">Not now</span><span class="btn o icon"><svg class="ic"><use href="#i-plus"/></svg></span></div>
+        <div class="cap">Focus · Destructive · Disabled</div>
+        <div class="brow"><span class="btn p focus sm">Focused</span><span class="btn d sm"><svg class="ic sm"><use href="#i-ban"/></svg>Block</span><span class="btn x sm">Event full</span></div>
+        <div class="cap">Dark mode</div>
+        <div class="darkchip"><span class="btn p sm">Say Hodi</span><span class="btn o sm">Explore</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="pc pros"><h3>Pros</h3><ul>
+      <li>The name becomes the system: arch = the door, saffron dot = the person at it, Hodi / Karibu = request / accept.</li>
+      <li>Region-neutral by construction: no textile, flag or map references, so West, East, Central, Southern and North African, Afro-Caribbean and Afro-European users can all see themselves in it.</li>
+      <li>Every text pairing in the system passes WCAG 2.2 AA (computed). Light and dark themes are defined from day one.</li>
+      <li>Calm enough for safety, privacy and admin screens; expressive enough for events and campaigns.</li>
+    </ul></div>
+    <div class="pc cons"><h3>Cons</h3><ul>
+      <li>Warm paper with an editorial serif is a popular look in current product design, so distinctiveness has to come from the arch, the mark and the Hodi / Karibu language.</li>
+      <li>Less instant “night out” energy than B for party promotion.</li>
+      <li>Three typefaces need discipline: serif italic is for one word per headline only.</li>
+    </ul></div>
+    <div class="pc risk"><h3>Risk assessment</h3><ul>
+      <li><span class="sev m">Medium</span>Swahili origin may read as East African to some users. Mitigation: one-line story in onboarding, credit the word’s origin, community-testing gate before launch.</li>
+      <li><span class="sev m">Medium</span>Ember #E8552E misused for small text (3.38:1 on Paper). Mitigation: tokens only; Ember-600 for text and buttons.</li>
+      <li><span class="sev l">Low</span>Adire-inspired dot-and-line pattern read as Yoruba-specific. Mitigation: abstract, low-contrast, used sparingly, reviewed by community testers.</li>
+      <li><span class="sev l">Low</span>Indigo logo tile on dark backgrounds is only 1.64:1. Logos are exempt from WCAG contrast, but use a hairline or the mono mark there.</li>
+    </ul></div>
+  </div>
+  <div class="cnote"><span><b>Computed contrast:</b> Ink on Paper 17.45:1</span><span>White on Ember-600 5.19:1 (AA)</span><span>Ember on Paper 3.38:1 (large text only)</span><span>Ink-600 on Sand 5.48:1</span><span>Dark: Ink on Ember-400 5.89:1</span></div>
+</section>
+
+<!-- ================= 03 DIRECTION B ================= -->
+<section class="board board-b t-b" id="direction-b">
+  <div class="bh">
+    <div>
+      <div class="kick"><span>03 · Direction B</span><span class="status">Explored · not chosen</span></div>
+      <h2>Night <span>Market</span></h2>
+    </div>
+    <div>
+      <p class="concept">Hodi after dark. A near-black canvas, electric coral and lime, condensed poster type and neon glow: the energy of a Friday-night flyer wall and the queue outside the venue. Everything is loud, urgent and tonight.</p>
+      <div class="kw"><span>Electric</span><span>Nightlife</span><span>Urgent</span><span>Poster</span><span>Dark-only</span></div>
+    </div>
+  </div>
+
+  <div class="row1">
+    <div class="side">
+      <div class="panel">
+        <div class="ptitle"><span>Palette</span><span>Dark-only</span></div>
+        <div class="sw">
+          <div><i style="background:#0B0B10"></i><b>Night</b><code>#0B0B10</code></div>
+          <div><i style="background:#17161F"></i><b>Surface</b><code>#17161F</code></div>
+          <div><i class="glow-c" style="background:#FF5C4D"></i><b>Coral</b><code>#FF5C4D</code></div>
+          <div><i class="glow-l" style="background:#C8FF3D"></i><b>Lime</b><code>#C8FF3D</code></div>
+          <div><i class="glow-u" style="background:#8B7CFF"></i><b>UV</b><code>#8B7CFF</code></div>
+          <div><i style="background:#F4F1EA"></i><b>Bone</b><code>#F4F1EA</code></div>
+          <div><i style="background:#8A8796"></i><b>Smoke</b><code>#8A8796</code></div>
+          <div><i style="background:#2A2835"></i><b>Line</b><code>#2A2835</code></div>
+        </div>
+      </div>
+      <div class="panel spec">
+        <div class="ptitle"><span>Type</span><span>SIL OFL 1.1</span></div>
+        <div class="aa">Aa <span>Aa</span></div>
+        <div class="fam"><span><b>Anton</b> 400, display, uppercase only</span><span><b>DM Sans</b> 400 / 500 / 700, UI &amp; body</span><span>Glow: 0 0 28px of the accent colour</span></div>
+        <div class="sample">Doors open 22:00</div>
+        <p class="body">Parties, supper clubs and meetups from the diaspora scene in your city. Three DJs, one dance floor. Door policy: respect.</p>
+      </div>
+    </div>
+
+    <div class="browser">
+      <div class="b-bar"><i></i><i></i><i></i><span class="url"><svg class="ic sm"><use href="#i-lock"/></svg>hodi · web preview</span></div>
+      <div class="hero-b">
+        <nav class="hb-nav"><span class="logo-b">HODI<i></i></span><span class="links"><span>Tonight</span><span>Events</span><span>Crews</span><span>Map</span></span><span class="btn p sm">Get the app</span></nav>
+        <div class="hb-main">
+          <div>
+            <h3>Find your<br>people<br><span>tonight.</span></h3>
+            <div class="hb-sub"><span class="btn p">Get on the list</span><p>Parties, supper clubs and meetups from the diaspora scene in your city.</p></div>
+          </div>
+          <div class="flyers">
+            <div class="flyer fl1"><small>Fri · Frankfurt</small><b>Amapiano &amp; Afrobeats Night</b><span>Demo club, Ostend · 18+</span></div>
+            <div class="flyer fl2"><small>Sat · Munich</small><b>Supper club: street food</b><span>Demo kitchen, Glockenbach</span></div>
+          </div>
+        </div>
+        <div class="marquee">AFROBEATS ✦ AMAPIANO ✦ SUPPER CLUBS ✦ STUDY NIGHTS ✦ NEWCOMER Q&amp;A ✦ AFTER-WORK MIXERS ✦ AFROBEATS ✦ AMAPIANO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <div class="spec-l"><span>Feed card</span><span>Neon edge</span></div>
+      <article class="feed">
+        <div class="feed-h"><div class="av">A</div><div class="who"><b>Amara</b><span class="demo">Demo</span><small>Berlin · 30 min · Public</small></div><svg class="ic" style="color:var(--mu)"><use href="#i-more"/></svg></div>
+        <p>First week on Hodi. Love that I can find events without joining 40 group chats.</p>
+        <span class="ctag"><svg class="ic sm"><use href="#i-pin"/></svg>Berlin · Local</span>
+        <div class="feed-f"><span class="on"><svg class="ic"><use href="#i-heart"/></svg>3</span><span><svg class="ic"><use href="#i-msg"/></svg>1</span><span><svg class="ic"><use href="#i-share"/></svg></span><span class="sp"></span><svg class="ic"><use href="#i-bookmark"/></svg></div>
+      </article>
+    </div>
+    <div>
+      <div class="spec-l"><span>Event card</span><span>Flyer style</span></div>
+      <article class="event">
+        <div class="ev-art"><div class="lines"></div><span class="age">FOOD</span><div class="ev-date"><b>19.12</b><small>Saturday · 19:00</small></div></div>
+        <div class="ev-body">
+          <div class="ev-cat">Food · In person</div>
+          <h4>Supper club: West African street food</h4>
+          <ul class="ev-meta"><li><svg class="ic sm"><use href="#i-clock"/></svg>19:00 – 23:00</li><li><svg class="ic sm"><use href="#i-pin"/></svg>Demo kitchen, Glockenbach · Munich</li><li><svg class="ic sm"><use href="#i-users"/></svg>Munich Food &amp; Culture Club</li></ul>
+          <div class="ev-f"><span class="price">35 € incl. food</span><span class="btn p xs">Going</span><span class="btn o xs">Maybe</span></div>
+        </div>
+      </article>
+    </div>
+    <div>
+      <div class="spec-l"><span>Chat · message request</span><span>Glow bubbles</span></div>
+      <div class="chat">
+        <div class="chat-h"><div class="av k">K</div><div class="who"><b>Kwame</b><span class="demo">Demo</span><small>Frankfurt · follows you</small></div><span class="req">Request</span></div>
+        <div class="bub in">Hodi! Saw you just moved to Frankfurt. The Afrobeats Collective runs a beginners’ dance class on Thursday, if you fancy it.</div>
+        <div class="sys">Karibu · request accepted</div>
+        <div class="bub out">Karibu! Count me in. Do I need to bring anything?</div>
+        <div class="seen">Seen 21:04</div>
+        <div class="composer"><span>Write a message…</span><span class="send"><svg class="ic sm"><use href="#i-send"/></svg></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="spec-l"><span>Buttons</span><span>Condensed caps</span></div>
+      <div class="bset">
+        <div class="cap">Primary · Secondary</div>
+        <div class="brow"><span class="btn p">Say Hodi</span><span class="btn s">Karibu</span></div>
+        <div class="cap">Outline · Text · Icon</div>
+        <div class="brow"><span class="btn o">Explore events</span><span class="btn g">Not now</span><span class="btn o icon"><svg class="ic"><use href="#i-plus"/></svg></span></div>
+        <div class="cap">Focus · Destructive · Disabled</div>
+        <div class="brow"><span class="btn p focus sm">Focused</span><span class="btn d sm"><svg class="ic sm"><use href="#i-ban"/></svg>Block</span><span class="btn x sm">Sold out</span></div>
+        <div class="cap">Light mode</div>
+        <div class="darkchip" style="background:#F4F1EA"><span class="btn p sm" style="background:#C8FF3D;color:#0B0B10;box-shadow:none">Say Hodi</span><span class="btn o sm" style="color:#0B0B10;box-shadow:inset 0 0 0 1.5px #0B0B10">Explore</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="pc pros"><h3>Pros</h3><ul>
+      <li>Instant energy: strong for event promotion, short-form video and venue posters.</li>
+      <li>Very distinctive next to WhatsApp, Facebook and Meetup.</li>
+      <li>Raw contrast of the accents on Night is high (coral 6.44:1, lime 16.66:1).</li>
+      <li>Dark UI suits late-night use and OLED screens.</li>
+    </ul></div>
+    <div class="pc cons"><h3>Cons</h3><ul>
+      <li>It says “party”, not “newcomer help desk”, “family Saturdays”, “faith community” or “study group”.</li>
+      <li>Condensed all-caps type is hard to read at length and breaks on long German compounds such as “VERANSTALTUNGSANKÜNDIGUNG”.</li>
+      <li>The identity only works dark; a light theme (see button set) loses it.</li>
+      <li>The arch and door story disappears, so the name becomes decoration.</li>
+    </ul></div>
+    <div class="pc risk"><h3>Risk assessment</h3><ul>
+      <li><span class="sev h">High</span>Narrow, party-only perception. It excludes families, older members, faith groups, students and allies, and it reinforces a nightlife stereotype of African communities.</li>
+      <li><span class="sev h">High</span>Neon accessibility. Glow halos blur glyph edges (worse for people with astigmatism), white on coral fails at 3.04:1, and any pulsing neon must stay below 3 flashes per second (WCAG 2.3.1).</li>
+      <li><span class="sev m">Medium</span>Report, appeal and privacy screens look off-tone in a nightlife costume, which undermines trust.</li>
+      <li><span class="sev m">Medium</span>Close to the dark neon look of nightlife ticketing apps, so Hodi would compete on their turf.</li>
+    </ul></div>
+  </div>
+  <div class="cnote"><span><b>Computed contrast:</b> Bone on Night 17.40:1</span><span>Coral on Night 6.44:1</span><span>Night on Lime 16.66:1</span><span>White on Coral 3.04:1 (fails AA)</span><span>Smoke on Surface 5.11:1</span></div>
+</section>
+
+<!-- ================= 04 DIRECTION C ================= -->
+<section class="board board-c t-c" id="direction-c">
+  <div class="bh">
+    <div>
+      <div class="kick"><span>04 · Direction C</span><span class="status">Explored · not chosen</span></div>
+      <h2>Textile <span>Grid</span></h2>
+    </div>
+    <div>
+      <p class="concept">Bold geometric colour blocking: quarter circles, stripes and triangles in strong primaries on a modular grid, abstracted from the confidence of printed and woven cloth. Hard edges, hard shadows, maximum colour.</p>
+      <div class="kw"><span>Bold</span><span>Geometric</span><span>Playful</span><span>Modular</span><span>Loud</span></div>
+    </div>
+  </div>
+
+  <div class="row1">
+    <div class="side">
+      <div class="panel">
+        <div class="ptitle"><span>Palette</span><span>Primaries</span></div>
+        <div class="sw">
+          <div><i style="background:#FFF6E5"></i><b>Cream</b><code>#FFF6E5</code></div>
+          <div><i style="background:#111111"></i><b>Black</b><code>#111111</code></div>
+          <div><i style="background:#D7263D"></i><b>Red</b><code>#D7263D</code></div>
+          <div><i style="background:#FFC300"></i><b>Yellow</b><code>#FFC300</code></div>
+          <div><i style="background:#1B3FAB"></i><b>Blue</b><code>#1B3FAB</code></div>
+          <div><i style="background:#0E8A4A"></i><b>Green</b><code>#0E8A4A</code></div>
+          <div><i style="background:#FFE7B8"></i><b>Straw</b><code>#FFE7B8</code></div>
+          <div><i style="background:#5A5045"></i><b>Earth</b><code>#5A5045</code></div>
+        </div>
+      </div>
+      <div class="panel spec">
+        <div class="ptitle"><span>Type</span><span>SIL OFL 1.1</span></div>
+        <div class="aa">Aa Aa</div>
+        <div class="fam"><span><b>Space Grotesk</b> 700, display, −0.05em</span><span><b>Space Grotesk</b> 400 / 500, UI &amp; body</span><span><b style="font-family:'Space Mono'">Space Mono</b> labels and data</span></div>
+        <div class="sample">Every city. Every culture.</div>
+        <p class="body">Communities, events and conversations for African and diaspora communities across Europe, without handing out your phone number.</p>
+      </div>
+    </div>
+
+    <div class="browser">
+      <div class="b-bar"><i></i><i></i><i></i><span class="url">hodi · web preview</span></div>
+      <div class="hero-c">
+        <div class="hc-stripe"><i class="blk sol R"></i><i class="blk sol Y"></i><i class="blk sol B"></i><i class="blk sol G"></i><i class="blk sol K"></i><i class="blk sol R"></i><i class="blk sol Y"></i><i class="blk sol B"></i><i class="blk sol G"></i><i class="blk sol K"></i><i class="blk sol R"></i><i class="blk sol Y"></i></div>
+        <nav class="hc-nav"><span class="logo-c"><span class="g4"><i class="blk q-br R y"></i><i class="blk sol K"></i><i class="blk sol B"></i><i class="blk q-tl G w"></i></span>hodi</span><span class="links"><span>Communities</span><span>Events</span><span>Map</span></span><span class="btn p sm">Join Hodi</span></nav>
+        <div class="hc-main">
+          <div>
+            <h3>Find your <mark>people.</mark><br>Every city.<br>Every culture.</h3>
+            <p>Communities, events and conversations for African and diaspora communities across Europe, and for everyone who wants to connect with them.</p>
+            <div class="hc-btns"><span class="btn p">Say Hodi</span><span class="btn o">Explore events</span></div>
+          </div>
+          <div class="hc-grid">
+            <div class="blk q-br R y"></div><div class="blk sol K"></div><div class="blk tri B w"></div><div class="blk dot Y g"></div>
+            <div class="blk str Y k"></div><div class="blk q-tl G w"></div><div class="blk half R b"></div><div class="blk sol W"></div>
+            <div class="blk tri2 R b"></div><div class="blk sol Y"></div><div class="blk q-tr K y"></div><div class="blk strh G w"></div>
+            <div class="blk dot W r"></div><div class="blk q-bl B y"></div><div class="blk sol R"></div><div class="blk tri G k"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <div class="spec-l"><span>Feed card</span><span>Hard shadow</span></div>
+      <article class="feed">
+        <div class="band"><i class="blk sol R"></i><i class="blk sol Y"></i><i class="blk sol B"></i><i class="blk sol G"></i><i class="blk sol K"></i><i class="blk sol R"></i><i class="blk sol Y"></i><i class="blk sol B"></i></div>
+        <div class="feed-h"><div class="av">A</div><div class="who"><b>Amara</b><span class="demo">Demo</span><small>Berlin · 30 min · Public</small></div><svg class="ic" style="color:var(--mu)"><use href="#i-more"/></svg></div>
+        <p>First week on Hodi. Love that I can find events without joining 40 group chats.</p>
+        <span class="ctag"><svg class="ic sm"><use href="#i-pin"/></svg>Berlin · Local</span>
+        <div class="feed-f"><span class="on"><svg class="ic"><use href="#i-heart"/></svg>3</span><span><svg class="ic"><use href="#i-msg"/></svg>1</span><span><svg class="ic"><use href="#i-share"/></svg></span><span class="sp"></span><svg class="ic"><use href="#i-bookmark"/></svg></div>
+      </article>
+    </div>
+    <div>
+      <div class="spec-l"><span>Event card</span><span>Block cover</span></div>
+      <article class="event">
+        <div class="ev-art">
+          <div class="blk q-br R y"></div><div class="blk sol K"></div><div class="blk tri B w"></div><div class="blk str Y k"></div><div class="blk q-tl G w"></div><div class="blk dot W r"></div>
+          <div class="blk tri2 R b"></div><div class="blk half Y g"></div><div class="blk q-tr K y"></div><div class="blk sol B"></div><div class="blk strh W r"></div><div class="blk q-bl Y k"></div>
+          <div class="ev-date"><small>Sat</small><b>19</b><small>Dec</small></div>
+        </div>
+        <div class="ev-body">
+          <div class="ev-cat">Food · In person</div>
+          <h4>Supper club: West African street food</h4>
+          <ul class="ev-meta"><li><svg class="ic sm"><use href="#i-clock"/></svg>19:00 – 23:00</li><li><svg class="ic sm"><use href="#i-pin"/></svg>Demo kitchen, Glockenbach · Munich</li><li><svg class="ic sm"><use href="#i-users"/></svg>Munich Food &amp; Culture Club</li></ul>
+          <div class="ev-f"><span class="price">35 € incl. food</span><span class="btn p xs">Going</span><span class="btn o xs">Interested</span></div>
+        </div>
+      </article>
+    </div>
+    <div>
+      <div class="spec-l"><span>Chat · message request</span><span>Block bubbles</span></div>
+      <div class="chat">
+        <div class="chat-h"><div class="av k">K</div><div class="who"><b>Kwame</b><span class="demo">Demo</span><small>Frankfurt · follows you</small></div><span class="req">Request</span></div>
+        <div class="bub in">Hodi! Saw you just moved to Frankfurt. The Afrobeats Collective runs a beginners’ dance class on Thursday, if you fancy it.</div>
+        <div class="sys">Karibu · request accepted</div>
+        <div class="bub out">Karibu! Count me in. Do I need to bring anything?</div>
+        <div class="seen">Seen 21:04</div>
+        <div class="composer"><span>Write a message…</span><span class="send"><svg class="ic sm"><use href="#i-send"/></svg></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="spec-l"><span>Buttons</span><span>Square, offset</span></div>
+      <div class="bset">
+        <div class="cap">Primary · Secondary</div>
+        <div class="brow"><span class="btn p">Say Hodi</span><span class="btn s">Karibu</span></div>
+        <div class="cap">Outline · Text · Icon</div>
+        <div class="brow"><span class="btn o">Explore events</span><span class="btn g">Not now</span><span class="btn o icon"><svg class="ic"><use href="#i-plus"/></svg></span></div>
+        <div class="cap">Focus · Destructive · Disabled</div>
+        <div class="brow"><span class="btn p focus sm">Focused</span><span class="btn d sm"><svg class="ic sm"><use href="#i-ban"/></svg>Block</span><span class="btn x sm">Event full</span></div>
+        <div class="cap">Status colours vs brand colours</div>
+        <div class="brow"><span class="btn sm" style="background:#0E8A4A;color:#fff;border-color:#111">Saved</span><span class="btn sm" style="background:#D7263D;color:#fff;border-color:#111">Error?</span><span style="font-size:12px;color:#5A5045;max-width:120px;line-height:1.3">Red and green are also brand colours</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="pc pros"><h3>Pros</h3><ul>
+      <li>Maximum colour confidence; memorable on posters, out-of-home and social.</li>
+      <li>The modular block grid generates endless campaign layouts.</li>
+      <li>Space Grotesk is crisp and technical, with good numerals for dates and prices.</li>
+      <li>Very distinctive next to WhatsApp, Facebook and Meetup.</li>
+    </ul></div>
+    <div class="pc cons"><h3>Cons</h3><ul>
+      <li>Busy: blocks and stripes compete with user content in dense feed and chat views.</li>
+      <li>Brand primaries collide with status colours: is red the brand or an error? Is green the brand or success?</li>
+      <li>Hard shadows and square corners feel toy-like rather than warm and grown-up.</li>
+    </ul></div>
+    <div class="pc risk"><h3>Risk assessment</h3><ul>
+      <li><span class="sev h">High</span>Stereotype: it reduces “African” to loud wax-print and kente-style colour, the cliché the brief explicitly rules out.</li>
+      <li><span class="sev h">High</span>Cultural appropriation: kente is an Asante and Ewe woven cloth whose named patterns carry specific meanings, and wax print has its own complex, partly European industrial history. Abstracting them for a German-operated brand invites justified criticism.</li>
+      <li><span class="sev h">High</span>Regional bias: it reads as West African, so East, North and Southern African and Caribbean users see themselves less.</li>
+      <li><span class="sev m">Medium</span>Colour-vision safety: red vs green is only 1.12:1 in luminance, white on green fails AA at 4.41:1, and yellow on cream is 1.49:1.</li>
+    </ul></div>
+  </div>
+  <div class="cnote"><span><b>Computed contrast:</b> Black on Cream 17.59:1</span><span>White on Blue 8.95:1</span><span>White on Red 4.95:1</span><span>White on Green 4.41:1 (fails AA)</span><span>Red vs Green 1.12:1</span></div>
+</section>
+
+<!-- ================= 05 SCORING ================= -->
+<section class="scoring wrap" id="scoring">
+  <div class="sec-h">
+    <div class="sec-n">05</div>
+    <h2>Scoring &amp; <em>decision.</em></h2>
+    <p>Scores run from 1 (poor) to 5 (excellent) against the five criteria in the brief. Weights reflect the product’s priorities: belonging and safety first, then reach across features.</p>
+  </div>
+  <div class="sgrid">
+    <table class="st">
+      <thead><tr><th>Criterion</th><th>Weight</th><th class="n ca">A · Doorway</th><th class="n">B · Night Market</th><th class="n">C · Textile Grid</th></tr></thead>
+      <tbody>
+        <tr><td class="cr"><b>Brand fit</b><small>Expresses Hodi: the knock, the door, the welcome. Warm, direct, grown-up.</small></td><td class="w">25%</td>
+          <td class="n ca"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><b>5</b><small>Arch + dot = the ritual</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><b>2</b><small>Door story lost</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><b>3</b><small>Confident, not warm</small></td></tr>
+        <tr><td class="cr"><b>Inclusivity</b><small>All African regions, Afro-Caribbean and Afro-European identities, ages, faiths and allies.</small></td><td class="w">25%</td>
+          <td class="n ca"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><b>5</b><small>No regional motif</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><b>2</b><small>Party-only</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><b>2</b><small>West African textile coding</small></td></tr>
+        <tr><td class="cr"><b>Accessibility</b><small>WCAG 2.2 AA in light and dark, low vision, colour vision, motion.</small></td><td class="w">20%</td>
+          <td class="n ca"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><b>5</b><small>All text pairs AA</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><b>2</b><small>Glow, caps, dark-only</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><b>3</b><small>Red/green, noise</small></td></tr>
+        <tr><td class="cr"><b>Scalability across features</b><small>Feed, chat, events, map, business directory, safety flows, settings, admin.</small></td><td class="w">15%</td>
+          <td class="n ca"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><b>4</b><small>Calm to expressive</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><b>2</b><small>Events only</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><b>3</b><small>Noisy in dense UI</small></td></tr>
+        <tr><td class="cr"><b>Differentiation</b><small>Against WhatsApp, Facebook groups and Meetup, the de-facto incumbents.</small></td><td class="w">15%</td>
+          <td class="n ca"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><b>4</b><small>Story-led</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><b>4</b><small>Loud, but nightlife-generic</small></td>
+          <td class="n"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><b>4</b><small>Loud, but cliché-adjacent</small></td></tr>
+      </tbody>
+      <tfoot><tr><td>Weighted total</td><td>100%</td><td class="n ca"><b>4.70</b><small>Chosen</small></td><td class="n"><b>2.30</b><small>Not chosen</small></td><td class="n"><b>2.90</b><small>Not chosen</small></td></tr></tfoot>
+    </table>
+
+    <div class="dec">
+      <div class="pat pat-indigo"></div>
+      <svg class="mk"><use href="#hodi-mark"/></svg>
+      <p class="overline">Decision · 11 December 2026</p>
+      <h3>Direction A, <em>Doorway.</em></h3>
+      <ol>
+        <li><b>It is the name, drawn.</b> The arch is the door you knock on, the dot is you, and Hodi / Karibu becomes request / accept in the product.</li>
+        <li><b>Inclusive by construction.</b> No textiles, flags, maps or safari imagery that would favour one region over another.</li>
+        <li><b>Accessible by default.</b> Computed contrast passes WCAG 2.2 AA for every text pairing, in light and dark mode.</li>
+        <li><b>Scales from a party to a Bürgeramt tip</b>, and to report, appeal and privacy screens, without changing costume.</li>
+        <li><b>Stands out by story, not stereotype.</b> The difference from WhatsApp, Facebook and Meetup comes from warmth and ritual.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="keep">
+    <div><h4>What we keep from B</h4><p>A first-class dark theme, and bolder poster layouts for the party event category only, still set in Doorway type and colours. No glow on text, no flashing.</p></div>
+    <div><h4>What we keep from C</h4><p>Confident flat colour fields in campaigns, built only from the arch and the dot, never from textile patterns. Status colours stay separate from brand colours.</p></div>
+    <div><h4>Before launch</h4><p>The direction still passes the community-testing gate from the naming study: Swahili-speaker review, native-speaker checks of “odi”, and concept tests with users of diverse regional backgrounds in DE, FR, BE and NL.</p></div>
+  </div>
+  <p class="method"><b>Method note:</b> the scores are an internal, AI-assisted design assessment against the brief. They are not user research: no user has tested these directions yet. Contrast ratios are computed with the WCAG 2.x relative-luminance formula (<code>docs/brand/tools/contrast_check.py</code>).</p>
+
+  <footer class="foot">
+    <div><b>About this page.</b> Every name, post, event and venue shown is fictional demo data from the project’s demo seed (marked “Demo”). No photographs of people are used; all artwork is built with CSS and inline SVG.</div>
+    <div><b>Type &amp; icons.</b> Bricolage Grotesque, Instrument Sans, Instrument Serif, Anton, DM Sans, Space Grotesk, Space Mono and Noto Sans via Google Fonts (SIL Open Font License 1.1). Icon paths follow lucide (ISC licence).</div>
+    <div class="cobrand"><span class="by">Built by Butterweiche Media</span><span class="slot">Butterweiche Media logo slot. Original file to be supplied</span></div>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>
