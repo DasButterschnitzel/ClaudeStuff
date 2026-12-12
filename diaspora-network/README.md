@@ -28,6 +28,7 @@ diaspora-network/
 │   ├── android/               native Android project (Gradle; manifest hardening, icons, splash)
 │   ├── assets/                icon and splash source images
 │   ├── capacitor.config.ts    app id, webDir `dist-mobile`, plugin settings
+│   ├── scripts/               build-android.sh (web bundle → Capacitor sync → Gradle)
 │   └── package.json           Capacitor dependencies
 ├── supabase/
 │   ├── schema/                001_core.sql … 008_demo_seed.sql (apply in order; idempotent)
@@ -77,9 +78,9 @@ PGUSER=postgres supabase/test/run_tests.sh [db]     # default database name: hod
 
 ## Android build
 
-The build guide will be `docs/tech/android-build.md`: **to be written after the first build.** No Hodi APK has been built yet, because the app needs the finished web bundle from Lovable.
+Guide: [`docs/tech/android-build.md`](docs/tech/android-build.md) (prerequisites, build, release signing, Play preparation, verification). Its **build record is to be filled in after the first build**: no Hodi APK has been built yet, because the app needs the finished web bundle from Lovable.
 
-Expected flow, not yet run with the real bundle: build the static mobile bundle in the Lovable project (`bun run build:mobile` → `dist-mobile/`), place it at `app/dist-mobile/` (the `webDir` in `app/capacitor.config.ts`), run `npx cap sync android` in `app/`, then build with Gradle in `app/android/`. Release builds need the owner's Google Play account and upload key; publishing needs the owner's approval.
+The script `app/scripts/build-android.sh <path-to-web-project> [debug|release|all]` runs `build:mobile` in a checkout of the Lovable project, copies `dist-mobile/` into `app/` (the `webDir` in `app/capacitor.config.ts`), runs `npx cap sync android` and Gradle. The Supabase URL and publishable key come from the build environment, never from the repository. Release builds need the owner's Google Play account and upload key; publishing needs the owner's approval.
 
 ## Status
 
@@ -89,7 +90,7 @@ Expected flow, not yet run with the real bundle: build the static mobile bundle 
 | Authorization tests | 40/40 locally (2026-12-12); 36/36 on Lovable Cloud on the suite before T36 (2026-12-11); full cloud re-run pending | `supabase/test/`, `docs/qa/rls-cloud-run.md` |
 | CI | Workflow added | `.github/workflows/hodi-db-security-tests.yml` |
 | Web app / PWA | UI shell done; backend wiring in progress (Lovable steps 2A–2C); not published | `docs/ops/execution-log.md` |
-| Android | Capacitor shell, icons, splash, hardening done; no APK built yet; nothing on Google Play | `app/` |
+| Android | Capacitor shell, icons, splash, hardening and build script done; no Hodi APK built yet; nothing on Google Play | `app/`, `docs/tech/android-build.md` |
 | Push notifications | Blocked: needs the owner's Firebase project | `docs/ops/blocker-register.md` OB-06 |
 | Browser and device QA | Not started | `docs/launch/launch-checklist.md` §7 |
 | Security review | Internal review (findings F-01–F-25) done, fixes applied; **no penetration test yet** | `docs/trust-safety/security-review.md` |
@@ -121,7 +122,7 @@ Expected flow, not yet run with the real bundle: build the static mobile bundle 
 | | [`docs/tech/api.md`](docs/tech/api.md) | RPCs and client contract |
 | | [`docs/tech/deployment.md`](docs/tech/deployment.md) | Applying the schema, settings, publishing, secrets, rollback |
 | | [`docs/tech/lovable-project-knowledge.md`](docs/tech/lovable-project-knowledge.md) | Standing instructions for Lovable's agent |
-| | `docs/tech/android-build.md` | To be written after the first build |
+| | [`docs/tech/android-build.md`](docs/tech/android-build.md) | Android build, signing, Play preparation; build record after the first build |
 | QA | [`docs/qa/rls-cloud-run.md`](docs/qa/rls-cloud-run.md) | Test run on the live Lovable Cloud database |
 | Trust and safety | [`docs/trust-safety/security-review.md`](docs/trust-safety/security-review.md) | Findings F-01–F-25, release blockers, checklist |
 | | [`docs/trust-safety/trust-safety-playbook.md`](docs/trust-safety/trust-safety-playbook.md) | Moderation operations, appeals, incident runbooks |

@@ -76,7 +76,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [ ] Rows with `is_demo` show a "Demo" badge until the purge; no invented people, counts or testimonials (CB; D15)
 - [ ] No end-to-end-encryption claim in any UI, store or marketing text (CB; D08)
 - [ ] Reviewed legal pages reachable from every page; in-app account deletion and data export work (CB/PL)
-- [ ] Web account-deletion page at `https://[PRODUCTION_DOMAIN]/delete-account` (PL, PR)
+- [ ] Web account-deletion page at a public URL on `[PRODUCTION_DOMAIN]` that names the app and the developer as on Google Play (`compliance-assessment.md` §10) (PL, PR)
 - [ ] **Security headers** on the production domain: CSP (Supabase, OpenFreeMap, Google Sign-In only), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`; if Lovable hosting cannot set them, a CDN in front (PL; B18)
 - [ ] Published origin added to the auth redirect URLs (CB)
 - [ ] Lovable code connected to a repository; dependency audit clean or triaged; automated dependency alerts on (PL; B13)
@@ -88,7 +88,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [x] Capacitor 9.2 project, app id `media.butterweiche.hodi`, minSdk 26, target/compileSdk 37
 - [x] Icons and splash screens generated
 - [x] Hardening: backups off, data-extraction rules, cleartext off, FileProvider narrowed, WebView debugging off
-- [ ] Web bundle from Lovable (`bun run build:mobile` → `dist-mobile/`) and the first Hodi debug APK; `docs/tech/android-build.md` written (CB; OB-24)
+- [ ] Web bundle from Lovable (`bun run build:mobile` → `dist-mobile/`) and the first Hodi debug APK built with `app/scripts/build-android.sh`; build record in `docs/tech/android-build.md` §7 filled in (CB; OB-24)
 - [ ] Merged release manifest checked: no location and no `READ_MEDIA_*` permissions; photos via the system photo picker (PR)
 - [ ] Tested on a physical Android 12+ device, incl. the device-to-device transfer check (F-19) (CB; OB-26)
 - [ ] Release signing with the upload key; no keystore or `google-services.json` committed (PR; OB-08)

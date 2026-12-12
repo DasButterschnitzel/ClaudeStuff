@@ -35,7 +35,7 @@
 | 11 | Security, privacy and moderation | PARTIAL (review and fixes done; release blockers open) | `docs/trust-safety/security-review.md`, `docs/trust-safety/trust-safety-playbook.md`, `docs/legal/compliance-assessment.md`, `docs/legal/drafts/` |
 | 12 | QA | PARTIAL (database tests done; browser and device QA not started) | `supabase/test/`, `docs/qa/rls-cloud-run.md`, `.github/workflows/hodi-db-security-tests.yml` |
 | 13 | Iteration | PARTIAL (backend iterated; frontend iteration waits for QA) | `docs/trust-safety/security-review.md` §6, §9 |
-| 14 | Documentation | PARTIAL (Android build guide and browser test report pending) | `docs/` |
+| 14 | Documentation | PARTIAL (browser test report and Android build record pending) | `docs/` |
 | 15 | Handover | PARTIAL (this document set written; owner review pending) | `README.md`, `docs/executive-summary.md`, `docs/ops/`, `docs/launch/launch-checklist.md` |
 
 ---
@@ -124,7 +124,7 @@
 | Icons and splash screens | COMPLETE | `app/assets/`, `app/android/app/src/main/res/` |
 | Hardening: no backup, data-extraction rules, no cleartext, narrowed FileProvider, WebView debugging off, no location permission | COMPLETE | `app/android/app/src/main/AndroidManifest.xml`, `res/xml/data_extraction_rules.xml`, `res/xml/file_paths.xml`; `security-review.md` §5.12, F-18, F-19 (device check of F-19 still open) |
 | Debug APK of Hodi | NOT_STARTED | Needs the finished web bundle from Lovable (`bun run build:mobile` → `dist-mobile/`). No Hodi APK exists. |
-| Build guide `docs/tech/android-build.md` | NOT_STARTED | To be written after the first build (referenced by `docs/tech/deployment.md`). |
+| Build guide and build script | COMPLETE (2026-12-12; build record pending) | `docs/tech/android-build.md`, `app/scripts/build-android.sh`. The guide's build record (§7) is filled in after the first real build. |
 | Release signing, AAB, Play Console, closed testing | APPROVAL_REQUIRED | Needs the owner's Google Play developer account and signing key (OB-08). |
 | Push notifications (FCM) | BLOCKED | Needs the owner's Firebase project (OB-06). |
 
@@ -132,7 +132,7 @@
 
 | Step | Status | Notes and evidence |
 |---|---|---|
-| Security and privacy review of the implemented system (findings F-01–F-21, STRIDE) | COMPLETE | `docs/trust-safety/security-review.md` (design and code review, **not a penetration test**) |
+| Security and privacy review of the implemented system (findings F-01–F-25, STRIDE) | COMPLETE | `docs/trust-safety/security-review.md` (design and code review, **not a penetration test**) |
 | Fixes: F-01–F-08, F-11 (database part), F-18, F-19, 18+ part of F-10; helpers moved to `private` schema; Realtime typing channels authorised (T36); event-cancellation notifications (T37) | COMPLETE | `security-review.md` §6, §9; tests T30–T37 |
 | Third pass (2026-12-12): inbox no longer previews group messages to people only invited (F-22, T31c2); hidden community members not listed in community-chat participants or read receipts (F-23, T39); blocked-accounts list for unblocking (F-25, T38); legal drafts synced with the SQL | COMPLETE | `security-review.md` §6; commit `d7317eb` |
 | Open or partly fixed findings: F-09 (consent records, orphan files), F-10 (Terms server-side), F-12, F-13, F-14, F-15 (scheduling), F-17, F-20, F-21, F-23 (sender names of hidden members), F-24 (super-admin self-review of appeals); F-16 accepted | PARTIAL | Blocker register OB-15–OB-17, OB-27 and B1–B21 |
@@ -158,7 +158,7 @@
 
 | Step | Status | Notes and evidence |
 |---|---|---|
-| Backend iteration: review → fixes → new tests → re-apply to the cloud | COMPLETE for this round | `security-review.md` §6, §9; tests T30–T37 |
+| Backend iteration: review → fixes → new tests → re-apply to the cloud | COMPLETE for this round | `security-review.md` §6, §9; tests T30–T39 |
 | Frontend iteration based on QA findings | NOT_STARTED | Needs browser QA (phase 12) |
 
 ### Phase 14: Documentation: PARTIAL
@@ -169,20 +169,20 @@
 | Business documents: financial model (Markdown + workbook, 1k–1M users), monetisation, funding, growth, EU expansion, roadmap | COMPLETE (model outputs, not forecasts) | `docs/business/financial-model.md`, `docs/business/hodi-financial-model.xlsx`, `docs/business/monetization-strategy.md`, `docs/growth/`, `docs/launch/roadmap.md` |
 | Pitch deck | COMPLETE (pre-launch draft) | `docs/business/pitch-deck.md` (source text and speaker notes); `docs/business/hodi-pitch-deck.pptx` and `.pdf` added 2026-12-12 |
 | Deployment guide | COMPLETE | `docs/tech/deployment.md` |
-| Android build guide, browser test report | NOT_STARTED | After the first APK build and the browser QA |
+| Android build record, browser test report | NOT_STARTED | After the first APK build (`docs/tech/android-build.md` §7) and the browser QA (`docs/qa/testing-report.md`) |
 | Refresh of older documents that still quote earlier test counts | PARTIAL | Roadmap, security review and product strategy aligned on 2026-12-12 (commit `511fdb8`); remaining stale statements reported to the reviewer with this document set |
 
 ### Phase 15: Handover: PARTIAL
 
 | Step | Status | Notes and evidence |
 |---|---|---|
-| README, executive summary, execution log, decision log, blocker register, capability matrix, launch checklist | COMPLETE (written, pending owner review and commit) | `README.md`, `docs/executive-summary.md`, `docs/ops/*.md`, `docs/launch/launch-checklist.md` |
+| README, executive summary, execution log, decision log, blocker register, capability matrix, launch checklist | COMPLETE (first drafts committed on 2026-12-12; revisions under review) | `README.md`, `docs/executive-summary.md`, `docs/ops/*.md`, `docs/launch/launch-checklist.md` |
 | Work branch and draft pull request | PARTIAL | Branch `claude/sweet-cannon-rzlcaz`, draft PR #6 (not merged) |
 | Owner review and owner decisions | APPROVAL_REQUIRED | Top decisions: `docs/executive-summary.md` §6; all open items: `blocker-register.md` |
 
 ---
 
-## 3. Timeline (UTC, 2026-12-11)
+## 3. Timeline (UTC, 2026-12-11 and the first minutes of 2026-12-12)
 
 Earlier steps of the day (tool discovery, research, competitor analysis, naming, design directions, strategy, PRD) have no recorded times.
 
@@ -198,3 +198,4 @@ Earlier steps of the day (tool discovery, research, competitor analysis, naming,
 | 23:55 | Commit `0bc9ac1`: attendees notified when an organiser cancels or deletes an event (T37); suite at 38 tests | git history |
 | 00:05 (2026-12-12) | Commit `d7317eb`: inbox and hidden-membership leaks closed (F-22, F-23), blocked-accounts list (F-25), legal drafts synced with the SQL, pitch deck `.pptx` / `.pdf`, first version of the `docs/ops/` documents; suite at 40 tests, fixes applied on Lovable Cloud | git history |
 | 00:08 (2026-12-12) | Commit `511fdb8`: test counts and group-chat status aligned across security review, roadmap and strategy | git history |
+| 00:11 (2026-12-12) | Commit `252441b`: Android build script and guide; first drafts of README, executive summary and launch checklist | git history |
