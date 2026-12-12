@@ -292,7 +292,6 @@ Source: [`../business/financial-model.md`](../business/financial-model.md) §5, 
 - **Messaging encryption:** messages are **not end-to-end encrypted** (TLS in transit, provider encryption at rest).
 - **Web app source location:**
   - The web app source lives only in Lovable; the local builds used a copy made through Lovable's read API (OB-29).
-  - Lovable's `bun.lock` was incomplete; this was part of the fix pass.
 - **Android:** not tested on a device. Push notifications are not set up.
 - **Demo data:** the backend holds only fictional demo data (8 "(demo)" personas, communities, events, posts and businesses, all flagged `is_demo`). Purge it before launch.
 - **Research methods:** desk research only. Some sources were read through search extracts because hosts were blocked; no user interviews.
