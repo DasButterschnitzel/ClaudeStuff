@@ -41,7 +41,16 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Install PostgreSQL client
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      # GitHub's runner images ship a PostgreSQL client; install one only if it is missing.
+      # `apt-get update` may fail on unrelated third-party sources of the runner image
+      # (seen 2026-12-12: packages.microsoft.com 403 on ubuntu 26.04), so that alone must
+      # not fail the job; the install step below still fails if no client can be installed.
+      - name: PostgreSQL client
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq || echo "apt-get update reported errors; trying the install anyway"
+            sudo apt-get install -y -qq postgresql-client
+          fi
+          psql --version
       - name: Build schema and run the authorization suite (twice, for idempotency)
         run: diaspora-network/supabase/test/run_tests.sh hodi_ci
