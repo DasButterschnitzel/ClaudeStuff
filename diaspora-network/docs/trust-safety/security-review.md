@@ -193,7 +193,7 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 
 ## 6. Open findings
 
-Status as of 2026-12-12 (fifth pass, after reviewing the web app's phase 2C report; every fix below is covered by an automated test; all 44 tests pass locally and, in a full run on 2026-12-12, on the live Lovable Cloud database — `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
+Status as of 2026-12-12 (fifth pass, after reviewing the web app's phase 2C report; every database fix below is covered by an automated test, and the web-app fixes F-30 and F-31 were retested in the browser (`docs/qa/testing-report.md` §4.2); all 44 tests pass locally and, in a full run on 2026-12-12, on the live Lovable Cloud database — `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
@@ -226,8 +226,8 @@ Status as of 2026-12-12 (fifth pass, after reviewing the web app's phase 2C repo
 | F-27 | Search showed events organised by people the searcher blocked or was blocked by | Low | **Fixed** 2026-12-12 (T41) |
 | F-28 | Private-event invitations sent no notification and had no rate limit | Info (functional) | **Fixed** 2026-12-12 (`notify_event_invite`, T42) |
 | F-29 | Chat images stayed visible after a photo-only message was unsent or removed; participants could open uploads that were never attached to a message | Medium | **Fixed** 2026-12-12 (trigger, attach and read policies, T43); file deletion still open (B14) |
-| F-30 | A community invite opened while signed out is kept on the device without expiry and applied at the next sign-in, also for a different person on a shared device | Low | Open (web app: expiry and confirmation; found in browser QA, `docs/qa/testing-report.md` §4.1) |
-| F-31 | Unsending a chat image leaves the file in storage (unreadable to others since F-29) | Low | Open (web app deletes the file on unsend; B14) |
+| F-30 | A community invite opened while signed out is kept on the device without expiry and applied at the next sign-in, also for a different person on a shared device | Low | **Fixed** 2026-12-12 in the web app (`ed5c51d`: 24 h expiry, Join / Not now, cleared on sign-out); retested in the browser (`docs/qa/testing-report.md` §4.2) |
+| F-31 | Unsending a chat image leaves the file in storage (unreadable to others since F-29) | Low | **Fixed** 2026-12-12 in the web app (`ed5c51d`: the uploader's file is deleted after unsending; storage checked 1 → 0 files, testing report §4.2); files of messages erased by moderators or account deletion: B14 |
 
 ### F-01 Group chats fail (High, functional) — fixed
 
@@ -394,13 +394,13 @@ Organisers could insert `event_invites` rows (RLS already limited this to event 
 
 Found while reviewing the web app's phase 2C report, which noted that unsending only clears the text. Two gaps: (1) attachment rows were deleted only when a message's **text** was erased, so unsending, or a moderator removing, a photo-only message (no text) left the attachment row, and the image stayed visible to every participant; (2) the `chat-media` read policy let any participant open **any** file under the conversation's folder, including uploads that were never attached and images of unsent messages. **Fixed 2026-12-12:** the `after_message_erased` trigger also fires when `deleted_at` is set; `attachments_insert` requires the file to be the sender's own upload on a message that is not deleted (no re-attaching someone else's or an unsent image); `hodi_chat_media_read` lets participants open a file only while it is attached to a live message of that conversation, and lets the uploader open their own files (so the app can delete them). Test T43 (seven assertions). Residual: the **file** itself stays in storage until deleted — by the app on unsend (requested from the web app), or by the clean-up job (B14). Staff access via report snapshots (`hodi_chat_media_reported`) is unchanged.
 
-### F-30 Pending invite on shared devices (Low) — open
+### F-30 Pending invite on shared devices (Low) — fixed in the web app
 
-Found in browser QA (journey 3). The web app keeps a community invite opened while signed out in `localStorage` with no expiry and joins the next account that signs in on that device. On a shared or borrowed phone, someone else could be joined to a community they never chose; for a private faith or support community that membership can itself be sensitive. Fix in the web app: expire the stored code after 24 hours, keep it only in the tab that opened it where possible, and show the community with a Join button instead of joining automatically.
+Found in browser QA (journey 3). The web app keeps a community invite opened while signed out in `localStorage` with no expiry and joins the next account that signs in on that device. On a shared or borrowed phone, someone else could be joined to a community they never chose; for a private faith or support community that membership can itself be sensitive. Fix in the web app: expire the stored code after 24 hours, keep it only in the tab that opened it where possible, and show the community with a Join button instead of joining automatically. **Fixed 2026-12-12** (Lovable commit `ed5c51d`): the stored value carries a timestamp and is ignored and removed after 24 hours; after sign-in the person returns to the invite page and must press **Join** (or **Not now**); the value is cleared on sign-out, after use and when declined. It is still written to `localStorage` as well as `sessionStorage`, so that an email-confirmation link opened in a new tab can resume it; with the expiry and the explicit Join step this is acceptable. The invite page cannot show the community's name before joining, because invite codes are readable only by community moderators. Retested in the browser (testing report §4.2).
 
-### F-31 Chat image files after unsend (Low) — open
+### F-31 Chat image files after unsend (Low) — fixed in the web app
 
-After F-29, an unsent image can only be opened by its uploader, but the file stays in storage. The uploader's delete is allowed by the storage policy (checked live, B12), so the web app should delete the file when unsending; files of messages erased by moderators or account deletion need the clean-up job (B14).
+After F-29, an unsent image can only be opened by its uploader, but the file stays in storage. The uploader's delete is allowed by the storage policy (checked live, B12), so the web app should delete the file when unsending; files of messages erased by moderators or account deletion need the clean-up job (B14). **Fixed 2026-12-12** (Lovable commit `ed5c51d`): unsending reads the message's attachment paths, unsends, then deletes the files; if attaching a photo fails after the message was created, the message is unsent and the upload removed (Q7). Retested: storage listing 1 file → 0 files after unsending (testing report §4.2).
 
 ---
 

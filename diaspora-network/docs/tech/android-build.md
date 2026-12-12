@@ -99,7 +99,7 @@ Web app at Lovable commit `70da29dc` (end of step 2C: feed, communities, events,
 | Item | Result |
 |---|---|
 | Web source | The step-2B copy plus the 104 files changed in step 2C (one file deleted), copied through the Lovable read API at `70da29dc`; not byte-compared with Lovable's git (same gap as §7.1, closed by connecting Lovable to GitHub, OB-29). |
-| Dependencies | `bun install` added 59 packages, all within the 24-hour release-age guard of `bunfig.toml`. **Correction (2026-12-12, later):** an earlier version of this row said Lovable's `bun.lock` at `70da29dc` lacked the packages added in 2C. That was wrong: the comparison used a copy of the lockfile saved before step 2C. Lovable's `bun.lock` at `70da29dc` and at `ed5c51d` (identical) lists all of them (e.g. `@capacitor/browser@9.0.2`, `maplibre-gl@6.22.0`, `qrcode@1.5.4`); the non-frozen install here only moved one transitive package (`@maplibre/vt-pbf` 4.3.3 → 4.3.4). The rebuild after the fix pass uses Lovable's lockfile with `--frozen-lockfile` (§7.3). `@capacitor/core` resolves to 9.1.1 in the web app and 9.2.x in the native project (same major version). |
+| Dependencies | `bun install` added 59 packages, all within the 24-hour release-age guard of `bunfig.toml`. **Correction (2026-12-12, later):** an earlier version of this row said Lovable's `bun.lock` at `70da29dc` lacked the packages added in 2C. That was wrong: the comparison used a copy of the lockfile saved before step 2C. Lovable's `bun.lock` at `70da29dc` and at `ed5c51d` (identical) lists all of them (e.g. `@capacitor/browser@9.0.2`, `maplibre-gl@6.22.0`, `qrcode@1.5.4`); the non-frozen install here only moved one transitive package (`@maplibre/vt-pbf` 4.3.3 → 4.3.4). The rebuild after the fix pass used Lovable's lockfile with `--frozen-lockfile` (§7.3). `@capacitor/core` resolves to 9.1.1 in the web app and 9.2.x in the native project (same major version). |
 | Checks on the web source | `tsc --noEmit` 0 errors; vitest **62/62** passed (6 files); ESLint 0 errors, 11 warnings (fast-refresh hints in generated UI components) |
 | `bun run build:mobile` | OK, `dist-mobile/` 5.6 MB, 223 files, no source maps, no `localhost` reference |
 | `build-android.sh … all` (`npx cap sync android` + Gradle, `HODI_VERSION_CODE=2`, `HODI_VERSION_NAME=0.2.0`) | BUILD SUCCESSFUL in 2 min 39 s; no tracked file changed |
@@ -112,5 +112,24 @@ Web app at Lovable commit `70da29dc` (end of step 2C: feed, communities, events,
 | Bundled web app | 225 files under `assets/public/`, title "Hodi — Find your people", 0 source maps, no `service_role` string |
 | The same `dist-mobile/` in a browser | 12 user journeys against the live backend passed in Chromium with the Pixel 7 profile ([`../qa/testing-report.md`](../qa/testing-report.md) §4) |
 | On a device or emulator | **Not run**: no emulator or device in this environment (OB-26). Native-only behaviour (back button, status bar, splash, keyboard resize, offline banner, share sheet, haptics, push) is therefore **untested**. Push also needs a Firebase project and `google-services.json` (owner action). |
+
+### 7.3 Build after the QA fix pass, 2026-12-12 10:25 UTC
+
+Web app at Lovable commit `ed5c51d` (the step-2C app plus the QA fix pass for F-30, F-31 and Q1–Q7). **Current build.** It was **not distributed** and has **not been run on a device**.
+
+| Item | Result |
+|---|---|
+| Web source | The §7.2 copy plus the 19 files changed in the fix pass, copied through the Lovable read API at `ed5c51d` (line counts checked; not byte-compared with Lovable's git, OB-29); `bun.lock` taken unchanged from Lovable |
+| Dependencies | `bun install --frozen-lockfile` from Lovable's lockfile: OK (746 packages) |
+| Checks on the web source | `tsc --noEmit` 0 errors; vitest **67/67** passed (7 files); ESLint 0 errors, 11 warnings (unchanged) |
+| `bun run build:mobile` | OK, `dist-mobile/` 5.6 MB, 224 files. The backend URL and publishable key must be in the environment (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`); a first build without them produced a bundle that showed only an error page and was discarded |
+| `build-android.sh … all` (`HODI_VERSION_CODE=3`, `HODI_VERSION_NAME=0.3.0`) | BUILD SUCCESSFUL in 1 min 44 s; no tracked file changed |
+| `app-debug.apk` | 9,496,225 bytes; `media.butterweiche.hodi.debug`, "Hodi Dev", versionCode 3, versionName `0.3.0-debug`; debug key (APK Signature Scheme v2, CN=Android Debug) |
+| `app-release-unsigned.apk` | 3,927,664 bytes; `media.butterweiche.hodi`, "Hodi", versionCode 3, versionName `0.3.0`, minSdk 26, targetSdk 37; **unsigned**; `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, not debuggable |
+| `app-release.aab` | 4,765,245 bytes; **unsigned** |
+| Permissions, exported components, plugins | Same as §7.2 (checked again: no location permission; exported only `MainActivity`, the Firebase instance-ID receiver and ProfileInstaller; the same 11 plugins) |
+| Bundled web app | 226 files under `assets/public/`, title "Hodi — Find your people", 0 source maps, no `service_role` string; contains the fix-pass texts ("This invite link isn't valid or has expired.", "A different moderator must review this appeal.") |
+| The same `dist-mobile/` in a browser | The fix-pass journeys passed against the live backend ([`../qa/testing-report.md`](../qa/testing-report.md) §4.2) |
+| On a device or emulator | **Not run** (OB-26), as in §7.2 |
 
 The outputs are build artefacts in `app/android/app/build/outputs/` (git-ignored); nothing was uploaded to Google Play or anywhere else.

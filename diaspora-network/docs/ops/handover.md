@@ -86,7 +86,7 @@ All of the following are wired to the live backend and were exercised in the 202
 
 ## PARTIALLY_IMPLEMENTED_FEATURES: PARTIAL
 
-- **QA follow-ups:** F-30, F-31 and Q1–Q7 (testing report §4.1) were sent to Lovable as one fix pass on 2026-12-12; the result is recorded in [`../qa/testing-report.md`](../qa/testing-report.md) §4.2.
+- **QA follow-ups:** F-30, F-31, Q1, Q2 and Q4–Q7 were fixed in one Lovable fix pass (commit `ed5c51d`) and retested in the browser ([`../qa/testing-report.md`](../qa/testing-report.md) §4.2). Q3 (a harmless React warning when the app starts on a deep link) is open.
 - **Terms acceptance:** enforced in the client only. The 18+ declaration is enforced by the database; server-side terms acceptance is still open (F-10, OB-15).
 - **EXIF/GPS stripping:** done on the client only; server-side stripping is open (F-14, OB-16).
 - **File clean-up:**
@@ -132,7 +132,7 @@ Rebuild with `app/scripts/build-android.sh` ([`../tech/android-build.md`](../tec
 
 ## ANDROID_BUILD_STATUS: PARTIAL
 
-The 2026-12-12 build used the step-2C web app, versionCode 2, version 0.2.0. Gradle reported BUILD SUCCESSFUL.
+The current build (2026-12-12, 10:25 UTC) uses the web app after the QA fix pass (Lovable commit `ed5c51d`), versionCode 3, version 0.3.0. Gradle reported BUILD SUCCESSFUL.
 
 | Output | Size | Signing |
 |---|---|---|
@@ -140,11 +140,11 @@ The 2026-12-12 build used the step-2C web app, versionCode 2, version 0.2.0. Gra
 | Release APK | 3.9 MB | Unsigned |
 | AAB | 4.8 MB | Unsigned |
 
-- **Static checks done:** manifest, permissions (no location), exported components, bundle contents and no service keys.
+- **Static checks done:** manifest, permissions (no location), exported components, bundle contents (the fixed web app) and no service keys.
 - **Not run on an emulator or device** (OB-26).
 - **Release signing and Play Console:** APPROVAL_REQUIRED (OB-08).
 
-Record: [`../tech/android-build.md`](../tech/android-build.md) §7.2.
+Record: [`../tech/android-build.md`](../tech/android-build.md) §7.3 (earlier builds: §7.1, §7.2).
 
 ## DATABASE_ARCHITECTURE: COMPLETE
 
@@ -193,7 +193,8 @@ Guide: [`../tech/deployment.md`](../tech/deployment.md) §3.
 | CI on schema changes (GitHub Actions) | Passed, "TEST RESULT: 44 passed" | `.github/workflows/hodi-db-security-tests.yml` |
 | HTTP checks against the live API with test accounts | **37/37 + 14/14 passed** | [`../qa/testing-report.md`](../qa/testing-report.md) §3 |
 | Browser journeys (Pixel 7 emulation in Chromium) against the live backend | **12/12 passed**; 47 screenshots | [`../qa/testing-report.md`](../qa/testing-report.md) §4, `../qa/screenshots/` |
-| Web source checks on the copied 2C source | `tsc` 0 errors, vitest 62/62, ESLint 0 errors, `build:mobile` OK | [`../qa/testing-report.md`](../qa/testing-report.md) |
+| Web source checks (2C source, then the fix-pass source `ed5c51d`) | `tsc` 0 errors; vitest 62/62, then 67/67; ESLint 0 errors; `bun install --frozen-lockfile` and `build:mobile` OK | [`../qa/testing-report.md`](../qa/testing-report.md) |
+| Fix-pass retest in the browser (F-30, F-31, Q1, Q2, Q4, Q5, Q6) | **All passed**; 13 screenshots | [`../qa/testing-report.md`](../qa/testing-report.md) §4.2 |
 | Android on a device | **NOT_STARTED** (no emulator or device available) | OB-26 |
 | Accessibility audit (WCAG 2.1 AA), performance budgets | **NOT_STARTED** | [`../launch/roadmap.md`](../launch/roadmap.md) |
 | Penetration test | **NOT_STARTED** (owner to commission) | OB-19 |
@@ -210,7 +211,7 @@ The browser journeys covered:
 - **Findings:**
   - An internal design and code review produced findings F-01–F-31.
   - The only High finding, F-01 (group chats failed), and the related Medium finding F-02 are fixed and tested (T31).
-  - The QA findings F-30 and F-31 are both Low.
+  - The QA findings F-30 and F-31 (both Low) are fixed in the web app and retested.
 - **Not externally tested:** this is not a penetration test; one is required before a public launch (OB-19).
 - **Release blockers before the closed beta:**
   - B2–B9: auth settings, staff MFA, a second super admin, SMTP, the redirect allow-list and PKCE, the demo purge and staff bootstrap, secret scanning, and the DPA and EU region.
@@ -337,8 +338,7 @@ Full list with next steps: [`blocker-register.md`](blocker-register.md).
 
 ## RECOMMENDED_NEXT_STEPS
 
-1. **Retest the fix pass:** rerun the affected browser journeys (invite, unsend, request banner, consent screen, appeals) and record the results.
-2. **Server-side work:** enforce terms acceptance (OB-15), strip EXIF on the server (OB-16), add the orphan-file clean-up job (OB-17) and staff MFA with `aal2` (OB-18). Then rerun the 44-test suite locally, in CI and on the cloud.
-3. **Closed-beta preparation:** the owner settings above, then the demo purge and staff bootstrap, then publishing for a small Berlin tester group of organisers.
-4. **Quality checks:** device QA of the APK, an accessibility audit, then a penetration test before any public launch.
-5. **Validation:** run validation gates V1–V6 (name and community test, problem interviews, usability and accessibility tests, organiser pilots in Berlin and Frankfurt) before spending on growth.
+1. **Server-side work:** enforce terms acceptance (OB-15), strip EXIF on the server (OB-16), add the orphan-file clean-up job (OB-17) and staff MFA with `aal2` (OB-18). Then rerun the 44-test suite locally, in CI and on the cloud.
+2. **Closed-beta preparation:** the owner settings above, then the demo purge and staff bootstrap, then publishing for a small Berlin tester group of organisers.
+3. **Quality checks:** device QA of the APK, an accessibility audit, then a penetration test before any public launch.
+4. **Validation:** run validation gates V1–V6 (name and community test, problem interviews, usability and accessibility tests, organiser pilots in Berlin and Frankfurt) before spending on growth.

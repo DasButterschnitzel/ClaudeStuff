@@ -30,11 +30,11 @@
 | 6 | Naming and brand | COMPLETE (preliminary screening only, **not** trademark clearance) | `docs/brand/naming-study.md`, `docs/brand/brand-guidelines.md`, `docs/brand/asset-register.md`, `docs/brand/assets/` |
 | 7 | Design directions | COMPLETE | `docs/brand/design-directions.html`, `docs/brand/design-directions.png`, `docs/brand/direction-*.png` |
 | 8 | Architecture and database | COMPLETE | `supabase/schema/001_core.sql`–`008_demo_seed.sql`, `docs/tech/architecture.md`, `docs/tech/database-schema.md`, `docs/tech/api.md` |
-| 9 | Lovable implementation (web app / PWA) | COMPLETE for the MVP scope (steps 2A–2C wired and browser-tested; follow-up fixes F-30, F-31, Q1–Q7 open); **not published** (owner approval) | Lovable project `7678654f-5f6f-4da9-b5b0-c5a23956bb97`, `docs/tech/lovable-project-knowledge.md`, `docs/tech/deployment.md`, `docs/qa/testing-report.md` |
+| 9 | Lovable implementation (web app / PWA) | COMPLETE for the MVP scope (steps 2A–2C wired and browser-tested; QA fix pass for F-30, F-31 and Q1–Q7 done and retested, only Q3 open); **not published** (owner approval) | Lovable project `7678654f-5f6f-4da9-b5b0-c5a23956bb97`, `docs/tech/lovable-project-knowledge.md`, `docs/tech/deployment.md`, `docs/qa/testing-report.md` |
 | 10 | Android | PARTIAL (debug APK, unsigned release APK and AAB built from the finished web app; not run on a device; signing and Play need the owner) | `app/`, `docs/tech/android-build.md` §7.2 |
 | 11 | Security, privacy and moderation | PARTIAL (review and fixes done; release blockers open) | `docs/trust-safety/security-review.md`, `docs/trust-safety/trust-safety-playbook.md`, `docs/legal/compliance-assessment.md`, `docs/legal/drafts/` |
 | 12 | QA | PARTIAL (database 44/44, HTTP checks 51/51 and 12 browser journeys done; device QA, accessibility audit and penetration test not done) | `supabase/test/`, `docs/qa/rls-cloud-run.md`, `docs/qa/testing-report.md`, `.github/workflows/hodi-db-security-tests.yml` |
-| 13 | Iteration | PARTIAL (backend iterated; frontend fix pass from browser QA sent 2026-12-12) | `docs/trust-safety/security-review.md` §6, §9 |
+| 13 | Iteration | PARTIAL (backend and frontend iterated once on review and QA findings; design and performance iteration with real users not started) | `docs/trust-safety/security-review.md` §6, §9 |
 | 14 | Documentation | COMPLETE for the current state (test report and Android build record written); owner review pending | `docs/` |
 | 15 | Handover | PARTIAL (handover and document set written; owner review and owner decisions pending) | [`handover.md`](handover.md), `README.md`, `docs/executive-summary.md`, `docs/ops/`, `docs/launch/launch-checklist.md` |
 
@@ -113,7 +113,8 @@
 | Lovable Cloud enabled; external schema applied (Lovable's agent writes no DDL, `drizzle/` untouched) | COMPLETE | `docs/tech/deployment.md` §2; decision D04 |
 | Step 2A sent 23:40Z: auth, guards, onboarding, profiles, settings, legal pages, self-hosted fonts | COMPLETE | Lovable edit `4e1883b` (23:58Z); reviewed; Lovable's unit tests 30/30; used as the source of the Android dry run (`android-build.md` §7.1) |
 | Step 2B: feed, communities, events, calendar, map, businesses, search | COMPLETE (not yet browser-tested) | Lovable edit `b495f34`; Lovable reports 45 unit tests passing and a successful `build:mobile`. Its review led to backend fixes F-26–F-28 (`security-review.md` §6), applied to the cloud and tested (T40–T42). Not browser-tested by Lovable: image uploads, business submission, pin, block/report from a post, member admin, event comments, dark map, phone layout. |
-| Step 2C: messaging, notifications, Admin Center, native integration, PWA, `/delete-account` page | COMPLETE | Lovable edit `70da29dc` (30.8 credits); reviewed; its report led to F-29 (backend, fixed). Source copied and checked: `tsc` 0 errors, vitest 62/62, ESLint 0 errors, `build:mobile` OK; 12 browser journeys passed (`docs/qa/testing-report.md`). Open follow-ups for the web app: F-30, F-31, Q1–Q7. |
+| Step 2C: messaging, notifications, Admin Center, native integration, PWA, `/delete-account` page | COMPLETE | Lovable edit `70da29dc` (30.8 credits); reviewed; its report led to F-29 (backend, fixed). Source copied and checked: `tsc` 0 errors, vitest 62/62, ESLint 0 errors, `build:mobile` OK; 12 browser journeys passed (`docs/qa/testing-report.md`). Follow-ups F-30, F-31, Q1–Q7 fixed in the fix pass below. |
+| QA fix pass: F-30, F-31, Q1, Q2, Q4–Q7 | COMPLETE | Lovable commit `ed5c51d` (7.1 credits; client only, no database change); diff reviewed; source copied, `bun install --frozen-lockfile`, `tsc` 0 errors, vitest 67/67, ESLint 0 errors, `build:mobile` OK; affected journeys retested in the browser with fresh QA accounts, all passed (`docs/qa/testing-report.md` §4.2). Q3 (React #418 on deep links) remains open. |
 | Publish the web app (production URL) | APPROVAL_REQUIRED | Not published. The preview URL is the owner's private preview. `docs/tech/deployment.md` §5 |
 
 ### Phase 10: Android: PARTIAL
@@ -123,8 +124,8 @@
 | Capacitor 9.2 project, app id `media.butterweiche.hodi`, minSdk 26, target/compileSdk 37 | COMPLETE | `app/capacitor.config.ts`, `app/android/variables.gradle`, `app/package.json` |
 | Icons and splash screens | COMPLETE | `app/assets/`, `app/android/app/src/main/res/` |
 | Hardening: no backup, data-extraction rules, no cleartext, narrowed FileProvider, WebView debugging off, no location permission | COMPLETE | `app/android/app/src/main/AndroidManifest.xml`, `res/xml/data_extraction_rules.xml`, `res/xml/file_paths.xml`; `security-review.md` §5.12, F-18, F-19 (device check of F-19 still open) |
-| Debug APK of Hodi | COMPLETE (built, **not run on a device**) | 2026-12-12: debug APK (9.5 MB, debug-signed), unsigned release APK and AAB from the step-2C web app, versionCode 2 / 0.2.0; manifest, permissions, exported components and bundle checked (`docs/tech/android-build.md` §7.2). Not distributed. |
-| Build guide and build script | COMPLETE | `docs/tech/android-build.md` (build records §7.1 dry run, §7.2 finished app), `app/scripts/build-android.sh` |
+| Debug APK of Hodi | COMPLETE (built, **not run on a device**) | 2026-12-12: first build from the step-2C web app (versionCode 2, 0.2.0, §7.2); current build after the QA fix pass (Lovable `ed5c51d`, versionCode 3, 0.3.0, §7.3): debug APK (9.5 MB, debug-signed), unsigned release APK and AAB; manifest, permissions, exported components and bundle checked (`docs/tech/android-build.md`). Not distributed. |
+| Build guide and build script | COMPLETE | `docs/tech/android-build.md` (build records §7.1 dry run, §7.2 finished app, §7.3 after the QA fix pass), `app/scripts/build-android.sh` |
 | Release signing, AAB, Play Console, closed testing | APPROVAL_REQUIRED | Needs the owner's Google Play developer account and signing key (OB-08). |
 | Push notifications (FCM) | BLOCKED | Needs the owner's Firebase project (OB-06). |
 
@@ -149,8 +150,8 @@
 | Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql`: **38 passed** (T00–T37) at the end of 2026-12-11 on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`). After the 2026-12-12 fixes the suite has 44 tests (T00–T43); **44 passed** in both runs (clean build and re-apply). |
 | Same suite on Lovable Cloud (PostgreSQL 17) | COMPLETE | **44/44 passed** on 2026-12-12 (run 3, after the F-29 chat-image fix), the full current suite including the Realtime test T36 (`docs/qa/rls-cloud-run.md`); earlier runs 43/43 (2026-12-12) and 36/36 (2026-12-11). |
 | CI workflow on schema changes | COMPLETE (added) | `.github/workflows/hodi-db-security-tests.yml` (PostgreSQL 16 service; suite run twice for idempotency) |
-| Browser QA of the web app with screenshots | COMPLETE (web) | 2026-12-12: 12 journeys on the step-2C build (Pixel 7 emulation in Chromium) against the live backend with three QA accounts, incl. two-account messaging, report → moderation → appeal, unauthorised access and account deletion; all passed; 47 screenshots in `docs/qa/screenshots/`; HTTP checks 37/37 + 14/14; findings F-30, F-31 and Q1–Q7; QA accounts deleted afterwards (`docs/qa/testing-report.md`). Not covered: a real Android device, Google sign-in, push notifications. |
-| Android QA on a device | NOT_STARTED | APK built (§7.2 of `android-build.md`), but no emulator or physical device in the environment (OB-26) |
+| Browser QA of the web app with screenshots | COMPLETE (web) | 2026-12-12: 12 journeys on the step-2C build (Pixel 7 emulation in Chromium) against the live backend with three QA accounts, incl. two-account messaging, report → moderation → appeal, unauthorised access and account deletion; all passed; 47 screenshots in `docs/qa/screenshots/`; HTTP checks 37/37 + 14/14; findings F-30, F-31 and Q1–Q7, fixed and retested the same day (§4.2); QA accounts deleted afterwards (`docs/qa/testing-report.md`). Not covered: a real Android device, Google sign-in, push notifications. |
+| Android QA on a device | NOT_STARTED | APK built (§7.3 of `android-build.md`), but no emulator or physical device in the environment (OB-26) |
 | Accessibility (WCAG 2.1 AA) and performance budgets | NOT_STARTED | `docs/launch/roadmap.md` §2.1 ("Not measured") |
 | Penetration test | NOT_STARTED | Release blocker B11; owner to commission |
 
@@ -159,7 +160,7 @@
 | Step | Status | Notes and evidence |
 |---|---|---|
 | Backend iteration: review → fixes → new tests → re-apply to the cloud | COMPLETE for this round | `security-review.md` §6, §9; tests T30–T39 |
-| Frontend iteration based on QA findings | PARTIAL | Fix pass for F-30, F-31 and Q1–Q7 sent to Lovable on 2026-12-12 09:49 UTC; result and retest: `docs/qa/testing-report.md` §4.2 |
+| Frontend iteration based on QA findings | COMPLETE for this round | Fix pass for F-30, F-31 and Q1–Q7 sent 09:49 UTC, Lovable commit `ed5c51d`; retested 10:05–10:20 UTC, all passed (`docs/qa/testing-report.md` §4.2); Q3 open |
 
 ### Phase 14: Documentation: COMPLETE for the current state
 
@@ -169,7 +170,7 @@
 | Business documents: financial model (Markdown + workbook, 1k–1M users), monetisation, funding, growth, EU expansion, roadmap | COMPLETE (model outputs, not forecasts) | `docs/business/financial-model.md`, `docs/business/hodi-financial-model.xlsx`, `docs/business/monetization-strategy.md`, `docs/growth/`, `docs/launch/roadmap.md` |
 | Pitch deck | COMPLETE (pre-launch draft) | `docs/business/pitch-deck.md` (source text and speaker notes); `docs/business/hodi-pitch-deck.pptx` and `.pdf` added 2026-12-12 |
 | Deployment guide | COMPLETE | `docs/tech/deployment.md` |
-| Android build record, browser test report | COMPLETE | `docs/tech/android-build.md` §7.2, `docs/qa/testing-report.md` (2026-12-12) |
+| Android build record, browser test report | COMPLETE | `docs/tech/android-build.md` §7.2–§7.3, `docs/qa/testing-report.md` (2026-12-12) |
 | Refresh of older documents that still quote earlier test counts | PARTIAL | Roadmap, security review and product strategy aligned on 2026-12-12 (commit `511fdb8`); remaining stale statements reported to the reviewer with this document set |
 
 ### Phase 15: Handover: PARTIAL
@@ -209,3 +210,6 @@ Earlier steps of the day (tool discovery, research, competitor analysis, naming,
 | 2026-12-12 | F-29 (chat images after unsend/removal) fixed in the schema, applied to the cloud; suite there **44/44 passed** | `docs/trust-safety/security-review.md`, `docs/qa/rls-cloud-run.md` |
 | 08:47–09:10 (2026-12-12) | Browser QA of the step-2C build: 12 journeys passed with three QA accounts; HTTP checks on the live conversation 14/14; QA accounts deleted through the app, leftovers removed (user-approved query) | `docs/qa/testing-report.md` |
 | 09:25 (2026-12-12) | First Android build of the finished app: debug APK, unsigned release APK and AAB (versionCode 2, 0.2.0) | `docs/tech/android-build.md` §7.2 |
+| 09:49 (2026-12-12) | QA fix pass sent to Lovable (F-30, F-31, Q1–Q7); Lovable's own browser check used a temporary test user (owner-approved) | Lovable message history |
+| 10:05–10:20 (2026-12-12) | Fix pass (commit `ed5c51d`) retested in the browser with fresh QA accounts: all affected journeys passed; accounts deleted, leftovers removed (owner-approved queries) | `docs/qa/testing-report.md` §4.2 |
+| 10:25 (2026-12-12) | Android rebuilt from the fixed web app: debug APK, unsigned release APK and AAB (versionCode 3, 0.3.0) | `docs/tech/android-build.md` §7.3 |
