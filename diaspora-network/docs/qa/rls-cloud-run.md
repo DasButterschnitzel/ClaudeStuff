@@ -194,6 +194,6 @@ CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
 
 ## What this does NOT cover
 
-- Client-side behaviour (to be covered by the browser QA in `docs/qa/testing-report.md`; not written yet).
+- Client-side behaviour: covered by the browser QA in [`testing-report.md`](testing-report.md) (12 journeys on the step-2C build, 2026-12-12).
 - PostgREST/HTTP layer, Auth rate limits, email flows, and Storage API (the tests insert into `storage.objects` directly, which exercises the same RLS policies the Storage API enforces).
 - Load/performance and penetration testing by a third party (recommended before public launch).

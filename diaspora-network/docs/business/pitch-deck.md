@@ -164,7 +164,7 @@ Overline: 04 · The product
 
 Strip: Web app / PWA + Android on one shared backend · English first, German second · Not in the MVP: stories, ticketing, dating, iOS, UK availability
 
-Caveat line: Backend implemented and tested; web app in progress in Lovable; Android project prepared.
+Caveat line: Backend tested on the live database; web app built and browser-tested; Android test build made, not yet run on a phone.
 
 **Speaker notes**
 
@@ -482,8 +482,8 @@ Overline: 12 · Current status (December 2026)
 Built (drafts and code):
 
 - **Backend** on Lovable Cloud (managed Supabase): 37 tables with row-level security, triggers and server functions. 44/44 authorization tests pass on the live database.
-- **Web app / PWA** in progress in Lovable, on the shared backend.
-- **Android** project prepared (Capacitor). Push notifications wait for a Firebase project.
+- **Web app / PWA** built in Lovable and browser-tested.
+- **Android** test build (APK) made; not yet run on a phone. Push waits for a Firebase project.
 - **Groundwork:** market and competitor research, financial model, compliance assessment, trust and safety playbook, brand system. All drafts.
 
 Not yet:
@@ -499,7 +499,7 @@ Strip: Open launch blockers: operator legal data ([OPERATOR_LEGAL_NAME], [OPERAT
 
 **Speaker notes**
 
-Here is exactly where we are. The backend is built and tested on the live cloud database: schema, row-level security, triggers and server functions, with 36 of 36 authorization tests passing. The web app is being built in Lovable on that backend. The Android project exists as a Capacitor shell; push notifications wait for the owner's Firebase project. The research, the financial model, the compliance assessment, the trust and safety playbook and the brand system exist as drafts.
+Here is exactly where we are. The backend is built and tested on the live cloud database: schema, row-level security, triggers and server functions, with 44 of 44 authorization tests passing. The web app is built in Lovable on that backend and passed twelve end-to-end user journeys in a phone-sized browser, including two-person messaging, reporting and moderation, and account deletion; it is not published. A first Android test build exists but has not run on a phone yet; push notifications wait for the owner's Firebase project. The research, the financial model, the compliance assessment, the trust and safety playbook and the brand system exist as drafts.
 
 What does not exist yet: users, revenue, a team beyond the founder, partners or investors. The live database has zero real profiles; the only content is fictional demo data, flagged and purged before launch.
 
@@ -508,7 +508,7 @@ Before a public launch, the operator's legal details must be filled in, a DPIA d
 **Sources**
 
 - Cloud verification, 37 tables, 0 real profiles, demo data counts: `docs/qa/rls-cloud-run.md`.
-- Web app in Lovable, Android shell, push blocked: `docs/launch/roadmap.md` §2.1; `docs/strategy/product-strategy.md` §7.1.
+- Web app built and browser-tested, Android test build, push blocked: `docs/qa/testing-report.md`, `docs/tech/android-build.md` §7.2, `docs/launch/roadmap.md` §2.1.
 - No users, revenue, team, partners, investors: `docs/strategy/product-strategy.md` (read-first banner); `docs/growth/growth-strategy.md` (status).
 - Same numbers internally and externally: `docs/growth/growth-strategy.md` §11.
 - Launch blockers: `docs/launch/roadmap.md` §2.3, §3.4; `docs/legal/compliance-assessment.md` §14; operator placeholders `docs/strategy/product-strategy.md` §10.

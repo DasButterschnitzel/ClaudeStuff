@@ -112,7 +112,7 @@ Security findings get IDs in [`../trust-safety/security-review.md`](../trust-saf
 
 ## 5. Android
 
-Debug APK, unsigned release APK and AAB were built from the step-2A web app and checked statically ([`../tech/android-build.md`](../tech/android-build.md) §7.1). The build from the finished web app follows after step 2C (§7.2). No emulator or device is available in this environment, so nothing has been run on Android yet (blocker OB-26).
+Debug APK, unsigned release APK and AAB were built from the **step-2C** web app on 2026-12-12 (versionCode 2, 0.2.0) and checked statically: package, SDK levels, signing, permissions, exported components, manifest hardening and the bundled web app ([`../tech/android-build.md`](../tech/android-build.md) §7.2). The bundle inside the APK is the same `dist-mobile/` that passed the browser journeys in section 4. No emulator or device is available in this environment, so **nothing has been run on Android yet**: native behaviour (back button, keyboard, status bar, splash, offline banner, share sheet, haptics, deep links, push) is untested (blocker OB-26).
 
 ## 6. Clean-up
 

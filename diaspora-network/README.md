@@ -89,11 +89,11 @@ The script `app/scripts/build-android.sh <path-to-web-project> [debug|release|al
 | Backend schema (37 tables, RLS on all, 102 policies, RPCs, triggers, storage and Realtime policies) | Done; applied to Lovable Cloud | `supabase/schema/`, `docs/tech/database-schema.md` |
 | Authorization tests | 44/44 locally and on the live Lovable Cloud database (2026-12-12); CI runs on every schema change | `supabase/test/`, `docs/qa/rls-cloud-run.md` |
 | CI | Workflow added | `.github/workflows/hodi-db-security-tests.yml` |
-| Web app / PWA | UI shell done; backend wiring in progress (Lovable steps 2A–2C); not published | `docs/ops/execution-log.md` |
-| Android | Capacitor shell, icons, splash, hardening and build script done; no Hodi APK built yet; nothing on Google Play | `app/`, `docs/tech/android-build.md` |
+| Web app / PWA | Built in Lovable on the shared backend (steps 2A–2C); 12 browser journeys passed against the live backend (2026-12-12); **not published** | `docs/qa/testing-report.md` |
+| Android | Debug APK, unsigned release APK and AAB built from the finished web app (2026-12-12; build artefacts, not in git); **not run on a device yet**; nothing on Google Play | `app/`, `docs/tech/android-build.md` §7.2 |
 | Push notifications | Blocked: needs the owner's Firebase project | `docs/ops/blocker-register.md` OB-06 |
-| Browser and device QA | Not started | `docs/launch/launch-checklist.md` §7 |
-| Security review | Internal review (findings F-01–F-25) done, fixes applied; **no penetration test yet** | `docs/trust-safety/security-review.md` |
+| Browser and device QA | Browser: done (12 journeys, 47 screenshots, HTTP checks 51/51); device: not started (no device available) | `docs/qa/testing-report.md` |
+| Security review | Internal review (findings F-01–F-31) done, fixes applied except the open ones listed there; **no penetration test yet** | `docs/trust-safety/security-review.md` |
 | Legal | Compliance assessment and 12 drafts; **not legal advice, not reviewed by a lawyer** | `docs/legal/` |
 | Name | "Hodi": preliminary screening only, **not trademark clearance** | `docs/brand/naming-study.md` |
 | Launch | Blocked on owner actions (operator data, lawyer, domain, accounts) | `docs/ops/blocker-register.md` |

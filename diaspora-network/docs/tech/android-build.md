@@ -92,6 +92,25 @@ Purpose: prove that the whole pipeline works end to end. The web app was at Lova
 
 The outputs are build artefacts in `app/android/app/build/outputs/` (git-ignored); nothing was uploaded anywhere.
 
-### 7.2 Build of the finished web app
+### 7.2 Build of the finished web app, 2026-12-12 09:25 UTC
 
-_To be filled in after Lovable steps 2B and 2C._
+Web app at Lovable commit `70da29dc` (end of step 2C: feed, communities, events, map, messages, notifications, Admin Center, native bridge, account deletion). This is the first build of the complete app. It was **not distributed** and has **not been run on a device**.
+
+| Item | Result |
+|---|---|
+| Web source | The step-2B copy plus the 104 files changed in step 2C (one file deleted), copied through the Lovable read API at `70da29dc`; not byte-compared with Lovable's git (same gap as §7.1, closed by connecting Lovable to GitHub, OB-29). |
+| Dependencies | Lovable's `bun.lock` at `70da29dc` does **not** list the packages added in 2C (the ten new `@capacitor/*` plugins, `maplibre-gl`, `qrcode`), so `bun install --frozen-lockfile` cannot be used until Lovable updates the lockfile; a normal `bun install` added 59 packages, all within the 24-hour release-age guard of `bunfig.toml`. `@capacitor/core` resolves to 9.1.1 in the web app and 9.2.x in the native project (same major version). |
+| Checks on the web source | `tsc --noEmit` 0 errors; vitest **62/62** passed (6 files); ESLint 0 errors, 11 warnings (fast-refresh hints in generated UI components) |
+| `bun run build:mobile` | OK, `dist-mobile/` 5.6 MB, 223 files, no source maps, no `localhost` reference |
+| `build-android.sh … all` (`npx cap sync android` + Gradle, `HODI_VERSION_CODE=2`, `HODI_VERSION_NAME=0.2.0`) | BUILD SUCCESSFUL in 2 min 39 s; no tracked file changed |
+| `app-debug.apk` | 9,493,168 bytes; `media.butterweiche.hodi.debug`, "Hodi Dev", versionCode 2, versionName `0.2.0-debug`; signed with the Android **debug** key (APK Signature Scheme v2, CN=Android Debug) |
+| `app-release-unsigned.apk` | 3,924,639 bytes; `media.butterweiche.hodi`, "Hodi", versionCode 2, versionName `0.2.0`, minSdk 26, targetSdk 37; **unsigned** (no upload key); `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, not debuggable |
+| `app-release.aab` | 4,762,177 bytes; **unsigned** |
+| Permissions | INTERNET, POST_NOTIFICATIONS, VIBRATE, ACCESS_NETWORK_STATE, WAKE_LOCK, `com.google.android.c2dm.permission.RECEIVE` (plus the app's own non-exported receiver permission); no location, contacts, camera, microphone or storage permission |
+| Exported components | `MainActivity` (launcher and app links), Firebase's instance-ID receiver (guarded by `c2dm.permission.SEND`) and AndroidX ProfileInstaller (guarded by `DUMP`); everything else `exported=false` |
+| Native plugins in the APK | app, browser, filesystem, haptics, keyboard, network, preferences, push-notifications, share, splash-screen, status-bar |
+| Bundled web app | 225 files under `assets/public/`, title "Hodi — Find your people", 0 source maps, no `service_role` string |
+| The same `dist-mobile/` in a browser | 12 user journeys against the live backend passed in Chromium with the Pixel 7 profile ([`../qa/testing-report.md`](../qa/testing-report.md) §4) |
+| On a device or emulator | **Not run**: no emulator or device in this environment (OB-26). Native-only behaviour (back button, status bar, splash, keyboard resize, offline banner, share sheet, haptics, push) is therefore **untested**. Push also needs a Firebase project and `google-services.json` (owner action). |
+
+The outputs are build artefacts in `app/android/app/build/outputs/` (git-ignored); nothing was uploaded to Google Play or anywhere else.

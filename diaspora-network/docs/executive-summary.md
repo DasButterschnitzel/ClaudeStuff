@@ -29,8 +29,8 @@ Segment hypotheses (`product-strategy.md` §3), none tested with users yet: **ne
 | Area | State | Evidence |
 |---|---|---|
 | **Backend** (Lovable Cloud = managed Supabase) | **Built and tested.** 37 tables, row-level security on all, 102 policies, server-side rate limits, consent checks, moderation with statements of reasons and appeals, GDPR export and deletion. Authorization suite: **44/44** locally and **on the live cloud database** (full run 2026-12-12); CI runs it on every schema change. | `supabase/`, `docs/tech/database-schema.md`, `docs/qa/rls-cloud-run.md` |
-| **Web app / PWA** (Lovable) | **Being wired.** All pages exist as a designed UI shell; wiring to the backend is in progress (step 2A sent; 2B and 2C prepared). **Not published.** | `docs/tech/deployment.md`, `docs/ops/execution-log.md` |
-| **Android** | **Shell only.** Capacitor project, icons, splash and hardening done. **No Hodi APK has been built yet**: it needs the finished web bundle. Nothing on Google Play. | `app/` |
+| **Web app / PWA** (Lovable) | **Built and browser-tested.** All MVP areas wired to the backend (feed, communities, events, map, messages, notifications, Admin Center, account deletion); 12 end-to-end journeys passed with test accounts against the live backend. **Not published.** | `docs/qa/testing-report.md`, `docs/tech/deployment.md` |
+| **Android** | **Test build made, not run on a phone.** Debug APK, unsigned release APK and AAB built from the finished web app and checked statically. No device test yet; release signing and Google Play need the owner. Nothing on Google Play. | `app/`, `docs/tech/android-build.md` §7.2 |
 | **Security and trust & safety** | Internal design and code review with fixes (not a penetration test); trust and safety playbook (draft). | `docs/trust-safety/` |
 | **Legal** | Compliance assessment and 12 legal drafts. **Drafts only: not legal advice, not reviewed by a lawyer.** | `docs/legal/` |
 | **Brand** | Name "Hodi" (preliminary screening only, **not trademark clearance**), "Doorway" visual identity, logo mark and app assets. | `docs/brand/` |
