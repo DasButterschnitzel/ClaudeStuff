@@ -112,7 +112,7 @@ Backend status reflects `supabase/schema/` as of 2026-12-11. Frontend screens ar
 | Profiles | Username, display name, bio, avatar/cover, city (72 European cities), languages, interests, public/members visibility; optional consent-gated heritage tags | Implemented |
 | Feed and posts | Following / local / discover / community / profile tabs; images, threaded comments, 6 reactions, save, share; reverse-chronological | Implemented |
 | Communities | Public, private (approval), hidden (invite-only); roles; invites; pinned posts; rules; auto community chat; hide-my-membership | Implemented |
-| Messaging | 1:1 DMs with message requests, community chats, image attachments, read receipts and typing (opt-out), unsend, mute, leave | Implemented. **Group chats are currently broken** by a type error (security review F-01) and must be fixed before beta. |
+| Messaging | 1:1 DMs with message requests, community chats, image attachments, read receipts and typing (opt-out), unsend, mute, leave | Implemented, including group chats (the type error found in security review F-01 and the invitation-safety gap F-02 were fixed on 2026-12-11, tests T31). |
 | Events | In-person/online/hybrid, categories, capacity, RSVP going/interested, attendee-list visibility, cancellation, comments, `.ics`, calendar view | Implemented (calendar and `.ics` are client-side) |
 | Map | Cities, communities (city centroid + offset), events, approved businesses; never users | Implemented |
 | Business directory | Submit → staff review → approved; verified/featured set by staff | Implemented |

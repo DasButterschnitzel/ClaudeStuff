@@ -15,9 +15,9 @@
 
 ## 1. Summary
 
-Hodi's backend puts authorization in the database: row-level security (RLS) on all 37 tables (102 policies), `SECURITY DEFINER` functions with pinned `search_path` for every privileged operation, triggers that protect server-owned columns, least-privilege `EXECUTE` grants and storage policies per bucket. A 30-case authorization test suite passes on PostgreSQL 16 with a Supabase stub (run on 2026-12-11, §8).
+Hodi's backend puts authorization in the database: row-level security (RLS) on all 37 tables (102 policies), `SECURITY DEFINER` functions with pinned `search_path` for every privileged operation, triggers that protect server-owned columns, least-privilege `EXECUTE` grants and storage policies per bucket. A 40-case authorization and behaviour test suite passes on PostgreSQL 16 with a Supabase stub (clean build and re-apply, 2026-12-12, §8); the 36-case version of the suite passed on the live Lovable Cloud database on 2026-12-11 (`docs/qa/rls-cloud-run.md`).
 
-The design is sound for a pre-launch MVP. The review found **one high-severity functional defect** (group chats fail, F-01), **three medium findings** (group invitations bypass messaging safety once F-01 is fixed, F-02; helper functions leak hidden memberships, RSVPs, blocks and staff identity to anyone, F-03; link-blocklist gaps, F-04) and a set of low and informational items (§6). Several issues found earlier in development were fixed and are covered by tests (§9).
+The design is sound for a pre-launch MVP. The first pass found **one high-severity functional defect** (group chats fail, F-01), **three medium findings** (group invitations bypass messaging safety once F-01 is fixed, F-02; helper functions leak hidden memberships, RSVPs, blocks and staff identity to anyone, F-03; link-blocklist gaps, F-04) and a set of low and informational items (§6). Several issues found earlier in development were fixed and are covered by tests (§9). **Update 2026-12-11/12:** F-01–F-08, F-11 (database part), F-18, F-19, F-22, F-23, F-25 and the 18+ part of F-10 are fixed with tests; the status of every finding is in the §6 table.
 
 The main **release blockers** are not in the code: authentication settings (email confirmation, CAPTCHA, leaked-password protection, MFA for staff), a second super admin and break-glass procedure, custom SMTP, a scheduled retention job, a DPIA, a dependency audit and a penetration test of the live project before public launch (§7).
 
@@ -418,7 +418,7 @@ Profiles RLS hides blocked users from the blocker too, so Settings → Blocked a
 
 ## 8. Test evidence
 
-`supabase/test/rls_security_tests.sql` runs as a single `DO` block on top of `000_supabase_stub.sql` and the schema; it ends with an exception (`TEST RESULT: n passed`) so all test data is rolled back. Run on 2026-12-11 against the working tree: **30 passed, 0 failed**.
+`supabase/test/rls_security_tests.sql` runs as a single `DO` block on top of `000_supabase_stub.sql` and the schema; it ends with an exception (`TEST RESULT: n passed`) so all test data is rolled back. Run on 2026-12-12 against the working tree: **40 passed, 0 failed** (clean build, then again after re-applying all schema files). `supabase/test/run_tests.sh` does both runs; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every schema change.
 
 How to run (local PostgreSQL 16 or later):
 
@@ -426,7 +426,8 @@ How to run (local PostgreSQL 16 or later):
 createdb hodi_test
 for f in supabase/test/000_supabase_stub.sql supabase/schema/00{1,2,3,4,5,6,7,8}_*.sql; do
   psql -v ON_ERROR_STOP=1 -d hodi_test -f "$f"; done
-psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESULT: 30 passed"
+psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESULT: 40 passed"
+# or: PGUSER=postgres supabase/test/run_tests.sh hodi_test
 ```
 
 | Test | What it proves |
@@ -461,8 +462,18 @@ psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESUL
 | T29 | Public buckets cannot be listed beyond the own folder |
 | T23 | Data export; account deletion erases message text, removes rate-limit rows, hands communities over and deletes organised events |
 | T24 | Anonymous visitors: public communities and events only; no posts or members-only profiles; no admin, purge or feature-flag access; `anon` never treated as internal |
+| T30 | 18+ declaration gates posting; write-once, server-timestamped (F-10) |
+| T31 | Group chats: DM consent rules for invitees, no history (and no inbox preview) before accepting, admin-only adds, 100-person cap (F-01, F-02, F-22) |
+| T32 | Helper predicates are not callable through the API; typing status scoped to shared conversations (F-03) |
+| T33 | Blocked links rejected in bios, descriptions, URLs and edits (F-04, F-05) |
+| T34 | Suspended accounts: no reactions, RSVPs, joins or follows; blocking and reporting still work (F-07) |
+| T35 | Post images follow post visibility (F-08) |
+| T36 | Realtime typing/presence channels `conversation:<id>`: participants only (F-11) |
+| T37 | Organiser cancels or deletes an event: going/interested attendees notified once |
+| T38 | Blocked-accounts list returns only the caller's own blocks (F-25) |
+| T39 | Hidden memberships stay hidden in community chat participant lists and read receipts (F-23) |
 
-**Not covered by tests (add before beta):** group chats (F-01, F-02), helper-function probing as `anon` (F-03), blocklist on every field (F-04), restrictions on reactions/RSVPs/joins (F-07), post-media visibility (F-08), consent precondition (F-10), message-request 3-message cap and `DM_CLOSED` (verified only by local probes), `get_map_items(null)` and k-anonymity (verified only by local probes), business re-review on edit (verified only by local probe).
+**Not covered by tests (add before beta):** message-request 3-message cap and `DM_CLOSED` (verified only by local probes), `get_map_items(null)` and k-anonymity (verified only by local probes), business re-review on edit (verified only by local probe).
 
 ---
 

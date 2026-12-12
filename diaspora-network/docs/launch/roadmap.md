@@ -36,8 +36,8 @@ Later                                  █████████████�
 
 | Workstream | Items | Status on 2026-12-11 |
 |---|---|---|
-| Backend | Schema, RLS, triggers, RPCs, storage, realtime (`supabase/schema/`) | Implemented; 30 authorization tests pass |
-| Backend fixes | F-01 group chats, F-02 group invitation safety, F-03 helper-function leaks, F-04 blocklist coverage, F-07 restrictions, F-10 consent precondition (`security-review.md` §6), each with tests | Open |
+| Backend | Schema, RLS, triggers, RPCs, storage, realtime (`supabase/schema/`) | Implemented; 40 tests pass locally and in CI; applied to and tested on Lovable Cloud (`docs/qa/rls-cloud-run.md`) |
+| Backend fixes | F-01 group chats, F-02 group invitation safety, F-03 helper-function leaks, F-04 blocklist coverage, F-07 restrictions, F-10 consent precondition (`security-review.md` §6), each with tests | Done 2026-12-11/12 except the Terms part of F-10 (server-side Terms acceptance) |
 | Web app / PWA | All MVP areas in `prd.md` §6 built in Lovable on the shared backend; error mapping (§5.1); demo labels | In progress (frontend not in this repository) |
 | Android | Capacitor shell (`app/`), release build, signing, Play internal testing track | Shell exists; push blocked on the owner's Firebase project |
 | Admin Center | Queue UI with priorities, templates, blur, appeal independence (`trust-safety-playbook.md` §13.2) | Backend RPCs exist; UI to build |
@@ -52,7 +52,7 @@ Stories, ticketing and payments, dating features, iOS, UK availability, analytic
 ### 2.3 Exit criteria (alpha → closed beta)
 
 1. Every [BE] acceptance criterion in `prd.md` §6 verified on web and Android against the shared backend.
-2. F-01 and F-02 fixed (or `group_chats` switched off); new tests added and the full suite passes.
+2. ~~F-01 and F-02 fixed~~ (done 2026-12-11, T31); the full suite passes on the live database before beta.
 3. Release blockers B1–B9 in `security-review.md` §7.1 closed (auth settings, staff MFA, second super admin, custom SMTP, redirect allow-list, demo data purged, secrets handling, processor DPA).
 4. Trust & safety entry items T1, T2, T3, T8, T12 closed (`trust-safety-playbook.md` §16), including a second trained reviewer.
 5. Terms, Privacy Policy, Impressum and Community Guidelines reviewed by a lawyer admitted in Germany, with operator data filled in (`[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`, `[REGISTER_COURT_AND_NUMBER]`, `[VAT_ID]`, `[MANAGING_DIRECTOR]`, `[CONTACT_EMAIL]`, `[DSA_CONTACT_POINT]`).
