@@ -75,7 +75,7 @@ You can contact our Data Protection Officer at: [DPO_NAME_AND_CONTACT]
 ### 3.3 Data we receive from others (Art. 14 GDPR)
 
 - Other users may mention you in posts or comments, invite you to communities or events, add you to or invite you into group chats (according to your message settings, section 7), report your content, or submit a business listing about a business you run.
-- If another user deletes their account, you may receive a notification that an event you planned to attend was cancelled, or that you are now the owner of a community.
+- If an organiser cancels or deletes an upcoming event you said you are going to or interested in, or deletes their account, you receive a notification that the event was cancelled (with its title). If another user deletes their account, you may also be told that you are now the owner of a community.
 - If you sign in with Google, Google tells us your name, email address and profile picture.
 - Moderators record decisions about your content or account.
 
@@ -292,4 +292,4 @@ Postal address: [OPERATOR_LEGAL_NAME], [OPERATOR_ADDRESS]
 
 ---
 
-**Changelog:** 2026-12-11: aligned with backend (server-side 18+ gate; message requests and group invitations; typing indicators and reciprocal read receipts; post- and chat-image access; reported-message images; blocked links on all text fields; visibility of public posts; account deletion effects; proposed retention periods with the not-yet-scheduled `run_retention()` job; self-hosted fonts; OpenFreeMap host; hosting region `[HOSTING_REGION_TO_VERIFY]` and open transfer analysis).
+**Changelog:** 2026-12-11: aligned with backend (server-side 18+ gate; message requests and group invitations; typing indicators and reciprocal read receipts; post- and chat-image access; reported-message images; blocked links on all text fields; visibility of public posts; account deletion effects; proposed retention periods with the not-yet-scheduled `run_retention()` job; event-cancellation notifications; self-hosted fonts; OpenFreeMap host; hosting region `[HOSTING_REGION_TO_VERIFY]` and open transfer analysis).

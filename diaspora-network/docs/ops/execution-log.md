@@ -1,0 +1,197 @@
+# Hodi: Execution log
+
+**Purpose:** a chronological record of what was done for Hodi, phase by phase, with an honest status and the files that prove it.
+
+**Status as of 2026-12-11.** All work in this log happened on 2026-12-11; times are UTC where they are known. Paths are relative to `diaspora-network/` unless they start with `.github/` (repository root).
+
+> Hodi has **no users, no revenue, no team beyond the owner, no partners and no investors**. Nothing has been published: the web app is not published, no domain is connected and nothing is on Google Play. Open items are tracked in [`blocker-register.md`](blocker-register.md); decisions in [`decision-log.md`](decision-log.md).
+
+## Status legend
+
+| Status | Meaning |
+|---|---|
+| COMPLETE | The deliverable exists and was checked. Follow-ups are tracked in the blocker register. |
+| PARTIAL | Some parts exist; others are in progress or open. |
+| BLOCKED | Cannot continue without an external input (owner account, credentials, network access). |
+| NOT_STARTED | Not begun. |
+| APPROVAL_REQUIRED | Ready or nearly ready, but needs the owner's explicit approval (publishing, payment, accounts, outreach; decision D18). |
+
+---
+
+## 1. Phase overview
+
+| # | Phase | Status | Main evidence |
+|---|---|---|---|
+| 1 | Tool discovery | COMPLETE | [`capability-matrix.md`](capability-matrix.md) |
+| 2 | Research (market, funding) | COMPLETE (verification backlog open) | `docs/research/market-research.md`, `docs/business/funding-landscape.md` |
+| 3 | Competitor analysis | COMPLETE (no app-store data) | `docs/research/competitor-analysis.md` |
+| 4 | Positioning and strategy | COMPLETE (draft, to be tested) | `docs/strategy/product-strategy.md`, `docs/growth/growth-strategy.md`, `docs/growth/eu-expansion.md`, `docs/business/monetization-strategy.md` |
+| 5 | MVP definition | COMPLETE | `docs/product/prd.md`, `docs/strategy/product-strategy.md` §7 |
+| 6 | Naming and brand | COMPLETE (preliminary screening only, **not** trademark clearance) | `docs/brand/naming-study.md`, `docs/brand/brand-guidelines.md`, `docs/brand/asset-register.md`, `docs/brand/assets/` |
+| 7 | Design directions | COMPLETE | `docs/brand/design-directions.html`, `docs/brand/design-directions.png`, `docs/brand/direction-*.png` |
+| 8 | Architecture and database | COMPLETE | `supabase/schema/001_core.sql`–`008_demo_seed.sql`, `docs/tech/architecture.md`, `docs/tech/database-schema.md`, `docs/tech/api.md` |
+| 9 | Lovable implementation (web app / PWA) | PARTIAL (steps 2A–2C in progress) | Lovable project `7678654f-5f6f-4da9-b5b0-c5a23956bb97`, `docs/tech/lovable-project-knowledge.md`, `docs/tech/deployment.md` |
+| 10 | Android | PARTIAL (shell done; APK not built) | `app/capacitor.config.ts`, `app/android/`, `app/assets/` |
+| 11 | Security, privacy and moderation | PARTIAL (review and fixes done; release blockers open) | `docs/trust-safety/security-review.md`, `docs/trust-safety/trust-safety-playbook.md`, `docs/legal/compliance-assessment.md`, `docs/legal/drafts/` |
+| 12 | QA | PARTIAL (database tests done; browser and device QA not started) | `supabase/test/`, `docs/qa/rls-cloud-run.md`, `.github/workflows/hodi-db-security-tests.yml` |
+| 13 | Iteration | PARTIAL (backend iterated; frontend iteration waits for QA) | `docs/trust-safety/security-review.md` §6, §9 |
+| 14 | Documentation | PARTIAL (Android build guide, browser test report and pitch-deck files pending) | `docs/` |
+| 15 | Handover | PARTIAL (this document set written; owner review pending) | `README.md`, `docs/executive-summary.md`, `docs/ops/`, `docs/launch/launch-checklist.md` |
+
+---
+
+## 2. Phase details
+
+### Phase 1: Tool discovery: COMPLETE
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Inventory of tools and connectors | COMPLETE | Lovable MCP (owner's workspace; instructions consume the owner's credits), GitHub REST API on this public repository (work branch `claude/sweet-cannon-rzlcaz`, draft PR #6), web search and fetch, Google Drive and Dropbox connectors, local container toolchain. Details: [`capability-matrix.md`](capability-matrix.md). |
+| Search for the operator logo and operator documents | COMPLETE (nothing found) | Google Drive and Dropbox searched; no logo or operator documents found. |
+| Check of the operator website | BLOCKED | `butterweiche.media`: HTTP 502 / DNS failure from the environment; `butterweich.media`: refused by the network proxy (not allowlisted). Operator facts therefore unverified: `docs/legal/compliance-assessment.md` §1. |
+
+### Phase 2: Research: COMPLETE (verification backlog open)
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Market research incl. TAM / SAM / SOM, launch cities | COMPLETE | `docs/research/market-research.md`. Figures come from search-engine extracts because direct fetching was blocked for many hosts; Reddit was not reachable. Open checks: §10 verification backlog. |
+| Funding landscape | COMPLETE | `docs/business/funding-landscape.md` |
+
+### Phase 3: Competitor analysis: COMPLETE
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Landscape and competitor categories | COMPLETE | `docs/research/competitor-analysis.md`. No install counts, ratings or review quotes: Google Play and the App Store could not be fetched, and none were invented. |
+
+### Phase 4: Positioning and strategy: COMPLETE (draft)
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Positioning, segments, principles, validation plan | COMPLETE (draft, to be tested) | `docs/strategy/product-strategy.md` (§4 positioning, §9 validation gates, §11 strategy decisions) |
+| Growth, EU expansion, monetisation | COMPLETE (draft) | `docs/growth/growth-strategy.md`, `docs/growth/eu-expansion.md`, `docs/business/monetization-strategy.md` |
+
+### Phase 5: MVP definition: COMPLETE
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| PRD with acceptance criteria, non-goals, feature flags | COMPLETE | `docs/product/prd.md`; scope and non-goals also in `docs/strategy/product-strategy.md` §7 |
+
+### Phase 6: Naming and brand: COMPLETE (preliminary)
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Naming study (15+ candidates) → "Hodi" | COMPLETE | `docs/brand/naming-study.md`. **Preliminary screening only, not legal clearance.** |
+| Domain (RDAP), social-handle and trademark-database checks | BLOCKED | Hosts not reachable from the session (`naming-study.md` §0). Attorney search needed: blocker register OB-20. |
+| Brand guidelines, voice, asset register | COMPLETE | `docs/brand/brand-guidelines.md`, `docs/brand/asset-register.md` |
+| Logo mark, app icon, Play feature graphic | COMPLETE | `docs/brand/assets/hodi-mark.svg`, `hodi-mark-mono.svg`, `hodi-mark-foreground.svg`, `icon-*.png`, `play-feature-graphic.png`; render tools in `docs/brand/tools/` |
+| Butterweiche Media logo | COMPLETE (in Lovable only) | Not found in Drive or Dropbox. The owner pointed Lovable's agent to the owner's other Lovable project; the SVG was copied unchanged to `public/brand/butterweiche-media-logo.svg` in the Hodi Lovable project. **Not committed to this public repository.** The wordmark reads "BUTTERWEICH.MEDIA", the brief says "Butterweiche Media": spelling to be confirmed (OB-02). |
+| Community name test (strategy gate V1) | NOT_STARTED | `docs/strategy/product-strategy.md` §9 V1 |
+
+### Phase 7: Design directions: COMPLETE
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Three directions: A "Doorway", B "Night Market", C "Textile Grid" | COMPLETE | `docs/brand/design-directions.html`, `docs/brand/design-directions.png`, `docs/brand/direction-a-doorway.png`, `direction-b-night-market.png`, `direction-c-textile-grid.png` |
+| Direction chosen: A "Doorway" | COMPLETE | Decision D02. B rejected as too narrow (party-only), C for stereotype and visual-noise risk. |
+
+### Phase 8: Architecture and database: COMPLETE
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Architecture: one shared backend (Lovable Cloud = managed Supabase) for web and Android | COMPLETE | `docs/tech/architecture.md`; decisions D03–D06 |
+| SQL schema 001–008 | COMPLETE | `supabase/schema/`. 37 tables, RLS on all, 102 policies, 11 storage policies, 64 public API functions plus 30 helpers in a non-exposed `private` schema, triggers, rate limits, k-anonymity, retention function, demo seed flagged `is_demo`. Reference: `docs/tech/database-schema.md`, `docs/tech/api.md`. |
+| Schema applied to Lovable Cloud (PostgreSQL 17) via SQL | COMPLETE | `docs/qa/rls-cloud-run.md` (catalog check: 37 tables, 0 without RLS, 102 policies, 72 cities, demo data only, 0 real profiles) |
+
+### Phase 9: Lovable implementation: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Project "Hodi: Find Your People" created (TanStack Start, React 19, Tailwind v4, shadcn/ui, three.js) | COMPLETE | Editor (owner login): https://lovable.dev/projects/7678654f-5f6f-4da9-b5b0-c5a23956bb97. Frontend source lives in the Lovable project, not in this repository. |
+| Project knowledge (stack, backend contract, product rules, brand) | COMPLETE | Source text: `docs/tech/lovable-project-knowledge.md` |
+| Phase 1: all pages and routes as a designed UI shell with a temporary dev toggle, no backend wiring (edit 22:23Z "Added Doorway design system") | COMPLETE | Lovable edit history |
+| Owner's logo inserted (`BuiltByButterweiche` component, edit 23:28Z) | COMPLETE | Lovable edit history |
+| Lovable Cloud enabled; external schema applied (Lovable's agent writes no DDL, `drizzle/` untouched) | COMPLETE | `docs/tech/deployment.md` §2; decision D04 |
+| Step 2A sent 23:40Z: auth, guards, onboarding, profiles, settings, legal pages, self-hosted fonts | PARTIAL (in progress) | Lovable message history; result not yet reviewed |
+| Step 2B: feed, communities, events, calendar, map, businesses, search | NOT_STARTED (prepared, sent after 2A) | — |
+| Step 2C: messaging, notifications, Admin Center, native integration, PWA | NOT_STARTED (prepared, sent after 2B) | — |
+| Publish the web app (production URL) | APPROVAL_REQUIRED | Not published. The preview URL is the owner's private preview. `docs/tech/deployment.md` §5 |
+
+### Phase 10: Android: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Capacitor 9.2 project, app id `media.butterweiche.hodi`, minSdk 26, target/compileSdk 37 | COMPLETE | `app/capacitor.config.ts`, `app/android/variables.gradle`, `app/package.json` |
+| Icons and splash screens | COMPLETE | `app/assets/`, `app/android/app/src/main/res/` |
+| Hardening: no backup, data-extraction rules, no cleartext, narrowed FileProvider, WebView debugging off, no location permission | COMPLETE | `app/android/app/src/main/AndroidManifest.xml`, `res/xml/data_extraction_rules.xml`, `res/xml/file_paths.xml`; `security-review.md` §5.12, F-18, F-19 (device check of F-19 still open) |
+| Debug APK of Hodi | NOT_STARTED | Needs the finished web bundle from Lovable (`bun run build:mobile` → `dist-mobile/`). No Hodi APK exists. |
+| Build guide `docs/tech/android-build.md` | NOT_STARTED | To be written after the first build (referenced by `docs/tech/deployment.md`). |
+| Release signing, AAB, Play Console, closed testing | APPROVAL_REQUIRED | Needs the owner's Google Play developer account and signing key (OB-08). |
+| Push notifications (FCM) | BLOCKED | Needs the owner's Firebase project (OB-06). |
+
+### Phase 11: Security, privacy and moderation: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Security and privacy review of the implemented system (findings F-01–F-21, STRIDE) | COMPLETE | `docs/trust-safety/security-review.md` (design and code review, **not a penetration test**) |
+| Fixes: F-01–F-08, F-11 (database part), F-18, F-19, 18+ part of F-10; helpers moved to `private` schema; Realtime typing channels authorised (T36); event-cancellation notifications (T37) | COMPLETE | `security-review.md` §6, §9; tests T30–T37 |
+| Open or partly fixed findings: F-09 (consent records, orphan files), F-10 (Terms server-side), F-12, F-13, F-14, F-15 (scheduling), F-17, F-20, F-21; F-16 accepted | PARTIAL | Blocker register OB-15–OB-17 and B1–B21 |
+| Trust and safety playbook (taxonomy, queues, enforcement ladder, statements of reasons, appeals, authorities) | COMPLETE (draft) | `docs/trust-safety/trust-safety-playbook.md` |
+| Regulatory compliance assessment (GDPR, DSA, DDG, TDDDG, NI-ICS, UK OSA, Play) | COMPLETE (research draft, not legal advice) | `docs/legal/compliance-assessment.md` |
+| 12 legal drafts + README | COMPLETE (drafts) | `docs/legal/drafts/`. **Not legal advice; not reviewed by a lawyer.** |
+| Lawyer review, DPIA, DPO | APPROVAL_REQUIRED | Owner must commission (OB-12–OB-14) |
+| Butterweiche Media Admin Center (`/admin`) | PARTIAL | Backend RPCs exist and are tested (T18, T19, T28); the UI exists only as part of the phase 1 shell without backend wiring; wiring is part of Lovable step 2C |
+
+### Phase 12: QA: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql` (38 tests, T00–T37): **38 passed** on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`); re-run with the same result while this log was prepared |
+| Same suite on Lovable Cloud (PostgreSQL 17) | PARTIAL | **36/36 passed** on the suite before T36/T37 (`docs/qa/rls-cloud-run.md`). T36/T37 objects were applied to the cloud afterwards; a full cloud re-run is pending. |
+| CI workflow on schema changes | COMPLETE (added) | `.github/workflows/hodi-db-security-tests.yml` (PostgreSQL 16 service; suite run twice for idempotency) |
+| Browser QA of the web app with screenshots | NOT_STARTED | Waits for Lovable steps 2A–2C. `docs/qa/screenshots/` holds nothing yet; `testing-report.md` (cited by `docs/qa/rls-cloud-run.md`) is not written. |
+| Android QA on a device | NOT_STARTED | No APK yet; no emulator or physical device in the environment |
+| Accessibility (WCAG 2.1 AA) and performance budgets | NOT_STARTED | `docs/launch/roadmap.md` §2.1 ("Not measured") |
+| Penetration test | NOT_STARTED | Release blocker B11; owner to commission |
+
+### Phase 13: Iteration: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Backend iteration: review → fixes → new tests → re-apply to the cloud | COMPLETE for this round | `security-review.md` §6, §9; tests T30–T37 |
+| Frontend iteration based on QA findings | NOT_STARTED | Needs browser QA (phase 12) |
+
+### Phase 14: Documentation: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| Research, strategy, PRD, brand, technical, legal, trust and safety documents | COMPLETE (drafts where stated) | See the document index in `README.md` |
+| Business documents: financial model (Markdown + workbook, 1k–1M users), monetisation, funding, growth, EU expansion, roadmap | COMPLETE (model outputs, not forecasts) | `docs/business/financial-model.md`, `docs/business/hodi-financial-model.xlsx`, `docs/business/monetization-strategy.md`, `docs/growth/`, `docs/launch/roadmap.md` |
+| Pitch deck | PARTIAL | `docs/business/pitch-deck.md` (source text); `.pptx` / `.pdf` in progress |
+| Deployment guide | COMPLETE | `docs/tech/deployment.md` |
+| Android build guide, browser test report | NOT_STARTED | After the first APK build and the browser QA |
+| Refresh of older documents that still quote earlier test counts (30 or 36) | NOT_STARTED | Reported to the reviewer with this document set |
+
+### Phase 15: Handover: PARTIAL
+
+| Step | Status | Notes and evidence |
+|---|---|---|
+| README, executive summary, execution log, decision log, blocker register, capability matrix, launch checklist | COMPLETE (written, pending owner review and commit) | `README.md`, `docs/executive-summary.md`, `docs/ops/*.md`, `docs/launch/launch-checklist.md` |
+| Work branch and draft pull request | PARTIAL | Branch `claude/sweet-cannon-rzlcaz`, draft PR #6 (not merged) |
+| Owner review and owner decisions | APPROVAL_REQUIRED | Top decisions: `docs/executive-summary.md` §6; all open items: `blocker-register.md` |
+
+---
+
+## 3. Timeline (UTC, 2026-12-11)
+
+Earlier steps of the day (tool discovery, research, competitor analysis, naming, design directions, strategy, PRD) have no recorded times.
+
+| Time | Event | Evidence |
+|---|---|---|
+| 22:22 | Commit `04ebd3f`: shared Supabase schema, RLS tests, Android shell, research and technical docs | git history of the work branch |
+| 22:23 | Lovable edit "Added Doorway design system": phase 1 UI shell | Lovable edit history |
+| 23:24 | Commit `2064440`: security fixes from the review, `private` helper schema, business, legal and brand docs | git history |
+| 23:28 | Lovable edit: owner's logo inserted (`BuiltByButterweiche`) | Lovable edit history |
+| 23:40 | Lovable step 2A sent | Lovable message history |
+| 23:43 | Commit `a8364df`: backend verified on Lovable Cloud (36/36), Realtime typing channels authorised (T36), technical docs refreshed | git history, `docs/qa/rls-cloud-run.md` |
+| 23:49 | Commit `34f32ed`: Android FileProvider and data-extraction hardening, test runner and CI workflow, deployment guide | git history, `supabase/test/run_tests.sh`, `.github/workflows/hodi-db-security-tests.yml` |
+| 23:55 | Commit `0bc9ac1`: attendees notified when an organiser cancels or deletes an event (T37); suite at 38 tests | git history |

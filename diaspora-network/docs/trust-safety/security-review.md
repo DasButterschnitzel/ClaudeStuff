@@ -193,7 +193,7 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 
 ## 6. Open findings
 
-Status as of 2026-12-11 (second pass, after the hardening round; every fix below is covered by an automated test that passes locally and on the live Lovable Cloud database, see `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
+Status as of 2026-12-12 (third pass, after syncing the legal drafts with the code; every fix below is covered by an automated test; all 40 tests pass locally, every fix is applied on the live Lovable Cloud database, and the cloud test runs are recorded in `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
@@ -218,6 +218,10 @@ Status as of 2026-12-11 (second pass, after the hardening round; every fix below
 | F-19 | Device-to-device transfer rules not set | Info | **Fixed** 2026-12-11 (`dataExtractionRules`); verify on a device |
 | F-20 | Notification excerpts outlive deleted or removed comments | Info | Open |
 | F-21 | Moderation `reason` text is readable by the reporter | Info | Process control |
+| F-22 | Inbox previewed the latest group message to people only invited to the group | Medium | **Fixed** 2026-12-12 (T31c2) |
+| F-23 | Hidden community memberships visible through the community chat (participant list, read receipts) | Medium | **Fixed** 2026-12-12 (T39) for lists and receipts; messages a hidden member sends still show their name |
+| F-24 | A super admin can decide an appeal against their own decision | Low | Open — accepted while only one staff member exists; remove the exception when a second reviewer exists (B4) |
+| F-25 | Blocked accounts could not be listed by name for unblocking | Info (functional) | **Fixed** 2026-12-12 (`get_my_blocked_accounts()`, T38) |
 
 ### F-01 Group chats fail (High, functional) — fixed
 
@@ -351,6 +355,22 @@ On Android 12+, `allowBackup="false"` may not exclude device-to-device migration
 ### F-21 Reasons visible to reporters (Info)
 
 Reporters can read the `moderation_actions` row for decisions on their reports (needed for DSA Art. 20 complaints), including the free-text `reason` written for the affected user. Control: moderators write reasons that contain no personal data beyond what the reporter already knows (playbook §8.1). Optional fix: a separate reporter-facing summary field.
+
+### F-22 Group-invite inbox preview (Medium) — fixed
+
+Found while syncing the legal drafts with the code. `get_inbox()` is `SECURITY DEFINER` and returned `last_message_body` and `last_message_sender` for every conversation the caller was in, including group chats where the caller only holds an invitation (`status = 'request'`), although RLS hides those messages until the invitation is accepted. **Fixed 2026-12-12:** both columns are `null` for group/community rows in `request` status (direct message requests keep their preview, because the recipient may read a direct request before answering). Test T31c2.
+
+### F-23 Hidden memberships in community chats (Medium) — fixed for lists and receipts
+
+`set_membership_hidden()` hid a member from the community's member list, but every community member is also a participant of the community chat, and `participants_read` and `get_read_receipts()` listed all participants. **Fixed 2026-12-12:** `private.can_see_participant()` hides participants whose membership is hidden from other members (themselves, staff and the community's moderators still see them); used by `participants_read` and `get_read_receipts()`. Test T39. Residual: a hidden member who writes in the community chat is visible as the sender of their messages — the app should say so next to the "Hide my membership" switch.
+
+### F-24 Super admins may review appeals against their own decisions (Low)
+
+`mod_resolve_appeal()` refuses a moderator reviewing their own decision, except for `super_admin`. This keeps appeals answerable while the operator has a single staff member, but it contradicts the playbook's "different moderator" principle. Fix when a second reviewer exists (B4): remove the exception, or require a second super admin.
+
+### F-25 Blocked-accounts list (Info, functional) — fixed
+
+Profiles RLS hides blocked users from the blocker too, so Settings → Blocked accounts could only show "@unknown". **Fixed 2026-12-12:** `get_my_blocked_accounts()` returns id, username, display name, avatar and block date for the caller's own blocks only (never who blocked the caller; not callable by `anon`). Test T38.
 
 ---
 

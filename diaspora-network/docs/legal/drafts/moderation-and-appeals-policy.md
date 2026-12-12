@@ -11,6 +11,7 @@
 >   - `_apply_moderation`, `mod_resolve_report`, `mod_take_action` and `mod_resolve_appeal` in `005_rpc.sql`;
 >   - `can_post`, `can_create` and `account_status_of` in `002_helpers.sql`.
 >   Every action requires a policy ground and a reason, is recorded with `automated = false`, notifies the affected user and is marked appealable. Appeals must be resolved by a different moderator than the one who decided, **except that a super-admin may resolve their own decision**.
+> - Re-checked on 2026-12-11: `can_post` (posting, commenting, reacting, messaging, RSVPs other than withdrawing, joins, follows) requires the 18+ confirmation and status active or restricted; `can_create` (communities, events, group chats, business listings, message requests and group invitations that need acceptance) additionally requires status active. Suspensions and bans delete the account's `auth.sessions` (tests T20b, T34). Blocking, reporting, appealing, saving posts, data export and account deletion are not gated. Reporters can appeal decisions on their reports (T28).
 > - **Staffing issue (launch-relevant):** today the operator has no moderation team beyond the owner. A "different moderator" review cannot be guaranteed until a second qualified reviewer exists. [OWNER: appoint a second reviewer, for example an external moderator or legal adviser, before launch, or adjust this policy honestly. Consider removing the super-admin exception in `mod_resolve_appeal`.]
 
 ---
@@ -27,11 +28,11 @@
 ## 2. Who moderates
 
 - **Hodi trust and safety staff**, employed or contracted by [OPERATOR_LEGAL_NAME], make all platform-wide decisions. [MODERATION_STAFFING]
-- Staff access to data is limited to what each task needs. Admin tools have **no function to read private messages**. Moderators see message content only as part of a report (a copy of the reported message).
+- Staff access to data is limited to what each task needs. Admin tools have **no function to read private messages**. Moderators see message content only as part of a report (a copy of the reported message's text, and the images attached to it).
 - Every moderation action is recorded in an audit log.
-- Actions against staff accounts can only be taken by a senior administrator.
+- Actions against staff accounts can only be taken by a senior administrator (super administrator).
 
-**Community moderators** are volunteer members who manage their own community. They can approve, remove or ban members from that community. [CONFIRM: which content actions community moderators can take] They are not Hodi staff. Their decisions apply only within their community. If you think a community moderator has acted abusively or unlawfully, report the community or contact [DSA_CONTACT_POINT].
+**Community moderators** are volunteer members who manage their own community. Owners, admins and moderators of a community can approve, reject, remove or ban members, pin posts, and delete posts and comments in that community; they can also create community events. Event organisers can delete comments on their events, and post authors can delete comments on their posts. Community moderators are not Hodi staff. Their decisions apply only within their community. Deletions by community moderators are permanent, are not recorded in our moderation records and do not come with a statement of reasons or an in-app appeal (security review F-17). [CONFIRM: tooling for soft removal with reasons is planned; until then, organiser guidelines ask community moderators to report possibly illegal content to Hodi instead of deleting it] If you think a community moderator has acted abusively or unlawfully, report the community or contact [DSA_CONTACT_POINT].
 
 ## 3. How we find content to review
 
@@ -43,8 +44,9 @@
 
 | Tool | What it does | Is it a moderation decision? |
 |---|---|---|
-| Rate limits | Stop actions above set limits (e.g. 10 posts per 10 minutes, 20 new message requests per day). You can try again later. | No. Nothing is recorded against your account. |
-| Blocked link domains | Prevent posting or sending links to domains on our blocklist (spam, scams, phishing, malware). | No. The content is not published; no sanction follows. |
+| Rate limits | Stop actions above set limits (e.g. 10 posts per 10 minutes, 20 new message requests and group invitations per day). You can try again later. | No. Nothing is recorded against your account. |
+| Blocked link domains | Prevent posting, sending or saving links to domains on our blocklist (e.g. IP loggers, spam, scams, phishing, malware) in any text or link field, including edits. | No. The content is not published; no sanction follows. |
+| Permission checks | Refuse actions your account may not take: for example posting before you have confirmed you are 18+, or creating a community while your account is restricted (section 5). | No. They only apply the 18+ rule and decisions a person already took. |
 | Privacy thresholds | Hide member counts below 10 in public city statistics. | No |
 
 We do **not** currently use AI classifiers, automated content scanning or automated account sanctions. If we introduce any, we will update this policy and the Terms first, and a person will still make every account-level decision.
@@ -53,15 +55,19 @@ We do **not** currently use AI classifiers, automated content scanning or automa
 
 | Measure | What it means | Duration |
 |---|---|---|
-| **Content removal** | A post, comment, event comment or message is removed. Removed messages have their text erased. | Permanent, unless reversed on appeal |
+| **Content removal** | A post, comment, event comment or message is removed. Removed messages have their text erased and their image attachments removed; they **cannot be restored**, even on appeal (the copy in the report is kept as evidence). Removed posts and comments are hidden and [PROPOSED: deleted 6 months after removal] (see the Data Retention Policy). | Permanent, unless reversed on appeal |
 | **Removal of a community, event or listing** | It is no longer visible. Business listings are set to "suspended". | Permanent, unless reversed |
 | **Warning** | A formal warning on your record. No functional limits. | Counts towards repeat-violation decisions for [PROPOSED: 12 months] |
-| **Restriction** | You can read, post, comment and reply, and send messages in existing conversations. You **cannot** create communities, events, group chats or business listings, or send new message requests. | Set period (typically [PROPOSED: 7 or 30 days]); ends automatically |
-| **Suspension** | Your account is **read-only**: no posting, commenting, messaging or creating. | Set period (typically [PROPOSED: 1, 7 or 30 days]); ends automatically |
-| **Permanent ban** | Your account permanently loses the ability to post, comment, message or create. [CONFIRM: whether banned users can still sign in and read; this is the current behaviour] | Indefinite. You may ask for a review after [PROPOSED: 12 months]. |
+| **Restriction** | You can read, post, comment, reply, react, RSVP, join communities, follow people, and send messages where no message request is needed. You **cannot** create communities, events, group chats or business listings, send new message requests, or invite people to group chats who have to accept the invitation. Your sign-in sessions are not affected. | A set period (typically [PROPOSED: 7 or 30 days]) that ends automatically, or until we lift it |
+| **Suspension** | Your account is **read-only**: no posting, commenting, reacting, messaging, RSVPs (you can still withdraw one), joining communities, following people or creating. **All your sign-in sessions are ended**, so you are signed out on every device. You can sign in again. | Set period (typically [PROPOSED: 1, 7 or 30 days]); ends automatically [CONFIRM: the system also accepts a suspension without an end date; the admin tool should require a duration] |
+| **Permanent ban** | Like a suspension, without an end date. Your sessions are ended. You can still sign in and read, so that you can see the statement of reasons and appeal. [OWNER/COUNSEL: confirm that banned users should keep read access, or decide to block sign-in at the authentication level] | Indefinite. You may ask for a review after [PROPOSED: 12 months]. |
 | **Lifting a restriction / restoring content** | Used when we reverse a decision | — |
 
-You can still **download your data and delete your account** while restricted, suspended or banned.
+Whatever the measure, you can still **sign in, read the statement of reasons, appeal, block and report others, save posts privately, download your data and delete your account**.
+
+Separately from moderation, every account needs the **18+ confirmation** before it can post, comment, react, message, RSVP, join communities or follow people (see the Terms of Service). This is not a sanction.
+
+[CONFIRM: ending sessions revokes refresh tokens; an already-issued access token stays valid until it expires (JWT lifetime per hosting settings). The account is read-only in the database immediately.]
 
 ## 6. Enforcement ladder
 
@@ -89,16 +95,16 @@ When we remove content or restrict, suspend or ban an account, you receive a sta
 5. If the content breaks our **rules**: the rule in the Terms, Community Guidelines or Acceptable Use Policy, and why.
 6. **Your options:** internal appeal (section 8), out-of-court dispute settlement (section 9), and going to court.
 
-[CONFIRM: the notification template must include all six elements. The current system payload contains the action, policy ground, reason, target type, expiry date and an "appealable" flag. It does not yet say whether a report triggered the decision, and it does not include redress text.]
+[CONFIRM: the notification template must include all six elements. Since 2026-12-11 the system payload contains the action, the item concerned, the expiry date, the policy ground, the moderator's reason, the territorial scope ("all regions where Hodi is available"), whether the decision followed a user notice or was taken on our own initiative, that no automated detection or decision was used, an "appealable" flag and a redress text (appeal in Settings → Account status within 6 months; out-of-court dispute settlement; courts). Elements 4 and 5 (legal ground or contractual rule, and why) depend on what the moderator writes in the policy-ground and reason fields; the admin tool must require both. COUNSEL: check the redress wording.]
 
 We may not send a statement of reasons where we have no contact details for the user, or where an authority has lawfully instructed us not to inform the user.
 
 ## 8. Internal complaints (appeals)
 
-**Who can appeal:** the person whose content or account was affected. Reporters can ask for a review of the decision on their report (see the Content Reporting Policy).
+**Who can appeal:** the person whose content or account was affected, and the person who reported it (for example if we found no violation). Both use the same in-app appeal. You can appeal even while your account is restricted, suspended or banned.
 
 **How:**
-1. Open the decision notice and tap **Appeal** [CONFIRM: UI path].
+1. Open the decision notice (or **Settings → Account status**, or the report in **My reports**) and tap **Appeal** [CONFIRM: UI paths].
 2. Explain why you think the decision is wrong (10 to 3,000 characters). Add any context we may have missed, such as language, humour, counter-speech or permission.
 3. Submit. You can appeal each decision once. You can submit up to 5 appeals per day.
 
@@ -109,10 +115,10 @@ We may not send a statement of reasons where we have no contact details for the 
 **Review:** a **different moderator** from the one who made the original decision reviews your appeal. [OWNER: see the staffing note above] The decision is not automated. The reviewer looks at the original content, the reasons, your explanation and any new information.
 
 **Outcome:** we will either:
-- **reverse** the decision: content is restored or the restriction is lifted without undue delay; or
+- **reverse** the decision: removed content is restored (except messages, whose text was erased), a restriction, suspension or ban is lifted, or, if you were the reporter and we had found no violation, your report goes back to the review queue; or
 - **uphold** it.
 
-You receive a notification with the outcome and a short explanation.
+A restoration or lifted measure is applied by the system as soon as the reviewer decides, and is recorded like any other decision. You receive a notification with the outcome and a short explanation.
 
 **Target time:** [PROPOSED: within 14 days]. This is a target, not a guarantee.
 
@@ -149,10 +155,14 @@ We comply with valid orders to act against illegal content (Art. 9 DSA) or to pr
 
 ## 14. Records and transparency
 
-- We keep records of reports, decisions and appeals as set out in the Data Retention Policy ([PROPOSED: 12 months after the final decision]).
+- We keep records of reports, decisions and appeals as set out in the Data Retention Policy ([PROPOSED: 12 months after the final decision]). Today, report and decision records have no deletion period yet; copies of reported content are [PROPOSED: cleared 12 months after the report is closed] and audit-log entries [PROPOSED: deleted after 3 years] by a deletion job that is not yet scheduled. If you delete your account, these records are kept without your name; your own appeals are deleted. [COUNSEL: L7]
 - We can provide the number of average monthly active users to the Digital Services Coordinator or the Commission on request (Art. 24(3) DSA).
 - While Hodi qualifies as a micro or small enterprise, it is exempt from the Art. 15 transparency report and from submitting statements of reasons to the EU transparency database. We nevertheless intend to publish a short annual summary of moderation figures. [OWNER: decide]
 
 ## 15. Changes to this policy
 
 We will notify users of significant changes in advance, as described in the Terms of Service.
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (exact effects of restriction, suspension and ban; session revocation on suspension and ban; what stays available; 18+ gate as a permission check; reported-message images visible to moderators; community-moderator powers and their gaps; reporter appeals and how reversals are applied; updated statement-of-reasons payload; record retention status).

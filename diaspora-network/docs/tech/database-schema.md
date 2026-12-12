@@ -672,6 +672,7 @@ RLS: enabled · policies: `settings_own_read` (select), `settings_own_update` (u
 | `get_city_activity()` | TABLE(city_id text, name text, country_code character, lat double precision, lng double precision, communities bigint, upcoming_events bigint, members bigint) | definer | anon, authenticated |
 | `get_feed(p_tab text, p_before timestamp with time zone, p_limit integer, p_city text, p_community uuid, p_author uuid)` | SETOF posts | invoker | authenticated |
 | `get_inbox()` | TABLE(conversation_id uuid, type conversation_type, title text, avatar_url text, community_id uuid, my_status participant_status, muted_until timestamp with time zone, last_message_at timestamp with time zone, last_message_body text, last_message_sender uuid, unread_count bigint, other_user_id uuid, other_username text, other_display_name text, other_avatar_url text, other_is_verified boolean) | definer | authenticated |
+| `get_my_blocked_accounts()` | TABLE(blocked_id uuid, username text, display_name text, avatar_url text, blocked_at timestamp with time zone) | definer | authenticated |
 | `get_map_items(p_kinds text[])` | TABLE(kind text, id uuid, title text, subtitle text, category text, slug text, city_id text, lat double precision, lng double precision, starts_at timestamp with time zone, member_count integer, is_featured boolean) | invoker | anon, authenticated |
 | `get_read_receipts(p_conversation uuid)` | TABLE(user_id uuid, last_read_at timestamp with time zone) | definer | authenticated |
 | `join_community_with_invite(p_code text)` | uuid | definer | authenticated |
@@ -705,6 +706,7 @@ These are called by RLS policies, triggers and the RPCs above. `EXECUTE` is gran
 | `can_admin_community(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
 | `can_create(_uid uuid)` | boolean | definer | authenticated |
 | `can_moderate_community(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
+| `can_see_participant(_conv uuid, _uid uuid, _viewer uuid)` | boolean | definer | authenticated |
 | `can_post(_uid uuid)` | boolean | definer | authenticated |
 | `can_view_attendee(_event uuid, _attendee uuid, _viewer uuid)` | boolean | definer | anon, authenticated |
 | `can_view_community_content(_cid uuid, _uid uuid)` | boolean | definer | anon, authenticated |
@@ -749,7 +751,7 @@ Publication `supabase_realtime` includes `messages`, `notifications`, `comments`
 
 ## Verification
 
-`supabase/test/rls_security_tests.sql` runs **38** adversarial authorization and behaviour tests (T00–T37) in one transaction and always rolls everything back (safe on a live database). `supabase/test/run_tests.sh` runs it locally; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every change under `diaspora-network/supabase/`.
+`supabase/test/rls_security_tests.sql` runs **40** adversarial authorization and behaviour tests (T00–T39) in one transaction and always rolls everything back (safe on a live database). `supabase/test/run_tests.sh` runs it locally; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every change under `diaspora-network/supabase/`.
 
-- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **38 passed, 0 failed** (2026-12-11).
-- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-11: **36 passed, 0 failed** on the suite as it was before T36/T37 — evidence in `docs/qa/rls-cloud-run.md`. The objects T36 (Realtime channel policies) and T37 (event-cancellation trigger) test were applied to the cloud afterwards; a full re-run there is recorded in the same file when done.
+- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **40 passed, 0 failed** (2026-12-12).
+- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-11: **36 passed, 0 failed** on the suite as it was before T36/T37 — evidence in `docs/qa/rls-cloud-run.md`. The objects tested by T31c2, T36, T37, T38 and T39 (inbox masking, Realtime channel policies, event-cancellation trigger, blocked-accounts list, hidden chat participants) were applied to the cloud afterwards; a full re-run there is recorded in the same file when done.

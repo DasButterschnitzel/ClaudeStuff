@@ -145,7 +145,7 @@ Hodi is built to bring together people from many countries, languages, faiths an
 - Give accurate details: real venue, real time, real price. No "bait" events that turn out to be sales pitches, recruitment drives or something else.
 - Follow the law and the venue's rules: capacity limits, permits, alcohol and safety rules. Hodi events are for adults.
 - Anyone who can see your event can see the address you enter. For an event at a private home, make the event private and share the details with confirmed guests only.
-- Cancel in the app if your event isn't happening.
+- Cancel in the app if your event isn't happening. Everyone who said they are going or interested is notified automatically.
 
 **Attendees:**
 - For a first meeting with someone you only know online, meet in a public place, tell a friend where you are going, and arrange your own way home.
@@ -202,4 +202,4 @@ Thank you for making Hodi a place where people are glad they knocked. **Karibu.*
 
 ---
 
-**Changelog:** 2026-12-11: aligned with backend (18+ confirmation needed to take part; group invitations, 100-person cap and admin-only adds; blocked links on all fields; what restriction, suspension and ban actually do, incl. sign-out and what stays available; block effects; typing indicators and reciprocal read receipts).
+**Changelog:** 2026-12-11: aligned with backend (18+ confirmation needed to take part; group invitations, 100-person cap and admin-only adds; blocked links on all fields; what restriction, suspension and ban actually do, incl. sign-out and what stays available; block effects; typing indicators and reciprocal read receipts; automatic notice to attendees when an event is cancelled).

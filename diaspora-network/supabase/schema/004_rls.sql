@@ -165,7 +165,8 @@ create policy conversations_read on public.conversations for select to authentic
   using (private.is_conversation_participant(id, auth.uid()));
 
 create policy participants_read on public.conversation_participants for select to authenticated
-  using (private.is_conversation_participant(conversation_id, auth.uid()));
+  using (private.is_conversation_participant(conversation_id, auth.uid())
+         and private.can_see_participant(conversation_id, user_id, auth.uid()));
 create policy participants_update_own on public.conversation_participants for update to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 

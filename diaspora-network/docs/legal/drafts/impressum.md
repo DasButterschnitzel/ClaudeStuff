@@ -9,6 +9,7 @@
 > **Reviewer notes (remove before publishing)**
 > - None of the operator data below is verified. The operator website https://butterweiche.media could not be reached during research, and no register entry was found (see `docs/legal/compliance-assessment.md`, section 1). **All fields are launch blockers.**
 > - Confirm whether "Butterweiche Media" is the registered legal name or a trading name (brand) of another entity (item L20). The Impressum must name the **legal entity**, not only a brand.
+> - **Spelling conflict (2026-12-11):** the owner-supplied maker logo reads "BUTTERWEICH.MEDIA", while the project brief says "Butterweiche Media" with the website butterweiche.media. Neither domain resolved from our environment. We have **not** chosen either spelling: `[OPERATOR_LEGAL_NAME]` stays a placeholder until the owner confirms the exact legal name and domain (README section 5, launch blocker). The same applies to the Android app ID `media.butterweiche.hodi` and `[PLAY_DEVELOPER_NAME]`, which must match the confirmed entity.
 > - The German version is authoritative. The English version is a convenience translation.
 > - Placement: the Impressum must be "easily recognisable, directly reachable and permanently available". Link it from the web footer, from the Android app (Settings → About → Legal notice), and from the Google Play listing. The usual rule of thumb is no more than two clicks from any page.
 
@@ -62,7 +63,7 @@ In der App: Einstellungen → Hilfe & Kontakt [CONFIRM: Menüpfad und Kontaktfor
 Sprachen: Deutsch, Englisch.
 Anfragen werden von Menschen bearbeitet und nicht ausschließlich automatisiert beantwortet.
 
-**Meldung rechtswidriger Inhalte (Art. 16 DSA):** Über die Funktion „Melden“ an jedem Beitrag, Kommentar, Profil, jeder Nachricht, Community, Veranstaltung und jedem Brancheneintrag in der App. Personen ohne Konto nutzen [DSA_CONTACT_POINT] [CONFIRM: Web-Meldeformular für Nicht-Mitglieder]. Einzelheiten: Richtlinie zur Meldung von Inhalten.
+**Meldung rechtswidriger Inhalte (Art. 16 DSA):** Über die Funktion „Melden“ an jedem Beitrag, Kommentar, Veranstaltungskommentar, Profil, jeder Nachricht, Community, Veranstaltung und jedem Brancheneintrag in der App. Personen ohne Konto nutzen [DSA_CONTACT_POINT] [CONFIRM: Web-Meldeformular für Nicht-Mitglieder]. Einzelheiten: Richtlinie zur Meldung von Inhalten.
 
 ### Datenschutz
 
@@ -90,7 +91,7 @@ Kartendaten © OpenStreetMap-Mitwirkende (Open Database License, ODbL). Kartenka
 
 ### Marken- und Bildnachweise
 
-„Hodi“ und das Hodi-Logo sind Kennzeichen von [OPERATOR_LEGAL_NAME]. [LAWYER: nur aufnehmen, wenn Markenschutz besteht oder angemeldet ist] Schriftarten: Bricolage Grotesque, Instrument Sans, Instrument Serif (SIL Open Font License). [CONFIRM: self-hosted fonts]
+„Hodi“ und das Hodi-Logo sind Kennzeichen von [OPERATOR_LEGAL_NAME]. [LAWYER: nur aufnehmen, wenn Markenschutz besteht oder angemeldet ist] Schriftarten: Bricolage Grotesque, Instrument Sans, Instrument Serif (SIL Open Font License), selbst gehostet. [CONFIRM: Umstellung auf selbst gehostete Schriftarten im Produktions-Build abgeschlossen]
 
 ---
 
@@ -128,7 +129,7 @@ Phone: [CONTACT_PHONE]
 
 **Single point of contact for users (Art. 12 DSA):** Users can reach us directly and quickly at [DSA_CONTACT_POINT], or in the app under Settings → Help & contact [CONFIRM: menu path and in-app contact form exist]. Languages: German and English. A human handles your request. It is not answered by automated tools alone.
 
-**Reporting illegal content (Art. 16 DSA):** Use the "Report" option on any post, comment, profile, message, community, event or business listing. If you do not have an account, use [DSA_CONTACT_POINT] [CONFIRM: web report form for non-members]. See our Content Reporting Policy.
+**Reporting illegal content (Art. 16 DSA):** Use the "Report" option on any post, comment, event comment, profile, message, community, event or business listing. If you do not have an account, use [DSA_CONTACT_POINT] [CONFIRM: web report form for non-members]. See our Content Reporting Policy.
 
 ### Data protection
 
@@ -154,7 +155,7 @@ Map data © OpenStreetMap contributors (Open Database License, ODbL). Map tiles 
 
 ### Trademarks and credits
 
-"Hodi" and the Hodi logo are signs of [OPERATOR_LEGAL_NAME]. [LAWYER: include only if trademark protection exists or has been applied for] Typefaces: Bricolage Grotesque, Instrument Sans and Instrument Serif (SIL Open Font License). [CONFIRM: self-hosted fonts]
+"Hodi" and the Hodi logo are signs of [OPERATOR_LEGAL_NAME]. [LAWYER: include only if trademark protection exists or has been applied for] Typefaces: Bricolage Grotesque, Instrument Sans and Instrument Serif (SIL Open Font License), self-hosted. [CONFIRM: switch to self-hosted fonts complete in the production build]
 
 ---
 
@@ -166,3 +167,7 @@ Map data © OpenStreetMap contributors (Open Database License, ODbL). Map tiles 
 - [ ] The § 18(2) MStV section is included only if editorial content is published.
 - [ ] Linked from the web footer, the app's settings screen and the Play listing. Reachable without signing in.
 - [ ] The VSBG statement reflects the operator's actual decision and headcount.
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend and project facts (event comments added to the report list; self-hosted fonts pending confirmation; operator-name spelling conflict "BUTTERWEICH.MEDIA" vs "Butterweiche Media" recorded as an open owner question, placeholders kept).

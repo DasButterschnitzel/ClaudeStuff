@@ -438,6 +438,8 @@ begin
   if n <> 0 then raise exception 'FAIL T31b: pending group invitee reads group messages'; end if;
   select my_status::text into t from public.get_inbox() where conversation_id = grp;
   if t is distinct from 'request' then raise exception 'FAIL T31c: group invite not in inbox (%)', t; end if;
+  select count(*) into n from public.get_inbox() where conversation_id = grp and last_message_body is null and last_message_sender is null;
+  if n <> 1 then raise exception 'FAIL T31c2: group invitee sees the latest message in the inbox'; end if;
   perform public.respond_message_request(grp, true);
   select count(*) into n from public.messages where conversation_id = grp;
   if n <> 1 then raise exception 'FAIL T31d: accepted invitee cannot read group'; end if;
@@ -572,6 +574,50 @@ begin
   if n <> 0 then raise exception 'FAIL T37c: not-going attendee notified'; end if;
   execute 'set local role authenticated';
   results := array_append(results, 'T37 event cancellation/deletion notifies going + interested only, once'::text); passed := passed + 1;
+
+  -- T38 blocked-accounts list: only my own blocks, never who blocked me
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.get_my_blocked_accounts() where blocked_id = carol and username = 'carol_t';
+  if n <> 1 then raise exception 'FAIL T38: blocker cannot see the account they blocked'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', carol, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.get_my_blocked_accounts() where blocked_id = bob;
+  if n <> 0 then raise exception 'FAIL T38b: blocked user learns who blocked them'; end if;
+  select count(*) into n from public.get_my_blocked_accounts();
+  if n <> 1 then raise exception 'FAIL T38c: blocked list has wrong rows (%)', n; end if;
+  execute 'set local role anon';
+  perform set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true);
+  failed := false;
+  begin select count(*) into n from public.get_my_blocked_accounts();
+  exception when others then failed := true; end;
+  if not failed then raise exception 'FAIL T38d: anon can call get_my_blocked_accounts'; end if;
+  execute 'set local role authenticated';
+  results := array_append(results, 'T38 blocked-accounts list shows only my own blocks'::text); passed := passed + 1;
+
+  -- T39 hidden community membership is not revealed through the community chat's participant list
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  insert into public.community_members (community_id, user_id) values (pub_comm, dave);
+  perform public.set_membership_hidden(pub_comm, true);
+  select count(*) into n from public.conversation_participants cp join public.conversations c on c.id = cp.conversation_id
+   where c.community_id = pub_comm and cp.user_id = dave;
+  if n <> 1 then raise exception 'FAIL T39: hidden member cannot see own chat membership'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.conversation_participants cp join public.conversations c on c.id = cp.conversation_id
+   where c.community_id = pub_comm and cp.user_id = dave;
+  if n <> 0 then raise exception 'FAIL T39b: hidden member listed in community chat to another member'; end if;
+  select count(*) into n from public.conversation_participants cp join public.conversations c on c.id = cp.conversation_id
+   where c.community_id = pub_comm and cp.user_id = bob;
+  if n <> 1 then raise exception 'FAIL T39c: member cannot see own participation'; end if;
+  select count(*) into n from public.get_read_receipts((select id from public.conversations where community_id = pub_comm)) r where r.user_id = dave;
+  if n <> 0 then raise exception 'FAIL T39e: hidden member revealed through read receipts'; end if;
+  select count(*) into n from public.get_read_receipts((select id from public.conversations where community_id = pub_comm)) r where r.user_id = alice;
+  if n <> 1 then raise exception 'FAIL T39f: read receipts of visible members missing (%)', n; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
+  select count(*) into n from public.conversation_participants cp join public.conversations c on c.id = cp.conversation_id
+   where c.community_id = pub_comm and cp.user_id = dave;
+  if n <> 1 then raise exception 'FAIL T39d: community owner cannot see hidden member in chat'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  delete from public.community_members where community_id = pub_comm and user_id = dave;
+  results := array_append(results, 'T39 hidden memberships stay hidden in community chat participant lists'::text); passed := passed + 1;
 
   -- T23 data export + account deletion
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);

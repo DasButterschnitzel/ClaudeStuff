@@ -134,6 +134,22 @@ returns boolean language sql stable security definer set search_path = public as
             or (_include_requests and cp.status = 'request' and c.type = 'direct')));
 $$;
 
+-- Community chats: a member who hid their community membership is not
+-- listed as a chat participant to other members (staff and community
+-- moderators still see them). Their own messages still show their name.
+create or replace function private.can_see_participant(_conv uuid, _uid uuid, _viewer uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select _uid = _viewer
+      or not exists (
+           select 1 from public.conversations c
+             join public.community_members m on m.community_id = c.community_id and m.user_id = _uid
+            where c.id = _conv and c.type = 'community' and m.is_hidden)
+      or exists (
+           select 1 from public.conversations c
+            where c.id = _conv and c.community_id is not null
+              and private.can_moderate_community(c.community_id, _viewer));
+$$;
+
 create or replace function private.is_event_attendee(_event uuid, _uid uuid)
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.event_attendees

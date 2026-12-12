@@ -47,8 +47,8 @@ Before we start: this is a pre-launch deck. There are no users, no revenue, no t
 
 Overline: 01 · The problem
 
-1. **Scattered.** Community life is spread across WhatsApp groups, Facebook groups, Instagram promoters and ticketing tools. Nothing is searchable across them.
-2. **Hard to find.** Newcomers ask the same questions city by city: where is African food, a hair salon, a church, friends? Answers are sparse or "Google it".
+1. **Scattered.** Community life is spread across WhatsApp and Facebook groups, Instagram promoters and ticketing tools. None of it is searchable.
+2. **Hard to find.** Newcomers ask the same questions in every city: where is African food, a hair salon, a church, friends? Answers are sparse.
 3. **Your number, exposed.** Joining a group or messaging an organiser usually means handing your phone number to strangers.
 4. **Safety not designed in.** Racism is documented context. Generic platforms do not offer moderation that understands the community.
 
@@ -85,10 +85,10 @@ Left statement: **Open to everyone who wants to connect with African and Afro-di
 
 | Segment | On-slide line |
 |---|---|
-| Newcomers | Moved to a German city recently. Looking for people from home, food, a church or mosque, a hair salon. |
+| Newcomers | New in a German city. Looking for people from home, food, a church or mosque, a hair salon. |
 | Students | About 49,000 African students in Germany, many arriving without a network. |
-| Professionals and second generation | Afro-Europeans who are citizens, not "expats". Mentors, friends, opportunities. |
-| Organisers | Associations, churches, student groups, promoters who want to reach beyond their WhatsApp group. |
+| Professionals | Incl. second-generation Afro-Europeans: citizens, not "expats". Mentors, friends, opportunities. |
+| Organisers | Associations, churches, student groups and promoters reaching beyond their WhatsApp group. |
 | Small businesses | Afro shops, salons, restaurants and services that want the community to find them. |
 | Allies and friends | Partners, colleagues and fans of Afro-European culture, joining respectfully. |
 
@@ -191,7 +191,7 @@ What we deliberately left out of the MVP: stories, ticketing and payments, datin
 
 Overline: 05 · Safety and privacy
 
-Big number panel: **36 / 36** adversarial authorization tests pass on the live backend. Lovable Cloud (PostgreSQL 17), 11 Dec 2026 · 37 tables, all with row-level security · 102 policies. Database authorization only; a penetration test is planned before public launch.
+Big number panel: **36 / 36** adversarial authorization tests pass on the live backend. Lovable Cloud (PostgreSQL 17), 11 Dec 2026 · 37 tables, all with row-level security · 102 access policies. Database authorization only; a penetration test is planned before public launch.
 
 - **No phone number.** Not collected, not needed. Strangers can send at most 3 messages until you accept.
 - **Honest about encryption.** Messages are encrypted in transit (TLS) and at rest by our provider. Not end-to-end encrypted, and we never claim it.
@@ -306,16 +306,18 @@ Overline: 08 · Business model
 
 Revenue streams (price hypotheses, realistic case; each switches on only at a minimum scale):
 
-| Stream | Hypothesis | Switches on |
+| Stream | Price hypothesis | Live from* |
 |---|---|---|
-| Sponsored community programmes (B2B, labelled) | €1,500/month per deal | from 10k registered |
-| Featured business listings, labelled "Sponsored" | €29/month | from 1k |
-| Contextual local ads (city and page only) | €3 net CPM | from 25k |
-| Event ticketing (currently off) | 4% take rate | from 10k |
-| Supporter membership | €3.99/month | from 1k |
-| Hodi for Organizers | €12/month | from 5k |
+| Sponsored programmes (B2B, labelled) | €1,500/mo per deal | 10k+ |
+| Featured business listings (labelled) | €29/mo | 1k+ |
+| Contextual ads (city + page only) | €3 net CPM | 25k+ |
+| Event ticketing (currently off) | 4% take rate | 10k+ |
+| Supporter membership | €3.99/mo | 1k+ |
+| Hodi for Organizers | €12/mo | 5k+ |
 
-Chart: **Realistic revenue mix at 100k registered users (model): €13,424/month**: sponsored programmes €6,000 (45%) · featured listings €2,320 (17%) · contextual ads €1,459 (11%) · ticketing €1,440 (11%) · supporters €1,341 (10%) · organiser subscriptions €864 (6%).
+\* Registered users needed before the stream is switched on.
+
+Chart: **Realistic revenue mix at 100k registered users (model): €13,424/month**: sponsored programmes €6,000 (45%) · featured listings €2,320 (17%) · contextual ads €1,459 (11%) · ticketing €1,440 (11%) · supporters €1,341 (10%) · organisers €864 (6%).
 
 Never: Safety and privacy never paywalled · No sale of personal data · No ads targeted by ethnicity, religion or other special-category data · No monetisation during city pilots
 
@@ -350,16 +352,16 @@ Route: Berlin → Rhine-Main → Hamburg → NRW → Munich → Stuttgart (Germa
 Seed each city, organiser first:
 
 - 20–30 founding organisers per city, onboarded in person.
-- Lead with real events and businesses, not a feed. Invite codes bring each organiser's members.
+- Lead with real events and businesses, not a feed; invite codes bring members along.
 - Campus intro weeks, co-hosted events, city guides from Butterweiche Media editorial.
 - Ambassadors on a fixed stipend, never paid per sign-up.
 
 Move on only when the gates are met (goals):
 
-- Berlin pilot: more than 15% of reached users weekly active after 90 days.
-- Next city: ≥ 10 real events a week, ≥ 30 listings, ≥ 35% WAU/MAU, report-handling SLA met.
-- NL/BE: ≥ 15k registered users in Germany and ≥ 35% WAU/MAU in at least 3 cities.
-- UK: only after Online Safety Act compliance (age-assurance decision).
+- Berlin pilot: > 15% of reached users weekly active after 90 days.
+- Next city: ≥ 10 real events a week, ≥ 30 listings, ≥ 35% WAU/MAU, report SLA met.
+- NL/BE: ≥ 15k registered in Germany and ≥ 35% WAU/MAU in 3+ cities.
+- UK: only after Online Safety Act compliance.
 
 Caveat line: All numbers are goals. Goal: at least 70% of sign-ups organic. No spam, no contact scraping, no fake accounts.
 
@@ -390,13 +392,13 @@ Overline: 10 · Financial model
 
 Chart A: **Monthly € at 100k registered users, by scenario** (€k per month)
 
-| | Revenue | Costs, owner-operated | Costs, small team (7 FTE) |
+| | Revenue | Costs, owner-run | Costs, 7-FTE team |
 |---|---|---|---|
 | Conservative | 2.3 | 36.8 | 76.8 |
 | Realistic | 13.4 | 17.3 | 57.3 |
 | Optimistic | 51.2 | 14.9 | 54.9 |
 
-Chart B: **Five-year plan, Germany only, realistic: cumulative cash result** (€k)
+Chart B: **Cumulative cash, 5 years, Germany only, realistic** (€k)
 
 | | Y1 2027 | Y2 2028 | Y3 2029 | Y4 2030 | Y5 2031 |
 |---|---|---|---|---|---|
@@ -405,11 +407,11 @@ Chart B: **Five-year plan, Germany only, realistic: cumulative cash result** (�
 
 Takeaways:
 
-- **Infrastructure is cheap.** About €1k a month at 100k registered users (realistic). People, moderation and acquisition drive cost.
+- **Infrastructure is cheap.** About €1k a month at 100k registered users (realistic). People, moderation and growth drive cost.
 - **Break-even (realistic).** Lean, owner-operated: from 250k registered users. A salaried team: not within 1M.
 - **Peak 5-year funding need (realistic).** €0.64m lean, €2.03m small team (Germany only).
 
-Caveat line: Model outputs computed from assumptions; not forecasts. Vendor prices are unverified estimates. hodi-financial-model.xlsx.
+Caveat line: Model outputs computed from assumptions; not forecasts. Vendor prices are unverified estimates. Source: hodi-financial-model.xlsx.
 
 **Speaker notes**
 
@@ -491,6 +493,8 @@ Not yet:
 - **No team** beyond the founder.
 - **No partners, no investors.**
 
+Note in card: *Numbers shared with partners or investors are the same numbers used internally.*
+
 Strip: Open launch blockers: operator legal data ([OPERATOR_LEGAL_NAME], [OPERATOR_ADDRESS]), DPIA and DPO, lawyer review of the legal drafts, penetration test, name-testing gate.
 
 **Speaker notes**
@@ -506,6 +510,7 @@ Before a public launch, the operator's legal details must be filled in, a DPIA d
 - Cloud verification, 37 tables, 0 real profiles, demo data counts: `docs/qa/rls-cloud-run.md`.
 - Web app in Lovable, Android shell, push blocked: `docs/launch/roadmap.md` §2.1; `docs/strategy/product-strategy.md` §7.1.
 - No users, revenue, team, partners, investors: `docs/strategy/product-strategy.md` (read-first banner); `docs/growth/growth-strategy.md` (status).
+- Same numbers internally and externally: `docs/growth/growth-strategy.md` §11.
 - Launch blockers: `docs/launch/roadmap.md` §2.3, §3.4; `docs/legal/compliance-assessment.md` §14; operator placeholders `docs/strategy/product-strategy.md` §10.
 
 ---
@@ -525,7 +530,7 @@ Modelled 5-year funding need (realistic case, model outputs):
 | Lean (owner + freelancers) | €0.64m | €0.91m |
 | Small salaried team | €2.03m | €2.29m |
 
-Note: Lean, Germany only: €0.49m without an owner draw; €0.21m on optimistic inputs.
+Note: Lean = owner plus freelance moderation and support. Lean, Germany only: €0.49m without an owner draw; €0.21m on optimistic inputs.
 
 What we are looking for (options):
 

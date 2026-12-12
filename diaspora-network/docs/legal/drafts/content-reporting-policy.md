@@ -9,10 +9,10 @@
 > - Implementation basis: `reports` table and `before_report` trigger in `supabase/schema/001_core.sql` and `003_triggers.sql`; `mod_resolve_report` in `005_rpc.sql`. Reports can target users, posts, comments, messages, communities, events, event comments and business listings. A copy ("snapshot") of the reported item is stored at report time. Reporters are notified of the outcome.
 > - **Gaps to close before launch:**
 >   - a web form for people without an account;
->   - an in-app route for reporters to contest a decision on their report (the current appeals table only allows the affected user to appeal);
->   - a confirmation of receipt that states what happens next;
->   - a decision on whether images attached to reported messages are shared with moderators (currently they are not).
+>   - a confirmation of receipt that states what happens next.
 >   [CONFIRM]
+> - Closed on 2026-12-11 (backend): reporters can appeal the decision on their report in the app (`before_appeal`, T28); a message report now records the storage paths of the message's images, and staff can open exactly those images (`hodi_chat_media_reported`). Reporting works for every account status, including suspended and banned accounts (T34).
+> - Reporters can read the decision record on their report, including the moderator's free-text reason (security review F-21). Moderators must write reasons that reveal nothing the reporter does not already know. [COUNSEL: whether showing the measure taken against the reported person (e.g. "suspended") to the reporter is permissible, or whether a reporter-facing summary is needed]
 > - Response targets are **targets, not guarantees**. They must match real staffing. Today the operator has no moderation team beyond the owner. [OWNER: set realistic targets]
 
 ---
@@ -39,16 +39,16 @@ You can report profiles, posts, comments, private and group messages, communitie
 4. If you believe the content is **illegal**, tick **"This is a notice of illegal content (Digital Services Act)"** and explain why (section 5).
 5. Submit. You'll see the report and its status in **Settings → My reports** [CONFIRM: location of report status in the UI].
 
-You cannot report your own content. You can submit up to 20 reports per hour.
+You cannot report your own content. You can submit up to 20 reports per hour. You can report even if your account is restricted, suspended or banned.
 
 ### 4.1 Reporting private messages
 
-Only a participant in a conversation can report a message in it. When you report a message, **a copy of that message's text and the time it was sent** is shared with our moderators. Nothing else from your conversation is shared. Our staff cannot otherwise read private conversations. Messages are not end-to-end encrypted, but our staff tools do not give access to them. [CONFIRM: whether image attachments of the reported message are included]
+Only a participant in a conversation can report a message in it. When you report a message, **a copy of that message's text, the time it was sent, and references to any images attached to it** are shared with our moderators. Moderators can open exactly those images, and nothing else from your conversation. Our staff cannot otherwise read private conversations. Messages are not end-to-end encrypted, but our staff tools do not give access to them.
 
 ### 4.2 What a report contains
 
 When you submit a report, our system saves:
-- a copy of the reported item as it was at that moment (for example the post text, or the profile name and bio);
+- a copy of the reported item as it was at that moment (for example the text of a post, comment or message, references to a message's images, an event's title and description, or the username, display name, bio and profile photo link of a reported profile);
 - the reason and details you gave;
 - whether you marked it as a notice of illegal content; and
 - your account, so we can update you.
@@ -89,7 +89,7 @@ A notice that contains these elements can give us actual knowledge of the illega
    - **Account measure:** warning, restriction, suspension or ban (see the Moderation and Appeals Policy).
    - **Referral to authorities:** if we suspect a criminal offence involving a threat to someone's life or safety, we inform the competent law enforcement authorities without delay (Art. 18 DSA).
 4. **Notification of the affected user.** If we act against content or an account, the affected user receives a statement of reasons and can appeal.
-5. **Notification of the reporter.** We tell you the outcome ("action taken" or "no violation found") in the app, without disclosing private details about the other person. We also tell you how you can challenge it (section 9).
+5. **Notification of the reporter.** We tell you the outcome ("action taken" or "no violation found") in the app, without disclosing private details about the other person. You can see the decision on your report (the measure and the rule applied), so that you can challenge it (section 9).
 
 ## 8. Response targets
 
@@ -104,7 +104,7 @@ These are **targets, not guarantees**. We work through reports as quickly as our
 
 ## 9. If you disagree with the outcome
 
-- **As a reporter:** you can ask us to review a decision on your report within six months. Contact [DSA_CONTACT_POINT] with the report reference. A different moderator will look at it. [CONFIRM: in-app reporter complaint route]
+- **As a reporter:** you can appeal the decision on your report in the app within six months: open the report in **My reports** and tap **Appeal** [CONFIRM: UI path]. You can also contact [DSA_CONTACT_POINT] with the report reference. A different moderator will look at it (see the staffing note in the Moderation and Appeals Policy). If your appeal succeeds against a "no violation found" decision, your report goes back to the review queue.
 - **As the affected user:** use **Appeal** in the decision notice. See the Moderation and Appeals Policy.
 - Both can also use a certified out-of-court dispute settlement body ([ODS_BODY_LIST_URL]), complain to the Digital Services Coordinator (in Germany: the Bundesnetzagentur), or go to court.
 
@@ -123,17 +123,22 @@ Knowingly false reports made to harm someone may also be unlawful.
 
 ## 12. Other ways to protect yourself
 
-- **Block** someone so you can't see each other and they can't message you.
+- **Block** someone so you can't see each other and they can't message you or add you to group chats. Follows between you are removed and pending message requests from them are declined.
 - **Mute** a conversation to stop its notifications.
-- Change who can message you in **Settings** (everyone, requests only, or only people you follow).
+- Change who can message you and add you to group chats in **Settings** (everyone, requests only, or only people you follow).
 - Hide your membership of a community from member lists.
+- Switch off typing indicators and read receipts in **Settings**.
 
 ## 13. Privacy
 
-We process reports as described in our Privacy Policy, and keep them as set out in our Data Retention Policy. If you delete your account, your reports are kept for the retention period without a link to your account, so that past decisions remain documented.
+We process reports as described in our Privacy Policy, and keep them as set out in our Data Retention Policy. The copy of the reported content is [PROPOSED: cleared 12 months after the report is closed]; this deletion job is not yet scheduled, and the report records themselves have no deletion period yet. If you delete your account, your reports are kept without a link to your account, so that past decisions remain documented; your own appeals are deleted.
 
 ## 14. Contact
 
 - User contact point (Art. 12 DSA): [DSA_CONTACT_POINT]
 - Authorities (Art. 11 DSA): [DSA_AUTHORITY_CONTACT]
 - Child safety concerns: [CHILD_SAFETY_CONTACT]
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (reported-message images visible to moderators; snapshot contents per item type; in-app appeals for reporters and reopening of reports; reporting available for every account status; reporter access to decision records flagged; block and settings effects; snapshot retention status).

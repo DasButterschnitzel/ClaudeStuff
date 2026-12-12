@@ -49,8 +49,8 @@ When you use Hodi in a browser, as an installed web app (PWA) or in the Android 
 ## 5. Connections to third-party servers (not device storage)
 
 Some features load content from other servers. This is not device storage, but your IP address is transmitted:
-- **Map tiles:** when you open the map, your device loads map images from **OpenFreeMap** (`tiles.openfreemap.org`). The tile server receives your IP address and the map area you view. [OPENFREEMAP_OPERATOR_DETAILS]
-- **Fonts:** [CONFIRM: self-hosted fonts]. If fonts are delivered from our own servers, no font provider receives your data.
+- **Map tiles:** when you open the map, your device loads map tiles from **OpenFreeMap** (`tiles.openfreemap.org`); the map data comes from OpenStreetMap (© OpenStreetMap contributors). The tile server receives your IP address and the map area you view. The map does not use your device's location. [OPENFREEMAP_OPERATOR_DETAILS]
+- **Fonts:** our fonts are self-hosted: they are delivered from our own servers (or bundled in the Android app), so no font provider such as Google Fonts receives your data. [CONFIRM: the switch to self-hosted fonts is complete in the production web app and Android build]
 - **Google Sign-In:** only when you choose it (see row 9).
 - **Links** to external websites (e.g. ticket shops, online event links) connect you to those sites only when you open them.
 
@@ -86,3 +86,7 @@ Questions: [PRIVACY_EMAIL]. Controller: [OPERATOR_LEGAL_NAME], [OPERATOR_ADDRESS
 - [ ] Android: inspect the merged manifest for `com.google.android.gms.permission.AD_ID`. Confirm Firebase Analytics is not included and data collection is disabled.
 - [ ] Confirm the Google Sign-In script loads only after the user taps the button.
 - [ ] If any optional item exists, implement a consent tool before launch.
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend and frontend contract (self-hosted fonts, no Google Fonts requests, pending confirmation in the production build; OpenFreeMap tile host with OpenStreetMap data; map uses no device location).

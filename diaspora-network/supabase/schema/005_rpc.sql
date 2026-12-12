@@ -303,7 +303,9 @@ language sql stable security definer set search_path = public as $$
          coalesce(c.title, op.display_name) as title,
          coalesce(c.avatar_url, op.avatar_url, cm.avatar_url),
          c.community_id, me.status, me.muted_until, c.last_message_at,
-         lm.body, lm.sender_id,
+         -- group invitees cannot read the group before accepting: no preview
+         case when me.status = 'request' and c.type <> 'direct' then null else lm.body end,
+         case when me.status = 'request' and c.type <> 'direct' then null else lm.sender_id end,
          (select count(*) from public.messages m
            where m.conversation_id = c.id and m.created_at > coalesce(me.last_read_at, 'epoch')
              and m.sender_id is distinct from auth.uid() and m.deleted_at is null
@@ -334,7 +336,8 @@ language sql stable security definer set search_path = public as $$
     join public.user_settings s on s.user_id = cp.user_id
    where cp.conversation_id = p_conversation
      and private.is_conversation_participant(p_conversation, auth.uid(), false)
-     and cp.user_id <> auth.uid()
+     and cp.user_id <> auth.uid() and cp.status = 'active'
+     and private.can_see_participant(p_conversation, cp.user_id, auth.uid())
      and s.show_read_receipts
      and coalesce((select show_read_receipts from public.user_settings where user_id = auth.uid()), false);
 $$;
@@ -924,6 +927,17 @@ begin
   return jsonb_build_object('rate_limit_events', n_rl, 'notifications', n_notif, 'report_snapshots_cleared', n_snap,
                             'removed_posts', n_posts, 'removed_comments', n_comments, 'audit_logs', n_audit, 'feedback', n_fb);
 end $$;
+
+-- Accounts I blocked, with just enough to recognise and unblock them.
+-- (profiles RLS hides blocked users from the blocker as well.)
+create or replace function public.get_my_blocked_accounts()
+returns table (blocked_id uuid, username text, display_name text, avatar_url text, blocked_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select b.blocked_id, p.username, p.display_name, p.avatar_url, b.created_at
+    from public.blocks b left join public.profiles p on p.id = b.blocked_id
+   where b.blocker_id = auth.uid()
+   order by b.created_at desc;
+$$;
 
 -- ---------------------------------------------------------------------
 -- Least-privilege EXECUTE grants. PostgreSQL grants EXECUTE to PUBLIC by

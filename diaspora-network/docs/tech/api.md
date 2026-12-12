@@ -78,7 +78,8 @@ Follow / block:
 supabase.from('follows').insert({ follower_id: me, followee_id: other });
 supabase.from('follows').delete().match({ follower_id: me, followee_id: other });
 supabase.from('blocks').insert({ blocker_id: me, blocked_id: other });   // removes follows both ways, declines pending DM requests
-supabase.from('blocks').select('blocked_id, created_at, profiles!blocks_blocked_id_fkey(username, display_name)').eq('blocker_id', me);
+supabase.rpc('get_my_blocked_accounts');   // [{ blocked_id, username, display_name, avatar_url, blocked_at }] (profiles RLS hides blocked users, so don't embed profiles)
+supabase.from('blocks').delete().eq('blocker_id', me).eq('blocked_id', other);   // unblock
 ```
 
 ## 3. Feed & posts
@@ -124,6 +125,8 @@ supabase.from('community_invites').insert({ community_id, max_uses: 50, expires_
 const { data: conversationId } = await supabase.rpc('start_direct_conversation', { p_other: userId });
 // becomes a message request ("Send a Hodi") unless the recipient follows you or allows everyone
 const { data: inbox } = await supabase.rpc('get_inbox');   // includes my_status ('active'|'request'), unread_count, other user
+// group/community invitations (my_status 'request'): last_message_body/sender are null until accepted
+// community chats: members who hid their membership are not listed as participants (except to themselves, staff, community moderators)
 await supabase.rpc('respond_message_request', { p_conversation, p_accept: true }); // "Karibu"
 supabase.from('messages').select('*').eq('conversation_id', id).order('created_at', { ascending: false }).limit(50);
 supabase.from('messages').insert({ conversation_id: id, body, reply_to_id });

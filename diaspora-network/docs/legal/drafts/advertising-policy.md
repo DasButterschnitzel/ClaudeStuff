@@ -29,8 +29,8 @@
 
 | Format | Where it appears | Label | Status |
 |---|---|---|---|
-| Featured business listing | Business directory, search results, map | **Sponsored** / *Gesponsert* (German UI) | Planned. Set by staff only. |
-| Promoted event | Event lists, calendar, map | **Promoted** / *Beworben* (German UI) [LAWYER: "Anzeige"?] | Planned. Set by staff only. |
+| Featured business listing | Business directory, search results, map | **Sponsored** / *Gesponsert* (German UI) | Planned. Set by Hodi administrators only. In the backend, featured status does not change the search order. |
+| Promoted event | Event lists, calendar, map | **Promoted** / *Beworben* (German UI) [LAWYER: "Anzeige"?] | Planned. Set by Hodi administrators only. |
 | Contextual local ad | Feed or event pages, by city and topic | **Ad** / *Anzeige* | Later |
 | Sponsored community programme | A community or event series funded by a sponsor | **Sponsored by** *sponsor name* / *Gesponsert von* *sponsor name* | Later |
 | User posts with a commercial purpose | Any post | **Ad** or **Paid partnership** (set by the user) | [CONFIRM: "Paid partnership" label tool not yet built] |
@@ -130,7 +130,7 @@ We do not accept paid placements for:
 Ads must:
 - be truthful, and must not mislead about price, quality, availability or conditions;
 - show prices including VAT and all unavoidable costs for consumers (PAngV);
-- clearly identify the advertiser and link to a working landing page with a legal notice;
+- clearly identify the advertiser and link to a working landing page with a legal notice (links to domains on our blocklist, such as IP loggers or known scam sites, are rejected automatically in events and business listings);
 - not use fake urgency, fake system messages, fake reviews or fake endorsements;
 - not use stereotypes, "exotic" imagery or degrading depictions of African or Black people;
 - not imply that Hodi endorses the advertiser; and
@@ -153,3 +153,7 @@ We keep records of every paid placement for [PROPOSED: 12 months after the end o
 ## 10. Contact
 
 Advertising enquiries: [CONTACT_EMAIL]. Reports about ads: use **Report** in the app or [DSA_CONTACT_POINT].
+
+---
+
+**Changelog:** 2026-12-11: aligned with backend (featured and promoted status can be set by administrators only; featured status does not affect search order; blocked-link check on event and listing links).
