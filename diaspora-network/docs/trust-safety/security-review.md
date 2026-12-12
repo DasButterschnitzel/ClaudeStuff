@@ -139,7 +139,7 @@ select coalesce(current_setting('app.internal', true), '') = 'on'
 |---|---|---|---|
 | `avatars`, `covers` | Yes (served by URL) | 5 MB / 8 MB, JPEG, PNG, WebP | Write, update, delete only in `<uid>/`; listing only of the own folder, so nobody can enumerate other users' files (T29) |
 | `post-media` | No | 10 MB, + GIF | Write in own folder; **read by any signed-in user** (F-08) |
-| `chat-media` | No | 10 MB, + GIF | Read for participants (`active` or `request`) of the conversation in the path; insert for active participants; delete by owner (T26); staff read only for images listed in a message report snapshot (`hodi_chat_media_reported`) |
+| `chat-media` | No | 10 MB, + GIF | Read for participants (`active` or `request`) of the conversation in the path, **only while the file is attached to a message there that has not been unsent or removed** (F-29); the uploader can always read their own files; insert for active participants; delete by owner (T26, T43); staff read only for images listed in a message report snapshot (`hodi_chat_media_reported`) |
 
 Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tech/api.md`). Size limits and MIME allow-lists are set on the buckets.
 
@@ -193,7 +193,7 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 
 ## 6. Open findings
 
-Status as of 2026-12-12 (fourth pass, after reviewing the web app's phase 2B report; every fix below is covered by an automated test; all 43 tests pass locally and, in a full run on 2026-12-12, on the live Lovable Cloud database — `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
+Status as of 2026-12-12 (fifth pass, after reviewing the web app's phase 2C report; every fix below is covered by an automated test; all 44 tests pass locally and, in a full run on 2026-12-12, on the live Lovable Cloud database — `docs/qa/rls-cloud-run.md`). IDs are stable; other documents refer to them.
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
@@ -225,6 +225,7 @@ Status as of 2026-12-12 (fourth pass, after reviewing the web app's phase 2B rep
 | F-26 | Online meeting links readable by anyone who can read the event, signed-out visitors included | Medium | **Fixed** 2026-12-12 (column privileges + `get_event_online_url()`, T40) |
 | F-27 | Search showed events organised by people the searcher blocked or was blocked by | Low | **Fixed** 2026-12-12 (T41) |
 | F-28 | Private-event invitations sent no notification and had no rate limit | Info (functional) | **Fixed** 2026-12-12 (`notify_event_invite`, T42) |
+| F-29 | Chat images stayed visible after a photo-only message was unsent or removed; participants could open uploads that were never attached to a message | Medium | **Fixed** 2026-12-12 (trigger, attach and read policies, T43); file deletion still open (B14) |
 
 ### F-01 Group chats fail (High, functional) — fixed
 
@@ -298,7 +299,7 @@ Fixed on 2026-12-11: replies by other users no longer disappear when a parent co
 
 - `consent_records` are deleted with the account, so proof of consent is lost (compliance proposal: keep for life of consent + 3 years; PRD Q4) [COUNSEL].
 - ~~Events organised by the user are deleted without notifying attendees~~ — fixed 2026-12-11: attendees of upcoming events receive an `event_cancelled` notification (T23g).
-- Chat image **files** (and post images not deleted by the client) stay in storage as orphans.
+- Chat image **files** (and post images not deleted by the client) stay in storage as orphans. Since F-29 an orphaned chat image can no longer be opened by other participants, only by its uploader (and by staff while listed in a report snapshot).
 - Report snapshots keep the deleted user's reported content until `run_retention()` clears them (12 months after closure).
 
 ### F-10 18+ and Terms not enforced server-side (Low) — 18+ fixed
@@ -387,6 +388,10 @@ Found while reviewing the web app's events pages. `events.online_url` (the video
 
 Organisers could insert `event_invites` rows (RLS already limited this to event managers and refused blocked invitees), but the invitee was never told and nothing limited invitation volume. **Fixed 2026-12-12:** trigger `notify_event_invite` sends an `event_invite` notification (event title and start time in `data`) for scheduled, not-removed events and enforces 100 invitations per user per day (`RATE_LIMITED`). Test T42 also confirms that only event managers (organiser, community moderators, staff) can invite and that the private event becomes visible to the invitee only.
 
+### F-29 Chat images after unsend or removal (Medium) — fixed
+
+Found while reviewing the web app's phase 2C report, which noted that unsending only clears the text. Two gaps: (1) attachment rows were deleted only when a message's **text** was erased, so unsending, or a moderator removing, a photo-only message (no text) left the attachment row, and the image stayed visible to every participant; (2) the `chat-media` read policy let any participant open **any** file under the conversation's folder, including uploads that were never attached and images of unsent messages. **Fixed 2026-12-12:** the `after_message_erased` trigger also fires when `deleted_at` is set; `attachments_insert` requires the file to be the sender's own upload on a message that is not deleted (no re-attaching someone else's or an unsent image); `hodi_chat_media_read` lets participants open a file only while it is attached to a live message of that conversation, and lets the uploader open their own files (so the app can delete them). Test T43 (seven assertions). Residual: the **file** itself stays in storage until deleted — by the app on unsend (requested from the web app), or by the clean-up job (B14). Staff access via report snapshots (`hodi_chat_media_reported`) is unchanged.
+
 ---
 
 ## 7. Release blockers and open risks
@@ -433,7 +438,7 @@ Organisers could insert `event_invites` rows (RLS already limited this to event 
 
 ## 8. Test evidence
 
-`supabase/test/rls_security_tests.sql` runs as a single `DO` block on top of `000_supabase_stub.sql` and the schema; it ends with an exception (`TEST RESULT: n passed`) so all test data is rolled back. Run on 2026-12-12 against the working tree: **43 passed, 0 failed** (clean build, then again after re-applying all schema files). The same 43 tests passed on the live Lovable Cloud database on 2026-12-12 (`docs/qa/rls-cloud-run.md`). `supabase/test/run_tests.sh` does both runs; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every schema change.
+`supabase/test/rls_security_tests.sql` runs as a single `DO` block on top of `000_supabase_stub.sql` and the schema; it ends with an exception (`TEST RESULT: n passed`) so all test data is rolled back. Run on 2026-12-12 against the working tree: **44 passed, 0 failed** (clean build, then again after re-applying all schema files). The same 44 tests passed on the live Lovable Cloud database on 2026-12-12 (`docs/qa/rls-cloud-run.md`). `supabase/test/run_tests.sh` does both runs; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every schema change.
 
 How to run (local PostgreSQL 16 or later):
 
@@ -441,7 +446,7 @@ How to run (local PostgreSQL 16 or later):
 createdb hodi_test
 for f in supabase/test/000_supabase_stub.sql supabase/schema/00{1,2,3,4,5,6,7,8}_*.sql; do
   psql -v ON_ERROR_STOP=1 -d hodi_test -f "$f"; done
-psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESULT: 43 passed"
+psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESULT: 44 passed"
 # or: PGUSER=postgres supabase/test/run_tests.sh hodi_test
 ```
 
@@ -490,6 +495,7 @@ psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESUL
 | T40 | Online meeting links: not readable from the table; `get_event_online_url()` gives them to the organiser and to going/interested attendees only; not callable signed out (F-26) |
 | T41 | Search results carry the demo flag and hide events of blocked organisers (F-27) |
 | T42 | Private-event invitations: organiser-only, invitee notified, event visible only to invitees (F-28) |
+| T43 | Chat images: participants open only attached files; nobody attaches someone else's upload; unsending or a moderator's removal of a photo-only message hides the image from others; the uploader keeps access to delete it (F-29) |
 
 **Not covered by tests (add before beta):** message-request 3-message cap and `DM_CLOSED` (verified only by local probes), `get_map_items(null)` and k-anonymity (verified only by local probes), business re-review on edit (verified only by local probe).
 

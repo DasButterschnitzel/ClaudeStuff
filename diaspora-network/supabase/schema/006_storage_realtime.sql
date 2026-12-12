@@ -58,9 +58,21 @@ begin
 exception when others then return null;
 end $$;
 
+-- Participants may open an image only while it is attached to a message that
+-- has not been unsent or removed (F-29); the uploader can always open their own
+-- file (needed between upload and sending, and to delete it).
+create or replace function private.chat_media_attached(_name text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.message_attachments a
+                   join public.messages m on m.id = a.message_id
+                  where a.storage_path = _name and m.deleted_at is null
+                    and m.conversation_id = private.chat_path_conversation(_name));
+$$;
 create policy hodi_chat_media_read on storage.objects for select to authenticated
   using (bucket_id = 'chat-media'
-         and private.is_conversation_participant(private.chat_path_conversation(name), auth.uid()));
+         and (owner = auth.uid()
+              or (private.is_conversation_participant(private.chat_path_conversation(name), auth.uid())
+                  and private.chat_media_attached(name))));
 create policy hodi_chat_media_insert on storage.objects for insert to authenticated
   with check (bucket_id = 'chat-media'
               and private.is_conversation_participant(private.chat_path_conversation(name), auth.uid(), false));

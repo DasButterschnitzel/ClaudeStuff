@@ -191,7 +191,7 @@ What we deliberately left out of the MVP: stories, ticketing and payments, datin
 
 Overline: 05 · Safety and privacy
 
-Big number panel: **43 / 43** adversarial authorization tests pass on the live backend. Lovable Cloud (PostgreSQL 17), 12 Dec 2026 · 37 tables, all with row-level security · 102 access policies. Database authorization only; a penetration test is planned before public launch.
+Big number panel: **44 / 44** adversarial authorization tests pass on the live backend. Lovable Cloud (PostgreSQL 17), 12 Dec 2026 · 37 tables, all with row-level security · 102 access policies. Database authorization only; a penetration test is planned before public launch.
 
 - **No phone number.** Not collected, not needed. Strangers can send at most 3 messages until you accept.
 - **Honest about encryption.** Messages are encrypted in transit (TLS) and at rest by our provider. Not end-to-end encrypted, and we never claim it.
@@ -202,7 +202,7 @@ Big number panel: **43 / 43** adversarial authorization tests pass on the live b
 
 **Speaker notes**
 
-Safety is the differentiator we can already prove. The backend authorization suite impersonates real users and attacks the rules: can a user verify themselves, read someone else's DMs, see a private community, bypass a block, or read heritage data without consent? All 43 tests passed on the live Lovable Cloud database on 12 December 2026, and every one of the 37 public tables has row-level security.
+Safety is the differentiator we can already prove. The backend authorization suite impersonates real users and attacks the rules: can a user verify themselves, read someone else's DMs, see a private community, bypass a block, or read heritage data without consent? All 44 tests passed on the live Lovable Cloud database on 12 December 2026, and every one of the 37 public tables has row-level security.
 
 Two honest limits. First, these tests cover database authorization, not the HTTP layer, email flows or a penetration test; a third-party pen test is a release blocker before public launch. Second, messages are protected by TLS in transit and encryption at rest by the provider. They are not end-to-end encrypted, because report-based moderation needs the reported message, and we will never claim otherwise.
 
@@ -210,7 +210,7 @@ Heritage tags are special-category data under GDPR Article 9, so they are option
 
 **Sources**
 
-- 43 passed on Lovable Cloud (12 Dec 2026), 37 tables / 0 without RLS, 102 policies (cloud catalog check 11 Dec 2026; unchanged in the current schema): `docs/qa/rls-cloud-run.md`.
+- 44 passed on Lovable Cloud (12 Dec 2026), 37 tables / 0 without RLS, 102 policies (cloud catalog check 11 Dec 2026, policy count re-checked on 12 Dec 2026 after the F-29 change): `docs/qa/rls-cloud-run.md`.
 - Not E2EE; TLS in transit, encrypted at rest; staff cannot read messages (test T13): project facts; `docs/trust-safety/trust-safety-playbook.md` §1 (principle 2); `docs/strategy/product-strategy.md` §7.2.
 - Heritage consent, private default, erasure (test T16): `docs/strategy/product-strategy.md` §6 (P1); `docs/qa/rls-cloud-run.md`.
 - Human decisions, statements of reasons, appeals by a different moderator: `docs/trust-safety/trust-safety-playbook.md` §1; `docs/strategy/product-strategy.md` §6 (P4).
@@ -481,7 +481,7 @@ Overline: 12 · Current status (December 2026)
 
 Built (drafts and code):
 
-- **Backend** on Lovable Cloud (managed Supabase): 37 tables with row-level security, triggers and server functions. 43/43 authorization tests pass on the live database.
+- **Backend** on Lovable Cloud (managed Supabase): 37 tables with row-level security, triggers and server functions. 44/44 authorization tests pass on the live database.
 - **Web app / PWA** in progress in Lovable, on the shared backend.
 - **Android** project prepared (Capacitor). Push notifications wait for a Firebase project.
 - **Groundwork:** market and competitor research, financial model, compliance assessment, trust and safety playbook, brand system. All drafts.
@@ -565,7 +565,7 @@ Beyond money we need organiser partners for the closed beta, legal and safety ex
 - **Do not add** user numbers, waitlist counts, quotes, testimonials, partner or press logos, or investor interest until they exist and can be shown internally with the same definitions (`docs/growth/growth-strategy.md` §11).
 - **Never claim end-to-end encryption.** Messages are TLS in transit and encrypted at rest by the provider.
 - **Source-document status (checked 2026-12-12):**
-  - Authorization tests: **43/43** in a full run on the live Lovable Cloud database on 12 Dec 2026 (`docs/qa/rls-cloud-run.md`); if the suite grows, re-run it on the cloud and update slide 6 before presenting.
+  - Authorization tests: **44/44** in a full run on the live Lovable Cloud database on 12 Dec 2026 (`docs/qa/rls-cloud-run.md`); if the suite grows, re-run it on the cloud and update slide 6 before presenting.
   - Group chats, launch languages: the earlier contradictions between the source documents are resolved (F-01/F-02 fixed everywhere; languages EN first, DE second, FR later in all documents).
   - Year-5 revenue: the market research's €0.4–1.0m/yr hypothesis range is well above the financial model's realistic €0.12m/yr; the model treats the research range as an optimistic-case outcome (`docs/business/financial-model.md` §10). This is intentional, not an error.
 - **Editing:** the speaker notes in the PPTX were taken from this file; if you change one, change the other. The PPTX was built with python-pptx (native, editable charts) and rendered to PDF with LibreOffice. Fonts: Bricolage Grotesque (headings) and Instrument Sans (body), both SIL OFL 1.1; if they are not installed, PowerPoint substitutes them and line breaks may shift. Icons are from lucide (ISC licence); the logo is `docs/brand/assets/hodi-mark.svg`.

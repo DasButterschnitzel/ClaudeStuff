@@ -147,7 +147,7 @@
 | Step | Status | Notes and evidence |
 |---|---|---|
 | Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql`: **38 passed** (T00–T37) at the end of 2026-12-11 on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`). After the 2026-12-12 fixes the suite has 43 tests (T00–T42); **43 passed** in both runs. |
-| Same suite on Lovable Cloud (PostgreSQL 17) | COMPLETE | **43/43 passed** on 2026-12-12, the full current suite including the Realtime test T36 (`docs/qa/rls-cloud-run.md`); earlier run 36/36 on 2026-12-11. |
+| Same suite on Lovable Cloud (PostgreSQL 17) | COMPLETE | **44/44 passed** on 2026-12-12 (run 3, after the F-29 chat-image fix), the full current suite including the Realtime test T36 (`docs/qa/rls-cloud-run.md`); earlier runs 43/43 (2026-12-12) and 36/36 (2026-12-11). |
 | CI workflow on schema changes | COMPLETE (added) | `.github/workflows/hodi-db-security-tests.yml` (PostgreSQL 16 service; suite run twice for idempotency) |
 | Browser QA of the web app with screenshots | NOT_STARTED | Waits for Lovable steps 2A–2C. `docs/qa/screenshots/` holds nothing yet; `testing-report.md` (cited by `docs/qa/rls-cloud-run.md`) is not written. |
 | Android QA on a device | NOT_STARTED | No APK yet; no emulator or physical device in the environment |
@@ -205,3 +205,4 @@ Earlier steps of the day (tool discovery, research, competitor analysis, naming,
 | 07:53 (2026-12-12) | Lovable step 2C sent | Lovable message history |
 | 07:57 (2026-12-12) | Commit `f2bc8ed`: hidden meeting links, search fixes, event-invite notifications (T40–T42); `@capacitor/filesystem` added to the Android project | git history |
 | 2026-12-12 | Full authorization suite on Lovable Cloud: **43/43 passed** | `docs/qa/rls-cloud-run.md` |
+| 2026-12-12 | F-29 (chat images after unsend/removal) fixed in the schema, applied to the cloud; suite there **44/44 passed** | `docs/trust-safety/security-review.md`, `docs/qa/rls-cloud-run.md` |

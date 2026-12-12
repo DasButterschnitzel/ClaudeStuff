@@ -28,7 +28,7 @@ Segment hypotheses (`product-strategy.md` §3), none tested with users yet: **ne
 
 | Area | State | Evidence |
 |---|---|---|
-| **Backend** (Lovable Cloud = managed Supabase) | **Built and tested.** 37 tables, row-level security on all, 102 policies, server-side rate limits, consent checks, moderation with statements of reasons and appeals, GDPR export and deletion. Authorization suite: **43/43** locally, in CI and **on the live cloud database** (full run 2026-12-12). | `supabase/`, `docs/tech/database-schema.md`, `docs/qa/rls-cloud-run.md` |
+| **Backend** (Lovable Cloud = managed Supabase) | **Built and tested.** 37 tables, row-level security on all, 102 policies, server-side rate limits, consent checks, moderation with statements of reasons and appeals, GDPR export and deletion. Authorization suite: **44/44** locally and **on the live cloud database** (full run 2026-12-12); CI runs it on every schema change. | `supabase/`, `docs/tech/database-schema.md`, `docs/qa/rls-cloud-run.md` |
 | **Web app / PWA** (Lovable) | **Being wired.** All pages exist as a designed UI shell; wiring to the backend is in progress (step 2A sent; 2B and 2C prepared). **Not published.** | `docs/tech/deployment.md`, `docs/ops/execution-log.md` |
 | **Android** | **Shell only.** Capacitor project, icons, splash and hardening done. **No Hodi APK has been built yet**: it needs the finished web bundle. Nothing on Google Play. | `app/` |
 | **Security and trust & safety** | Internal design and code review with fixes (not a penetration test); trust and safety playbook (draft). | `docs/trust-safety/` |

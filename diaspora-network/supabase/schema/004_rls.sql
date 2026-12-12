@@ -179,10 +179,14 @@ create policy messages_update_own on public.messages for update to authenticated
 
 create policy attachments_read on public.message_attachments for select to authenticated
   using (exists (select 1 from public.messages m where m.id = message_id));   -- inherits messages RLS
+-- Only your own upload, in the conversation's folder, on your own message that
+-- is still there (otherwise an unsent or removed image could be re-attached, F-29).
 create policy attachments_insert on public.message_attachments for insert to authenticated
   with check (exists (select 1 from public.messages m
-                      where m.id = message_id and m.sender_id = auth.uid()
-                        and storage_path like m.conversation_id::text || '/%'));
+                      where m.id = message_id and m.sender_id = auth.uid() and m.deleted_at is null
+                        and storage_path like m.conversation_id::text || '/%')
+              and exists (select 1 from storage.objects o
+                           where o.bucket_id = 'chat-media' and o.name = storage_path and o.owner = auth.uid()));
 
 -- ---------- events ----------------------------------------------------
 create policy events_read on public.events for select to authenticated

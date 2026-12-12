@@ -13,7 +13,7 @@ Status: **in progress** (2026-12-12). Sections 1–3 are complete; the browser j
 
 ## 2. Database authorization suite (live database)
 
-`supabase/test/rls_security_tests.sql`, 43 tests (T00–T42), run as one transaction that always rolls back: **43 passed, 0 failed** on 2026-12-12. Full output and method: [`rls-cloud-run.md`](rls-cloud-run.md).
+`supabase/test/rls_security_tests.sql`, 44 tests (T00–T43), run as one transaction that always rolls back: **44 passed, 0 failed** on 2026-12-12 (run 3, after the F-29 fix; the 43-test run before it also passed). Full output and method: [`rls-cloud-run.md`](rls-cloud-run.md).
 
 ## 3. HTTP-layer authorization checks (live backend)
 

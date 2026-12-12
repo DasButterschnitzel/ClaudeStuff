@@ -883,7 +883,10 @@ create trigger trg_notification_protect before update on public.notifications
 create or replace function public.after_message_erased()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if new.body is null and old.body is not null then
+  -- Unsent, removed or erased messages lose their images too. A photo-only
+  -- message has no text, so the deletion timestamp is what counts (F-29).
+  if (new.deleted_at is not null and old.deleted_at is null)
+     or (new.body is null and old.body is not null) then
     delete from public.message_attachments where message_id = new.id;
   end if;
   return new;
@@ -908,7 +911,7 @@ create trigger trg_event_invite_notify after insert on public.event_invites
   for each row execute function public.notify_event_invite();
 
 drop trigger if exists trg_message_erased on public.messages;
-create trigger trg_message_erased after update of body on public.messages
+create trigger trg_message_erased after update of body, deleted_at on public.messages
   for each row execute function public.after_message_erased();
 
 -- ---------- Blocked links on every user-editable text / URL field -------

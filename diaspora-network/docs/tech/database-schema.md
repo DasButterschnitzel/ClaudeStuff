@@ -756,7 +756,7 @@ Publication `supabase_realtime` includes `messages`, `notifications`, `comments`
 
 ## Verification
 
-`supabase/test/rls_security_tests.sql` runs **43** adversarial authorization and behaviour tests (T00–T42) in one transaction and always rolls everything back (safe on a live database). `supabase/test/run_tests.sh` runs it locally; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every change under `diaspora-network/supabase/`.
+`supabase/test/rls_security_tests.sql` runs **44** adversarial authorization and behaviour tests (T00–T43) in one transaction and always rolls everything back (safe on a live database). `supabase/test/run_tests.sh` runs it locally; the GitHub Actions workflow `hodi-db-security-tests.yml` runs it on every change under `diaspora-network/supabase/`.
 
-- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **43 passed, 0 failed** (2026-12-12).
-- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-12: **43 passed, 0 failed**, the full current suite including the Realtime channel test T36 — evidence in `docs/qa/rls-cloud-run.md` (an earlier run on 2026-12-11 passed 36/36 on the suite before T36).
+- Local (PostgreSQL 16, clean build of 001–008, and again after re-applying 001–008 on top for idempotency): **44 passed, 0 failed** (2026-12-12).
+- Lovable Cloud (PostgreSQL 17, the real project database), 2026-12-12: **44 passed, 0 failed**, the full current suite including the Realtime channel test T36 — evidence in `docs/qa/rls-cloud-run.md` (an earlier run on 2026-12-11 passed 36/36 on the suite before T36).

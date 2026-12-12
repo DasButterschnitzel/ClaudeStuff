@@ -67,7 +67,7 @@ This mirrors the target picture: Android app + Lovable web app → one shared ba
 - Blocking, rate limits, link blocklist, account restrictions and consent checks are enforced in the database.
 - Private buckets use signed URLs; chat media is readable only by conversation participants.
 - Android: HTTPS only (`androidScheme: https`, cleartext disabled, mixed content off), WebView debugging off in release, no location permission, minimal permissions (INTERNET and POST_NOTIFICATIONS, plus VIBRATE, ACCESS_NETWORK_STATE, WAKE_LOCK and the FCM receive permission added by the Capacitor plugins; no location, contacts, camera or storage).
-- 43 automated adversarial authorization tests, T00–T42 (`supabase/test/rls_security_tests.sql`). All 43 pass on a local PostgreSQL, in CI (GitHub Actions) and, in a full run on 2026-12-12, on the live Lovable Cloud database (`docs/qa/rls-cloud-run.md`).
+- 44 automated adversarial authorization tests, T00–T43 (`supabase/test/rls_security_tests.sql`). All 44 pass on a local PostgreSQL and, in a full run on 2026-12-12, on the live Lovable Cloud database; CI (GitHub Actions) runs the suite on every schema change (`docs/qa/rls-cloud-run.md`).
 - Suspension/ban revokes the user's sessions (refresh tokens); the 18+ self-declaration is required server-side before any participation.
 
 Details: `docs/trust-safety/security-review.md`, `docs/tech/database-schema.md`.

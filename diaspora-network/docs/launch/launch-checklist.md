@@ -43,7 +43,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [x] Schema `supabase/schema/001`–`008` applied to Lovable Cloud via SQL; Lovable's agent writes no DDL (D04)
 - [x] RLS on all 37 tables with 102 policies (schema 001–008; catalog checked on the cloud, `docs/qa/rls-cloud-run.md`)
 - [x] Helper predicates moved to the non-exposed `private` schema (F-03)
-- [x] Re-run all tests on the live database: 43/43 on 2026-12-12 (`docs/qa/rls-cloud-run.md`; OB-25 closed). Repeat after every schema change and before launch.
+- [x] Re-run all tests on the live database: 44/44 on 2026-12-12 (`docs/qa/rls-cloud-run.md`; OB-25 closed). Repeat after every schema change and before launch.
 - [ ] Realtime publication still limited to `messages`, `notifications`, `comments`, `event_attendees` (as recorded in `docs/qa/rls-cloud-run.md`; re-confirm on production) (PL)
 - [ ] Auth: email confirmation on [VERIFY] (CB; OB-10, B2)
 - [ ] Auth: leaked-password protection on; minimum password length ≥ 10; CAPTCHA on sign-up and password reset (CB; B2)
@@ -121,10 +121,10 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 
 ## 7. QA
 
-- [x] Authorization suite passes locally on PostgreSQL 16 on a clean build and after re-applying the schema (`supabase/test/run_tests.sh`): 38/38 at the end of 2026-12-11; 43/43 after the 2026-12-12 fixes
+- [x] Authorization suite passes locally on PostgreSQL 16 on a clean build and after re-applying the schema (`supabase/test/run_tests.sh`): 38/38 at the end of 2026-12-11; 44/44 after the 2026-12-12 fixes
 - [x] CI workflow runs the suite on schema changes (`.github/workflows/hodi-db-security-tests.yml`)
 - [x] 36/36 on Lovable Cloud for the suite before T36/T37 (2026-12-11)
-- [x] Full run of the current suite on Lovable Cloud: 43/43 on 2026-12-12 (`docs/qa/rls-cloud-run.md`)
+- [x] Full run of the current suite on Lovable Cloud: 44/44 on 2026-12-12 (`docs/qa/rls-cloud-run.md`)
 - [ ] Browser QA of every PRD acceptance criterion with screenshots in `docs/qa/screenshots/` and a `docs/qa/testing-report.md` (CB; OB-26)
 - [ ] Android QA of the APK on a real device against the shared backend (CB; OB-26)
 - [ ] Email flows (confirmation, password reset) tested end to end with the custom SMTP sender (CB)

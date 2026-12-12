@@ -12,7 +12,7 @@ declare
   grp uuid; sess_ok boolean := false;
   pub_comm uuid; priv_comm uuid; post_pub uuid; post_priv uuid; post_followers uuid; post_x uuid;
   conv uuid; msg uuid; ev uuid; rep uuid; act uuid; app uuid; biz uuid; inv_code text;
-  n integer; b boolean; t text; j jsonb; failed boolean; ev2 uuid; ev3 uuid; ev4 uuid;
+  n integer; b boolean; t text; j jsonb; failed boolean; ev2 uuid; ev3 uuid; ev4 uuid; m2 uuid; m3 uuid;
   passed integer := 0;
   results text[] := '{}';
 begin
@@ -672,6 +672,46 @@ begin
   select count(*) into n from public.notifications where user_id = alice and type = 'event_invite' and entity_id = ev4 and data->>'event_title' = 'T42 private dinner';
   if n <> 1 then raise exception 'FAIL T42d: invitee not notified (%)', n; end if;
   results := array_append(results, 'T42 private event invitations: organiser-only, invitee notified and admitted'::text); passed := passed + 1;
+
+  -- T43 chat images: only attached images of messages that still exist are visible to
+  -- participants; unsending or removing a photo-only message hides the image (F-29)
+  execute 'reset role';
+  insert into storage.objects (bucket_id, name, owner) values
+    ('chat-media', grp::text || '/t43.webp', erin), ('chat-media', grp::text || '/t43-loose.webp', erin),
+    ('chat-media', grp::text || '/t43-frank.webp', frank);
+  execute 'set local role authenticated';
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  insert into public.messages (conversation_id, body) values (grp, null) returning id into m2;
+  insert into public.message_attachments (message_id, storage_path, mime_type) values (m2, grp::text || '/t43.webp', 'image/webp');
+  perform set_config('request.jwt.claims', json_build_object('sub', frank, 'role', 'authenticated')::text, true);
+  select count(*) into n from storage.objects where bucket_id = 'chat-media' and name = grp::text || '/t43.webp';
+  if n <> 1 then raise exception 'FAIL T43: participant cannot open an attached image'; end if;
+  select count(*) into n from storage.objects where bucket_id = 'chat-media' and name = grp::text || '/t43-loose.webp';
+  if n <> 0 then raise exception 'FAIL T43b: participant opens an upload that is not attached to any message'; end if;
+  insert into public.messages (conversation_id, body) values (grp, 'look at this') returning id into m3;
+  failed := false;
+  begin
+    insert into public.message_attachments (message_id, storage_path, mime_type) values (m3, grp::text || '/t43-loose.webp', 'image/webp');
+  exception when others then failed := true;
+  end;
+  if not failed then raise exception 'FAIL T43c: attached someone else''s upload to own message'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  update public.messages set deleted_at = now() where id = m2;
+  select count(*) into n from public.message_attachments where message_id = m2;
+  if n <> 0 then raise exception 'FAIL T43d: unsent photo-only message keeps its attachment'; end if;
+  select count(*) into n from storage.objects where bucket_id = 'chat-media' and name = grp::text || '/t43.webp';
+  if n <> 1 then raise exception 'FAIL T43e: uploader cannot open (and so delete) their own file'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', frank, 'role', 'authenticated')::text, true);
+  select count(*) into n from storage.objects where bucket_id = 'chat-media' and name = grp::text || '/t43.webp';
+  if n <> 0 then raise exception 'FAIL T43f: unsent image still visible to another participant'; end if;
+  insert into public.messages (conversation_id, body) values (grp, null) returning id into m3;
+  insert into public.message_attachments (message_id, storage_path, mime_type) values (m3, grp::text || '/t43-frank.webp', 'image/webp');
+  perform set_config('request.jwt.claims', json_build_object('sub', dave, 'role', 'authenticated')::text, true);
+  perform public.mod_take_action('message', m3, 'remove_content', 'Community Guidelines §2 Harassment', 'Removed after review.');
+  perform set_config('request.jwt.claims', json_build_object('sub', erin, 'role', 'authenticated')::text, true);
+  select count(*) into n from storage.objects where bucket_id = 'chat-media' and name = grp::text || '/t43-frank.webp';
+  if n <> 0 then raise exception 'FAIL T43g: image of a removed photo-only message still visible to participants'; end if;
+  results := array_append(results, 'T43 chat images: attached-only, own uploads only, hidden when unsent or removed'::text); passed := passed + 1;
 
   -- T23 data export + account deletion
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
