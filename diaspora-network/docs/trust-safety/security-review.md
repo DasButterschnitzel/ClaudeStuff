@@ -184,7 +184,7 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 | WebView debugging | `webContentsDebuggingEnabled: false` | `capacitor.config.ts` |
 | Origin | `androidScheme: 'https'` (secure context for the bundled app) | `capacitor.config.ts` |
 | Code shrinking | `minifyEnabled true`, `shrinkResources true` | `app/build.gradle` |
-| Permissions | `INTERNET`, `POST_NOTIFICATIONS` (asked in context) only; no location, contacts, phone, SMS | Manifest |
+| Permissions | Declared by the app: `INTERNET`, `POST_NOTIFICATIONS` (asked in context). Added by the Capacitor plugins in the merged manifest (dry-run build 2026-12-12, `aapt dump badging`): `VIBRATE` (haptics), `ACCESS_NETWORK_STATE` (network status), `WAKE_LOCK` and `com.google.android.c2dm.permission.RECEIVE` (push via Firebase). No location, contacts, phone, SMS, camera or storage permissions | Merged manifest |
 | Exported components | Main activity only (launcher + deep links); FileProvider not exported and limited to `Pictures/` and `cache/share/` | Manifest, `res/xml/file_paths.xml` |
 | SDK levels | minSdk 26, compile/target 37 | `variables.gradle` |
 | Deep links | Custom scheme `media.butterweiche.hodi://`; verified App Links prepared but commented out until a domain exists | Manifest (F-12) |

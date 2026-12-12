@@ -73,4 +73,25 @@ No Android emulator is available in the build environment (no hardware virtualis
 
 ## 7. Build record
 
-_To be filled in from the actual build (date, Lovable commit, outputs, sizes, aapt output)._
+### 7.1 Dry run, 2026-12-12 00:25 UTC — pipeline check, **not the finished app**
+
+Purpose: prove that the whole pipeline works end to end. The web app was at Lovable commit `4e1883b` (step 2A: sign-up/sign-in, onboarding, profiles, settings, admin guard, legal shells). Feed, communities, events, messaging, notifications and the Admin Center were **not wired yet** in that commit, so this build is not a testable Hodi release and was not distributed.
+
+| Item | Result |
+|---|---|
+| Web source | 187 files of the Lovable project at `4e1883b`, copied through the Lovable read API (no git access to the Lovable repository). Checks on the copy: `bun install --frozen-lockfile` OK (lockfile and `package.json` consistent), `tsc --noEmit` 0 errors, Lovable's vitest suite 30/30 passed, ESLint 1 formatting error that is identical in the Lovable original. The copy was **not byte-compared** with Lovable's git; connecting the Lovable project to GitHub (owner action) would remove this gap. |
+| `bun run build:mobile` | OK, `dist-mobile/` 3.4 MB, no source maps, no `localhost` reference |
+| `npx cap sync android` + Gradle 9.8.2 (`assembleDebug bundleRelease assembleRelease`) | BUILD SUCCESSFUL in 1 min 30 s |
+| `app-debug.apk` | 8,638,306 bytes; package `media.butterweiche.hodi.debug`, label "Hodi Dev", versionCode 1, versionName `0.2.0-dryrun-debug`, minSdk 26, targetSdk 37, compileSdk 37; signed with the Android **debug** key (`apksigner verify`: V2 signer CN=Android Debug) |
+| `app-release-unsigned.apk` | 3,267,805 bytes; package `media.butterweiche.hodi`, label "Hodi"; **unsigned** (`apksigner`: DOES NOT VERIFY — expected without an upload key); merged manifest: `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, no `debuggable` flag |
+| `app-release.aab` | 4,051,720 bytes; **unsigned** (no upload key exists; Play would reject it until signed, see §4) |
+| Permissions (merged manifest) | INTERNET, POST_NOTIFICATIONS, VIBRATE, ACCESS_NETWORK_STATE, WAKE_LOCK, `com.google.android.c2dm.permission.RECEIVE`; no location, contacts, camera or storage |
+| Bundled web app | 140 files under `assets/public/`, `index.html` title "Hodi — Find your people", 0 source maps |
+| Browser boot check (same `dist-mobile/`, Chromium, Pixel 7 profile) | `/`, `/auth/sign-in`, `/legal/privacy` render; `/home` and `/admin` redirect a signed-out visitor to `/auth/sign-in`; 0 console errors, 0 failed requests |
+| On a device or emulator | **Not run** (no emulator or device available, see §6) |
+
+The outputs are build artefacts in `app/android/app/build/outputs/` (git-ignored); nothing was uploaded anywhere.
+
+### 7.2 Build of the finished web app
+
+_To be filled in after Lovable steps 2B and 2C._
