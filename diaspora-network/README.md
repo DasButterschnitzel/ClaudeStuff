@@ -31,7 +31,7 @@ diaspora-network/
 │   └── package.json           Capacitor dependencies
 ├── supabase/
 │   ├── schema/                001_core.sql … 008_demo_seed.sql (apply in order; idempotent)
-│   └── test/                  000_supabase_stub.sql, rls_security_tests.sql (T00–T37), run_tests.sh
+│   └── test/                  000_supabase_stub.sql, rls_security_tests.sql (T00–T39), run_tests.sh
 └── docs/
     ├── executive-summary.md
     ├── brand/  business/  growth/  launch/  legal/  ops/
@@ -44,7 +44,7 @@ The **web app source is not in this repository**: it lives in the Lovable projec
 
 ## Backend tests
 
-`supabase/test/rls_security_tests.sql` is an adversarial authorization suite (38 tests, T00–T37). It impersonates users the way PostgREST does and tries to break the rules: self-verification, reading other people's DMs, seeing private communities, bypassing blocks, reading heritage data without consent, staff browsing messages, and more. It runs as one `DO` block that always ends with `RAISE EXCEPTION 'TEST RESULT: n passed'`, so all test data is rolled back; a failing check raises `FAIL Txx`.
+`supabase/test/rls_security_tests.sql` is an adversarial authorization suite (40 tests, T00–T39, as of 2026-12-12). It impersonates users the way PostgREST does and tries to break the rules: self-verification, reading other people's DMs, seeing private communities, bypassing blocks, reading heritage data without consent, staff browsing messages, and more. It runs as one `DO` block that always ends with `RAISE EXCEPTION 'TEST RESULT: n passed'`, so all test data is rolled back; a failing check raises `FAIL Txx`.
 
 **Run locally** (PostgreSQL 15 or later with `psql`, `createdb`, `dropdb` and the `pg_trgm` extension; developed on PostgreSQL 16):
 
@@ -55,12 +55,12 @@ PGUSER=postgres supabase/test/run_tests.sh [db]     # default database name: hod
 
 - The script **drops and recreates** the database named `[db]`; use a throwaway name.
 - It loads `supabase/test/000_supabase_stub.sql` (stands in for Supabase's `auth`, `storage` and `realtime` internals), applies `supabase/schema/0*.sql`, runs the suite, re-applies every schema file and runs the suite again (idempotency check).
-- Expected output: `TEST RESULT: 38 passed`, twice.
+- Expected output: `TEST RESULT: 40 passed`, twice, and no `FAIL` line (verified 2026-12-12).
 - With peer authentication on a local socket, run it as the `postgres` OS user (for example `sudo -u postgres` with the script's absolute path), or set `PGHOST=localhost` and a password for a local throwaway server.
 
 **CI:** `.github/workflows/hodi-db-security-tests.yml` runs the same script on a PostgreSQL 16 service container for every push or pull request that touches `diaspora-network/supabase/**` (and on manual dispatch).
 
-**Against the live database:** apply changed schema files to Lovable Cloud and run the suite there as described in [`docs/tech/deployment.md`](docs/tech/deployment.md) §2. Last cloud run: 36/36 on the suite before T36/T37 ([`docs/qa/rls-cloud-run.md`](docs/qa/rls-cloud-run.md)); a full re-run is pending.
+**Against the live database:** apply changed schema files to Lovable Cloud and run the suite there as described in [`docs/tech/deployment.md`](docs/tech/deployment.md) §2. Last cloud run: 36/36 on the suite before T36 ([`docs/qa/rls-cloud-run.md`](docs/qa/rls-cloud-run.md)); the later fixes are applied on the cloud, but a full re-run there is pending.
 
 ## How the Lovable project relates
 
@@ -86,13 +86,13 @@ Expected flow, not yet run with the real bundle: build the static mobile bundle 
 | Component | Status | Evidence |
 |---|---|---|
 | Backend schema (37 tables, RLS on all, 102 policies, RPCs, triggers, storage and Realtime policies) | Done; applied to Lovable Cloud | `supabase/schema/`, `docs/tech/database-schema.md` |
-| Authorization tests | 38/38 locally; 36/36 on Lovable Cloud (before T36/T37); full cloud re-run pending | `supabase/test/`, `docs/qa/rls-cloud-run.md` |
+| Authorization tests | 40/40 locally (2026-12-12); 36/36 on Lovable Cloud on the suite before T36 (2026-12-11); full cloud re-run pending | `supabase/test/`, `docs/qa/rls-cloud-run.md` |
 | CI | Workflow added | `.github/workflows/hodi-db-security-tests.yml` |
 | Web app / PWA | UI shell done; backend wiring in progress (Lovable steps 2A–2C); not published | `docs/ops/execution-log.md` |
 | Android | Capacitor shell, icons, splash, hardening done; no APK built yet; nothing on Google Play | `app/` |
 | Push notifications | Blocked: needs the owner's Firebase project | `docs/ops/blocker-register.md` OB-06 |
 | Browser and device QA | Not started | `docs/launch/launch-checklist.md` §7 |
-| Security review | Internal review done, fixes applied; **no penetration test yet** | `docs/trust-safety/security-review.md` |
+| Security review | Internal review (findings F-01–F-25) done, fixes applied; **no penetration test yet** | `docs/trust-safety/security-review.md` |
 | Legal | Compliance assessment and 12 drafts; **not legal advice, not reviewed by a lawyer** | `docs/legal/` |
 | Name | "Hodi": preliminary screening only, **not trademark clearance** | `docs/brand/naming-study.md` |
 | Launch | Blocked on owner actions (operator data, lawyer, domain, accounts) | `docs/ops/blocker-register.md` |
@@ -123,14 +123,14 @@ Expected flow, not yet run with the real bundle: build the static mobile bundle 
 | | [`docs/tech/lovable-project-knowledge.md`](docs/tech/lovable-project-knowledge.md) | Standing instructions for Lovable's agent |
 | | `docs/tech/android-build.md` | To be written after the first build |
 | QA | [`docs/qa/rls-cloud-run.md`](docs/qa/rls-cloud-run.md) | Test run on the live Lovable Cloud database |
-| Trust and safety | [`docs/trust-safety/security-review.md`](docs/trust-safety/security-review.md) | Findings F-01–F-21, release blockers, checklist |
+| Trust and safety | [`docs/trust-safety/security-review.md`](docs/trust-safety/security-review.md) | Findings F-01–F-25, release blockers, checklist |
 | | [`docs/trust-safety/trust-safety-playbook.md`](docs/trust-safety/trust-safety-playbook.md) | Moderation operations, appeals, incident runbooks |
 | Legal | [`docs/legal/compliance-assessment.md`](docs/legal/compliance-assessment.md) | GDPR, DSA, DDG, TDDDG, NI-ICS, UK OSA, Google Play (not legal advice) |
 | | [`docs/legal/drafts/`](docs/legal/drafts/README.md) | 12 policy drafts (DRAFT, not legal advice; lawyer review required) |
 | Business | [`docs/business/financial-model.md`](docs/business/financial-model.md), `docs/business/hodi-financial-model.xlsx` | Cost and revenue model, 1k–1M users (model outputs) |
 | | [`docs/business/monetization-strategy.md`](docs/business/monetization-strategy.md) | Revenue ideas within privacy rules |
 | | [`docs/business/funding-landscape.md`](docs/business/funding-landscape.md) | Grants, programmes, investors (none engaged) |
-| | [`docs/business/pitch-deck.md`](docs/business/pitch-deck.md) | Pitch deck text and speaker notes |
+| | [`docs/business/pitch-deck.md`](docs/business/pitch-deck.md), `docs/business/hodi-pitch-deck.pptx`, `.pdf` | Pitch deck (pre-launch draft): source text, speaker notes, slides |
 | Growth | [`docs/growth/growth-strategy.md`](docs/growth/growth-strategy.md), [`docs/growth/eu-expansion.md`](docs/growth/eu-expansion.md) | Cold start, city launches, expansion sequence |
 
 ## Ground rules for contributors

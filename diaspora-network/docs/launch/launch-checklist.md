@@ -43,7 +43,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [x] Schema `supabase/schema/001`–`008` applied to Lovable Cloud via SQL; Lovable's agent writes no DDL (D04)
 - [x] RLS on all 37 tables with 102 policies (schema 001–008; catalog checked on the cloud, `docs/qa/rls-cloud-run.md`)
 - [x] Helper predicates moved to the non-exposed `private` schema (F-03)
-- [ ] **Re-run all tests on the live database** (38 tests; the last cloud run was 36/36 on the suite before T36/T37; the T36 Realtime policies and the T37 trigger have not been tested there yet) and record the result (CB; OB-25)
+- [ ] **Re-run all tests on the live database** (40 tests as of 2026-12-12; the last cloud run was 36/36 on the suite before T36; what T31c2 and T36–T39 test has not been tested there yet) and record the result (CB; OB-25)
 - [ ] Realtime publication still limited to `messages`, `notifications`, `comments`, `event_attendees` (as recorded in `docs/qa/rls-cloud-run.md`; re-confirm on production) (PL)
 - [ ] Auth: email confirmation on [VERIFY] (CB; OB-10, B2)
 - [ ] Auth: leaked-password protection on; minimum password length ≥ 10; CAPTCHA on sign-up and password reset (CB; B2)
@@ -107,7 +107,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [x] Report, block, statement of reasons and appeals decided by a different moderator implemented in the backend and tested (T14, T18, T28); `ai_triage` off (D16)
 - [ ] Admin Center queue UI with priorities, SLA timers, templates and blur (CB; playbook T2)
 - [ ] **Staff MFA** for every staff account (CB; B3)
-- [ ] **Two super admins** and a written, tested break-glass procedure (CB; B4)
+- [ ] **Two super admins** and a written, tested break-glass procedure (CB; B4); then remove the exception that lets a super admin decide an appeal against their own decision (F-24)
 - [ ] Second trained reviewer; **moderator training** on the playbook, policies, escalation and wellbeing (playbook §9, §12) (CB; T1)
 - [ ] **DSA contact points** published: `[DSA_CONTACT_POINT]` for users, `[DSA_AUTHORITY_CONTACT]` for authorities; `[CHILD_SAFETY_CONTACT]` and `[LAW_ENFORCEMENT_CONTACT_EMAIL]` set up (CB; T3)
 - [ ] Web notice form for non-users (DSA Art. 16) (PL; T5)
@@ -121,10 +121,10 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 
 ## 7. QA
 
-- [x] Authorization suite passes locally on PostgreSQL 16: 38/38 on a clean build and after re-applying the schema (`supabase/test/run_tests.sh`)
+- [x] Authorization suite passes locally on PostgreSQL 16 on a clean build and after re-applying the schema (`supabase/test/run_tests.sh`): 38/38 at the end of 2026-12-11; 40/40 after the 2026-12-12 fixes
 - [x] CI workflow runs the suite on schema changes (`.github/workflows/hodi-db-security-tests.yml`)
 - [x] 36/36 on Lovable Cloud for the suite before T36/T37 (`docs/qa/rls-cloud-run.md`)
-- [ ] Full 38-test run on Lovable Cloud (CB; OB-25)
+- [ ] Full run of the current suite (40 tests) on Lovable Cloud (CB; OB-25)
 - [ ] Browser QA of every PRD acceptance criterion with screenshots in `docs/qa/screenshots/` and a `docs/qa/testing-report.md` (CB; OB-26)
 - [ ] Android QA of the APK on a real device against the shared backend (CB; OB-26)
 - [ ] Email flows (confirmation, password reset) tested end to end with the custom SMTP sender (CB)

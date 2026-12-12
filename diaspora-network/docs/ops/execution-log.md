@@ -2,7 +2,7 @@
 
 **Purpose:** a chronological record of what was done for Hodi, phase by phase, with an honest status and the files that prove it.
 
-**Status as of 2026-12-11.** All work in this log happened on 2026-12-11; times are UTC where they are known. Paths are relative to `diaspora-network/` unless they start with `.github/` (repository root).
+**Status as of 2026-12-11.** All work in this log happened on 2026-12-11, plus fixes committed shortly after midnight on 2026-12-12 (marked "2026-12-12"); times are UTC where they are known. Paths are relative to `diaspora-network/` unless they start with `.github/` (repository root).
 
 > Hodi has **no users, no revenue, no team beyond the owner, no partners and no investors**. Nothing has been published: the web app is not published, no domain is connected and nothing is on Google Play. Open items are tracked in [`blocker-register.md`](blocker-register.md); decisions in [`decision-log.md`](decision-log.md).
 
@@ -35,7 +35,7 @@
 | 11 | Security, privacy and moderation | PARTIAL (review and fixes done; release blockers open) | `docs/trust-safety/security-review.md`, `docs/trust-safety/trust-safety-playbook.md`, `docs/legal/compliance-assessment.md`, `docs/legal/drafts/` |
 | 12 | QA | PARTIAL (database tests done; browser and device QA not started) | `supabase/test/`, `docs/qa/rls-cloud-run.md`, `.github/workflows/hodi-db-security-tests.yml` |
 | 13 | Iteration | PARTIAL (backend iterated; frontend iteration waits for QA) | `docs/trust-safety/security-review.md` §6, §9 |
-| 14 | Documentation | PARTIAL (Android build guide, browser test report and pitch-deck files pending) | `docs/` |
+| 14 | Documentation | PARTIAL (Android build guide and browser test report pending) | `docs/` |
 | 15 | Handover | PARTIAL (this document set written; owner review pending) | `README.md`, `docs/executive-summary.md`, `docs/ops/`, `docs/launch/launch-checklist.md` |
 
 ---
@@ -134,7 +134,8 @@
 |---|---|---|
 | Security and privacy review of the implemented system (findings F-01–F-21, STRIDE) | COMPLETE | `docs/trust-safety/security-review.md` (design and code review, **not a penetration test**) |
 | Fixes: F-01–F-08, F-11 (database part), F-18, F-19, 18+ part of F-10; helpers moved to `private` schema; Realtime typing channels authorised (T36); event-cancellation notifications (T37) | COMPLETE | `security-review.md` §6, §9; tests T30–T37 |
-| Open or partly fixed findings: F-09 (consent records, orphan files), F-10 (Terms server-side), F-12, F-13, F-14, F-15 (scheduling), F-17, F-20, F-21; F-16 accepted | PARTIAL | Blocker register OB-15–OB-17 and B1–B21 |
+| Third pass (2026-12-12): inbox no longer previews group messages to people only invited (F-22, T31c2); hidden community members not listed in community-chat participants or read receipts (F-23, T39); blocked-accounts list for unblocking (F-25, T38); legal drafts synced with the SQL | COMPLETE | `security-review.md` §6; commit `d7317eb` |
+| Open or partly fixed findings: F-09 (consent records, orphan files), F-10 (Terms server-side), F-12, F-13, F-14, F-15 (scheduling), F-17, F-20, F-21, F-23 (sender names of hidden members), F-24 (super-admin self-review of appeals); F-16 accepted | PARTIAL | Blocker register OB-15–OB-17, OB-27 and B1–B21 |
 | Trust and safety playbook (taxonomy, queues, enforcement ladder, statements of reasons, appeals, authorities) | COMPLETE (draft) | `docs/trust-safety/trust-safety-playbook.md` |
 | Regulatory compliance assessment (GDPR, DSA, DDG, TDDDG, NI-ICS, UK OSA, Play) | COMPLETE (research draft, not legal advice) | `docs/legal/compliance-assessment.md` |
 | 12 legal drafts + README | COMPLETE (drafts) | `docs/legal/drafts/`. **Not legal advice; not reviewed by a lawyer.** |
@@ -145,8 +146,8 @@
 
 | Step | Status | Notes and evidence |
 |---|---|---|
-| Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql` (38 tests, T00–T37): **38 passed** on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`); re-run with the same result while this log was prepared |
-| Same suite on Lovable Cloud (PostgreSQL 17) | PARTIAL | **36/36 passed** on the suite before T36/T37 (`docs/qa/rls-cloud-run.md`). T36/T37 objects were applied to the cloud afterwards; a full cloud re-run is pending. |
+| Adversarial authorization suite, local PostgreSQL 16 | COMPLETE | `supabase/test/rls_security_tests.sql`: **38 passed** (T00–T37) at the end of 2026-12-11 on a clean build and again after re-applying all schema files (`supabase/test/run_tests.sh`). After the 2026-12-12 fixes the suite has 40 tests (T00–T39); **40 passed** in both runs when re-run while this log was prepared. |
+| Same suite on Lovable Cloud (PostgreSQL 17) | PARTIAL | **36/36 passed** on the suite before T36 (`docs/qa/rls-cloud-run.md`). The objects tested by T31c2 and T36–T39 were applied to the cloud afterwards (`docs/tech/database-schema.md`, Verification); a full cloud re-run is pending. |
 | CI workflow on schema changes | COMPLETE (added) | `.github/workflows/hodi-db-security-tests.yml` (PostgreSQL 16 service; suite run twice for idempotency) |
 | Browser QA of the web app with screenshots | NOT_STARTED | Waits for Lovable steps 2A–2C. `docs/qa/screenshots/` holds nothing yet; `testing-report.md` (cited by `docs/qa/rls-cloud-run.md`) is not written. |
 | Android QA on a device | NOT_STARTED | No APK yet; no emulator or physical device in the environment |
@@ -166,10 +167,10 @@
 |---|---|---|
 | Research, strategy, PRD, brand, technical, legal, trust and safety documents | COMPLETE (drafts where stated) | See the document index in `README.md` |
 | Business documents: financial model (Markdown + workbook, 1k–1M users), monetisation, funding, growth, EU expansion, roadmap | COMPLETE (model outputs, not forecasts) | `docs/business/financial-model.md`, `docs/business/hodi-financial-model.xlsx`, `docs/business/monetization-strategy.md`, `docs/growth/`, `docs/launch/roadmap.md` |
-| Pitch deck | PARTIAL | `docs/business/pitch-deck.md` (source text); `.pptx` / `.pdf` in progress |
+| Pitch deck | COMPLETE (pre-launch draft) | `docs/business/pitch-deck.md` (source text and speaker notes); `docs/business/hodi-pitch-deck.pptx` and `.pdf` added 2026-12-12 |
 | Deployment guide | COMPLETE | `docs/tech/deployment.md` |
 | Android build guide, browser test report | NOT_STARTED | After the first APK build and the browser QA |
-| Refresh of older documents that still quote earlier test counts (30 or 36) | NOT_STARTED | Reported to the reviewer with this document set |
+| Refresh of older documents that still quote earlier test counts | PARTIAL | Roadmap, security review and product strategy aligned on 2026-12-12 (commit `511fdb8`); remaining stale statements reported to the reviewer with this document set |
 
 ### Phase 15: Handover: PARTIAL
 
@@ -195,3 +196,5 @@ Earlier steps of the day (tool discovery, research, competitor analysis, naming,
 | 23:43 | Commit `a8364df`: backend verified on Lovable Cloud (36/36), Realtime typing channels authorised (T36), technical docs refreshed | git history, `docs/qa/rls-cloud-run.md` |
 | 23:49 | Commit `34f32ed`: Android FileProvider and data-extraction hardening, test runner and CI workflow, deployment guide | git history, `supabase/test/run_tests.sh`, `.github/workflows/hodi-db-security-tests.yml` |
 | 23:55 | Commit `0bc9ac1`: attendees notified when an organiser cancels or deletes an event (T37); suite at 38 tests | git history |
+| 00:05 (2026-12-12) | Commit `d7317eb`: inbox and hidden-membership leaks closed (F-22, F-23), blocked-accounts list (F-25), legal drafts synced with the SQL, pitch deck `.pptx` / `.pdf`, first version of the `docs/ops/` documents; suite at 40 tests, fixes applied on Lovable Cloud | git history |
+| 00:08 (2026-12-12) | Commit `511fdb8`: test counts and group-chat status aligned across security review, roadmap and strategy | git history |
