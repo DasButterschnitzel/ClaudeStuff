@@ -300,7 +300,7 @@ The trade-off: France and the UK have 2–4× the Sub-Saharan pool, so Germany i
 **Cold-start playbook (HYPOTHESIS):**
 - Seed with 20–30 organisers per city: student associations, churches, promoters, hair and food businesses.
 - Lead with **events and local business discovery**, not a feed.
-- Support German, English and French at launch; add Tigrinya, Somali and Arabic content tags later.
+- Support German, English and French at launch; add Tigrinya, Somali and Arabic content tags later. *(Superseded on 2026-12-11 by the product decision "English first, German second, French later", `docs/strategy/product-strategy.md` decision log.)*
 
 ### European expansion sequence (HYPOTHESIS)
 1. **Germany** (months 0–18): Berlin → Rhine-Main → Hamburg → NRW → Munich.

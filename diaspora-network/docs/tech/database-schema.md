@@ -1,6 +1,6 @@
 # Hodi — Database schema reference
 
-> Generated on 2026-12-11 (functions section regenerated after the security hardening the same day) from the schema files in `supabase/schema/` after applying them to a clean PostgreSQL 16 database (`supabase/test/000_supabase_stub.sql` stands in for Supabase internals locally). Source of truth = the SQL files; regenerate this document after schema changes (queries in `docs/tech/README.md`).
+> Generated on 2026-12-11 (functions section regenerated after the security hardening the same day) from the schema files in `supabase/schema/` after applying them to a clean PostgreSQL 16 database (`supabase/test/000_supabase_stub.sql` stands in for Supabase internals locally). Source of truth = the SQL files; regenerate this document after schema changes (apply the schema to a scratch database with `supabase/test/run_tests.sh` and read the catalog: `pg_policies`, `information_schema.routines`, `pg_trigger`).
 
 ## Files and apply order
 

@@ -213,6 +213,6 @@ Research ethics: informed consent, no recording without consent, data minimisati
 | Date | Decision | Rationale |
 |---|---|---|
 | 2026-12-11 | Germany first (Berlin → Rhine-Main → Hamburg → NRW → Munich), architecture pan-European | `market-research.md` §9 |
-| 2026-12-11 | English first, German second | Mixed-origin audience; many newcomers are not yet German-speaking (HYPOTHESIS, `market-research.md` §5.1). Note: the market-research cold-start playbook suggested DE/EN/FR at launch; FR is deferred to the next phase. |
+| 2026-12-11 | English first, German second | Mixed-origin audience; many newcomers are not yet German-speaking (HYPOTHESIS, `market-research.md` §5.1). The market-research cold-start playbook and the competitor analysis had suggested DE/EN/FR at launch; both now point to this decision. FR is deferred to the next phase. |
 | 2026-12-11 | No dating, no stories, no ticketing, no UK at launch | §7.2 |
 | 2026-12-11 | Brand "Doorway" direction, name "Hodi" (pending validation gate V1) | `naming-study.md` §10 |

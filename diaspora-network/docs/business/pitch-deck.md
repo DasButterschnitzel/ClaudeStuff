@@ -564,9 +564,8 @@ Beyond money we need organiser partners for the closed beta, legal and safety ex
 
 - **Do not add** user numbers, waitlist counts, quotes, testimonials, partner or press logos, or investor interest until they exist and can be shown internally with the same definitions (`docs/growth/growth-strategy.md` §11).
 - **Never claim end-to-end encryption.** Messages are TLS in transit and encrypted at rest by the provider.
-- **Inconsistencies in the source documents (to fix there, not here):**
-  - Authorization test count: `docs/qa/rls-cloud-run.md` and `docs/tech/database-schema.md` report **36 passed**; `docs/launch/roadmap.md` §2.1 and `docs/trust-safety/security-review.md` §2 and §9 still say **30**; older project notes say 27. This deck uses 36 (the live-database run of 2026-12-11).
-  - Group chats: `docs/trust-safety/security-review.md` §6 marks F-01 and F-02 as **fixed** (test T31 passes), but `docs/strategy/product-strategy.md` §7.1 still calls group chats "broken" and `docs/launch/roadmap.md` §2.1 lists F-01/F-02 as open.
-  - Launch-language plan: the market-research cold-start playbook suggests DE/EN/FR at launch; the strategy decision is EN first, DE second, FR later (`docs/strategy/product-strategy.md` §11).
-  - Year-5 revenue: the market research's €0.4–1.0m/yr hypothesis range is well above the financial model's realistic €0.12m/yr; the model treats the research range as an optimistic-case outcome (`docs/business/financial-model.md` §10).
+- **Source-document status (checked 2026-12-12):**
+  - Authorization tests: the suite has grown to **40 tests** (all pass locally and in CI). The live-database figure in this deck (**36/36, 11 Dec 2026**) is the last *full* run on Lovable Cloud; replace it with the result of the next full cloud run (`docs/ops/blocker-register.md` OB-25) before presenting.
+  - Group chats, launch languages: the earlier contradictions between the source documents are resolved (F-01/F-02 fixed everywhere; languages EN first, DE second, FR later in all documents).
+  - Year-5 revenue: the market research's €0.4–1.0m/yr hypothesis range is well above the financial model's realistic €0.12m/yr; the model treats the research range as an optimistic-case outcome (`docs/business/financial-model.md` §10). This is intentional, not an error.
 - **Editing:** the speaker notes in the PPTX were taken from this file; if you change one, change the other. The PPTX was built with python-pptx (native, editable charts) and rendered to PDF with LibreOffice. Fonts: Bricolage Grotesque (headings) and Instrument Sans (body), both SIL OFL 1.1; if they are not installed, PowerPoint substitutes them and line breaks may shift. Icons are from lucide (ISC licence); the logo is `docs/brand/assets/hodi-mark.svg`.

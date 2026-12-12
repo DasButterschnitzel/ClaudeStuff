@@ -28,7 +28,7 @@ The main **release blockers** are not in the code: authentication settings (emai
 ## 2. Method
 
 1. Read the schema, helper functions, triggers, RLS policies, RPCs, storage and realtime configuration, and the Android project files.
-2. Applied the schema to a scratch PostgreSQL 16 database using the repository's stub (`supabase/test/000_supabase_stub.sql`, which emulates `auth.uid()`, `auth.role()`, the `anon`/`authenticated` roles, `storage.objects` and `storage.foldername`) and ran `supabase/test/rls_security_tests.sql`: **30 passed**.
+2. Applied the schema to a scratch PostgreSQL 16 database using the repository's stub (`supabase/test/000_supabase_stub.sql`, which emulates `auth.uid()`, `auth.role()`, the `anon`/`authenticated` roles, `storage.objects` and `storage.foldername`) and ran `supabase/test/rls_security_tests.sql`: **30 passed** (the suite at the time of the review; it has since grown to 40 tests, all passing, see §8).
 3. Ran additional, throw-away probe scripts (not committed; each ran in one transaction that was rolled back) to confirm or reject suspected gaps. Results are quoted in the findings as "verified locally 2026-12-11".
 4. Queried the catalog for RLS coverage, function grants and `search_path` pinning (§5).
 
@@ -494,7 +494,7 @@ psql -d hodi_test -f supabase/test/rls_security_tests.sql   # expect "TEST RESUL
 | k | **Approved businesses editable without review** (F-05), **message reports without images** (F-06), **replies lost on account deletion** (F-09 part) | See §6 | See §6 | Local probes 2026-12-11 |
 | l | **Statement of reasons incomplete.** The moderation notification lacked trigger source, automation flags, territorial scope and redress text required by DSA Art. 17(3). | Non-compliant SoR | Payload extended in `_apply_moderation` | Code review |
 
-Items g–l were fixed in the working tree on 2026-12-11 and were not yet committed when this review was written.
+Items g–l were fixed on 2026-12-11 and committed in `2064440`.
 
 ---
 

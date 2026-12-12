@@ -590,7 +590,7 @@ Every SEV1/SEV2 ends with a written post-incident review within 10 working days:
 | T3 | Contact points: `[DSA_CONTACT_POINT]`, `[DSA_AUTHORITY_CONTACT]`, `[LAW_ENFORCEMENT_CONTACT_EMAIL]`, `[CHILD_SAFETY_CONTACT]` published | Closed beta |
 | T4 | Counsel review of §3 offence list, §10 procedures, CSAM handling, preservation vs erasure | Public launch |
 | T5 | Web notice form for non-users (DSA Art. 16) | Public launch |
-| T6 | Fix F-01, F-02, F-03, F-04, F-07 (security review §6) | Closed beta (F-01, F-02) / public launch (rest) |
+| T6 | Fix F-01, F-02, F-03, F-04, F-07 (security review §6) — **done 2026-12-11** (tests T31–T34); the findings still open are listed in security review §6 | Closed beta (F-01, F-02) / public launch (rest) |
 | T7 | Break-glass procedure and second super admin | Public launch |
 | T8 | Helpline and support-service lists verified (`[HELPLINE_LIST_DE]`, `[MIGRATION_COUNSELLING_LIST_DE]`, `[NCII_SUPPORT_SERVICE]`) | Closed beta |
 | T9 | Keyword lists compiled and bias-checked by native speakers (§5.2) | Public launch |

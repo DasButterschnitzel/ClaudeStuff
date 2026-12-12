@@ -212,7 +212,7 @@ Fields with no verified data say "not collected". Do not fill these gaps from me
 | Cold start / empty rooms (the expat.com evidence) | High | Launch city by city. Recruit 20–30 organisers per city before opening. Seed editorial content and events from the media company. |
 | Trust and safety (racist raids, scams, harassment) | High | Verified organisers, invite waves, community moderators, DSA notice-and-action processes. Do not launch dating. |
 | Regulatory (GDPR Art. 9 special-category data; DSA obligations; UK Online Safety Act later) | Medium–high | Data minimisation (no mandatory ethnicity field), explicit consent, EU hosting, counsel review before launch |
-| Fragmentation (language, nationality, religion, generation) | Medium | Origin and language sub-hubs inside the city layer. DE/EN/FR at launch. |
+| Fragmentation (language, nationality, religion, generation) | Medium | Origin and language sub-hubs inside the city layer. Languages: EN first, DE second, FR later (product decision 2026-12-11; this analysis originally suggested DE/EN/FR at launch). |
 | Monetisation ceiling (Nextdoor ARPU ≈ $13/yr; market-research §8.5) | Medium | Diversify: local listings, promoter tools, B2B sponsorship, events. Keep costs low. |
 | Gatekeeper sensitivity (empowerment organisations wary of commercial platforms) | Medium | Partnership charter, a free tier for non-profits, transparent data use, community advisory board |
 

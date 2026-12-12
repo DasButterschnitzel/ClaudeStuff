@@ -27,7 +27,7 @@ All URLs below were "accessed 2026-12" through search results. The full source l
 
 | Field | Published value | Source / status |
 |---|---|---|
-| Company name | **Not found** | https://butterweiche.media could not be fetched (accessed 2026-12-11; the session network policy denied the host, error "host not allowed / ENOTFOUND"). The same applies to www.butterweiche.media. |
+| Company name | **Not found** | https://butterweiche.media (spelling of the brief) could not be reached on 2026-12-11 (DNS / connection failure). On 2026-12-12 https://butterweich.media (without the final "e"; the spelling of the logo) was reached: a website titled "Butterweich.Media" offering drone photography, videography and photogrammetry from Dreieich, Germany. Its "Impressum" and "Datenschutz" links lead nowhere (`#`), `/impressum` returns 404, and it shows no legal form, address, register entry or VAT ID. Whether this site belongs to the operator of Hodi must be confirmed by the owner (OB-02). |
 | Legal form (GmbH, UG, sole trader, ...) | **Not found** | Placeholder. **Launch blocker** (§ 5 DDG). |
 | Address (ladungsfähige Anschrift) | **Not found** | Placeholder. **Launch blocker.** |
 | Authorised representative / responsible person | **Not found** | Placeholder. **Launch blocker.** |
@@ -102,7 +102,7 @@ All URLs below were "accessed 2026-12" through search results. The full source l
 6. **No secondary use.** No ad targeting, no recommendation or ranking signals, no lookalike audiences, and no exports to processors from Art. 9 fields. This also anticipates **Art. 26(3) DSA**.
 7. **Security level for Art. 9.** Treat the whole user database as sensitive:
    * Postgres **Row-Level Security** on every table.
-   * Field-level encryption for sensitive profile fields.
+   * Field-level encryption for sensitive profile fields. *(Not implemented as of 2026-12-12: the heritage tags and memberships are protected by RLS, column grants, private defaults and the provider's encryption at rest. Whether field-level encryption is still needed is open — `docs/ops/blocker-register.md` OB-28.)*
    * Least-privilege admin access, with access logged.
    * EU region only.
    * Breach playbook (Arts 33/34).
@@ -451,7 +451,7 @@ The NetzDG was **largely repealed by the DDG** (Art. 29 of the law of 6 May 2024
 
 | Requirement | Verified current rule | Product / process implementation |
 |---|---|---|
-| **Target API level** | **Since 31 Aug 2026, new apps and app updates must target Android 16 (API level 36) or higher.** Existing apps must target ≥ API 35 to stay available to new users on newer Android versions. The optional extension ran to **1 Nov 2026 and has lapsed**. Wear OS / Automotive need API 35; TV / XR need API 34 [V, support.google.com 11926878 and developer.android.com target-sdk]. | `targetSdk = 36`, `compileSdk ≥ 36`. Test Android 16 behaviour changes. **16 KB memory page-size support** is required for apps targeting Android 15+ with native code [V]. Plan for the next annual bump (expected around Aug 2027; not yet announced on official pages [S]). |
+| **Target API level** | **Since 31 Aug 2026, new apps and app updates must target Android 16 (API level 36) or higher.** Existing apps must target ≥ API 35 to stay available to new users on newer Android versions. The optional extension ran to **1 Nov 2026 and has lapsed**. Wear OS / Automotive need API 35; TV / XR need API 34 [V, support.google.com 11926878 and developer.android.com target-sdk]. | `targetSdk ≥ 36`, `compileSdk ≥ 36` (the app targets and compiles against 37, `app/android/variables.gradle`). Test Android 16 behaviour changes. **16 KB memory page-size support** is required for apps targeting Android 15+ with native code [V]. Plan for the next annual bump (expected around Aug 2027; not yet announced on official pages [S]). |
 | **Closed testing (personal accounts)** | Personal developer accounts **created after 13 Nov 2023** must run a closed test with **at least 12 testers opted in continuously for at least 14 days** before applying for production [V, support.google.com 14151465]. The minimum was lowered from 20 [S]. Reportedly not applicable to organization accounts [S, unverified on the official page]. | **Register an Organization account for the company** (needs the company's verified legal details; D-U-N-S number [K]). If a personal account is used, recruit 15+ testers to buffer drop-outs. |
 | **Android developer verification (sideloading)** | **Sept 30, 2026:** enforcement live for participating stores in **Brazil, Indonesia, Singapore, Thailand**, on certified devices running **Android 8 (API 26)+** [V, android-developers.googleblog.com / developer.android.com]. **2027:** global expansion. Google's distributor page says roll-out **starts January 2027 with 7 participating stores** (Google Play, Galaxy Store, Honor, OPPO, Xiaomi, Transsion, vivo) and that protections will be **in effect for other stores by March 2027** [V/S]. Other Google pages only say "2027 and beyond", so watch for changes. **ADB installs are exempt** [V]. An **"advanced flow"** lets users install unverified apps [V/S]. A **limited-distribution account** (students/hobbyists, **up to 20 devices**, no ID, no fee) exists [V/S]. A full-distribution Android Developer Console account costs **USD 25** [S]. Play apps had to be registered by **30 Sept 2026** [S]. | **Test-APK impact:** no enforcement in DE/EU in Dec 2026. Expect certified devices to require the **package name to be registered to a verified developer** from **2027** (sideload or other stores). **Action:** verify the developer identity now, **register the package name and signing key**, and distribute tests via **Play internal/closed testing** rather than raw APKs. Use ADB for dev devices. |
 | **UGC policy** | Users must **accept terms or a user policy before creating or uploading UGC** (no skipping). **Robust, effective, ongoing moderation.** **In-app reporting of users and content.** **In-app blocking of users.** One-to-one features (DMs) must support blocking. Timely action on reports. Incidental sexual content must be hidden behind filters needing ≥2 user actions [V, support.google.com 9876937 / 12923286]. | Terms gate at first post. Report and block on every surface. Moderation SLAs and logs. Ban sexual content outright at launch (simpler). |
@@ -520,7 +520,7 @@ The NetzDG was **largely repealed by the DDG** (Art. 29 of the law of 6 May 2024
 | 40 | OSA children's access assessment / highly effective age assurance (or children's risk assessment + codes) | OSA 2023; Ofcom guidance [V] | Yes | Choose option (a), (b) or (c) in 7.2. | **Yes-UK** |
 | 41 | Swiss revFADP compliance; Art. 14 representative check | revFADP [K]; FDPIC [S] | Yes if CH launched | Swiss privacy addendum. Rep if conditions met. | **Cond.** (CH) |
 | 42 | Norway: GDPR via EEA; DSA incorporation status | EEA [K] | Yes | Treat as EU. Verify DSA status. | No |
-| 43 | Play: target API 36 | Play target API policy [V] | Yes | targetSdk 36; 16 KB pages. | **Yes-Play** |
+| 43 | Play: target API 36 | Play target API policy [V] | Yes | targetSdk ≥ 36 (app: 37); 16 KB pages. | **Yes-Play** |
 | 44 | Play: 12 testers × 14 days (personal accounts) | Play Console Help [V] | If personal account | Prefer an organization account. | **Yes-Play** (if personal) |
 | 45 | Play: UGC policy (terms gate, report, block, moderation) | Play DPP UGC [V] | Yes | As above. | **Yes-Play** |
 | 46 | Play: Child Safety Standards (published standards, CSAM contact) | Play policy [V] | Yes (Social) | Standards page plus Play Console contact. | **Yes-Play** |
@@ -594,7 +594,7 @@ The NetzDG was **largely repealed by the DDG** (Art. 29 of the law of 6 May 2024
 
 ## 14. Top launch-blocking items (summary)
 
-1. **Verified operator identity and § 5 DDG Impressum.** Currently **not available** (site unreachable). All fields are placeholders.
+1. **Verified operator identity and § 5 DDG Impressum.** Currently **not available** (butterweiche.media unreachable; butterweich.media has no Impressum, checked 2026-12-12). All fields are placeholders.
 2. **DPIA** completed before processing, and **DPO appointed** (§ 38(1) S.2 BDSG / Art. 37).
 3. **Art. 9 design:** optional sensitive fields, separate explicit consent, private defaults, hide-membership, no secondary use (incl. ads).
 4. **Privacy notice, RoPA, signed processor DPAs and transfer documentation**: Supabase (SCCs; Singapore/US), Lovable, Google FCM (DPF), tile host. **EU hosting region**.
@@ -603,7 +603,7 @@ The NetzDG was **largely repealed by the DDG** (Art. 29 of the law of 6 May 2024
 7. **Deletion and export tooling:** in-app and web account deletion (GDPR Art. 17 and Play), data export (Arts 15/20).
 8. **§ 25 TDDDG-compliant storage:** no trackers or analytics SDKs without consent; lazy-load Google Sign-In.
 9. **Production-grade map tiles:** not tile.openstreetmap.org; EU-hosted or self-hosted, with attribution.
-10. **Google Play gate:** targetSdk 36, organization account (or 12 testers × 14 days), UGC terms gate, report and block, Child Safety Standards page and CSAM contact, Data safety form, Photo Picker, no location permission.
+10. **Google Play gate:** targetSdk ≥ 36 (the app targets 37), organization account (or 12 testers × 14 days), UGC terms gate, report and block, Child Safety Standards page and CSAM contact, Data safety form, Photo Picker, no location permission.
 11. **For the UK only:** OSA illegal-content risk assessment plus children's access assessment with **highly effective age assurance** (or the children's codes), and a UK GDPR representative.
 
 ---

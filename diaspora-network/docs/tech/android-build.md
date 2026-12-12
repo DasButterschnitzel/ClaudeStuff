@@ -56,7 +56,7 @@ Google Play uses **Play App Signing**: Google holds the app signing key; the own
 
 - Developer account: not created (one-time fee; owner decision). Organisation accounts need a D-U-N-S number and verified operator details (blocked on the operator data, see `docs/ops/blocker-register.md`).
 - Store listing: name "Hodi", short and full description, icon 512×512, feature graphic 1024×500, phone screenshots — sources in `docs/brand/` and the QA screenshots; final screenshots must come from the release build.
-- Data safety form: account data (email, username, display name), user content (posts, messages, photos), optional heritage tags (sensitive, consent-based), app activity (in-app interactions for the service only), device identifiers only for push once enabled. No data sold, no ads SDKs, no analytics SDKs, data encrypted in transit, deletion available in the app and on the web (`/legal/account-deletion`).
+- Data safety form: account data (email, username, display name), user content (posts, messages, photos), optional heritage tags (sensitive, consent-based), app activity (in-app interactions for the service only), device identifiers only for push once enabled. No data sold, no ads SDKs, no analytics SDKs, data encrypted in transit, deletion available in the app and on the web (`/delete-account`, see `docs/legal/drafts/account-deletion-policy.md`).
 - Content rating questionnaire (user-generated content, user interaction, users can share location: **no**), target audience 18+.
 - Policies to link: privacy policy URL (needs the production domain), account deletion URL.
 - Push (FCM) needs the owner's Firebase project and `google-services.json` (git-ignored); the app works without it (registration fails silently).
@@ -69,7 +69,7 @@ apksigner verify --print-certs app-debug.apk     # signature (debug key for debu
 unzip -l app-debug.apk | grep assets/public/     # bundled web app present
 ```
 
-No Android emulator is available in the build environment (no hardware virtualisation), so the app has **not been run on a device or emulator** by us. The same web bundle was exercised in Chromium with a phone viewport (`docs/qa/testing-report.md`). A run on a real Android 8–15 device is a launch checklist item.
+No Android emulator is available in the build environment (no hardware virtualisation), so the app has **not been run on a device or emulator** by us. The plan is to exercise the same web bundle in Chromium with a phone viewport (`docs/qa/testing-report.md`, not written yet). A run on real Android devices (from Android 8.0, the minimum SDK 26, to the current release) is a launch checklist item.
 
 ## 7. Build record
 

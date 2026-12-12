@@ -74,8 +74,8 @@ Stories, ticketing and payments, dating features, iOS, UK availability, analytic
 | **Push notifications** | FCM HTTP v1 from an Edge Function; content-free payloads; in-context permission prompt; per-category preferences enforced (`prd.md` §6.9); credentials as server secrets only (security review B15) |
 | **Custom domain** | Choose and register `[PRODUCTION_DOMAIN]` (naming study candidates are unverified); custom SMTP; verified Android App Links (F-12); security headers (B18) |
 | **Legal review** | Lawyer review of all drafts in `docs/legal/drafts/`, the open legal items in `compliance-assessment.md` §12 (incl. NI-ICS classification, TDDDG § 3, DPO duty, JMStV § 7) and the playbook's §10 procedures |
-| **DPIA** | Complete the DPIA the screening requires (`compliance-assessment.md` §13); appoint `[DPO_NAME_AND_CONTACT]`; records of processing; `[SUPERVISORY_AUTHORITY]` identified |
-| **Security** | Fix remaining findings (F-03, F-04, F-07, F-10, F-14; decide F-08); dependency audit; orphan cleanup; scheduled retention; penetration test of the live project (security review §7.2) |
+| **DPIA** | Complete the DPIA the screening requires (`compliance-assessment.md` §13) **before the first real (non-staff) user is admitted** — Art. 35 GDPR requires it before processing starts; appoint `[DPO_NAME_AND_CONTACT]`; records of processing; `[SUPERVISORY_AUTHORITY]` identified. Update the DPIA with what the beta shows. |
+| **Security** | Fix the remaining open findings (F-10 Terms acceptance server-side, F-13, F-14, F-17, F-20; F-12 needs the domain; F-24 once a second reviewer exists — status in security review §6); dependency audit; orphan cleanup; scheduled retention; penetration test of the live project (security review §7.2) |
 | **Trust & safety operations** | SLA measurement; staffing model recalibrated with beta data (playbook §12.2); non-user notice form (DSA Art. 16); SoR emails; keyword lists for staff review |
 | **German localisation** | Full DE UI and legal texts (EN first, DE second, `prd.md` §10) |
 | **Measurement** | North-star (Weekly Connected Members) and input metrics from database aggregates; consent-gated first-party analytics only if built (`prd.md` §7) |
@@ -97,7 +97,7 @@ Monetisation of any kind (`monetization-strategy.md` §6: none during the pilot)
 All of the following, in addition to §3.3:
 
 - All launch-blocking items in `compliance-assessment.md` §14 closed; Impressum, Privacy Policy, Terms, Community Guidelines, Moderation and Appeals Policy published after legal review.
-- DPIA final, DPO appointed, processor DPAs on file.
+- DPIA updated with the beta findings (a first version is required before the beta admits real users), DPO appointed, processor DPAs on file.
 - Release blockers B10–B21 in `security-review.md` §7.2 closed, including the penetration test with high findings fixed.
 - Web account-deletion page live (Google Play); Play Data safety form accurate; Play production access granted (12 testers × 14 days if a personal developer account is used).
 - Contact points published (`[DSA_CONTACT_POINT]`, `[DSA_AUTHORITY_CONTACT]`, `[CHILD_SAFETY_CONTACT]`).
