@@ -1,6 +1,6 @@
 # Hodi: Financial Model (narrative)
 
-**Operator:** Butterweiche Media ([OPERATOR_LEGAL_NAME], legal form unknown)
+**Operator:** Butterweich.Media ([OPERATOR_LEGAL_NAME], legal form unknown)
 **Prepared:** 2026-12-11
 **Workbook:** [`hodi-financial-model.xlsx`](hodi-financial-model.xlsx) (same folder)
 
@@ -376,7 +376,7 @@ Treat the research range as an **optimistic-case outcome** until the Berlin pilo
    - **Revenue.** At realistic monetisation that yields **€70–80k a year**. At optimistic monetisation it yields about **€0.2–0.3m a year**.
    - **Costs.** Neither covers a salaried team.
    - **Scale of the whole pool.** The full local-network revenue pool estimated for DE+NL+BE+FR is about **USD 23m/year** (`market-research.md` §8.5: Nextdoor-like ARPU × the whole SAM). A venture-backed company would need to capture a large share of a pool that small, which no comparable niche network has done.
-2. **On realistic assumptions, Hodi works as a lean, mission-driven media-company asset, not as a stand-alone venture.** It needs to be owner-operated or run by a very small team with freelance moderation, grow mainly organically, and share costs with Butterweiche Media's editorial and events work. This matches the market research's own conclusion (`market-research.md` §8.5).
+2. **On realistic assumptions, Hodi works as a lean, mission-driven media-company asset, not as a stand-alone venture.** It needs to be owner-operated or run by a very small team with freelance moderation, grow mainly organically, and share costs with Butterweich.Media's editorial and events work. This matches the market research's own conclusion (`market-research.md` §8.5).
 3. **What would need to be true for a venture case.** Most of the following must hold, and each can be tested:
    - **Monetisation at or above the optimistic case**, about **€12–17 per MAU per year**: Nextdoor-level ARPU on contextual-only ads, organiser tools, ticketing and labelled sponsorship, with no data sales and no special-category targeting.
    - **Pan-European reach of roughly 250k+ registered users**, which requires France and the UK. France has about 2.67m Sub-Saharan-heritage people. England & Wales has 1.74m Black African and Mixed White/Black African people, plus 1.14m Afro-Caribbean. In the UK, the Online Safety Act duties must be met first (`compliance-assessment.md` §7.2).

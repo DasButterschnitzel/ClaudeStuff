@@ -3,7 +3,7 @@
 # Privacy Policy — Hodi
 
 **Version:** 0.1 (draft) · **Effective date:** [EFFECTIVE_DATE]
-**Applies to:** the Hodi website and web app/PWA (`https://[HODI_DOMAIN]`) and the Hodi Android app (`media.butterweiche.hodi`).
+**Applies to:** the Hodi website and web app/PWA (`https://[HODI_DOMAIN]`) and the Hodi Android app (`media.butterweich.hodi`).
 **Languages:** English. A German version (Datenschutzerklärung) must be published before launch. [LAWYER: decide which version prevails]
 
 > **Reviewer notes (remove before publishing)**

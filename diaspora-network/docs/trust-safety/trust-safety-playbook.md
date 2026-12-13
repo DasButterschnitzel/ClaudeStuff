@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Operator | Butterweiche Media (`[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`) |
+| Operator | Butterweich.Media (`[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`) |
 | Status | Pre-launch. No users, no moderation team beyond the owner, no incidents to date. |
 | Owner of this document | `[TS_LEAD]` (today: the owner, who is also the only `super_admin`) |
 | Public policies this playbook implements | `docs/legal/drafts/community-guidelines.md`, `acceptable-use-policy.md`, `content-reporting-policy.md`, `moderation-and-appeals-policy.md`, `data-retention-policy.md` (all drafts) |

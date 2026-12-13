@@ -8,7 +8,7 @@
 
 ## 1. What Hodi is
 
-**Hodi** (Swahili for "May I come in?", said at a door; the host answers "Karibu", welcome) is a city-first social network for **African and African-diaspora communities across Europe, open to everyone who wants to connect with them**. Tagline: *"Say Hodi. Find your people."* It is built by **Butterweiche Media** (Germany; legal entity `[OPERATOR_LEGAL_NAME]` not yet verified) as a responsive web app / PWA and an Android app on **one shared backend**. English first, German second; Germany first.
+**Hodi** (Swahili for "May I come in?", said at a door; the host answers "Karibu", welcome) is a city-first social network for **African and African-diaspora communities across Europe, open to everyone who wants to connect with them**. Tagline: *"Say Hodi. Find your people."* It is built by **Butterweich.Media** (Germany; legal entity `[OPERATOR_LEGAL_NAME]` not yet verified) as a responsive web app / PWA and an Android app on **one shared backend**. English first, German second; Germany first.
 
 The MVP covers communities (public, private, hidden; roles and invites), a local and community feed, events with RSVP and a calendar, a business directory reviewed by staff, a map that shows **only city-level positions of communities, events and approved businesses, never people**, and messaging built on **message requests instead of phone numbers**: a stranger "sends a Hodi", the recipient answers "Karibu" or declines. Messages are encrypted in transit (TLS) and at rest by the provider; they are **not end-to-end encrypted**. Safety and privacy tools (block, report, appeals to a different moderator, data export, account deletion) are never paywalled. Details: `docs/product/prd.md`, `docs/strategy/product-strategy.md`.
 
@@ -51,7 +51,7 @@ Segment hypotheses (`product-strategy.md` §3), none tested with users yet: **ne
 
 ## 6. Top owner decisions needed
 
-1. **Operator data and name:** supply the legal entity details for all `[PLACEHOLDERS]` and confirm the spelling "Butterweiche Media" vs the logo's "BUTTERWEICH.MEDIA" (OB-01, OB-02).
+1. **Operator data and name:** supply the legal entity details for all `[PLACEHOLDERS]` (OB-01). The spelling Butterweich.Media (butterweich.media) was confirmed by the owner on 2026-12-13 (OB-02).
 2. **Legal budget:** commission a lawyer admitted in Germany (legal drafts, NI-ICS question, Art. 9 consent design), a DPIA and a DPO (OB-12–OB-14).
 3. **Name check, then domain:** approve a trademark attorney search and the community name test; then choose and buy the production domain (OB-20, OB-03).
 4. **Lovable Cloud settings:** confirm the EU region and DPA, the auth settings, turn off public Realtime access, enable `pg_cron` and sign off retention periods (OB-07, OB-09–OB-11).

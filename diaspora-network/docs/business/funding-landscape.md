@@ -1,7 +1,7 @@
 # Funding Landscape 2026: German Pre-Seed Social-Network Startup
 
 **Prepared:** 2026-12-11
-**Company:** intended operator "Butterweiche Media" (Germany; seat, Bundesland and legal form **not verified**, see `docs/legal/compliance-assessment.md` §1).
+**Company:** intended operator "Butterweich.Media" (Germany; seat, Bundesland and legal form **not verified**, see `docs/legal/compliance-assessment.md` §1).
 **Stage:** pre-seed, pre-revenue, consumer social network for African and African-diaspora communities across Europe.
 
 ## Method and limits

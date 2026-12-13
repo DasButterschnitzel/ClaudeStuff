@@ -22,8 +22,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Custom-scheme deep links, e.g. media.butterweiche.hodi://auth/callback
-                 (OAuth / password-reset return) and media.butterweiche.hodi://events/<id> -->
+            <!-- Custom-scheme deep links, e.g. media.butterweich.hodi://auth/callback
+                 (OAuth / password-reset return) and media.butterweich.hodi://events/<id> -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

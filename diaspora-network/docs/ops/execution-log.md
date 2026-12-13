@@ -48,7 +48,7 @@
 |---|---|---|
 | Inventory of tools and connectors | COMPLETE | Lovable MCP (owner's workspace; instructions consume the owner's credits), GitHub REST API on this public repository (work branch `claude/sweet-cannon-rzlcaz`, draft PR #6), web search and fetch, Google Drive and Dropbox connectors, local container toolchain. Details: [`capability-matrix.md`](capability-matrix.md). |
 | Search for the operator logo and operator documents | COMPLETE (nothing found) | Google Drive and Dropbox searched; no logo or operator documents found. |
-| Check of the operator website | BLOCKED | `butterweiche.media`: HTTP 502 / DNS failure from the environment; `butterweich.media`: refused by the network proxy (not allowlisted). Operator facts therefore unverified: `docs/legal/compliance-assessment.md` §1. |
+| Check of the operator website | BLOCKED | the domain in the brief's earlier spelling (with a final "e"): HTTP 502 / DNS failure from the environment; `butterweich.media`: refused by the network proxy (not allowlisted). Operator facts therefore unverified: `docs/legal/compliance-assessment.md` §1. |
 
 ### Phase 2: Research: COMPLETE (verification backlog open)
 
@@ -84,7 +84,7 @@
 | Domain (RDAP), social-handle and trademark-database checks | BLOCKED | Hosts not reachable from the session (`naming-study.md` §0). Attorney search needed: blocker register OB-20. |
 | Brand guidelines, voice, asset register | COMPLETE | `docs/brand/brand-guidelines.md`, `docs/brand/asset-register.md` |
 | Logo mark, app icon, Play feature graphic | COMPLETE | `docs/brand/assets/hodi-mark.svg`, `hodi-mark-mono.svg`, `hodi-mark-foreground.svg`, `icon-*.png`, `play-feature-graphic.png`; render tools in `docs/brand/tools/` |
-| Butterweiche Media logo | COMPLETE (in Lovable only) | Not found in Drive or Dropbox. The owner pointed Lovable's agent to the owner's other Lovable project; the SVG was copied unchanged to `public/brand/butterweiche-media-logo.svg` in the Hodi Lovable project. **Not committed to this public repository.** The wordmark reads "BUTTERWEICH.MEDIA", the brief says "Butterweiche Media": spelling to be confirmed (OB-02). |
+| Butterweich.Media logo | COMPLETE (in Lovable only) | Not found in Drive or Dropbox. The owner pointed Lovable's agent to the owner's other Lovable project; the SVG was copied unchanged to `public/brand/butterweich-media-logo.svg` in the Hodi Lovable project. **Not committed to this public repository.** The wordmark reads "BUTTERWEICH.MEDIA", the brief says "Butterweich.Media": spelling to be confirmed (OB-02). |
 | Community name test (strategy gate V1) | NOT_STARTED | `docs/strategy/product-strategy.md` §9 V1 |
 
 ### Phase 7: Design directions: COMPLETE
@@ -109,7 +109,7 @@
 | Project "Hodi: Find Your People" created (TanStack Start, React 19, Tailwind v4, shadcn/ui, three.js) | COMPLETE | Editor (owner login): https://lovable.dev/projects/7678654f-5f6f-4da9-b5b0-c5a23956bb97. Frontend source lives in the Lovable project, not in this repository. |
 | Project knowledge (stack, backend contract, product rules, brand) | COMPLETE | Source text: `docs/tech/lovable-project-knowledge.md` |
 | Phase 1: all pages and routes as a designed UI shell with a temporary dev toggle, no backend wiring (edit 22:23Z "Added Doorway design system") | COMPLETE | Lovable edit history |
-| Owner's logo inserted (`BuiltByButterweiche` component, edit 23:28Z) | COMPLETE | Lovable edit history |
+| Owner's logo inserted (`BuiltByButterweich` component, edit 23:28Z) | COMPLETE | Lovable edit history |
 | Lovable Cloud enabled; external schema applied (Lovable's agent writes no DDL, `drizzle/` untouched) | COMPLETE | `docs/tech/deployment.md` §2; decision D04 |
 | Step 2A sent 23:40Z: auth, guards, onboarding, profiles, settings, legal pages, self-hosted fonts | COMPLETE | Lovable edit `4e1883b` (23:58Z); reviewed; Lovable's unit tests 30/30; used as the source of the Android dry run (`android-build.md` §7.1) |
 | Step 2B: feed, communities, events, calendar, map, businesses, search | COMPLETE (not yet browser-tested) | Lovable edit `b495f34`; Lovable reports 45 unit tests passing and a successful `build:mobile`. Its review led to backend fixes F-26–F-28 (`security-review.md` §6), applied to the cloud and tested (T40–T42). Not browser-tested by Lovable: image uploads, business submission, pin, block/report from a post, member admin, event comments, dark map, phone layout. |
@@ -121,7 +121,7 @@
 
 | Step | Status | Notes and evidence |
 |---|---|---|
-| Capacitor 9.2 project, app id `media.butterweiche.hodi`, minSdk 26, target/compileSdk 37 | COMPLETE | `app/capacitor.config.ts`, `app/android/variables.gradle`, `app/package.json` |
+| Capacitor 9.2 project, app id `media.butterweich.hodi`, minSdk 26, target/compileSdk 37 | COMPLETE | `app/capacitor.config.ts`, `app/android/variables.gradle`, `app/package.json` |
 | Icons and splash screens | COMPLETE | `app/assets/`, `app/android/app/src/main/res/` |
 | Hardening: no backup, data-extraction rules, no cleartext, narrowed FileProvider, WebView debugging off, no location permission | COMPLETE | `app/android/app/src/main/AndroidManifest.xml`, `res/xml/data_extraction_rules.xml`, `res/xml/file_paths.xml`; `security-review.md` §5.12, F-18, F-19 (device check of F-19 still open) |
 | Debug APK of Hodi | COMPLETE (built, **not run on a device**) | 2026-12-12: first build from the step-2C web app (versionCode 2, 0.2.0, §7.2); current build after the QA fix pass (Lovable `ed5c51d`, versionCode 3, 0.3.0, §7.3): debug APK (9.5 MB, debug-signed), unsigned release APK and AAB; manifest, permissions, exported components and bundle checked (`docs/tech/android-build.md`). Not distributed. |
@@ -141,7 +141,7 @@
 | Regulatory compliance assessment (GDPR, DSA, DDG, TDDDG, NI-ICS, UK OSA, Play) | COMPLETE (research draft, not legal advice) | `docs/legal/compliance-assessment.md` |
 | 12 legal drafts + README | COMPLETE (drafts) | `docs/legal/drafts/`. **Not legal advice; not reviewed by a lawyer.** |
 | Lawyer review, DPIA, DPO | APPROVAL_REQUIRED | Owner must commission (OB-12–OB-14) |
-| Butterweiche Media Admin Center (`/admin`) | COMPLETE (MVP) | Wired in Lovable step 2C: overview, reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback, audit log. Browser-tested 2026-12-12: report → decision with statement of reasons → appeal; moderators cannot review their own decision (server-enforced); members get a 403 page (`docs/qa/testing-report.md` journeys 5, 7) |
+| Butterweich.Media Admin Center (`/admin`) | COMPLETE (MVP) | Wired in Lovable step 2C: overview, reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback, audit log. Browser-tested 2026-12-12: report → decision with statement of reasons → appeal; moderators cannot review their own decision (server-enforced); members get a 403 page (`docs/qa/testing-report.md` journeys 5, 7) |
 
 ### Phase 12: QA: PARTIAL
 
@@ -193,7 +193,7 @@ Earlier steps of the day (tool discovery, research, competitor analysis, naming,
 | 22:22 | Commit `04ebd3f`: shared Supabase schema, RLS tests, Android shell, research and technical docs | git history of the work branch |
 | 22:23 | Lovable edit "Added Doorway design system": phase 1 UI shell | Lovable edit history |
 | 23:24 | Commit `2064440`: security fixes from the review, `private` helper schema, business, legal and brand docs | git history |
-| 23:28 | Lovable edit: owner's logo inserted (`BuiltByButterweiche`) | Lovable edit history |
+| 23:28 | Lovable edit: owner's logo inserted (`BuiltByButterweich`) | Lovable edit history |
 | 23:40 | Lovable step 2A sent | Lovable message history |
 | 23:43 | Commit `a8364df`: backend verified on Lovable Cloud (36/36), Realtime typing channels authorised (T36), technical docs refreshed | git history, `docs/qa/rls-cloud-run.md` |
 | 23:49 | Commit `34f32ed`: Android FileProvider and data-extraction hardening, test runner and CI workflow, deployment guide | git history, `supabase/test/run_tests.sh`, `.github/workflows/hodi-db-security-tests.yml` |

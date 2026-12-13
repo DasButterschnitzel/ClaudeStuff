@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Status | Pre-launch draft, 2026-12-11. For conversations with investors, funders and potential partners. |
-| Operator | Butterweiche Media (`[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`) |
+| Operator | Butterweich.Media (`[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`) |
 | Files | `hodi-pitch-deck.pptx` (16:9, speaker notes in the notes pane) and `hodi-pitch-deck.pdf` (same folder). This Markdown file is the source of the slide text and the speaker notes. |
-| Footer on every slide | Hodi · Built by Butterweiche Media · Pre-launch draft · 2026-12 |
+| Footer on every slide | Hodi · Built by Butterweich.Media · Pre-launch draft · 2026-12 |
 
 > **Read this first.** Hodi has **no users, no revenue, no team beyond the owner, no partners and no investors**. Market figures are **estimates** from `docs/research/market-research.md` (sources accessed 2026-12). Financial figures are **model outputs computed from assumptions** in `hodi-financial-model.xlsx`, not forecasts. User numbers in the go-to-market and roadmap slides are **goals**. Nothing in this deck is legal advice. The deck contains no photos, quotes, testimonials, partner or press logos, because none exist.
 >
@@ -29,7 +29,7 @@
 
 Hodi is Swahili for "May I come in?", called out at a friend's door. The host answers "Karibu", welcome. That ritual is the product: a newcomer knocks, the community decides whether to open the door.
 
-Hodi is built by Butterweiche Media, a small German media company. It launches in Germany, English first and German second, as a web app and an Android app on one shared backend.
+Hodi is built by Butterweich.Media, a small German media company. It launches in Germany, English first and German second, as a web app and an Android app on one shared backend.
 
 Before we start: this is a pre-launch deck. There are no users, no revenue, no team beyond the founder, no partners and no investors yet. Every market number is labelled as an estimate, every financial number is a model output, and every user number on the go-to-market and roadmap slides is a goal.
 
@@ -353,7 +353,7 @@ Seed each city, organiser first:
 
 - 20–30 founding organisers per city, onboarded in person.
 - Lead with real events and businesses, not a feed; invite codes bring members along.
-- Campus intro weeks, co-hosted events, city guides from Butterweiche Media editorial.
+- Campus intro weeks, co-hosted events, city guides from Butterweich.Media editorial.
 - Ambassadors on a fixed stipend, never paid per sign-up.
 
 Move on only when the gates are met (goals):

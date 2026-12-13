@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft v0.1, pre-launch. Nothing in this document has been validated with real users yet. |
 | Date | 2026-12-11 |
-| Operator | Butterweiche Media, Germany (legal entity details: `[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`, not yet confirmed) |
+| Operator | Butterweich.Media, Germany (legal entity details: `[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`, not yet confirmed) |
 | Companion documents | `docs/research/market-research.md`, `docs/research/competitor-analysis.md`, `docs/legal/compliance-assessment.md`, `docs/brand/naming-study.md`, `docs/product/prd.md`, `docs/trust-safety/trust-safety-playbook.md`, `docs/launch/roadmap.md` |
 
 > **Read this first.** No user interviews, surveys, usability tests or pilots have been run for Hodi. There are no users, no partners, no revenue and no team beyond the owner. Every statement about user needs is a **hypothesis** built from desk research (sources accessed 2026-12, see the research documents). Evidence labels follow the research documents: **VERIFIED** (source), **ESTIMATE** (method shown), **HYPOTHESIS** (needs validation), **UNVERIFIED** (secondary or background knowledge; re-check before external use).

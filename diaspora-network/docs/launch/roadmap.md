@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | Draft v0.1, 2026-12-11 |
-| Operator | Butterweiche Media (`[OPERATOR_LEGAL_NAME]`) |
+| Operator | Butterweich.Media (`[OPERATOR_LEGAL_NAME]`) |
 | Related | `docs/strategy/product-strategy.md`, `docs/product/prd.md` §12 (release plan), `docs/trust-safety/security-review.md` §7 (release blockers), `docs/trust-safety/trust-safety-playbook.md` §16, `docs/legal/compliance-assessment.md` §14, `docs/business/monetization-strategy.md` §6, `docs/growth/growth-strategy.md`, `docs/growth/eu-expansion.md` |
 
 > **No dates are commitments.** Quarters are indicative targets that start at Q1 2027 and assume the current set-up: one owner, no team, no funding, no partners. Every phase moves on **exit criteria, not on the calendar**. If a gate is not met, the next phase waits. There are no users today, so all user-related numbers below are goals, not forecasts.

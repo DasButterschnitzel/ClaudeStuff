@@ -2,7 +2,7 @@
 
 # Hodi legal document set: drafts v0.1
 
-**Prepared:** 2026-12-11 · **Operator:** Butterweiche Media (Germany) as named in the project brief; spelling and legal entity **not verified** (see section 5, launch blocker) · **Product:** Hodi (web app/PWA and Android app `media.butterweiche.hodi`)
+**Prepared:** 2026-12-11 · **Operator:** Butterweich.Media (Germany; spelling confirmed by the owner on 2026-12-13); legal entity **not verified** (see section 5, launch blocker) · **Product:** Hodi (web app/PWA and Android app `media.butterweich.hodi`)
 
 These are working drafts for the reviewing lawyer and the Data Protection Officer. They are written against the real backend:
 - `supabase/schema/001_core.sql` to `007_seed_reference.sql` (all 12 drafts re-checked against these files on 2026-12-11; see the Status column below);
@@ -48,7 +48,7 @@ Every file starts with the DRAFT banner. Reviewer notes (in blockquotes) and int
 
 | Placeholder | What is needed | Used in |
 |---|---|---|
-| `[OPERATOR_LEGAL_NAME]` | Registered legal name of the operator, incl. legal form suffix. Clarify whether "Butterweiche Media" is the legal name or a brand (L20). **Spelling conflict:** the project brief says "Butterweiche Media" (website butterweiche.media), while the maker logo in `docs/brand/asset-register.md` reads "BUTTERWEICH.MEDIA". No spelling has been chosen in the drafts (section 5, launch blocker). | All |
+| `[OPERATOR_LEGAL_NAME]` | Registered legal name of the operator, incl. legal form suffix. Clarify whether "Butterweich.Media" is the legal name or a brand (L20). Spelling confirmed by the owner on 2026-12-13: Butterweich.Media, domain butterweich.media. | All |
 | `[OPERATOR_LEGAL_FORM]` | Legal form (GmbH, UG (haftungsbeschränkt), sole trader, …) | Impressum |
 | `[OPERATOR_ADDRESS]` | Address for service of process (ladungsfähige Anschrift); no P.O. box | Impressum, Privacy, Cookie, ToS |
 | `[OPERATOR_SEAT_CITY]` | City of the registered seat (place of jurisdiction for merchants) | ToS, Business Listing Terms |
@@ -68,7 +68,7 @@ Every file starts with the DRAFT banner. Reviewer notes (in blockquotes) and int
 | `[MSTV_RESPONSIBLE_PERSON]` | Name and address of the person responsible under § 18(2) MStV (only if editorial content is published) | Impressum |
 | `[VSBG_PARTICIPATION_STATEMENT]` | Statement under § 36 VSBG (willing or obliged to take part in consumer arbitration?) | Impressum, ToS |
 | `[ODS_BODY_LIST_URL]` | Link to the list of certified out-of-court dispute settlement bodies (Art. 21 DSA) | Impressum, ToS, Reporting, Moderation |
-| `[HODI_DOMAIN]` | Production domain (not yet decided; see `docs/brand/naming-study.md`). Also confirm the operator's own domain (butterweiche.media vs. another spelling) | Impressum, Privacy, ToS, Reporting, Deletion |
+| `[HODI_DOMAIN]` | Production domain (not yet decided; see `docs/brand/naming-study.md`). The operator's own domain is butterweich.media (confirmed by the owner on 2026-12-13) | Impressum, Privacy, ToS, Reporting, Deletion |
 | `[EFFECTIVE_DATE]` | Effective date of each document | All 12 documents |
 | `[PLAY_DEVELOPER_NAME]` | Developer name exactly as shown on Google Play (must match the legal entity) | Impressum, Deletion |
 | `[HOSTING_REGION_TO_VERIFY]` | Region of the Lovable Cloud (Supabase) database and storage. **Not verified.** The international-transfer analysis (Art. 44 ff. GDPR) stays open until it is confirmed (replaces the earlier `[HOSTING_REGION]`) | Privacy, Retention |
@@ -105,7 +105,7 @@ Additional technical confirmations (`[CONFIRM: …]`) are listed per document. T
 ## 4. Items a lawyer must decide
 
 **Operator, contract and consumer law**
-1. Identity of the legal entity behind "Butterweiche Media" and the complete § 5 DDG data (L20). Whether a contact form can replace a phone number. Whether § 18(2) MStV applies. Trademark statement.
+1. Identity of the legal entity behind "Butterweich.Media" and the complete § 5 DDG data (L20). Whether a contact form can replace a phone number. Whether § 18(2) MStV applies. Trademark statement.
 2. § 36 VSBG statement (headcount exemption). Confirm that the EU ODR platform was discontinued (Reg. (EU) 2024/3228), so no ODR link is needed.
 3. Classification of the free account as a digital product "paid with data" (§§ 327 ff. BGB, L10). Wording on updates and on changes to the Service (§§ 327f, 327r).
 4. Whether a **statutory right of withdrawal and Widerrufsbelehrung** are required for the free account (§ 312(1a) BGB).
@@ -158,7 +158,7 @@ Additional technical confirmations (`[CONFIRM: …]`) are listed per document. T
 
 ## 5. Owner decisions (non-legal, but needed before publication)
 
-- **LAUNCH BLOCKER: confirm the exact legal name and domain of the operator.** The repository spells the operator as "Butterweiche Media" (project brief, website butterweiche.media, Android app ID `media.butterweiche.hodi`) and as "BUTTERWEICH.MEDIA" (maker logo). The drafts do not choose either one; every operator field remains `[OPERATOR_LEGAL_NAME]`. Please provide the exact registered name (with legal form), the domain to be used in the Impressum and the Google Play developer name, which must match.
+- **LAUNCH BLOCKER: confirm the exact legal name of the operator.** The spelling is confirmed by the owner on 2026-12-13: Butterweich.Media, domain butterweich.media; the Android app ID is `media.butterweich.hodi` from version 0.4.3. Every operator field remains `[OPERATOR_LEGAL_NAME]` until the owner provides the exact registered name (with legal form). The Google Play developer name must match it.
 - **LAUNCH BLOCKER: schedule `run_retention()`** (pg_cron is not installed on Lovable Cloud; an external scheduler or Edge Function is needed). Add a storage clean-up for orphaned chat images and purged post images.
 - **LAUNCH BLOCKER: fix the group-invite inbox preview** (finding 17 below) or change the policy text.
 - **Staffing:**

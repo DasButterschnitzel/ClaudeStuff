@@ -11,7 +11,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 ## 1. Legal and operator
 
 - [ ] Operator legal data supplied and filled in everywhere: `[OPERATOR_LEGAL_NAME]` (incl. legal form), `[OPERATOR_ADDRESS]`, `[REGISTER_COURT_AND_NUMBER]`, `[VAT_ID]`, `[MANAGING_DIRECTOR]`, `[CONTACT_EMAIL]` (CB, PL, PR; OWNER; OB-01)
-- [ ] Operator name spelling confirmed: "Butterweiche Media" (brief) vs "BUTTERWEICH.MEDIA" (logo wordmark) (CB; OWNER; OB-02)
+- [x] Operator name spelling confirmed: Butterweich.Media, domain butterweich.media (confirmed by the owner on 2026-12-13; OB-02)
 - [x] Regulatory compliance assessment drafted (`docs/legal/compliance-assessment.md`; research draft, not legal advice)
 - [x] 12 legal drafts and README written (`docs/legal/drafts/`; DRAFT, not legal advice, not reviewed)
 - [ ] Lawyer admitted in Germany has reviewed and signed off Terms, Privacy Policy, Impressum and Community Guidelines (CB) and all other drafts (PL) (OWNER; OB-12)
@@ -47,7 +47,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 - [ ] Realtime publication still limited to `messages`, `notifications`, `comments`, `event_attendees` (as recorded in `docs/qa/rls-cloud-run.md`; re-confirm on production) (PL)
 - [ ] Auth: email confirmation on [VERIFY] (CB; OB-10, B2)
 - [ ] Auth: leaked-password protection on; minimum password length ≥ 10; CAPTCHA on sign-up and password reset (CB; B2)
-- [ ] Auth: exact redirect allow-list (published origin + `/auth/callback`, preview origin + `/auth/callback`, `media.butterweiche.hodi://auth/callback`), no wildcards; PKCE (CB; B6)
+- [ ] Auth: exact redirect allow-list (published origin + `/auth/callback`, preview origin + `/auth/callback`, `media.butterweich.hodi://auth/callback`), no wildcards; PKCE (CB; B6)
 - [ ] Auth: phone sign-in stays **off** (no phone numbers, D09)
 - [ ] Auth: custom SMTP configured (CB; B5)
 - [ ] Realtime: "Allow public access" **off** if the setting is exposed (PL; OB-11, B19)
@@ -85,7 +85,7 @@ Tags: **(CB)** needed before the closed beta · **(PL)** before the public launc
 
 ## 5. Android
 
-- [x] Capacitor 9.2 project, app id `media.butterweiche.hodi`, minSdk 26, target/compileSdk 37
+- [x] Capacitor 9.2 project, app id `media.butterweich.hodi`, minSdk 26, target/compileSdk 37
 - [x] Icons and splash screens generated
 - [x] Hardening: backups off, data-extraction rules, cleartext off, FileProvider narrowed, WebView debugging off
 - [ ] Web bundle from Lovable (`bun run build:mobile` → `dist-mobile/`) and the first Hodi debug APK built with `app/scripts/build-android.sh`; build record in `docs/tech/android-build.md` §7 filled in (CB; OB-24)

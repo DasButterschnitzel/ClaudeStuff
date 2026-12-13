@@ -1,6 +1,6 @@
 # Hodi: Project handover
 
-**Date:** 2026-12-12 · **Prepared for:** the owner, Butterweiche Media · **Format:** the final output contract of the build brief (§22), one field per section, each with an explicit status.
+**Date:** 2026-12-12 · **Prepared for:** the owner, Butterweich.Media · **Format:** the final output contract of the build brief (§22), one field per section, each with an explicit status.
 
 > **Ground truth.** Hodi has **no users, no revenue, no team beyond the owner, no partners and no investors**. Nothing has been published: the web app is not published, no domain is connected, nothing is on Google Play. Market and financial figures are estimates or model outputs, not forecasts. Legal texts are drafts, not legal advice, and no lawyer has reviewed them. The brand name had a preliminary screening only, **not trademark clearance**.
 
@@ -10,7 +10,7 @@ Status values: **COMPLETE**, **PARTIAL**, **BLOCKED**, **NOT_STARTED**, **APPROV
 
 ## PROJECT_NAME: COMPLETE (name not cleared)
 
-**Hodi**: "Say Hodi. Find your people." In Swahili, "Hodi" means "May I come in?", said at a door; the host answers "Karibu" (welcome). Built by Butterweiche Media.
+**Hodi**: "Say Hodi. Find your people." In Swahili, "Hodi" means "May I come in?", said at a door; the host answers "Karibu" (welcome). Built by Butterweich.Media.
 Trademark, domain and handle checks could not be run from the build environment, so the name is screened only, not cleared (OB-20, [`../brand/naming-study.md`](../brand/naming-study.md)).
 
 ## PRODUCT_DESCRIPTION: COMPLETE
@@ -31,9 +31,9 @@ English first, Germany first. Details: [`../product/prd.md`](../product/prd.md),
 - **Type:** Bricolage Grotesque, Instrument Sans and Instrument Serif, all self-hosted.
 - **Shapes and patterns:** an arch motif, and abstract dot-and-line patterns that are inspired by adire but don't reproduce any textile.
 
-The "Built by Butterweiche Media" attribution uses the owner-supplied logo unchanged.
+The "Built by Butterweich.Media" attribution uses the owner-supplied logo unchanged.
 
-Open question for the owner: the logo reads "BUTTERWEICH.MEDIA" while the brief says "Butterweiche Media" (OB-02).
+Spelling confirmed by the owner on 2026-12-13: Butterweich.Media, domain butterweich.media (OB-02).
 
 Evidence: [`../brand/brand-guidelines.md`](../brand/brand-guidelines.md), [`../brand/design-directions.html`](../brand/design-directions.html), [`../brand/asset-register.md`](../brand/asset-register.md).
 
@@ -81,7 +81,7 @@ All of the following are wired to the live backend and were exercised in the 202
 - **Safety and trust:**
   - Users: block, report (13 reasons), appeals and decision notices with statements of reasons.
   - Data rights: data export (JSON) and account deletion (in the app and on the public `/delete-account` page).
-  - **Butterweiche Media Admin Center** (`/admin`): overview, reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback and audit log. A moderator cannot review an appeal against their own decision; this is enforced on the server.
+  - **Butterweich.Media Admin Center** (`/admin`): overview, reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback and audit log. A moderator cannot review an appeal against their own decision; this is enforced on the server.
 - **Platform:** PWA manifest, self-hosted fonts and a Capacitor Android shell with deep links.
 
 ## PARTIALLY_IMPLEMENTED_FEATURES: PARTIAL
@@ -136,7 +136,7 @@ The current build (2026-12-12, 10:25 UTC) uses the web app after the QA fix pass
 
 | Output | Size | Signing |
 |---|---|---|
-| Debug APK (`media.butterweiche.hodi.debug`) | 9.5 MB | Debug key |
+| Debug APK (`media.butterweich.hodi.debug`) | 9.5 MB | Debug key |
 | Release APK | 3.9 MB | Unsigned |
 | AAB | 4.8 MB | Unsigned |
 
@@ -326,7 +326,7 @@ Full list with next steps: [`blocker-register.md`](blocker-register.md).
 
 ## REQUIRED_OWNER_ACTIONS: APPROVAL_REQUIRED
 
-1. **Operator details:** supply the operator legal data and confirm "Butterweiche Media" vs "Butterweich.Media" (OB-01, OB-02).
+1. **Operator details:** supply the operator legal data (OB-01). The spelling Butterweich.Media was confirmed by the owner on 2026-12-13 (OB-02).
 2. **Legal:** commission a lawyer admitted in Germany, a DPIA and a DPO (OB-12–OB-14).
 3. **Name and domain:** approve a trademark search and the community name test, then choose and buy the domain (OB-20, OB-03).
 4. **Lovable Cloud settings:** EU region and DPA, auth settings, Realtime public access off, `pg_cron` (OB-07, OB-09–OB-11).

@@ -187,7 +187,7 @@ Private files are displayed through **signed URLs** valid for 3,600 s (`docs/tec
 | Permissions | Declared by the app: `INTERNET`, `POST_NOTIFICATIONS` (asked in context). Added by the Capacitor plugins in the merged manifest (dry-run build 2026-12-12, `aapt dump badging`): `VIBRATE` (haptics), `ACCESS_NETWORK_STATE` (network status), `WAKE_LOCK` and `com.google.android.c2dm.permission.RECEIVE` (push via Firebase). No location, contacts, phone, SMS, camera or storage permissions | Merged manifest |
 | Exported components | Main activity only (launcher + deep links); FileProvider not exported and limited to `Pictures/` and `cache/share/` | Manifest, `res/xml/file_paths.xml` |
 | SDK levels | minSdk 26, compile/target 37 | `variables.gradle` |
-| Deep links | Custom scheme `media.butterweiche.hodi://`; verified App Links prepared but commented out until a domain exists | Manifest (F-12) |
+| Deep links | Custom scheme `media.butterweich.hodi://`; verified App Links prepared but commented out until a domain exists | Manifest (F-12) |
 
 ---
 
@@ -320,7 +320,7 @@ Typing indicators use broadcast channels named `typing:<conversation_id>`; the s
 
 ### F-12 Custom-scheme deep links (Low)
 
-`media.butterweiche.hodi://auth/callback` is used for OAuth and password-reset returns. Any app can register the same scheme and intercept the redirect. Fix: use the PKCE flow for all redirects (the code is useless without the verifier), enable verified App Links (`autoVerify`, `assetlinks.json`) once `[PRODUCTION_DOMAIN]` exists, and allow only exact redirect URLs in the Auth settings.
+`media.butterweich.hodi://auth/callback` is used for OAuth and password-reset returns. Any app can register the same scheme and intercept the redirect. Fix: use the PKCE flow for all redirects (the code is useless without the verifier), enable verified App Links (`autoVerify`, `assetlinks.json`) once `[PRODUCTION_DOMAIN]` exists, and allow only exact redirect URLs in the Auth settings.
 
 ### F-13 RSVP capacity race (Info)
 

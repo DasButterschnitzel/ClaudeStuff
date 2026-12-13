@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft v0.1, pre-launch |
 | Date | 2026-12-11 |
-| Operator | Butterweiche Media, Germany (`[OPERATOR_LEGAL_NAME]`) |
+| Operator | Butterweich.Media, Germany (`[OPERATOR_LEGAL_NAME]`) |
 | Scope | MVP for web app/PWA and Android app on the shared Lovable Cloud (Supabase) backend |
 | Source of truth for behaviour | `supabase/schema/001_core.sql` … `008_demo_seed.sql`; `docs/tech/api.md`; `docs/tech/database-schema.md` |
 | Related | `docs/strategy/product-strategy.md`, `docs/trust-safety/trust-safety-playbook.md`, `docs/trust-safety/security-review.md`, `docs/launch/roadmap.md`, `docs/legal/compliance-assessment.md` |
@@ -56,7 +56,7 @@ These personas are **assumptions** derived from desk research (`market-research.
 | PP4 | **The organizer** | Runs a hometown association, church group, student society or party series. Volunteers or small promoters. | Reach new members, manage join requests, publish events, keep a safe space. | Admin burden across many WhatsApp groups; spam; no RSVP overview. | Roles, approvals, invites, hidden communities, pinned posts, events with capacity, attendee privacy, `.ics` export. |
 | PP5 | **The small business owner** | Afro shop, salon or barber, restaurant, photographer, DJ. Often a sole trader. | Be found by the community; show opening hours and location. | Generic ads are expensive; Google listing doesn't reach the community. | Business directory with review; map pin; guidance not to publish a private phone number. |
 | PP6 | **The ally** | Friend, partner, colleague or culture fan. | Join public events and communities respectfully. | Unsure whether they are welcome. | Open sign-up; public communities; clear community rules. |
-| PP7 | **The moderator (staff)** | Butterweiche Media staff member (today only the owner). | Resolve reports quickly and fairly; keep records for DSA. | Context switching; distressing content; no second reviewer yet. | Admin Center queues, templates, priority sorting, blur-by-default, audit log. |
+| PP7 | **The moderator (staff)** | Butterweich.Media staff member (today only the owner). | Resolve reports quickly and fairly; keep records for DSA. | Context switching; distressing content; no second reviewer yet. | Admin Center queues, templates, priority sorting, blur-by-default, audit log. |
 
 ---
 
@@ -573,7 +573,7 @@ Before launch the database contains fictional demo content (`is_demo = true`): 8
 - AC-SAFE-2 [BE] After removal the post disappears for others; the reporter is informed; the author can read the statement of reasons and appeal; the original moderator cannot decide the appeal; a different moderator's reversal restores the post (T18d–T18h).
 - AC-SAFE-3 [BE] Blocking prevents messages, profile view, DM start and follow, and a third-party signed-in user cannot probe the block (T14).
 
-### 6.13 Admin Center (`/admin`, "Butterweiche Media Admin Center")
+### 6.13 Admin Center (`/admin`, "Butterweich.Media Admin Center")
 
 **User stories**
 
@@ -734,7 +734,7 @@ These are targets, not measurements. Lighthouse CI (mobile preset) on core route
 | D2 | `[DPO_NAME_AND_CONTACT]`, `[DSA_CONTACT_POINT]`, `[SUPERVISORY_AUTHORITY]` | Owner + counsel | Open, launch blocker |
 | D3 | Firebase project and FCM credentials for push | Owner | Open, blocks push |
 | D4 | Production domain `[PRODUCTION_DOMAIN]` (naming study proposes hodi.app / sayhodi.com, unverified) | Owner | Open |
-| D5 | Butterweiche Media logo file (`/brand/butterweiche-media-logo.svg`) | Owner | Open |
+| D5 | Butterweich.Media logo file (`/brand/butterweich-media-logo.svg`) | Owner | Open |
 | Q1 | Default attendee visibility: keep `attendees` or switch to `organizer_only` as the compliance assessment recommends? | Product + counsel | Open |
 | Q2 | Heritage visibility `public`: remove the option or add signed-out access? | Product + counsel (L1) | Open |
 | Q3 | Comments on account deletion: keep hard delete (current) or anonymise as "deleted user" (compliance proposal)? | Product + counsel (L7) | Open |

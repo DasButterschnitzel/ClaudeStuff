@@ -8,11 +8,11 @@
 
 ## Overview
 
-**Hodi** (Swahili: "May I come in?", said at a door; the host answers "Karibu", welcome) is a pan-European, city-first social network for African and African-diaspora communities, open to everyone who wants to connect with them. *"Say Hodi. Find your people."* Built by **Butterweiche Media** (Germany; operator details are placeholders until the owner confirms them).
+**Hodi** (Swahili: "May I come in?", said at a door; the host answers "Karibu", welcome) is a pan-European, city-first social network for African and African-diaspora communities, open to everyone who wants to connect with them. *"Say Hodi. Find your people."* Built by **Butterweich.Media** (Germany; operator details are placeholders until the owner confirms them).
 
-- **Clients:** responsive web app / PWA built in Lovable (TanStack Start, React 19, TypeScript, Tailwind v4, shadcn/ui, three.js hero) and an Android app (Capacitor 9.2, app id `media.butterweiche.hodi`, minSdk 26, target/compileSdk 37) that ships the web app's static build.
+- **Clients:** responsive web app / PWA built in Lovable (TanStack Start, React 19, TypeScript, Tailwind v4, shadcn/ui, three.js hero) and an Android app (Capacitor 9.2, app id `media.butterweich.hodi`, minSdk 26, target/compileSdk 37) that ships the web app's static build.
 - **Backend:** one shared backend for both clients: **Lovable Cloud** (managed Supabase: Postgres, Auth, Storage, Realtime, Edge Functions). Authorization lives in the database (row-level security on every table), and the schema is owned by **this repository**.
-- **Admin:** "Butterweiche Media Admin Center" at `/admin` (reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback, audit log, stats).
+- **Admin:** "Butterweich.Media Admin Center" at `/admin` (reports, appeals, users, communities, events, businesses, announcements, feature flags, feedback, audit log, stats).
 - **Privacy stance:** no phone numbers; message requests ("Send a Hodi" → "Karibu"); the map never shows people; heritage tags are optional and consent-gated; messages are TLS-encrypted in transit and encrypted at rest by the provider, **not end-to-end encrypted**.
 
 Start with [`docs/ops/handover.md`](docs/ops/handover.md), then [`docs/executive-summary.md`](docs/executive-summary.md).

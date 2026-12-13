@@ -6,7 +6,7 @@
 **Legend**
 
 - **Creator "Generated in this project (AI-assisted)"** means it was made in this repository with AI assistance from project instructions. No third-party artwork, stock or templates were used.
-- **"Operator-owned"** means the intended owner is the operator, Butterweiche Media (`[OPERATOR_LEGAL_NAME]`). Make sure ownership is properly documented, e.g. in the contract with whoever produced the work.
+- **"Operator-owned"** means the intended owner is the operator, Butterweich.Media (`[OPERATOR_LEGAL_NAME]`). Make sure ownership is properly documented, e.g. in the contract with whoever produced the work.
 
 ---
 
@@ -32,7 +32,7 @@
 
 | Asset | Status | Licence | Commercial use OK? | Notes |
 |---|---|---|---|---|
-| **Butterweiche Media logo** → `/brand/butterweiche-media-logo.svg` (in the Lovable web project, not copied into this public repo) | **SUPPLIED BY THE OWNER** on 2026-12-11: the owner pointed the Lovable agent to the SVG in another of their own Lovable projects, and it was copied byte-for-byte (`butterweich-media.svg`, viewBox 1773×1773, single colour #3b3a3a). Wordmark reads "BUTTERWEICH.MEDIA". | Owner's own mark | Yes (owner-supplied) | Use unmodified, square proportions, via `BuiltByButterweiche`. Not redrawn or traced by us. **Open question for the owner:** the wordmark spells "Butterweich.Media" while the brief says "Butterweiche Media" / butterweiche.media: confirm the legal name and domain before legal texts are finalised (neither domain resolved from our environment). Dark-mode legibility of the #3b3a3a mark must be handled by the component (light backing plate), never by recolouring without the owner's consent. |
+| **Butterweich.Media logo** → `/brand/butterweich-media-logo.svg` (in the Lovable web project, not copied into this public repo) | **SUPPLIED BY THE OWNER** on 2026-12-11: the owner pointed the Lovable agent to the SVG in another of their own Lovable projects, and it was copied byte-for-byte (`butterweich-media.svg`, viewBox 1773×1773, single colour #3b3a3a). Wordmark reads "BUTTERWEICH.MEDIA". | Owner's own mark | Yes (owner-supplied) | Use unmodified, square proportions, via `BuiltByButterweich`. Not redrawn or traced by us. **Spelling confirmed by the owner on 2026-12-13:** Butterweich.Media, domain butterweich.media, as in the wordmark. The legal name and form are still open (OB-01). Dark-mode legibility of the #3b3a3a mark must be handled by the component (light backing plate), never by recolouring without the owner's consent. |
 | Operator legal details for Impressum and store listing | Unknown | n/a | n/a | `[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`, `[REGISTER_COURT_AND_NUMBER]`, `[VAT_ID]`, `[MANAGING_DIRECTOR]`, `[CONTACT_EMAIL]`. |
 | Community photography | None exists | Must be operator-owned or licensed, with model releases | Only with written releases and GDPR consent | See `brand-guidelines.md` §13. No stock photos of people posing as users; no AI-generated people. |
 
@@ -64,7 +64,7 @@ All are from Google Fonts / the `google/fonts` repository. The SIL Open Font Lic
 | Map glyphs and icons in OpenFreeMap styles | Noto Sans (OFL 1.1); Maki POI icons (CC0 1.0) | OFL 1.1 / CC0 | Yes | Covered by the OpenFreeMap attribution. |
 | **maplibre-gl** (maplibre-gl-js) | © 2023 MapLibre contributors; contains code from mapbox-gl-js ≤ v1.13, © 2020 Mapbox | **BSD-3-Clause** | Yes | Reproduce the copyright notice and licence in the app's licences screen. Do not use the MapLibre or Mapbox names to endorse Hodi. |
 | **three.js** | © 2010-2026 three.js authors | **MIT** | Yes | Used for the web hero. Keep the MIT notice in third-party notices. The hero must respect reduced motion. |
-| **Capacitor** | © 2017-present Drifty Co. (Ionic) | **MIT** | Yes | Android wrapper (app id `media.butterweiche.hodi`). Keep the MIT notice. |
+| **Capacitor** | © 2017-present Drifty Co. (Ionic) | **MIT** | Yes | Android wrapper (app id `media.butterweich.hodi`). Keep the MIT notice. |
 | shadcn/ui, Tailwind CSS, Framer Motion (UI code) | Their respective authors | MIT | Yes | Code libraries that shape the UI, not brand assets. Confirm versions and licences in the frontend's `package.json` and generate a complete third-party notice file at build time. |
 
 ## 5. Demo content

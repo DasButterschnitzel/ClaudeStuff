@@ -6,10 +6,10 @@ Status as of 2026-12-12. See "Build record" at the end for what was actually bui
 ## 1. What the Android app is
 
 - A Capacitor 9 shell (`app/`) around the same web app that runs in the browser. The web app is built in the Lovable project (TanStack Start + React + TypeScript) with `bun run build:mobile`, which writes a static single-page bundle to `dist-mobile/`. That bundle is copied **into** the APK, so the app starts without a server and only talks to the shared Lovable Cloud (Supabase) backend over HTTPS.
-- Application id `media.butterweiche.hodi` (debug builds: `media.butterweiche.hodi.debug`), minSdk 26 (Android 8.0), compileSdk/targetSdk 37.
+- Application id `media.butterweich.hodi` (debug builds: `media.butterweich.hodi.debug`), minSdk 26 (Android 8.0), compileSdk/targetSdk 37.
 - Plugins: app, browser, haptics, keyboard, network, preferences, push-notifications, share, splash-screen, status-bar (all Capacitor 9.x).
 - Hardening (security review §5.12): no backups and no device-to-device transfer of app data (`allowBackup=false`, `dataExtractionRules`), no cleartext traffic, no mixed content, WebView debugging off, release builds shrunk with R8, FileProvider limited to `Pictures/` and `cache/share/`, only `INTERNET` and `POST_NOTIFICATIONS` permissions (no location, contacts, phone or SMS).
-- Deep links: custom scheme `media.butterweiche.hodi://` (auth callback, events). Verified https App Links are prepared in the manifest but commented out until the owner has a production domain (F-12).
+- Deep links: custom scheme `media.butterweich.hodi://` (auth callback, events). Verified https App Links are prepared in the manifest but commented out until the owner has a production domain (F-12).
 
 ## 2. Prerequisites
 
@@ -73,6 +73,8 @@ No Android emulator is available in the build environment (no hardware virtualis
 
 ## 7. Build record
 
+> **App ID corrected on 2026-12-13.** The builds below were made under the earlier app ID, which misspelled the operator (an extra "e"; listed as "old app ID"). The project now uses `media.butterweich.hodi` (debug: `media.butterweich.hodi.debug`). Android treats this as a different app, so a new build does **not** update an installed older "Hodi Dev". Uninstall the old one first.
+
 ### 7.1 Dry run, 2026-12-12 00:25 UTC — pipeline check, **not the finished app**
 
 Purpose: prove that the whole pipeline works end to end. The web app was at Lovable commit `4e1883b` (step 2A: sign-up/sign-in, onboarding, profiles, settings, admin guard, legal shells). Feed, communities, events, messaging, notifications and the Admin Center were **not wired yet** in that commit, so this build is not a testable Hodi release and was not distributed.
@@ -82,8 +84,8 @@ Purpose: prove that the whole pipeline works end to end. The web app was at Lova
 | Web source | 187 files of the Lovable project at `4e1883b`, copied through the Lovable read API (no git access to the Lovable repository). Checks on the copy: `bun install --frozen-lockfile` OK (lockfile and `package.json` consistent), `tsc --noEmit` 0 errors, Lovable's vitest suite 30/30 passed, ESLint 1 formatting error that is identical in the Lovable original. The copy was **not byte-compared** with Lovable's git; connecting the Lovable project to GitHub (owner action) would remove this gap. |
 | `bun run build:mobile` | OK, `dist-mobile/` 3.4 MB, no source maps, no `localhost` reference |
 | `npx cap sync android` + Gradle 9.8.2 (`assembleDebug bundleRelease assembleRelease`) | BUILD SUCCESSFUL in 1 min 30 s |
-| `app-debug.apk` | 8,638,306 bytes; package `media.butterweiche.hodi.debug`, label "Hodi Dev", versionCode 1, versionName `0.2.0-dryrun-debug`, minSdk 26, targetSdk 37, compileSdk 37; signed with the Android **debug** key (`apksigner verify`: V2 signer CN=Android Debug) |
-| `app-release-unsigned.apk` | 3,267,805 bytes; package `media.butterweiche.hodi`, label "Hodi"; **unsigned** (`apksigner`: DOES NOT VERIFY — expected without an upload key); merged manifest: `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, no `debuggable` flag |
+| `app-debug.apk` | 8,638,306 bytes; package old app ID + `.debug`, label "Hodi Dev", versionCode 1, versionName `0.2.0-dryrun-debug`, minSdk 26, targetSdk 37, compileSdk 37; signed with the Android **debug** key (`apksigner verify`: V2 signer CN=Android Debug) |
+| `app-release-unsigned.apk` | 3,267,805 bytes; old app ID, label "Hodi"; **unsigned** (`apksigner`: DOES NOT VERIFY — expected without an upload key); merged manifest: `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, no `debuggable` flag |
 | `app-release.aab` | 4,051,720 bytes; **unsigned** (no upload key exists; Play would reject it until signed, see §4) |
 | Permissions (merged manifest) | INTERNET, POST_NOTIFICATIONS, VIBRATE, ACCESS_NETWORK_STATE, WAKE_LOCK, `com.google.android.c2dm.permission.RECEIVE`; no location, contacts, camera or storage |
 | Bundled web app | 140 files under `assets/public/`, `index.html` title "Hodi — Find your people", 0 source maps |
@@ -103,8 +105,8 @@ Web app at Lovable commit `70da29dc` (end of step 2C: feed, communities, events,
 | Checks on the web source | `tsc --noEmit` 0 errors; vitest **62/62** passed (6 files); ESLint 0 errors, 11 warnings (fast-refresh hints in generated UI components) |
 | `bun run build:mobile` | OK, `dist-mobile/` 5.6 MB, 223 files, no source maps, no `localhost` reference |
 | `build-android.sh … all` (`npx cap sync android` + Gradle, `HODI_VERSION_CODE=2`, `HODI_VERSION_NAME=0.2.0`) | BUILD SUCCESSFUL in 2 min 39 s; no tracked file changed |
-| `app-debug.apk` | 9,493,168 bytes; `media.butterweiche.hodi.debug`, "Hodi Dev", versionCode 2, versionName `0.2.0-debug`; signed with the Android **debug** key (APK Signature Scheme v2, CN=Android Debug) |
-| `app-release-unsigned.apk` | 3,924,639 bytes; `media.butterweiche.hodi`, "Hodi", versionCode 2, versionName `0.2.0`, minSdk 26, targetSdk 37; **unsigned** (no upload key); `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, not debuggable |
+| `app-debug.apk` | 9,493,168 bytes; old app ID + `.debug`, "Hodi Dev", versionCode 2, versionName `0.2.0-debug`; signed with the Android **debug** key (APK Signature Scheme v2, CN=Android Debug) |
+| `app-release-unsigned.apk` | 3,924,639 bytes; old app ID, "Hodi", versionCode 2, versionName `0.2.0`, minSdk 26, targetSdk 37; **unsigned** (no upload key); `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, not debuggable |
 | `app-release.aab` | 4,762,177 bytes; **unsigned** |
 | Permissions | INTERNET, POST_NOTIFICATIONS, VIBRATE, ACCESS_NETWORK_STATE, WAKE_LOCK, `com.google.android.c2dm.permission.RECEIVE` (plus the app's own non-exported receiver permission); no location, contacts, camera, microphone or storage permission |
 | Exported components | `MainActivity` (launcher and app links), Firebase's instance-ID receiver (guarded by `c2dm.permission.SEND`) and AndroidX ProfileInstaller (guarded by `DUMP`); everything else `exported=false` |
@@ -124,8 +126,8 @@ Web app at Lovable commit `ed5c51d` (the step-2C app plus the QA fix pass for F-
 | Checks on the web source | `tsc --noEmit` 0 errors; vitest **67/67** passed (7 files); ESLint 0 errors, 11 warnings (unchanged) |
 | `bun run build:mobile` | OK, `dist-mobile/` 5.6 MB, 224 files. The backend URL and publishable key must be in the environment (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`); a first build without them produced a bundle that showed only an error page and was discarded |
 | `build-android.sh … all` (`HODI_VERSION_CODE=3`, `HODI_VERSION_NAME=0.3.0`) | BUILD SUCCESSFUL in 1 min 44 s; no tracked file changed |
-| `app-debug.apk` | 9,496,225 bytes; `media.butterweiche.hodi.debug`, "Hodi Dev", versionCode 3, versionName `0.3.0-debug`; debug key (APK Signature Scheme v2, CN=Android Debug) |
-| `app-release-unsigned.apk` | 3,927,664 bytes; `media.butterweiche.hodi`, "Hodi", versionCode 3, versionName `0.3.0`, minSdk 26, targetSdk 37; **unsigned**; `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, not debuggable |
+| `app-debug.apk` | 9,496,225 bytes; old app ID + `.debug`, "Hodi Dev", versionCode 3, versionName `0.3.0-debug`; debug key (APK Signature Scheme v2, CN=Android Debug) |
+| `app-release-unsigned.apk` | 3,927,664 bytes; old app ID, "Hodi", versionCode 3, versionName `0.3.0`, minSdk 26, targetSdk 37; **unsigned**; `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` set, not debuggable |
 | `app-release.aab` | 4,765,245 bytes; **unsigned** |
 | Permissions, exported components, plugins | Same as §7.2 (checked again: no location permission; exported only `MainActivity`, the Firebase instance-ID receiver and ProfileInstaller; the same 11 plugins) |
 | Bundled web app | 226 files under `assets/public/`, title "Hodi — Find your people", 0 source maps, no `service_role` string; contains the fix-pass texts ("This invite link isn't valid or has expired.", "A different moderator must review this appeal.") |

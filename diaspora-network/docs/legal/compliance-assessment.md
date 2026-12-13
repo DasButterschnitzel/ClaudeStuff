@@ -2,16 +2,16 @@
 
 **Status:** Research draft for founders and counsel. This is not legal advice. Every item marked "Legal review" needs a qualified German or EU lawyer (and UK/CH counsel where noted) to sign it off before launch.
 **Prepared:** 2026-12-11
-**Intended operator:** "Butterweiche Media" (Germany). Identity, legal form and address are **not verified**, see section 1.
+**Intended operator:** "Butterweich.Media" (Germany). Identity, legal form and address are **not verified**, see section 1.
 **Product scope assessed:** user profiles; feed with posts, images and comments; public and private communities; real-time 1:1 and group messaging; events with RSVP; an interactive map of communities, events and businesses at approximate city level; later a business directory and contextual ads. Delivered as a web app/PWA plus an Android app (Google Play later, APK for testing). Backend is Supabase (Postgres) via Lovable Cloud. Push uses Firebase Cloud Messaging (FCM). Google Sign-In is optional. Map tiles are OpenStreetMap-based. **Adults only (18+) at launch.**
 
 ---
 
 ## 0. Method, verification limits and legend
 
-**How this was researched.** In this session, direct page fetching (WebFetch/curl) was **blocked by the session's network policy** for every official domain tried (butterweiche.media, eur-lex.europa.eu, support.google.com). Verification therefore relied on web-search results. Most results reproduced or summarised pages on official domains (gesetze-im-internet.de, bundesnetzagentur.de, ofcom.org.uk, legislation.gov.uk, developer.android.com, support.google.com, edpb.europa.eu, kfw.de, bafa.de). The web-search budget for the session ran out before every item could be checked. Anything left unchecked is marked [K] below.
+**How this was researched.** In this session, direct page fetching (WebFetch/curl) was **blocked by the session's network policy** for every official domain tried (butterweich.media, eur-lex.europa.eu, support.google.com). Verification therefore relied on web-search results. Most results reproduced or summarised pages on official domains (gesetze-im-internet.de, bundesnetzagentur.de, ofcom.org.uk, legislation.gov.uk, developer.android.com, support.google.com, edpb.europa.eu, kfw.de, bafa.de). The web-search budget for the session ran out before every item could be checked. Anything left unchecked is marked [K] below.
 
-**To finish verification, allow these hosts in the session network settings:** butterweiche.media, eur-lex.europa.eu, gesetze-im-internet.de, support.google.com, developer.android.com, ofcom.org.uk, legislation.gov.uk, bundesnetzagentur.de, datenschutzkonferenz-online.de, bfdi.bund.de, edoeb.admin.ch.
+**To finish verification, allow these hosts in the session network settings:** butterweich.media, eur-lex.europa.eu, gesetze-im-internet.de, support.google.com, developer.android.com, ofcom.org.uk, legislation.gov.uk, bundesnetzagentur.de, datenschutzkonferenz-online.de, bfdi.bund.de, edoeb.admin.ch.
 
 | Tag | Meaning |
 |---|---|
@@ -27,7 +27,7 @@ All URLs below were "accessed 2026-12" through search results. The full source l
 
 | Field | Published value | Source / status |
 |---|---|---|
-| Company name | **Not found** | https://butterweiche.media (spelling of the brief) could not be reached on 2026-12-11 (DNS / connection failure). On 2026-12-12 https://butterweich.media (without the final "e"; the spelling of the logo) was reached: a website titled "Butterweich.Media" offering drone photography, videography and photogrammetry from Dreieich, Germany. Its "Impressum" and "Datenschutz" links lead nowhere (`#`), `/impressum` returns 404, and it shows no legal form, address, register entry or VAT ID. Whether this site belongs to the operator of Hodi must be confirmed by the owner (OB-02). |
+| Company name | **Not found** | The operator's domain is butterweich.media (confirmed by the owner on 2026-12-13; an earlier spelling with a final "e" did not resolve on 2026-12-11). On 2026-12-12 https://butterweich.media was reached: a website titled "Butterweich.Media" offering drone photography, videography and photogrammetry from Dreieich, Germany. Its "Impressum" and "Datenschutz" links lead nowhere (`#`), `/impressum` returns 404, and it shows no legal form, address, register entry or VAT ID. The legal name, legal form and address are still missing (OB-01). |
 | Legal form (GmbH, UG, sole trader, ...) | **Not found** | Placeholder. **Launch blocker** (§ 5 DDG). |
 | Address (ladungsfähige Anschrift) | **Not found** | Placeholder. **Launch blocker.** |
 | Authorised representative / responsible person | **Not found** | Placeholder. **Launch blocker.** |
@@ -36,7 +36,7 @@ All URLs below were "accessed 2026-12" through search results. The full source l
 | VAT ID (USt-IdNr.) | **Not found** | Placeholder. Required if one exists. |
 | Existing privacy policy (Datenschutzerklärung) | **Unknown** | No page could be retrieved, so we cannot say whether one exists or align with it. |
 
-**Search cross-check (accessed 2026-12-11).** Web searches for `"Butterweiche Media"` and `butterweiche.media Impressum` returned no page from the domain and no register entry. One similarly named but different business, "Butterweich.Audio" (a mixing/mastering service listed on soundbetter.com), came up. Nothing links it to the intended operator, so it was **not used**. Do not copy its details.
+**Search cross-check (accessed 2026-12-11).** Web searches for the operator name and domain, in the brief's earlier spelling with a final "e", returned no page from the domain and no register entry. One similarly named but different business, "Butterweich.Audio" (a mixing/mastering service listed on soundbetter.com), came up. Nothing links it to the intended operator, so it was **not used**. Do not copy its details.
 
 **Action:** The founders must supply the exact Handelsregister extract and Impressum data. Alternatively, allow the host and re-run this step. Until then every operator field in the Terms, privacy policy, Impressum, DSA contact points and Play Console listing is a **placeholder and a launch blocker**.
 
@@ -46,7 +46,7 @@ All URLs below were "accessed 2026-12" through search results. The full source l
 
 | Regime | Classification of this product | Confidence |
 |---|---|---|
-| GDPR | Butterweiche Media is the **controller**. Supabase, Lovable, Google (FCM) and the tile host are **processors**. Google is an independent controller for Google-account data in Sign-In. | High [K] |
+| GDPR | Butterweich.Media is the **controller**. Supabase, Lovable, Google (FCM) and the tile host are **processors**. Google is an independent controller for Google-account data in Sign-In. | High [K] |
 | DSA (Reg. (EU) 2022/2065) | **Hosting service** and **online platform**, because public posts, public communities and events are disseminated to the public. Private 1:1 and group messaging is interpersonal communication, outside the "online platform" definition (Recital 14). Large "private" communities that anyone can join may still count as dissemination to the public. **Legal review.** | High / medium [K] |
 | DSA size tier | Very likely a **micro or small enterprise** under Recommendation 2003/361/EC. Micro means fewer than 10 staff and turnover or balance sheet of at most EUR 2m. Small means fewer than 50 staff and at most EUR 10m. **Partner and linked enterprises (investors) count.** [S] | Depends on cap table: **legal review** |
 | TKG / EECC | In-app 1:1 and group chat is a core feature, not a "minor ancillary feature". That creates a **material risk that it is a number-independent interpersonal communications service (NI-ICS)**. [V/S] | **Legal review** |
@@ -554,7 +554,7 @@ The NetzDG was **largely repealed by the DDG** (Art. 29 of the law of 6 May 2024
 | **L17** | **Norway:** DSA EEA incorporation status. | NO launch. |
 | **L18** | **AI moderation** vendor terms (EU inference, no training on user content), Art. 22 safeguards, AI Act Art. 4/50 after Reg. 2026/1744. | If AI is used. |
 | **L19** | **Map**: whether city-level community/event/business pins combined with ethnicity-related communities create profiling or safety risks (targeting of minorities). | DPIA and safety. |
-| **L20** | **Impressum / operator**: verified company data; whether "Butterweiche Media" is the registered legal name or a brand of another entity. | Launch blocker. |
+| **L20** | **Impressum / operator**: verified company data; whether "Butterweich.Media" is the registered legal name or a brand of another entity. | Launch blocker. |
 
 ---
 
@@ -594,7 +594,7 @@ The NetzDG was **largely repealed by the DDG** (Art. 29 of the law of 6 May 2024
 
 ## 14. Top launch-blocking items (summary)
 
-1. **Verified operator identity and § 5 DDG Impressum.** Currently **not available** (butterweiche.media unreachable; butterweich.media has no Impressum, checked 2026-12-12). All fields are placeholders.
+1. **Verified operator identity and § 5 DDG Impressum.** Currently **not available** (butterweich.media has no Impressum, checked 2026-12-12). All fields are placeholders.
 2. **DPIA** completed before processing, and **DPO appointed** (§ 38(1) S.2 BDSG / Art. 37).
 3. **Art. 9 design:** optional sensitive fields, separate explicit consent, private defaults, hide-membership, no secondary use (incl. ads).
 4. **Privacy notice, RoPA, signed processor DPAs and transfer documentation**: Supabase (SCCs; Singapore/US), Lovable, Google FCM (DPF), tile host. **EU hosting region**.

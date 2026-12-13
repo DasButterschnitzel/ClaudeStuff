@@ -1,11 +1,11 @@
 # Hodi — project knowledge
 
-Hodi is a social network for African and African-diaspora communities across Europe, open to everyone. Built by Butterweiche Media (Germany). "Hodi" (Swahili) = "May I come in?" said at a door; the host answers "Karibu" (welcome). Tagline: "Say Hodi. Find your people." UI language: English.
+Hodi is a social network for African and African-diaspora communities across Europe, open to everyone. Built by Butterweich.Media (Germany). "Hodi" (Swahili) = "May I come in?" said at a door; the host answers "Karibu" (welcome). Tagline: "Say Hodi. Find your people." UI language: English.
 
 ## Stack and build (see AGENTS.md)
 - TanStack Start (TanStack Router file routes) + React 19 + TypeScript + Tailwind v4 + shadcn/ui + TanStack Query. Client-first: no createServerFn, no src/routes/api, no loaders that need a server. All data via the generated Supabase JS client in the browser.
-- `bun run build:mobile` writes a static SPA to `dist-mobile/` for the Capacitor Android app (app id media.butterweiche.hodi). Keep it working. SSR-safe: window/localStorage/WebGL only in effects, handlers or lazy chunks.
-- Capacitor imports (@capacitor/core, @capacitor/app, …) must be guarded/lazy so the web build is unaffected. Native deep-link scheme: media.butterweiche.hodi://
+- `bun run build:mobile` writes a static SPA to `dist-mobile/` for the Capacitor Android app (app id media.butterweich.hodi). Keep it working. SSR-safe: window/localStorage/WebGL only in effects, handlers or lazy chunks.
+- Capacitor imports (@capacitor/core, @capacitor/app, …) must be guarded/lazy so the web build is unaffected. Native deep-link scheme: media.butterweich.hodi://
 - Fonts are self-hosted with @fontsource packages (Bricolage Grotesque, Instrument Sans, Instrument Serif) + Noto Sans as fallback for wide script coverage (Amharic/Tigrinya via Noto Sans Ethiopic subset is optional). NEVER load fonts from fonts.googleapis.com/gstatic (German GDPR case law on IP transfer).
 
 ## Backend contract (Lovable Cloud = Supabase). The schema is external.
@@ -34,4 +34,4 @@ Hodi is a social network for African and African-diaspora communities across Eur
 - Light: Paper #FBF6EE bg, Ink #15110E text, Sand #F1E7D8 muted, Indigo #2D2A86 brand, Ember-600 #C2401C primary (white text), Ember #E8552E decorative, Saffron #F5B700, Palm #1D7A5A success, #B42318 danger. Dark: #0F0D14 bg, #1A1722 card, #F6EFE6 text, #F0643A primary, #8E8BF0 indigo tint. Tokens are HSL variables in src/styles.css.
 - Type: Bricolage Grotesque 700/800 display, Instrument Sans UI/body, Instrument Serif italic accent (sparingly).
 - Shape: ArchFrame arch (999px 999px 24px 24px), 20px cards, pill buttons, PatternField for empty states. No safari/tribal/flag clichés.
-- Maker attribution: BuiltByButterweiche with the owner-supplied logo at /brand/butterweiche-media-logo.svg (keep it unmodified). Admin area name: "Butterweiche Media Admin Center".
+- Maker attribution: BuiltByButterweich with the owner-supplied logo at /brand/butterweich-media-logo.svg (keep it unmodified). Admin area name: "Butterweich.Media Admin Center".

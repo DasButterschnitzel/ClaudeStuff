@@ -8,7 +8,7 @@ Status 2026-12-11. This guide separates **what exists and was verified** from **
 |---|---|---|
 | Web app / PWA (TanStack Start + React 19) | Lovable project "Hodi: Find Your People" (`7678654f-5f6f-4da9-b5b0-c5a23956bb97`), workspace of the owner | Lovable agent via chat (`send_message`) or the Lovable editor |
 | Backend (Postgres, Auth, Storage, Realtime) | Lovable Cloud = managed Supabase attached to that project | **This repository** (`supabase/schema/*.sql`), applied with SQL — never through Lovable's agent or its `drizzle/` folder |
-| Android app | `app/` in this repository (Capacitor 9.2, `media.butterweiche.hodi`) wrapping the web app's static mobile build | This repository; see `android-build.md` |
+| Android app | `app/` in this repository (Capacitor 9.2, `media.butterweich.hodi`) wrapping the web app's static mobile build | This repository; see `android-build.md` |
 | Docs, tests, CI | This repository | — |
 
 URLs that exist today:
@@ -48,7 +48,7 @@ Verified on 2026-12-11: full schema applied to Lovable Cloud (PostgreSQL 17), 36
 | Setting | Required value | Status |
 |---|---|---|
 | Auth → email confirmation | On | [VERIFY] in Cloud → Users/Auth settings |
-| Auth → redirect URLs | Published origin + `/auth/callback`, preview origin + `/auth/callback`, `media.butterweiche.hodi://auth/callback` (exact URLs, no wildcards) | Requested from Lovable in step 2A; [VERIFY] |
+| Auth → redirect URLs | Published origin + `/auth/callback`, preview origin + `/auth/callback`, `media.butterweich.hodi://auth/callback` (exact URLs, no wildcards) | Requested from Lovable in step 2A; [VERIFY] |
 | Auth → leaked-password protection | On if available | Requested in step 2A; [VERIFY] |
 | Auth → phone sign-in | **Off** (no phone numbers) | Must stay off |
 | Auth → Google provider | Optional; needs the owner's Google Cloud OAuth client | **BLOCKED** (owner account) |

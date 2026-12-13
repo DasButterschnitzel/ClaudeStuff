@@ -1,6 +1,6 @@
 # Hodi: Growth Strategy (Germany first)
 
-**Operator:** Butterweiche Media ([OPERATOR_LEGAL_NAME])
+**Operator:** Butterweich.Media ([OPERATOR_LEGAL_NAME])
 **Prepared:** 2026-12-11
 
 > **Status, honestly:**
@@ -45,7 +45,7 @@ These are binding. Breaking them damages trust, may break the law, and makes eve
 - **No fake accounts or fake activity.**
   - No sock puppets, bots, purchased accounts or staff posing as ordinary members.
   - The 8 fictional "(demo)" personas, their communities, events, posts and "Sample:" businesses exist for development only. **They must be purged before launch** (`select public.purge_demo_data();`).
-  - Seed content after launch is real content, published under a clearly identified **Hodi / Butterweiche Media team account** or by real organisers.
+  - Seed content after launch is real content, published under a clearly identified **Hodi / Butterweich.Media team account** or by real organisers.
 - **No fake social proof.**
   - No invented user counts, testimonials, reviews, quotes, partner logos or "as seen in" badges.
   - No inflated download numbers.
@@ -165,7 +165,7 @@ These are binding. Breaking them damages trust, may break the law, and makes eve
 | Afro businesses | Afro shops and salons in Munich and Stuttgart (directory listings); African Quarter in Berlin-Wedding (market-research §2, §6) | Free listing; founding-business trial of featured placement | Consent before listing |
 | Event promoters | Afrobeats/Amapiano scene (HYPOTHESIS, unmapped) | Event tools, later low-fee ticketing | Nightlife safety; age 18+ |
 | Universities' international offices, Studierendenwerke | Not contacted | Newcomer guides co-branded only with permission | Neutrality rules of public bodies |
-| Media and creators | Butterweiche Media's own editorial (synergy); diaspora creators (unmapped) | Content collaborations, labelled where paid | Paid content must be labelled |
+| Media and creators | Butterweich.Media's own editorial (synergy); diaspora creators (unmapped) | Content collaborations, labelled where paid | Paid content must be labelled |
 | Future sponsors (see monetization-strategy §3.6) | Employers, licensed remittance/fintech, airlines, cultural institutions: categories only | Labelled sponsored programmes with aggregate reporting | Only after real usage data exists |
 | Verification needed first | "Zentralrat der afrikanischen Gemeinde in Deutschland": name and status **not verified** (market-research §6) | — | Verify before any outreach |
 

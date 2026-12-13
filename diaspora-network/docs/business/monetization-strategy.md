@@ -1,6 +1,6 @@
 # Hodi: Monetization Strategy
 
-**Operator:** Butterweiche Media ([OPERATOR_LEGAL_NAME])
+**Operator:** Butterweich.Media ([OPERATOR_LEGAL_NAME])
 **Prepared:** 2026-12-11
 **Status:** Strategy draft. Every price and conversion rate below is a **hypothesis to be validated**. Hodi has **no users, no revenue, no paying customers, no advertisers and no sponsors** today.
 **Related:**
@@ -138,7 +138,7 @@ The figures are the **realistic-case assumptions** in the workbook (conservative
 - **Rules:**
   - Sponsors get **aggregate, anonymised reach reports only**, never member data.
   - Content is labelled "Sponsored by …".
-  - Editorial independence for the Butterweiche Media editorial team.
+  - Editorial independence for the Butterweich.Media editorial team.
   - No sponsor access to communities' private spaces.
 - **Model:** 1 active deal per 10k MAU at €1,500/month (0.3–2; €1,000–2,000). Offered from 10k registered users.
 - **Note:** this is the **largest and most uncertain lever** in the model, about 45% of realistic revenue at 100k registered users (`financial-model.md` §9). It needs sales capacity.

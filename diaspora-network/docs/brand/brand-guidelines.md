@@ -1,7 +1,7 @@
 # Hodi Brand Guidelines
 
 **Version:** 1.0 (draft) · **Date:** 2026-12-11 · **Status:** working brand book for the pre-launch product. The visual direction is decided (Direction A, "Doorway"); the name and visual identity still have to pass the community-testing gate (§1.5) and trademark clearance (see `naming-study.md` §10) before public launch.
-**Operator:** Butterweiche Media (Germany). Legal details: `[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`.
+**Operator:** Butterweich.Media (Germany). Legal details: `[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`.
 
 **Related files**
 
@@ -32,7 +32,7 @@
 | **Type** | Bricolage Grotesque (display) · Instrument Sans (UI/body) · Instrument Serif italic (one accent word) · all SIL OFL 1.1 |
 | **Shape** | The arch: `border-radius: 999px 999px 24px 24px` |
 | **Icons** | lucide (ISC), 2 px stroke, rounded |
-| **Endorsement** | "Built by Butterweiche Media" (logo slot until the original file is supplied) |
+| **Endorsement** | "Built by Butterweich.Media" (logo slot until the original file is supplied) |
 
 ---
 
@@ -267,7 +267,7 @@ Don't:
 7. Re-type the wordmark in another font, in capitals, or with different tracking.
 8. Place the full-colour mark on busy photos or patterns without a solid backing.
 9. Put the tile on an Indigo background without separation.
-10. Merge the Hodi mark and the Butterweiche Media logo into one shape, or redraw either.
+10. Merge the Hodi mark and the Butterweich.Media logo into one shape, or redraw either.
 11. Animate the mark beyond the motion spec in §14 (no bouncing, spinning or flashing).
 
 ### 6.5 Android adaptive icon foreground
@@ -279,18 +279,18 @@ Don't:
 
 ---
 
-## 7. Co-branding: "Built by Butterweiche Media"
+## 7. Co-branding: "Built by Butterweich.Media"
 
-Hodi is the master brand. Butterweiche Media appears as the maker, in a quiet endorsement.
+Hodi is the master brand. Butterweich.Media appears as the maker, in a quiet endorsement.
 
 | Rule | Detail |
 |---|---|
-| **Wording** | "Built by Butterweiche Media" (DE: "Entwickelt von Butterweiche Media"). The admin area is "Butterweiche Media Admin Center". |
+| **Wording** | "Built by Butterweich.Media" (DE: "Entwickelt von Butterweich.Media"). The admin area is "Butterweich.Media Admin Center". |
 | **Where** | Web footer, About, Settings → About, store listing developer name, press kit, legal pages (Impressum with `[OPERATOR_LEGAL_NAME]`, `[OPERATOR_ADDRESS]`, `[REGISTER_COURT_AND_NUMBER]`, `[VAT_ID]`, `[MANAGING_DIRECTOR]`, `[CONTACT_EMAIL]`). |
 | **Where not** | App icon, splash screen, feature graphic, inside the Hodi tile, inside user-facing campaign headlines. |
-| **Logo slot** | `/brand/butterweiche-media-logo.svg`. **The original Butterweiche Media logo was not found** (Google Drive and Dropbox were searched). Until the owner supplies the original file, show the text "Built by Butterweiche Media" in Instrument Sans 500 and leave the slot as a placeholder (dashed outline in design files only, never shipped as a visible box). |
-| **Never redraw** | Do not redraw, trace, approximate or "clean up" the Butterweiche Media logo, and do not invent one. Use only the original file from the owner, with its own guidelines. |
-| **Size and spacing** | Butterweiche logo height at most 50% of the Hodi tile height in any shared lockup; separated by a 1 px Border `#E6DACA` rule, with 2x clear space on both sides of the rule. Hodi always comes first (left or top). |
+| **Logo slot** | `/brand/butterweich-media-logo.svg`. **The original Butterweich.Media logo was not found** (Google Drive and Dropbox were searched). Until the owner supplies the original file, show the text "Built by Butterweich.Media" in Instrument Sans 500 and leave the slot as a placeholder (dashed outline in design files only, never shipped as a visible box). |
+| **Never redraw** | Do not redraw, trace, approximate or "clean up" the Butterweich.Media logo, and do not invent one. Use only the original file from the owner, with its own guidelines. |
+| **Size and spacing** | Butterweich.Media logo height at most 50% of the Hodi tile height in any shared lockup; separated by a 1 px Border `#E6DACA` rule, with 2x clear space on both sides of the rule. Hodi always comes first (left or top). |
 
 ---
 
@@ -709,7 +709,7 @@ Target: **WCAG 2.2 Level AA** on web and Android. This includes WCAG 2.1 AA, the
 ### 16.2 Splash
 
 - **Android 12+ SplashScreen API** (Capacitor uses it on Android 12+): window background **Paper `#FBF6EE`** (light) / **Night `#0F0D14`** (dark); icon = the adaptive icon (Indigo tile with arch and dot). With an icon background, the icon is 240 × 240 dp and must fit in a 160 dp circle; without one, 288 dp in a 192 dp circle.
-- **No text, tagline or Butterweiche logo on the splash.** Keep it as short as possible (hide as soon as the first screen is ready). If the icon is animated, use the door-opening reveal, at most 1000 ms, and none under reduced motion.
+- **No text, tagline or Butterweich.Media logo on the splash.** Keep it as short as possible (hide as soon as the first screen is ready). If the icon is animated, use the door-opening reveal, at most 1000 ms, and none under reduced motion.
 - **Capacitor config (recommendation):** `SplashScreen.backgroundColor = "#FBF6EE"`, `launchAutoHide = true`, no spinner.
 - **PWA manifest:** `background_color: "#FBF6EE"`, `theme_color: "#FBF6EE"` (light) or `"#0F0D14"` via a dark-mode meta tag.
 
@@ -750,7 +750,7 @@ Templates are to be built in Figma, Canva or HTML from the specs below (open ite
 |---|---|---|
 | O1 | Community-testing gate G1–G5 (§1.5) | Owner |
 | O2 | Trademark search and filing for HODI (word, then logo) before public announcement (`naming-study.md` §10) | Owner + trademark attorney |
-| O3 | Supply the original Butterweiche Media logo file for `/brand/butterweiche-media-logo.svg` | Owner |
+| O3 | Supply the original Butterweich.Media logo file for `/brand/butterweich-media-logo.svg` | Owner |
 | O4 | Outlined wordmark SVG and horizontal lockup files | Design |
 | O5 | Small-size (16 px) master of the mark; Android monochrome icon layer | Design |
 | O6 | Optional: re-centre the adaptive foreground (`translate(43.2 43.2) scale(0.675)`) | Design |

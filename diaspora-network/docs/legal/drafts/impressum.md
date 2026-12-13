@@ -3,13 +3,13 @@
 # Impressum / Legal Notice — Hodi
 
 **Document purpose:** provider identification under § 5 DDG (Digitale-Dienste-Gesetz), a conditional § 18(2) MStV section, and the DSA points of contact (Art. 11 and Art. 12, Regulation (EU) 2022/2065).
-**Applies to:** the Hodi website and web app/PWA at `https://[HODI_DOMAIN]`, the Hodi Android app (`media.butterweiche.hodi`), and the Google Play store listing.
+**Applies to:** the Hodi website and web app/PWA at `https://[HODI_DOMAIN]`, the Hodi Android app (`media.butterweich.hodi`), and the Google Play store listing.
 **Effective date:** [EFFECTIVE_DATE]
 
 > **Reviewer notes (remove before publishing)**
-> - None of the operator data below is verified. The operator website https://butterweiche.media could not be reached during research, and no register entry was found (see `docs/legal/compliance-assessment.md`, section 1). **All fields are launch blockers.**
-> - Confirm whether "Butterweiche Media" is the registered legal name or a trading name (brand) of another entity (item L20). The Impressum must name the **legal entity**, not only a brand.
-> - **Spelling conflict (2026-12-11):** the owner-supplied maker logo reads "BUTTERWEICH.MEDIA", while the project brief says "Butterweiche Media" with the website butterweiche.media. Neither domain resolved from our environment. We have **not** chosen either spelling: `[OPERATOR_LEGAL_NAME]` stays a placeholder until the owner confirms the exact legal name and domain (README section 5, launch blocker). The same applies to the Android app ID `media.butterweiche.hodi` and `[PLAY_DEVELOPER_NAME]`, which must match the confirmed entity.
+> - None of the operator data below is verified. The operator website https://butterweich.media has no working Impressum (checked 2026-12-12), and no register entry was found (see `docs/legal/compliance-assessment.md`, section 1). **All fields are launch blockers.**
+> - Confirm whether "Butterweich.Media" is the registered legal name or a trading name (brand) of another entity (item L20). The Impressum must name the **legal entity**, not only a brand.
+> - **Spelling confirmed (2026-12-13):** the owner confirmed Butterweich.Media with the domain butterweich.media, as in the maker logo. `[OPERATOR_LEGAL_NAME]` stays a placeholder until the owner gives the exact legal name and form (README section 5, launch blocker). The Android app ID is `media.butterweich.hodi` from version 0.4.3; `[PLAY_DEVELOPER_NAME]` must match the confirmed entity.
 > - The German version is authoritative. The English version is a convenience translation.
 > - Placement: the Impressum must be "easily recognisable, directly reachable and permanently available". Link it from the web footer, from the Android app (Settings → About → Legal notice), and from the Google Play listing. The usual rule of thumb is no more than two clicks from any page.
 
@@ -170,4 +170,4 @@ Map data © OpenStreetMap contributors (Open Database License, ODbL). Map tiles 
 
 ---
 
-**Changelog:** 2026-12-11: aligned with backend and project facts (event comments added to the report list; self-hosted fonts pending confirmation; operator-name spelling conflict "BUTTERWEICH.MEDIA" vs "Butterweiche Media" recorded as an open owner question, placeholders kept).
+**Changelog:** 2026-12-11: aligned with backend and project facts (event comments added to the report list; self-hosted fonts pending confirmation; operator-name spelling recorded as an open owner question, placeholders kept). 2026-12-13: spelling confirmed by the owner on 2026-12-13 (Butterweich.Media, butterweich.media); legal name still open.

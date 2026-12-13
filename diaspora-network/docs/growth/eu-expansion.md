@@ -1,6 +1,6 @@
 # Hodi: European Expansion Plan
 
-**Operator:** Butterweiche Media ([OPERATOR_LEGAL_NAME])
+**Operator:** Butterweich.Media ([OPERATOR_LEGAL_NAME])
 **Prepared:** 2026-12-11
 
 > **Status:**

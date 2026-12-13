@@ -1,4 +1,4 @@
-package media.butterweiche.hodi;
+package media.butterweich.hodi;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

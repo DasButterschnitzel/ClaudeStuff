@@ -1,13 +1,13 @@
 # Hodi — Technical architecture
 
-Status: 2026-12-11 · MVP architecture · owner: Butterweiche Media
+Status: 2026-12-11 · MVP architecture · owner: Butterweich.Media
 
 ## 1. Overview
 
 ```mermaid
 flowchart LR
   subgraph Clients
-    A[Android app<br/>Capacitor 9 WebView<br/>media.butterweiche.hodi]
+    A[Android app<br/>Capacitor 9 WebView<br/>media.butterweich.hodi]
     W[Web app / PWA<br/>Lovable · TanStack Start · React · TS]
   end
   subgraph Backend["Shared backend — Lovable Cloud (managed Supabase)"]
@@ -17,7 +17,7 @@ flowchart LR
     ST[Storage<br/>avatars · covers · post-media · chat-media]
     EF[Edge Functions<br/>push fan-out, cleanup jobs — planned]
   end
-  ADM[Butterweiche Media Admin Center<br/>/admin in the same web app<br/>moderation · analytics · ads · management]
+  ADM[Butterweich.Media Admin Center<br/>/admin in the same web app<br/>moderation · analytics · ads · management]
   FCM[Firebase Cloud Messaging<br/>owner project required]
   MAP[OpenFreeMap vector tiles<br/>© OpenStreetMap contributors]
 
@@ -29,7 +29,7 @@ flowchart LR
   A & W -- tiles --> MAP
 ```
 
-This mirrors the target picture: Android app + Lovable web app → one shared backend (authentication, realtime chat, file storage, database, events & maps, API & security) ↔ Butterweiche Media Admin Center.
+This mirrors the target picture: Android app + Lovable web app → one shared backend (authentication, realtime chat, file storage, database, events & maps, API & security) ↔ Butterweich.Media Admin Center.
 
 ## 2. Components and choices
 

@@ -5,7 +5,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // The static SPA bundle (dist-mobile/) is shipped inside the APK (no remote URL),
 // so the app shell starts offline and only talks to the shared Supabase backend.
 const config: CapacitorConfig = {
-  appId: 'media.butterweiche.hodi',
+  appId: 'media.butterweich.hodi',
   appName: 'Hodi',
   webDir: 'dist-mobile',
   android: {
@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
   },
   server: {
     androidScheme: 'https',
-    // Deep links: custom scheme media.butterweiche.hodi:// (auth callback, events).
+    // Deep links: custom scheme media.butterweich.hodi:// (auth callback, events).
     // Verified https App Links need a domain the owner controls (not decided yet).
   },
   plugins: {

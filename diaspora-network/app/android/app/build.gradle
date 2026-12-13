@@ -19,10 +19,10 @@ def signingValue = { String key, String envKey ->
 }
 
 android {
-    namespace = "media.butterweiche.hodi"
+    namespace = "media.butterweich.hodi"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "media.butterweiche.hodi"
+        applicationId "media.butterweich.hodi"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode ((project.findProperty('hodiVersionCode') ?: '1') as Integer)
         versionName (project.findProperty('hodiVersionName') ?: '0.1.0')
