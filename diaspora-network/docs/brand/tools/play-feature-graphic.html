@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hodi — Google Play feature graphic (1024x500)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1024px;height:500px;overflow:hidden}
+body{background:#FBF6EE;color:#15110E;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.dots{position:absolute;right:0;top:0;bottom:0;width:520px;background-image:radial-gradient(circle,rgba(45,42,134,.11) 1.5px,transparent 2px);background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.copy{position:absolute;left:64px;top:62px;width:540px}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup svg{width:56px;height:56px}
+.lockup span{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1;margin-top:-6px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:76px;line-height:.98;letter-spacing:-.035em;margin:40px 0 22px}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#E8552E;letter-spacing:-.01em;font-size:1.07em}
+p{font-size:20px;line-height:1.45;color:#655A50;max-width:470px;font-weight:500}
+.arch{position:absolute;right:92px;bottom:0;width:300px;height:420px;border-radius:999px 999px 0 0;overflow:hidden;
+  background-color:#2D2A86;
+  background-image:radial-gradient(circle,rgba(251,246,238,.20) 1.6px,transparent 2.1px),linear-gradient(rgba(251,246,238,.07) 1px,transparent 1px);
+  background-size:16px 16px,100% 32px}
+.arcs{position:absolute;inset:0;background-image:repeating-radial-gradient(circle at 50% 112%,transparent 0 22px,rgba(251,246,238,.10) 22px 23.5px)}
+.inner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:158px;height:240px;border-radius:999px 999px 0 0;background:#E8552E;box-shadow:0 0 0 11px #FBF6EE}
+.inner:after{content:"";position:absolute;left:50%;bottom:48px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#F5B700}
+.threshold{position:absolute;right:62px;bottom:0;width:360px;height:12px;background:#F1E7D8;border-radius:6px 6px 0 0}
+.bub{position:absolute;font-weight:600;font-size:22px;padding:12px 20px;box-shadow:0 18px 34px -18px rgba(21,17,14,.45)}
+.b1{right:330px;top:150px;background:#fff;color:#15110E;border-radius:22px 22px 6px 22px;border:1px solid #E6DACA}
+.b2{right:40px;top:96px;background:#C2401C;color:#fff;border-radius:22px 22px 22px 6px}
+.b1 i,.b2 i{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:27px}
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="copy">
+    <div class="lockup">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#2D2A86"/><path d="M168 404V246a88 88 0 0 1 176 0v158" fill="none" stroke="#F0643A" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="36" fill="#F5B700"/></svg>
+      <span>hodi</span>
+    </div>
+    <h1>Say Hodi.<br>Find your <em>people.</em></h1>
+    <p>Communities, events and chats for African and diaspora communities across Europe.</p>
+  </div>
+  <div class="threshold"></div>
+  <div class="arch"><div class="arcs"></div><div class="inner"></div></div>
+  <div class="bub b1"><i>Hodi!</i></div>
+  <div class="bub b2"><i>Karibu!</i></div>
+</body>
+</html>

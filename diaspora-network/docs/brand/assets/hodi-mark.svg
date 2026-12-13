@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hodi">
+  <rect width="512" height="512" rx="116" fill="#2D2A86"/>
+  <path d="M168 404V246a88 88 0 0 1 176 0v158" fill="none" stroke="#F0643A" stroke-width="46" stroke-linecap="round"/>
+  <circle cx="256" cy="318" r="36" fill="#F5B700"/>
+</svg>
