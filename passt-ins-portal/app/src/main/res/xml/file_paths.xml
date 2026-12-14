@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Teilen: nur „Meine PDFs" ist freigegeben (je Teilen nur Lesezugriff auf genau eine Datei). -->
-<paths>
-    <files-path name="pdf" path="ablage/" />
-</paths>
