@@ -85,8 +85,19 @@ interface HandoffStrings {
 }
 
 object Bidi {
-    /** First-strong isolate around user text so mixed-direction names don't reorder surrounding punctuation. */
-    fun isolate(s: String): String = "⁨$s⁩"
+    private const val FSI = '\u2068'
+    private const val PDI = '\u2069'
+
+    /** True for characters of right-to-left scripts (Hebrew, Arabic, Syriac, Thaana, N'Ko and their presentation forms). */
+    fun isRtl(c: Char): Boolean = c in '\u0590'..'\u08FF' || c in '\uFB1D'..'\uFDFF' || c in '\uFE70'..'\uFEFF'
+
+    /**
+     * First-strong isolate around user text so mixed-direction names don't reorder surrounding punctuation.
+     * Needed only when right-to-left text is involved; pure left-to-right text stays free of invisible marks,
+     * which some older messaging apps draw as boxes.
+     */
+    fun isolate(s: String, rtlContext: Boolean = false): String =
+        if (rtlContext || s.any(::isRtl)) "$FSI$s$PDI" else s
 }
 
 /** Privacy-first plain text: no photos, no private notes, no device data. Readable without the app. */

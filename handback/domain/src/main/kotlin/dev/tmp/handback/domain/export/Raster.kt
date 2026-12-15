@@ -98,4 +98,26 @@ object SafeCopy {
         val cropped = edit.crop?.let { work.crop(it) } ?: work
         return cropped.downscale(maxSide)
     }
+
+    /**
+     * Same privacy guarantee but keeps the full frame, so normalized pin coordinates stay valid in a shared job
+     * file: everything outside the crop is painted over instead of being cut away.
+     */
+    fun makeFullFrame(source: Raster, edit: PrivacyEdit, maxSide: Int): Raster {
+        val work = source.copy().forceOpaque()
+        for (m in edit.masks) {
+            val b = work.bounds(m)
+            work.fillRect(b[0], b[1], b[2], b[3], Raster.PATCH)
+        }
+        edit.crop?.let { c ->
+            // Inner bounds rounded inward so no pixel outside the crop survives.
+            val l = kotlin.math.ceil(c.l * work.width).toInt(); val t = kotlin.math.ceil(c.t * work.height).toInt()
+            val r = kotlin.math.floor(c.r * work.width).toInt(); val b = kotlin.math.floor(c.b * work.height).toInt()
+            work.fillRect(0, 0, work.width, t, Raster.PATCH)
+            work.fillRect(0, b, work.width, work.height, Raster.PATCH)
+            work.fillRect(0, t, l, b, Raster.PATCH)
+            work.fillRect(r, t, work.width, b, Raster.PATCH)
+        }
+        return work.downscale(maxSide)
+    }
 }

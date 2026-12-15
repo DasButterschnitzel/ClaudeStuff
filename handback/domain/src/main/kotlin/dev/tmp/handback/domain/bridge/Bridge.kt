@@ -110,7 +110,10 @@ object BridgeProtocol {
             dark = dark, zones = zones.take(MAX_ZONES), tokens = tokens, labels = labels)
     }
 
-    fun encode(s: SceneState): String = Json.encodeToString(SceneState.serializer(), s)
+    /** Every field is always written: the page checks for the exact key set, including the version. */
+    private val out = Json { encodeDefaults = true; explicitNulls = true }
+
+    fun encode(s: SceneState): String = out.encodeToString(SceneState.serializer(), s)
 
     /**
      * Session guard: fixed origin, main frame only, monotonic revisions, token allow-list and a token-bucket

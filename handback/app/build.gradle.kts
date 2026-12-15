@@ -7,16 +7,89 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+/**
+ * Copies the prebuilt Three.js overview (web3d/dist, built by `tools/run.sh web3d`) into generated assets.
+ * Only the three allow-listed files are copied; anything else in dist is ignored.
+ */
+abstract class SyncWeb3d : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val dist: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val out: DirectoryProperty
+
+    @get:Input
+    abstract val required: Property<Boolean>
+
+    @TaskAction
+    fun sync() {
+        val target = out.get().asFile.resolve("web3d")
+        target.deleteRecursively()
+        target.mkdirs()
+        val names = listOf("index.html", "overview.js", "overview.css")
+        val files = dist.files.associateBy { it.name }
+        val missing = names.filter { files[it]?.isFile != true }
+        if (missing.isNotEmpty()) {
+            if (required.get()) throw GradleException("web3d bundle missing $missing — run tools/run.sh web3d")
+            logger.warn("web3d bundle missing $missing; the app will use the native overview only")
+            return
+        }
+        names.forEach { files.getValue(it).copyTo(target.resolve(it), overwrite = true) }
+    }
+}
+
+val web3dDir = rootProject.layout.projectDirectory.dir("web3d/dist")
+val syncWeb3d = tasks.register<SyncWeb3d>("syncWeb3d") {
+    dist.from(web3dDir.file("index.html"), web3dDir.file("overview.js"), web3dDir.file("overview.css"))
+    required.set(providers.gradleProperty("handback.requireWeb3d").map { it.toBoolean() }.orElse(false))
+}
+
 android {
     namespace = "dev.tmp.handback"
     compileSdk = 36
 
     defaultConfig {
+        // Temporary development namespace until a verified publisher namespace exists (see release/status.md).
         applicationId = providers.gradleProperty("handback.applicationId").get()
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = providers.gradleProperty("handback.versionCode").map { it.toInt() }.getOrElse(1)
+        versionName = providers.gradleProperty("handback.versionName").getOrElse("1.0.0")
+        vectorDrawables { useSupportLibrary = false }
+    }
+
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // No signing config on purpose: release bundles are emitted unsigned until a verified upload
+            // identity is provided through approved secret storage.
+            signingConfig = null
+        }
+        create("qa") {
+            initWith(getByName("release"))
+            // Separately labeled QA build, signed with the local Android debug test key. Not for distribution.
+            applicationIdSuffix = ".qa"
+            versionNameSuffix = "-qa-test-signed"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
+    }
+
+    bundle {
+        language { enableSplit = false }
+        density { enableSplit = true }
+        abi { enableSplit = true }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
     }
 
     compileOptions {
@@ -29,10 +102,38 @@ android {
         buildConfig = true
     }
 
+    packaging {
+        resources {
+            excludes += listOf("META-INF/*.kotlin_module", "META-INF/AL2.0", "META-INF/LGPL2.1", "DebugProbesKt.bin", "kotlin-tooling-metadata.json")
+        }
+    }
+
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = true
+        warningsAsErrors = false
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck")
+        htmlReport = true
+        xmlReport = true
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all {
+                it.maxHeapSize = "4g"
+                it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                it.systemProperty("handback.captureOut", rootProject.layout.projectDirectory.dir("evidence/raw").asFile.absolutePath)
+                it.systemProperty("handback.locales", providers.gradleProperty("handback.captureLocales").getOrElse(""))
+                it.systemProperty("handback.reportOut", layout.buildDirectory.dir("reports/handback").get().asFile.absolutePath)
+            }
         }
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(syncWeb3d, SyncWeb3d::out)
     }
 }
 
@@ -48,10 +149,20 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.webkit)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.exifinterface)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
     debugImplementation(libs.compose.ui.test.manifest)

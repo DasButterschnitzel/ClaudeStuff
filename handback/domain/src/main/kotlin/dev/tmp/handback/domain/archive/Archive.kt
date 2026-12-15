@@ -86,15 +86,17 @@ object ArchiveFormat {
             kind = kind, createdAt = createdAt, appVersion = appVersion, title = title, eventCount = events.size,
             photos = sorted.map { ArchivePhoto(it.id, "photos/${it.id}.${it.ext}", sha256(it.bytes), it.bytes.size.toLong()) },
         )
-        ZipOutputStream(out).use { zip ->
-            fun put(name: String, data: ByteArray) {
-                val e = ZipEntry(name); e.time = ENTRY_TIME
-                zip.putNextEntry(e); zip.write(data); zip.closeEntry()
-            }
-            put("manifest.json", json.encodeToString(ArchiveManifest.serializer(), manifest).toByteArray())
-            put("events.json", EventJson.json.encodeToString(eventsSerializer, events).toByteArray())
-            for (p in sorted) put("photos/${p.id}.${p.ext}", p.bytes)
+        // The caller owns [out] (it may still need to sync it), so the zip is finished, not closed.
+        val zip = ZipOutputStream(out)
+        fun put(name: String, data: ByteArray) {
+            val e = ZipEntry(name); e.time = ENTRY_TIME
+            zip.putNextEntry(e); zip.write(data); zip.closeEntry()
         }
+        put("manifest.json", json.encodeToString(ArchiveManifest.serializer(), manifest).toByteArray())
+        put("events.json", EventJson.json.encodeToString(eventsSerializer, events).toByteArray())
+        for (p in sorted) put("photos/${p.id}.${p.ext}", p.bytes)
+        zip.finish()
+        zip.flush()
     }
 
     /** Validates entry names before anything is written. Rejects traversal, absolute and odd paths. */

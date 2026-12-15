@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Source strings (en-US). Translators: keep placeholders (%1$s, %1$d) and the meaning of "put back" / "missing".
+  "Missing" (blocked) means: the user looked and could not return these units; it is never the same as returned.
+-->
+<resources>
+    <string name="app_name" translatable="false">Handback</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_ok">OK</string>
+    <string name="action_add">Add</string>
+    <string name="action_share">Share</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_more">More options</string>
+    <string name="action_search">Search</string>
+    <string name="copied">Copied</string>
+    <string name="undone">Undone</string>
+    <string name="nothing_to_undo">Nothing to undo</string>
+
+    <!-- Home -->
+    <string name="home_remember">Remember this room</string>
+    <string name="home_remember_sub">Take or pick a photo, then mark where things belong.</string>
+    <string name="home_put_back">Put things back</string>
+    <string name="home_put_back_sub">See what still needs to go back, room by room.</string>
+    <string name="home_jobs">Your jobs</string>
+    <string name="home_templates">Venue templates</string>
+    <string name="home_empty">No jobs yet. Start with “Remember this room”, or try the example hall.</string>
+    <string name="home_pick_job">Which job?</string>
+    <string name="home_import">Open a job file</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_help">Help</string>
+    <string name="badge_example">Example</string>
+    <string name="badge_template">Template</string>
+    <string name="badge_imported">Imported snapshot</string>
+    <string name="updated_at">Updated %1$s</string>
+
+    <plurals name="left_count">
+        <item quantity="one">%d left</item>
+        <item quantity="other">%d left</item>
+    </plurals>
+    <plurals name="missing_count">
+        <item quantity="one">%d missing</item>
+        <item quantity="other">%d missing</item>
+    </plurals>
+
+    <string name="status_empty">Nothing added yet</string>
+    <string name="status_open">Still open</string>
+    <string name="status_ready">Ready to close</string>
+    <string name="status_ready_exceptions">Ready to close with exceptions</string>
+    <string name="status_closed_all">All returned</string>
+    <string name="status_closed_exceptions">Closed with exceptions</string>
+
+    <!-- New job -->
+    <string name="new_job_name">Name of this job</string>
+    <string name="new_job_name_hint">e.g. Saturday rehearsal</string>
+    <string name="new_job_default">Room %1$s</string>
+    <string name="room_name">Room name</string>
+    <string name="room_default">Main room</string>
+    <string name="photo_pick">Choose a photo</string>
+    <string name="photo_pick_many">Choose photos</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_take_sub">Opens your camera app</string>
+    <string name="photo_no_camera">No camera app is available. Choose a photo instead.</string>
+    <string name="photo_cancelled">No photo was added.</string>
+    <string name="start_without_photo">Start without a photo</string>
+    <string name="importing">Saving photo…</string>
+    <string name="import_access_lost">The photo can no longer be opened. Choose it again.</string>
+    <string name="import_not_image">That file isn’t a picture.</string>
+    <string name="import_damaged">The picture seems damaged and can’t be opened.</string>
+    <string name="import_too_large">The picture is too large to open on this phone.</string>
+    <string name="import_no_space">Your phone is almost out of space. Free some space and try again.</string>
+    <string name="import_unsupported">This picture format can’t be opened on this phone.</string>
+    <plurals name="import_some_failed">
+        <item quantity="one">%d photo couldn’t be added.</item>
+        <item quantity="other">%d photos couldn’t be added.</item>
+    </plurals>
+
+    <!-- Angles -->
+    <string name="angle_question">Where are you standing?</string>
+    <string name="angle_from_stage">From the stage</string>
+    <string name="angle_facing_entrance">Facing the entrance</string>
+    <string name="angle_from_door">From the door</string>
+    <string name="angle_from_window">From the window</string>
+    <string name="angle_other">Other angle</string>
+    <string name="angle_label">Angle name</string>
+    <string name="add_angle">Add angle</string>
+    <string name="rename_angle">Rename angle</string>
+    <string name="replace_photo">Replace photo</string>
+    <string name="replace_photo_explain">Marks stay. Ones that no longer match are flagged so you can move them.</string>
+    <string name="remove_angle">Remove angle</string>
+    <string name="add_room">Add room</string>
+    <string name="add_zone">Add zone</string>
+    <string name="zone_name">Zone name</string>
+    <string name="rooms">Rooms</string>
+    <string name="no_zone">Whole room</string>
+
+    <!-- Job tabs -->
+    <string name="tab_mark">Mark</string>
+    <string name="tab_restore">Put back</string>
+    <string name="tab_compare">Compare</string>
+    <string name="tab_handover">Hand over</string>
+    <string name="job_menu_overview">Overview</string>
+    <string name="job_menu_before_start">Before we start</string>
+    <string name="job_menu_close">Close job</string>
+    <string name="job_menu_rename">Rename job</string>
+    <string name="job_menu_delete">Delete job</string>
+
+    <!-- Mark -->
+    <string name="mark_hint">Tap an object to mark it.</string>
+    <string name="mark_hint_area">Drag across the photo to outline an area.</string>
+    <string name="mark_mode_point">Point</string>
+    <string name="mark_mode_area">Area</string>
+    <string name="mark_without_photo">Add without a photo</string>
+    <string name="mark_list">Marks on this photo</string>
+    <string name="mark_none">No marks on this angle yet.</string>
+    <string name="mark_needs_remap">Photo replaced: drag this mark to the right spot</string>
+    <string name="mark_move">Move mark</string>
+    <string name="mark_remove">Remove mark</string>
+    <string name="mark_no_photo_room">This room has no photo yet.</string>
+    <string name="show_all">Show all</string>
+    <string name="show_open">Show open only</string>
+    <plurals name="marks_on_photo">
+        <item quantity="one">%d mark on this photo</item>
+        <item quantity="other">%d marks on this photo</item>
+    </plurals>
+
+    <!-- Item editor -->
+    <string name="item_new">New item</string>
+    <string name="item_edit">Edit item</string>
+    <string name="item_label">What is it?</string>
+    <string name="item_label_hint">e.g. Folding chairs</string>
+    <string name="item_qty">How many?</string>
+    <string name="item_qty_less">One fewer</string>
+    <string name="item_qty_more">One more</string>
+    <string name="item_dest_room">Goes back to</string>
+    <string name="item_dest_zone">Zone</string>
+    <string name="item_dest_note">Exact spot (optional)</string>
+    <string name="item_dest_note_hint">e.g. Two rows facing the stage</string>
+    <string name="item_is_task">This is a task, not an object</string>
+    <string name="task_hint">e.g. Return the key to the host</string>
+    <string name="task_explain">Tasks are ticked by hand. A photo never proves a task is done.</string>
+    <string name="item_reuse">Already marked from another angle?</string>
+    <string name="item_reuse_none">Nothing else marked in this room yet.</string>
+    <string name="item_link">Link #%1$d %2$s</string>
+    <string name="item_linked">Linked #%1$d to this angle</string>
+    <string name="item_added">#%1$d added</string>
+    <string name="item_duplicate">#%1$d “%2$s” looks like the same thing. Link it instead of adding a duplicate?</string>
+    <string name="item_link_instead">Link existing</string>
+    <string name="item_add_anyway">Add anyway</string>
+    <string name="item_label_required">Give it a short name.</string>
+    <string name="item_number">#%1$d</string>
+    <string name="item_delete_confirm">Delete #%1$d %2$s? You can undo this.</string>
+    <string name="item_deleted">#%1$d deleted</string>
+    <string name="qty_below_accounted">%1$d are already back or missing. Correct those first.</string>
+    <string name="item_split">Split across places</string>
+    <string name="item_split_explain">The parts must add up to %1$d. Each part keeps its own count.</string>
+    <string name="item_split_part">Part %1$d</string>
+    <string name="item_split_sum">Parts add up to %1$d of %2$d</string>
+    <string name="item_split_counts">Split before anything is counted.</string>
+    <string name="item_group">Part of #%1$d %2$s</string>
+
+    <!-- Temporary changes -->
+    <string name="temp_section">Temporary change</string>
+    <string name="temp_now_at">Where is it now?</string>
+    <string name="temp_now_at_hint">e.g. Stacked behind the stage</string>
+    <string name="temp_box">Box or container</string>
+    <string name="temp_box_hint">e.g. Blue crate 3</string>
+    <string name="temp_source_photo">Photo of where it is now</string>
+    <string name="detail_photo">Detail photo</string>
+    <string name="detail_add">Add detail photo</string>
+    <string name="bundle_create">Make a bundle</string>
+    <string name="bundle_name">Bundle name</string>
+    <string name="bundle_name_hint">e.g. Back to the cupboard</string>
+    <string name="bundle_return">Everything in this bundle is back</string>
+    <string name="bundles">Bundles</string>
+    <string name="bundle_members">Pick items for this bundle</string>
+
+    <!-- Before we start -->
+    <string name="check_title">Before we start</string>
+    <string name="check_ok">Everything looks ready.</string>
+    <string name="issue_no_rooms">No room yet.</string>
+    <string name="issue_no_items">No items yet.</string>
+    <string name="issue_room_no_photo">%1$s has items but no photo.</string>
+    <string name="issue_view_no_label">An angle has no name.</string>
+    <string name="issue_item_no_place">#%1$d %2$s has no place to go back to.</string>
+    <string name="issue_remap">#%1$d %2$s: its mark needs moving after a photo was replaced.</string>
+    <string name="issue_duplicate">#%1$d and #%2$d may be the same thing.</string>
+    <string name="search_hint">Search items, rooms, notes or #number</string>
+    <string name="search_none">Nothing found.</string>
+
+    <!-- Put back -->
+    <string name="restore_caption">to put back</string>
+    <string name="restore_all_back">Nothing left to put back</string>
+    <string name="filter_open">To do</string>
+    <string name="filter_missing">Missing</string>
+    <string name="filter_all">Show all</string>
+    <string name="restore_empty_filter">Nothing here.</string>
+    <string name="counts_back">%1$d of %2$d back</string>
+    <string name="counts_task_done">Done</string>
+    <string name="counts_task_open">To do</string>
+    <string name="counts_task_blocked">Not possible</string>
+    <string name="plus_one">+1</string>
+    <string name="plus_one_cd">One more %1$s put back</string>
+    <string name="return_all">All back</string>
+    <string name="task_done">Mark done</string>
+    <string name="returned_snack">#%1$d %2$s: all back</string>
+    <string name="set_exact">Set exact count</string>
+    <string name="exact_title">How many are back?</string>
+    <string name="block">Can’t find some</string>
+    <string name="block_title">Mark as missing</string>
+    <string name="block_qty">How many are missing?</string>
+    <string name="block_reason">What happened?</string>
+    <string name="block_reason_hint">e.g. Not in the storage room</string>
+    <string name="block_reason_required">Say briefly why, so the host knows.</string>
+    <string name="recover">Found</string>
+    <string name="recover_title">How many did you find?</string>
+    <string name="unblock">Not missing after all</string>
+    <string name="host_review">Ask the host</string>
+    <string name="host_review_on">Flagged for the host</string>
+    <string name="host_review_off">Remove host flag</string>
+    <string name="note_add">Add note</string>
+    <string name="note_hint">Note</string>
+    <string name="note_private">Only for me (never shared)</string>
+    <string name="note_private_badge">Private</string>
+    <string name="notes">Notes</string>
+    <string name="other_angles">Other angles</string>
+    <string name="no_photo_item">No photo for this item.</string>
+    <string name="restore_manual_only">You mark items as back yourself. The app never decides that from a photo.</string>
+    <string name="goes_to">Goes to %1$s</string>
+    <string name="now_at">Now at: %1$s</string>
+    <string name="in_box">In: %1$s</string>
+    <string name="missing_reason">Missing: %1$s</string>
+    <string name="unplaced">No place set</string>
+    <string name="room_zone">%1$s · %2$s</string>
+
+    <!-- Compare -->
+    <string name="compare_need_after">Take an “after” photo from the same spot to compare.</string>
+    <string name="compare_take_after">Take after photo</string>
+    <string name="compare_pick_after">Choose after photo</string>
+    <string name="compare_mode_side">Side by side</string>
+    <string name="compare_mode_wipe">Wipe</string>
+    <string name="compare_mode_fade">Fade</string>
+    <string name="compare_blink">Hold to blink</string>
+    <string name="compare_fade_amount">After photo visibility</string>
+    <string name="compare_wipe_handle">Wipe position</string>
+    <string name="compare_align">Line up photos</string>
+    <string name="compare_align_explain">Tap the same fixed point (a door corner, a window edge) in the reference photo, then in the after photo. Two pairs are enough; more pairs check the fit.</string>
+    <string name="compare_align_ref">Tap point %1$d on the reference photo</string>
+    <string name="compare_align_after">Tap point %1$d on the after photo</string>
+    <string name="compare_align_apply">Use these points</string>
+    <string name="compare_align_clear">Clear points</string>
+    <string name="align_good">Lined up well.</string>
+    <string name="align_rough">Roughly lined up. Check by eye.</string>
+    <string name="align_poor">These photos don’t line up well. Showing them side by side.</string>
+    <string name="align_too_few">Add at least two pairs of points.</string>
+    <string name="align_coincident">Pick points further apart.</string>
+    <string name="align_mirrored">The points look mirrored. Check their order.</string>
+    <string name="align_unstable">These points don’t give a stable fit.</string>
+    <string name="reset_zoom">Reset</string>
+    <string name="compare_disclaimer">Comparing helps your eyes. It isn’t an automatic check or proof of anything.</string>
+    <string name="compare_reference">Reference</string>
+    <string name="compare_after">After</string>
+    <string name="compare_remove_after">Remove after photo</string>
+
+    <!-- Hand over -->
+    <string name="pdf_checklist">Printable checklist (PDF)</string>
+    <string name="pdf_checklist_sub">Room by room, with numbers, counts, notes and photo snippets.</string>
+    <plurals name="pdf_draft_note">
+        <item quantity="one">Saved as a draft while %d is left.</item>
+        <item quantity="other">Saved as a draft while %d are left.</item>
+    </plurals>
+    <string name="pdf_with_photos">Include photo snippets</string>
+    <string name="text_summary">Text summary</string>
+    <string name="text_summary_sub">No photos, no private notes. Readable on any phone.</string>
+    <string name="archive_share">Job file for a helper</string>
+    <string name="archive_share_sub">Private notes removed. Photos use your blackouts.</string>
+    <string name="archive_backup">Private backup</string>
+    <string name="archive_backup_sub">Everything, including private notes. Keep it to yourself.</string>
+    <string name="snapshot_warning">A job file is a snapshot. Changes made on two phones don’t sync.</string>
+    <string name="privacy_title">Photo privacy</string>
+    <string name="privacy_explain">Black out faces, addresses or anything private before sharing. Location and camera details are always removed.</string>
+    <string name="privacy_mask">Black out</string>
+    <string name="privacy_crop">Crop</string>
+    <string name="privacy_clear">Clear</string>
+    <string name="privacy_preview">Preview what’s shared</string>
+    <string name="privacy_preview_title">This is exactly what leaves the phone</string>
+    <string name="privacy_drag_hint">Drag across the photo.</string>
+    <string name="export_saving">Preparing…</string>
+    <string name="export_saved">Saved</string>
+    <string name="export_failed">Couldn’t finish. Nothing was changed. Try again.</string>
+    <string name="export_no_space">Not enough space to prepare the file.</string>
+    <string name="save_to_files">Save to files</string>
+    <string name="photo_unavailable">Photo unavailable</string>
+
+    <!-- Import -->
+    <string name="import_title">Open job file</string>
+    <string name="import_created">Created %1$s</string>
+    <string name="import_version">Made with version %1$s · format %2$d</string>
+    <string name="import_kind_share">Shared job file</string>
+    <string name="import_kind_backup">Private backup</string>
+    <string name="import_as_new">Import as a new job</string>
+    <string name="import_done">Imported as a new job</string>
+    <string name="import_failed_corrupt">This file is damaged or isn’t a job file.</string>
+    <string name="import_failed_version">This file was made by a newer version of the app.</string>
+    <string name="import_failed_large">This file is too large.</string>
+    <string name="import_failed_unsafe">This file contains unexpected content and was not opened.</string>
+    <string name="imported_from">Imported snapshot · created %1$s</string>
+
+    <!-- Close -->
+    <string name="close_title">Close job</string>
+    <string name="close_all_returned">Close: all returned</string>
+    <string name="close_with_exceptions">Close with exceptions</string>
+    <plurals name="close_still_open">
+        <item quantity="one">Still open: %d left to put back</item>
+        <item quantity="other">Still open: %d left to put back</item>
+    </plurals>
+    <string name="close_review">Check the counts</string>
+    <string name="close_blocked_list">These are missing:</string>
+    <string name="close_ack">I’ve seen every missing item</string>
+    <string name="close_final_compare">Final comparison (optional)</string>
+    <string name="close_preview">Preview handover</string>
+    <string name="close_empty">Add something before closing.</string>
+    <string name="closed_all">Closed: all returned</string>
+    <string name="closed_exceptions">Closed with exceptions</string>
+    <string name="reopen">Reopen job</string>
+    <string name="job_closed_banner">This job is closed. Reopen it to change anything.</string>
+    <string name="template_save">Save as venue template</string>
+    <string name="template_name">Venue name</string>
+    <string name="template_reuse_images">Reuse these photos in the template</string>
+    <string name="template_explain">Only rooms, angles, items, quantities and destinations are kept. Counts, missing items, notes, temporary changes, after photos and the closing state are never copied.</string>
+    <string name="template_saved">Template saved</string>
+    <string name="template_start">Start a job from this template</string>
+    <string name="template_new_job">%1$s, new job</string>
+    <string name="delete_job">Delete permanently</string>
+    <string name="delete_job_explain">Removes this job from this phone: its events, photos no other job uses, thumbnails and prepared exports. Copies you already shared or saved elsewhere aren’t affected.</string>
+    <string name="deleted">Deleted</string>
+    <string name="rename_job">Rename</string>
+
+    <!-- Overview -->
+    <string name="overview_title">Overview</string>
+    <string name="overview_flat">Flat view</string>
+    <string name="overview_3d">3D view</string>
+    <string name="overview_schematic">Schematic only: places are set out in order, not as a floor plan.</string>
+    <string name="overview_unavailable">The 3D view isn’t available on this phone. Showing the flat view.</string>
+    <string name="overview_failed">The 3D view stopped. Showing the flat view.</string>
+    <string name="overview_reset">Reset view</string>
+    <string name="overview_rotate_left">Turn left</string>
+    <string name="overview_rotate_right">Turn right</string>
+    <string name="overview_zoom_in">Zoom in</string>
+    <string name="overview_zoom_out">Zoom out</string>
+    <string name="overview_done">Done</string>
+    <string name="overview_left">left</string>
+    <string name="overview_missing">missing</string>
+    <string name="overview_list">List</string>
+    <string name="cd_token">#%1$d %2$s, %3$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">Phone language</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="settings_theme_system">Follow phone</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_evening">Evening mode</string>
+    <string name="settings_evening_sub">Calm high contrast with bigger buttons.</string>
+    <string name="settings_motion">Reduce motion</string>
+    <string name="settings_motion_sub">No sliding or blinking animations.</string>
+    <string name="settings_overview">3D overview</string>
+    <string name="settings_overview_sub">Turn off to always use the flat view.</string>
+    <string name="settings_example">Restore example hall</string>
+    <string name="settings_example_done">Example hall restored</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_licenses">Open-source licences</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_reset">Reset settings</string>
+    <string name="settings_reset_done">Settings reset</string>
+    <string name="settings_delete_all">Delete all data</string>
+    <string name="settings_delete_all_explain">Deletes every job, template and photo stored by this app on this phone. Files you exported earlier aren’t affected.</string>
+    <string name="settings_delete_all_done">All data deleted</string>
+    <string name="settings_storage">Stored on this phone: %1$s</string>
+    <string name="settings_offline">Works offline. No account, no ads, no tracking.</string>
+
+    <!-- Help -->
+    <string name="help_title">Help</string>
+    <string name="help_mark_title">Mark where things belong</string>
+    <string name="help_mark_body">Before you move anything, take a photo from a spot you can find again. Tap each object and say how many there are and where they go back. Add a second angle and link the same item instead of adding it twice.</string>
+    <string name="help_move_title">Note what you moved</string>
+    <string name="help_move_body">When something goes somewhere else for a while, note where it is now or which box it’s in. Tasks like “Return the key” need no photo.</string>
+    <string name="help_restore_title">Put things back</string>
+    <string name="help_restore_body">The list shows only what is left, room by room. Tap +1 as you go, or All back. If something can’t be found, mark it missing with a short reason. Everything can be undone.</string>
+    <string name="help_compare_title">Compare before and after</string>
+    <string name="help_compare_body">Take an after photo from the same spot. Wipe, fade or hold to blink. If the photos don’t line up, tap the same fixed points in both. It helps your eyes; it isn’t proof.</string>
+    <string name="help_handover_title">Hand over</string>
+    <string name="help_handover_body">Share a printable checklist, a text summary or a job file for a helper. Black out anything private first. Shared files are snapshots: two phones don’t sync.</string>
+    <string name="help_close_title">Close and reuse</string>
+    <string name="help_close_body">Close when everything is back, or close with exceptions after reviewing what is missing. Save the venue as a template for next time: counts and notes start fresh.</string>
+
+    <!-- Privacy (in-app) -->
+    <string name="privacy_page_title">Privacy</string>
+    <string name="privacy_page_body">Handback works entirely on this phone. It has no internet permission, no account, no ads, no analytics and no tracking.\n\nPhotos you choose or take are copied into the app’s private storage. Location and camera details are removed when a photo is saved. Your original photo is never changed.\n\nNothing leaves the phone unless you share or save a file yourself. Before sharing you can black out parts of photos and preview exactly what will be shared. Private notes are never included in shared files.\n\nThe app’s data is excluded from cloud backup and device transfer. “Delete permanently” and “Delete all data” remove the data from this phone. Copies you already shared or saved elsewhere are outside the app and aren’t affected.</string>
+
+    <!-- Licences -->
+    <string name="licenses_title">Open-source licences</string>
+
+    <!-- Example hall -->
+    <string name="example_title">Example: community hall</string>
+    <string name="example_room">Hall</string>
+    <string name="example_zone_seating">Seating</string>
+    <string name="example_chairs">Folding chairs</string>
+    <string name="example_chairs_dest">Two rows of six facing the stage</string>
+    <string name="example_signs">Direction signs</string>
+    <string name="example_signs_dest">One by the entrance, one by the stage steps</string>
+    <string name="example_table">Folding table</string>
+    <string name="example_table_dest">Against the right-hand wall</string>
+    <string name="example_key_task">Return the key to the host</string>
+    <string name="example_chairs_now">Stacked by the right wall</string>
+
+    <!-- Hand-over document (PDF and text). Placeholders are pre-formatted. -->
+    <string name="doc_heading">%1$s</string>
+    <string name="doc_draft">DRAFT: %1$s</string>
+    <string name="doc_totals">%1$d of %2$d back · %3$d missing · %4$d to put back</string>
+    <string name="doc_tasks">Tasks: %1$d of %2$d done · %3$d not possible</string>
+    <string name="doc_room_none">No room set</string>
+    <string name="doc_line">#%1$d %2$s · %3$s</string>
+    <string name="doc_line_task">#%1$d %2$s · %3$s</string>
+    <string name="doc_destination">Goes to: %1$s</string>
+    <string name="doc_now_at">Now at: %1$s</string>
+    <string name="doc_in_box">In: %1$s</string>
+    <string name="doc_blocked">#%1$d %2$s: %3$d missing · %4$s</string>
+    <string name="doc_blocked_task">#%1$d %2$s: not possible · %3$s</string>
+    <string name="doc_note">Note: %1$s</string>
+    <string name="doc_exceptions">Missing or not possible</string>
+    <string name="doc_host_review">For the host to check</string>
+    <string name="doc_footer">Made with Handback. Counts were entered by hand; photos are for orientation only.</string>
+    <string name="doc_page">Page %1$d of %2$d</string>
+    <string name="doc_reason_none">no reason given</string>
+
+    <!-- Accessibility -->
+    <string name="cd_marker">#%1$d %2$s, %3$s</string>
+    <string name="cd_reference_photo">Reference photo, %1$s</string>
+    <string name="cd_after_photo">After photo, %1$s</string>
+    <string name="cd_detail_photo">Detail photo of %1$s</string>
+    <string name="cd_illustration">Illustration</string>
+    <string name="error_generic">Something went wrong. Nothing was changed.</string>
+    <string name="error_closed">This job is closed. Reopen it to make changes.</string>
+    <string name="error_not_enough">Only %1$d available.</string>
+</resources>

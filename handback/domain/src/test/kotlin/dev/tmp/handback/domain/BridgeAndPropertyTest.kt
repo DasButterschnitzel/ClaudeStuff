@@ -57,6 +57,10 @@ class BridgeAndPropertyTest {
         // Scene carries no notes, photos or people.
         val json = BridgeProtocol.encode(scene)
         assertFalse(json.contains("p-stage")); assertFalse(json.contains("Under the window"))
+        // The page requires the exact key set, version included.
+        val keys = kotlinx.serialization.json.Json.parseToJsonElement(json).let { it as kotlinx.serialization.json.JsonObject }.keys
+        assertEquals(setOf("v", "rev", "dir", "reducedMotion", "tier", "dark", "zones", "tokens", "labels"), keys)
+        assertTrue(json.startsWith("{\"v\":1,"))
     }
 
     @Test
@@ -118,5 +122,13 @@ class BridgeAndPropertyTest {
         assertTrue(text.contains("DRAFT - 4 left")); assertTrue(text.contains("#1 Chairs 9/12")); assertTrue(text.contains("#2 blocked 1: Missing"))
         assertFalse(text.contains("0170")); assertFalse(text.contains("p-stage"))
         assertEquals(JobStatus.STILL_OPEN, Queries.summary(h.state).status)
+    }
+
+    @Test
+    fun `bidi isolation only where right-to-left text is involved`() {
+        assertEquals("Hall", Bidi.isolate("Hall"))
+        assertEquals("\u2068Hall\u2069", Bidi.isolate("Hall", rtlContext = true))
+        assertEquals("\u2068\u05D0\u05D5\u05DC\u05DD 2\u2069", Bidi.isolate("\u05D0\u05D5\u05DC\u05DD 2"))
+        assertEquals("\u2068\u0642\u0627\u0639\u0629\u2069", Bidi.isolate("\u0642\u0627\u0639\u0629"))
     }
 }

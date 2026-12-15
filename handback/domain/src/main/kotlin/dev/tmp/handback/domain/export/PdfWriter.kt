@@ -13,8 +13,12 @@ object PdfWriter {
 
     data class Page(val raster: Raster, val widthPt: Double = 595.28, val heightPt: Double = 841.89)
 
-    fun write(out: OutputStream, pages: List<Page>, title: String, lang: String) {
-        require(pages.isNotEmpty()) { "no pages" }
+    fun write(out: OutputStream, pages: List<Page>, title: String, lang: String) =
+        write(out, pages.size, { pages[it] }, title, lang)
+
+    /** Streaming variant: pages are produced one at a time, so only one page of pixels is in memory. */
+    fun write(out: OutputStream, pageCount: Int, page: (Int) -> Page, title: String, lang: String) {
+        require(pageCount > 0) { "no pages" }
         val w = CountingOut(out)
         val offsets = ArrayList<Long>()
         fun obj(n: Int, body: () -> Unit) {
@@ -23,13 +27,14 @@ object PdfWriter {
             w.ascii("$n 0 obj\n"); body(); w.ascii("\nendobj\n")
         }
         w.ascii("%PDF-1.4\n%âãÏÓ\n".let { s -> String(s.toByteArray(Charsets.ISO_8859_1), Charsets.ISO_8859_1) })
-        val n = pages.size
+        val n = pageCount
         // Object numbering: 1 catalog, 2 pages, 3 info, then 3 objects per page (page, content, image).
         val kids = (0 until n).joinToString(" ") { "${4 + it * 3} 0 R" }
         obj(1) { w.ascii("<< /Type /Catalog /Pages 2 0 R /Lang ${pdfText(lang)} >>") }
         obj(2) { w.ascii("<< /Type /Pages /Kids [$kids] /Count $n >>") }
         obj(3) { w.ascii("<< /Title ${pdfText(title)} /Producer (Handback) >>") }
-        for ((i, p) in pages.withIndex()) {
+        for (i in 0 until n) {
+            val p = page(i)
             val pageNo = 4 + i * 3
             val wPt = fmt(p.widthPt); val hPt = fmt(p.heightPt)
             obj(pageNo) {

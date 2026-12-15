@@ -1,0 +1,260 @@
+package dev.tmp.handback.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import dev.tmp.handback.R
+import dev.tmp.handback.domain.model.Item
+import dev.tmp.handback.domain.model.ItemKind
+import dev.tmp.handback.ui.theme.Brand
+import dev.tmp.handback.ui.theme.LocalDimens
+import dev.tmp.handback.ui.theme.LocalStatus
+
+/** The item number as a small marker, matching the photo markers. */
+@Composable
+fun NumberBadge(item: Item, modifier: Modifier = Modifier) {
+    val st = LocalStatus.current
+    val state = item.counts.pinState()
+    val bg = when (state) { PinState.OPEN -> st.marker; PinState.DONE -> st.done; PinState.BLOCKED -> st.missing }
+    val fg = if (state == PinState.OPEN) Brand.Ink else Color.White
+    Box(
+        modifier.sizeIn(minWidth = 36.dp, minHeight = 36.dp).background(bg, if (state == PinState.BLOCKED) RoundedCornerShape(6.dp) else CircleShape)
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(if (item.kind == ItemKind.TASK && state == PinState.DONE) "✓" else item.number.toString(), color = fg,
+            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** The prominent unresolved number ("4 left"). */
+@Composable
+fun BigLeft(left: Int, modifier: Modifier = Modifier, caption: String? = null) {
+    val text = if (left == 0) stringResource(R.string.restore_all_back) else pluralStringResource(R.plurals.left_count, left, left)
+    Column(modifier.semantics(mergeDescendants = true) { heading() }) {
+        if (left > 0) {
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(left.toString(), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = text })
+                Spacer(Modifier.width(10.dp))
+                Text(text.replace(left.toString(), "").trim(), style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.padding(bottom = 8.dp).clearAndSetSemantics { })
+            }
+            caption?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        } else {
+            Text(text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = modifier.padding(top = 20.dp, bottom = 8.dp).semantics { heading() })
+}
+
+/** Quantity input with large – / + buttons and a numeric field; never accepts zero or negatives. */
+@Composable
+fun QuantityField(value: Int, onChange: (Int) -> Unit, label: String, min: Int = 1, max: Int = 9999, modifier: Modifier = Modifier) {
+    val dimens = LocalDimens.current
+    var text by rememberSaveable(value) { mutableStateOf(value.toString()) }
+    Column(modifier) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(6.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FilledTonalIconButton(onClick = { if (value > min) onChange(value - 1) }, enabled = value > min, modifier = Modifier.size(dimens.touch)) {
+                Text("−", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { contentDescription = "" })
+            }
+            OutlinedTextField(
+                value = text,
+                onValueChange = { s ->
+                    val digits = s.filter { it.isDigit() }.take(4)
+                    text = digits
+                    digits.toIntOrNull()?.let { if (it in min..max) onChange(it) }
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                textStyle = MaterialTheme.typography.titleLarge.copy(textAlign = TextAlign.Center),
+                modifier = Modifier.width(110.dp).padding(horizontal = 10.dp).semantics { contentDescription = label },
+            )
+            FilledTonalIconButton(onClick = { if (value < max) onChange(value + 1) }, enabled = value < max, modifier = Modifier.size(dimens.touch)) {
+                Text("+", style = MaterialTheme.typography.headlineSmall)
+            }
+        }
+    }
+}
+
+@Composable
+fun ConfirmDialog(title: String, body: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit, destructive: Boolean = false) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(body) },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(); onDismiss() }) {
+                Text(confirm, color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+@Composable
+fun TextDialog(
+    title: String, label: String, initial: String = "", hint: String = "", confirm: String = stringResource(R.string.action_save),
+    allowBlank: Boolean = false, extra: (@Composable () -> Unit)? = null, onConfirm: (String) -> Unit, onDismiss: () -> Unit,
+) {
+    var text by rememberSaveable { mutableStateOf(initial) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column {
+                OutlinedTextField(text, { text = it.take(200) }, label = { Text(label) }, placeholder = { if (hint.isNotEmpty()) Text(hint) },
+                    modifier = Modifier.fillMaxWidth())
+                extra?.invoke()
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(text.trim()); onDismiss() }, enabled = allowBlank || text.isNotBlank()) { Text(confirm) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+@Composable
+fun CheckRow(text: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(checked, onChange)
+        Text(text, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+fun Banner(text: String, modifier: Modifier = Modifier, warn: Boolean = false) {
+    Surface(
+        color = if (warn) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+        shape = MaterialTheme.shapes.medium, modifier = modifier.fillMaxWidth(),
+    ) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(14.dp),
+            color = if (warn) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer)
+    }
+}
+
+/** Card-like panel with the warm off-white style. */
+@Composable
+fun Panel(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = modifier.fillMaxWidth()) {
+        Box(Modifier.padding(16.dp)) { content() }
+    }
+}
+
+/**
+ * Small original line illustrations for help and empty states, drawn in code (no bitmap assets):
+ * 0 photo with markers, 1 box with arrow, 2 tray with tokens, 3 split before/after, 4 checklist page, 5 template card.
+ */
+@Composable
+fun Illustration(kind: Int, modifier: Modifier = Modifier) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    val marker = Brand.Marker
+    val soft = MaterialTheme.colorScheme.outlineVariant
+    Canvas(modifier.widthIn(max = 220.dp).height(110.dp).fillMaxWidth().semantics { contentDescription = "" }) {
+        val w = size.width; val h = size.height
+        val s = Stroke(width = 3.dp.toPx())
+        fun frame() = drawRoundRect(ink, Offset(w * 0.08f, h * 0.08f), Size(w * 0.84f, h * 0.84f), androidx.compose.ui.geometry.CornerRadius(14f), style = s)
+        when (kind) {
+            0 -> {
+                frame()
+                drawLine(soft, Offset(w * 0.08f, h * 0.7f), Offset(w * 0.92f, h * 0.7f), 3.dp.toPx())
+                listOf(0.3f to 0.55f, 0.5f to 0.5f, 0.72f to 0.58f).forEachIndexed { i, (x, y) ->
+                    drawCircle(ink, 13.dp.toPx(), Offset(w * x, h * y)); drawCircle(marker, 11.dp.toPx(), Offset(w * x, h * y))
+                }
+            }
+            1 -> {
+                drawRect(ink, Offset(w * 0.55f, h * 0.35f), Size(w * 0.32f, h * 0.5f), style = s)
+                drawLine(ink, Offset(w * 0.55f, h * 0.5f), Offset(w * 0.87f, h * 0.5f), 3.dp.toPx())
+                drawCircle(marker, 14.dp.toPx(), Offset(w * 0.22f, h * 0.5f))
+                val p = Path().apply { moveTo(w * 0.32f, h * 0.5f); lineTo(w * 0.48f, h * 0.5f); moveTo(w * 0.44f, h * 0.42f); lineTo(w * 0.48f, h * 0.5f); lineTo(w * 0.44f, h * 0.58f) }
+                drawPath(p, ink, style = s)
+            }
+            2 -> {
+                drawRoundRect(soft, Offset(w * 0.1f, h * 0.62f), Size(w * 0.8f, h * 0.22f), androidx.compose.ui.geometry.CornerRadius(12f))
+                for (i in 0 until 3) for (j in 0..i) drawCircle(marker, 10.dp.toPx(), Offset(w * (0.25f + i * 0.25f), h * (0.55f - j * 0.16f)))
+                drawCircle(Brand.Done, 10.dp.toPx(), Offset(w * 0.8f, h * 0.72f))
+            }
+            3 -> {
+                drawRect(ink, Offset(w * 0.08f, h * 0.15f), Size(w * 0.84f, h * 0.7f), style = s)
+                drawRect(soft, Offset(w * 0.5f, h * 0.15f), Size(w * 0.42f, h * 0.7f))
+                drawLine(marker, Offset(w * 0.5f, h * 0.08f), Offset(w * 0.5f, h * 0.92f), 5.dp.toPx())
+            }
+            4 -> {
+                drawRect(ink, Offset(w * 0.3f, h * 0.06f), Size(w * 0.4f, h * 0.88f), style = s)
+                for (i in 0 until 4) {
+                    val y = h * (0.22f + i * 0.18f)
+                    drawRect(ink, Offset(w * 0.36f, y - 6.dp.toPx()), Size(12.dp.toPx(), 12.dp.toPx()), style = Stroke(2.dp.toPx()))
+                    drawLine(soft, Offset(w * 0.36f + 18.dp.toPx(), y), Offset(w * 0.64f, y), 3.dp.toPx())
+                }
+            }
+            else -> {
+                drawRoundRect(ink, Offset(w * 0.2f, h * 0.12f), Size(w * 0.6f, h * 0.76f), androidx.compose.ui.geometry.CornerRadius(14f), style = s)
+                drawCircle(marker, 12.dp.toPx(), Offset(w * 0.38f, h * 0.4f)); drawCircle(marker, 12.dp.toPx(), Offset(w * 0.62f, h * 0.4f))
+                drawLine(soft, Offset(w * 0.3f, h * 0.7f), Offset(w * 0.7f, h * 0.7f), 4.dp.toPx())
+            }
+        }
+    }
+}
+
+@Composable
+fun Gap(h: Int = 12) = Spacer(Modifier.height(h.dp))
+
+@Composable
+fun RowGap(w: Int = 12) = Spacer(Modifier.width(w.dp))
+
+@Composable
+fun VArrange(content: @Composable () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
