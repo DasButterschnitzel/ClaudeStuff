@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { fontLinks } from './fonts.mjs';
+import { fontLinks, scriptText } from './fonts.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -31,10 +31,11 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 function layerHtml(entry, text, { w, h, size, color }) {
   const { links, stack } = fontLinks(entry.script, entry.play);
+  const st = scriptText(entry.script, entry.play);
   return `<!doctype html><html lang="${entry.bcp47}" dir="${entry.dir}"><head><meta charset="utf-8">${links}<style>
   html,body{margin:0;background:transparent}
   #t{width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;text-align:center;
-     font-family:${stack};font-weight:700;font-size:${size}px;line-height:1.25;color:${color};overflow-wrap:anywhere}
+     font-family:${stack};font-weight:700;font-size:${size}px;color:${color};${st.css}}
   </style></head><body><div id="t"><span id="s">${esc(text)}</span></div><script>
   document.fonts.ready.then(() => { const t = document.getElementById('t'), s = document.getElementById('s'); let z = ${size};
     while ((s.offsetHeight > ${h} || s.offsetWidth > ${w}) && z > 28) { z -= 2; t.style.fontSize = z + 'px'; }
@@ -82,7 +83,7 @@ async function main() {
     if (final) py.push('--masters', args.masters ?? '/root/artlist-masters');
     const r = spawnSync('python3', py, { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
     const res = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n').pop()) : { error: `compose exit ${r.status}` };
-    report.push({ play, status: r.status === 0 && Object.values(layers.fits).every(Boolean) ? 'PASS' : 'FAIL', textFits: layers.fits, ...res });
+    report.push({ play, status: r.status === 0 && Object.values(layers.fits).every(Boolean) && !(res.layers_clipped ?? []).length ? 'PASS' : 'FAIL', textFits: layers.fits, ...res });
     console.log(play, report.at(-1).status, res.lufs ?? '', res.error ?? '');
   }
   await browser.close();

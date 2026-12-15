@@ -34,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -79,11 +80,13 @@ fun BigLeft(left: Int, modifier: Modifier = Modifier, caption: String? = null) {
     val text = if (left == 0) stringResource(R.string.restore_all_back) else pluralStringResource(R.plurals.left_count, left, left)
     Column(modifier.semantics(mergeDescendants = true) { heading() }) {
         if (left > 0) {
+            // The big number uses the same digits as the sentence it was cut from (Latin, Arabic-Indic, Bengali...).
+            val (number, rest) = splitCount(text, left, LocalConfiguration.current.locales[0])
             Row(verticalAlignment = Alignment.Bottom) {
-                Text(left.toString(), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
+                Text(number, style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
                     modifier = Modifier.clearAndSetSemantics { contentDescription = text })
                 Spacer(Modifier.width(10.dp))
-                Text(text.replace(left.toString(), "").trim(), style = MaterialTheme.typography.headlineSmall,
+                Text(rest, style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(bottom = 8.dp).clearAndSetSemantics { })
             }
             caption?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }

@@ -1,0 +1,256 @@
+{
+ "generated_utc": "2026-12-15T22:25:47Z",
+ "product": "Handback (working title), applicationId dev.tmp.handback (temporary)",
+ "release_ready": false,
+ "release_ready_reason": "Blocked by signing identity, publisher namespace, device testing, native review, name decision and authorization.",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 3,
+  "BLOCKED": 15,
+  "UNTESTED": 6
+ },
+ "gates": [
+  {
+   "id": "jvm_tests",
+   "area": "quality",
+   "status": "UNTESTED",
+   "evidence": "evidence/verify/tests.json",
+   "note": "run ./tools/run.sh verify"
+  },
+  {
+   "id": "android_lint",
+   "area": "quality",
+   "status": "UNTESTED",
+   "evidence": "app/build/reports/lint-results-*.xml",
+   "note": "run ./tools/run.sh verify"
+  },
+  {
+   "id": "web3d_smoke",
+   "area": "quality",
+   "status": "PASS",
+   "evidence": "evidence/web3d/smoke-log.json",
+   "note": "49/49 WebView-page checks in headless Chromium on SwiftShader. Software GL, not a device GPU."
+  },
+  {
+   "id": "l10n_mechanical",
+   "area": "localization",
+   "status": "PASS",
+   "evidence": "evidence/l10n/check.json",
+   "note": "86 store locales, 81 app languages: placeholders, plurals, length limits, bidi, scripts. 0 errors, 0 warnings. Mechanical only."
+  },
+  {
+   "id": "release_audit",
+   "area": "release",
+   "status": "PASS",
+   "evidence": "evidence/release/audit.json",
+   "note": "21 static checks on the AAB/APK and repository (permissions, targetSdk, 16 KB ELF and zip alignment, dex scan, assets, signing state, secrets, dependencies)."
+  },
+  {
+   "id": "artifact_checksums",
+   "area": "release",
+   "status": "PASS",
+   "evidence": "release/out/SHA256SUMS",
+   "note": "unsigned AAB, test-signed QA APK, debug APK, mapping match their checksums"
+  },
+  {
+   "id": "store_icon",
+   "area": "store",
+   "status": "PASS",
+   "evidence": "store/icon.png",
+   "note": "512x512 PNG"
+  },
+  {
+   "id": "store_feature_graphics",
+   "area": "store",
+   "status": "FAIL",
+   "evidence": [
+    "store/<play>/feature.png",
+    "evidence/store/feature-render.json"
+   ],
+   "note": "6/86 locales have a 1024x500 feature graphic; text fit and glyph coverage checked; missing ['af', 'sq', 'ar', 'hy-AM', 'az-AZ', 'bn-BD', 'eu-ES', 'be']..."
+  },
+  {
+   "id": "store_screenshots",
+   "area": "store",
+   "status": "FAIL",
+   "evidence": [
+    "store/<play>/phone",
+    "store/<play>/tablet",
+    "store/screenshots-manifest.json"
+   ],
+   "note": "0/86 locales have 6 phone (1080x1920) + 4 tablet screenshots rendered from the real Compose UI via Robolectric native graphics (not device captures); incomplete: ['af', 'sq', 'am', 'ar', 'hy-AM', 'az-AZ', 'bn-BD', 'eu-ES', 'be', 'bg']..."
+  },
+  {
+   "id": "store_promo_video",
+   "area": "store",
+   "status": "FAIL",
+   "evidence": [
+    "store/<play>/promo.mp4 (git-ignored: licensed music)",
+    "evidence/store/promo-final.json"
+   ],
+   "note": "1/86 locales: 24 s, 1080x1920, 30 fps, H.264 + AAC, -16 LUFS +/-1, Artlist bed; missing or out of spec: ['af', 'sq', 'am', 'ar', 'hy-AM', 'az-AZ', 'bn-BD', 'eu-ES', 'be', 'bg']..."
+  },
+  {
+   "id": "artlist_assets_recorded",
+   "area": "rights",
+   "status": "PASS",
+   "evidence": [
+    "evidence/artlist/rights.json",
+    "evidence/artlist/comparison.md"
+   ],
+   "note": "Downloaded through the authenticated Artlist connector under the existing plan (0 credits spent); local masters match the recorded sha256; no preview used in the render. ok music: Lavender - Instrumental version (3e95e250297b); ok sfx: Wood UI - Typing  Tap (13b330c49153)"
+  },
+  {
+   "id": "artlist_license_review",
+   "area": "rights",
+   "status": "UNTESTED",
+   "evidence": "evidence/artlist/rights.json",
+   "note": "Nobody has read the Artlist license terms against Play listing / YouTube use for this product. No legal clearance is claimed.",
+   "risk": "MEDIUM"
+  },
+  {
+   "id": "device_install",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "Install the test-signed QA APK and the bundle-derived APKs on a phone and a tablet. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "device_offline",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "Airplane-mode run of every flow on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "device_16kb",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "Boot and run on a 16 KB page-size device or emulator image. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "device_webgl",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "3D overview on a real device GPU, fault injection, frame time. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "device_accessibility",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "TalkBack, Switch Access, 200% font and display size on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "device_camera_intent",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "External camera app round trip and Photo Picker on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "linguistic_review",
+   "area": "localization",
+   "status": "BLOCKED",
+   "evidence": "app/src/main/res/values-*/strings.xml headers",
+   "note": "All 86 store locales and 81 app languages are LLM translations. No native-speaker review took place.",
+   "risk": "HIGH"
+  },
+  {
+   "id": "keyword_research",
+   "area": "store",
+   "status": "UNTESTED",
+   "evidence": "store/<play>/keywords-research.md",
+   "note": "Keyword candidates are LLM suggestions; no search-volume data or Play Console experiment.",
+   "risk": "MEDIUM"
+  },
+  {
+   "id": "usability_test",
+   "area": "research",
+   "status": "UNTESTED",
+   "evidence": "docs/research/usability-protocol.md",
+   "note": "Protocol for 10 target buyers written; no session has been run.",
+   "risk": "MEDIUM"
+  },
+  {
+   "id": "promo_music_audition",
+   "area": "store",
+   "status": "UNTESTED",
+   "evidence": "evidence/artlist/comparison.md",
+   "note": "Track chosen on metadata (tempo, mood, instrumentation); no human has listened to the final mix.",
+   "risk": "LOW"
+  },
+  {
+   "id": "market_check",
+   "area": "research",
+   "status": "PASS",
+   "evidence": [
+    "docs/market/market-check.md",
+    "evidence/market/"
+   ],
+   "note": "Desk research for DE + 2 markets from public Play listings. Not a survey, no audience result."
+  },
+  {
+   "id": "name_clearance",
+   "area": "legal",
+   "status": "BLOCKED",
+   "evidence": [
+    "docs/market/name-check.md",
+    "evidence/market/"
+   ],
+   "note": "Two Play apps already titled 'Handback' and pending HANDBACK trademark filings. Owner decision and legal advice needed; no clearance claimed.",
+   "risk": "HIGH"
+  },
+  {
+   "id": "publisher_namespace",
+   "area": "release",
+   "status": "BLOCKED",
+   "evidence": "gradle.properties (handback.applicationId)",
+   "note": "applicationId is the temporary dev.tmp.handback; set the verified publisher namespace before the first upload (permanent after that)."
+  },
+  {
+   "id": "upload_signing",
+   "area": "release",
+   "status": "BLOCKED",
+   "evidence": "release/out/handback-release-UNSIGNED.aab",
+   "note": "No verified upload identity in approved secret storage. The release bundle is unsigned; the QA build uses the debug test key only."
+  },
+  {
+   "id": "privacy_policy_hosting",
+   "area": "store",
+   "status": "BLOCKED",
+   "evidence": "store/privacy/index.html",
+   "note": "Draft only. Needs publisher name, contact e-mail and a public URL; hosting not authorized."
+  },
+  {
+   "id": "play_console_listing",
+   "area": "store",
+   "status": "BLOCKED",
+   "evidence": "store/listing/play-console-drafts.md",
+   "note": "Category, tags, content-rating answers and data-safety form drafted; entering them needs Play Console access and authorization."
+  },
+  {
+   "id": "closed_testing",
+   "area": "release",
+   "status": "BLOCKED",
+   "evidence": "release/closed-testing.md",
+   "note": "12 testers / 14 days plan; not started (needs upload, signing and authorization)."
+  },
+  {
+   "id": "play_upload",
+   "area": "release",
+   "status": "BLOCKED",
+   "evidence": "-",
+   "note": "Not authorized. Nothing was uploaded or submitted."
+  },
+  {
+   "id": "youtube_upload",
+   "area": "store",
+   "status": "BLOCKED",
+   "evidence": "-",
+   "note": "Not authorized. The promo was not published anywhere."
+  }
+ ]
+}

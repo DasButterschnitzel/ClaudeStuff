@@ -47,6 +47,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import dev.tmp.handback.ui.components.splitCount
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -218,8 +220,10 @@ fun JobCard(job: JobRow, onClick: () -> Unit) {
             if (job.kind == JobKind.JOB && job.status != JobStatus.EMPTY) {
                 RowGap(8)
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(job.left.toString(), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                    Text(pluralStringResource(R.plurals.left_count, job.left, job.left).replace(job.left.toString(), "").trim(),
+                    val (number, rest) = splitCount(pluralStringResource(R.plurals.left_count, job.left, job.left), job.left,
+                        LocalConfiguration.current.locales[0])
+                    Text(number, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text(rest,
                         style = MaterialTheme.typography.bodySmall)
                     if (job.blocked > 0) Text(pluralStringResource(R.plurals.missing_count, job.blocked, job.blocked), color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall)

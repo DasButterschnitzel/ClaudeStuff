@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'); // preinstalled Playwright + Chromium
-import { fontLinks } from './fonts.mjs';
+import { scriptText, fontLinks } from './fonts.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -46,6 +46,7 @@ const TABLE = `
 
 function featureHtml(entry, tagline) {
   const { links, stack } = fontLinks(entry.script, entry.play);
+  const st = scriptText(entry.script, entry.play);
   const rtl = entry.dir === 'rtl';
   return `<!doctype html><html lang="${entry.bcp47}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">${links}
 <style>
@@ -56,7 +57,7 @@ function featureHtml(entry, tagline) {
   .brand{display:flex;align-items:center;gap:16px;margin-bottom:28px;direction:ltr;${rtl ? 'justify-content:flex-end' : ''}}
   .brand svg{width:64px;height:64px;border-radius:16px}
   .brand b{font:700 34px/1 Inter, sans-serif;color:#172B30;letter-spacing:-.4px}
-  .tag{font-family:${stack};font-weight:700;color:#172B30;font-size:64px;line-height:1.18;max-height:260px;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+  .tag{font-family:${stack};font-weight:700;color:#172B30;font-size:64px;${st.css}overflow:visible}
   .bar{width:84px;height:10px;border-radius:5px;background:#F4C84C;margin-top:30px}
   .art{flex:none;width:440px;height:420px}
 </style></head><body><div class="wrap">
@@ -68,9 +69,11 @@ function featureHtml(entry, tagline) {
   document.fonts.ready.then(() => {
     const t = document.getElementById('tag');
     let size = 64;
-    while ((t.scrollHeight > 262 || t.scrollWidth > t.clientWidth + 1) && size > 30) { size -= 2; t.style.fontSize = size + 'px'; }
+    // Never clipped (overflow visible): the box may hold at most 262 px of line boxes and no line may overflow sideways.
+    const over = () => t.offsetHeight > 262 || t.scrollWidth > t.clientWidth + 1;
+    while (over() && size > 30) { size -= 2; t.style.fontSize = size + 'px'; }
     document.body.dataset.size = size;
-    document.body.dataset.fit = String(t.scrollHeight <= 262);
+    document.body.dataset.fit = String(!over());
     document.body.dataset.ready = '1';
   });
 </script></body></html>`;
@@ -120,7 +123,12 @@ async function main() {
   }
   await browser.close();
   mkdirSync(join(ROOT, 'evidence/store'), { recursive: true });
-  writeFileSync(join(ROOT, 'evidence/store/feature-render.json'), JSON.stringify(log, null, 1) + '\n');
+  // Merge with earlier runs so a partial run (e.g. one locale) keeps the other locales' results.
+  const repPath = join(ROOT, 'evidence/store/feature-render.json');
+  const prev = existsSync(repPath) ? JSON.parse(readFileSync(repPath, 'utf8')) : [];
+  const key = (l) => l.play ?? l.file;
+  const merged = [...prev.filter((p) => !log.some((l) => key(l) === key(p))), ...log].sort((a, b) => key(a).localeCompare(key(b)));
+  writeFileSync(repPath, JSON.stringify(merged, null, 1) + '\n');
   const bad = log.filter((l) => l.error || l.fits === false || (l.fontsCover !== undefined && l.fontsCover !== true));
   for (const b of bad) console.log('FAIL', JSON.stringify(b));
   console.log(`store art: icon + ${log.length - 1} feature graphic(s), ${bad.length} problem(s)`);

@@ -102,6 +102,18 @@ def base_layers(raw, layers):
     return bg, screens, mask, cues, tagline
 
 
+def clipped_layers(layers):
+    """A text layer whose ink touches its border was cut by the layer box (e.g. tall Nastaliq ascenders)."""
+    bad = []
+    for name in [f"cue{i}.png" for i in range(1, 6)] + ["tagline.png"]:
+        a = Image.open(layers / name).convert("RGBA").getchannel("A")
+        w, h = a.size
+        edges = [a.crop((0, 0, w, 2)), a.crop((0, h - 2, w, h)), a.crop((0, 0, 2, h)), a.crop((w - 2, 0, w, h))]
+        if any(e.getextrema()[1] > 24 for e in edges):
+            bad.append(name)
+    return bad
+
+
 def end_card(tagline):
     im = Image.new("RGBA", (W, H), INK + (255,))
     icon = Image.open(ROOT / "store" / "icon.png").convert("RGBA").resize((300, 300), Image.LANCZOS)
@@ -261,7 +273,7 @@ def main():
     v = next(s for s in probe["streams"] if s["codec_type"] == "video")
     au = next(s for s in probe["streams"] if s["codec_type"] == "audio")
     lufs, tp = loudness(out) if a.masters else (None, None)
-    print(json.dumps({"out": str(out.relative_to(ROOT)), "size": f"{v['width']}x{v['height']}", "fps": v["r_frame_rate"], "video": v["codec_name"],
+    print(json.dumps({"layers_clipped": clipped_layers(layers), "out": str(out.relative_to(ROOT)), "size": f"{v['width']}x{v['height']}", "fps": v["r_frame_rate"], "video": v["codec_name"],
                       "audio": au["codec_name"], "duration_s": round(float(probe["format"]["duration"]), 3), "frames": int(v.get("nb_frames", n)),
                       "lufs": lufs, "true_peak_dbfs": tp, "music_start_s": start, "silent": not a.masters}))
 

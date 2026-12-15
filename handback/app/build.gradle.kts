@@ -130,6 +130,7 @@ android {
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 it.systemProperty("handback.captureTablet", providers.gradleProperty("handback.captureTablet").getOrElse("true"))
                 it.systemProperty("handback.capturePromo", providers.gradleProperty("handback.capturePromo").getOrElse("false"))
+                it.systemProperty("handback.a11yOut", rootProject.layout.projectDirectory.dir("evidence/a11y").asFile.absolutePath)
                 it.systemProperty("handback.captureOut", rootProject.layout.projectDirectory.dir("evidence/raw").asFile.absolutePath)
                 it.systemProperty("handback.locales", providers.gradleProperty("handback.captureLocales").getOrElse(""))
                 it.systemProperty("handback.reportOut", layout.buildDirectory.dir("reports/handback").get().asFile.absolutePath)
@@ -141,6 +142,8 @@ android {
 // Store screenshots only run when asked for: -Phandback.captureLocales=en-US,de-DE (or "all").
 tasks.withType<Test>().configureEach {
     if (!providers.gradleProperty("handback.captureLocales").isPresent) filter.excludeTestsMatching("*StoreCaptureTest")
+    // Accessibility captures + ATF checks (200% font, dark, pseudolocales): -Phandback.captureA11y=true
+    if (!providers.gradleProperty("handback.captureA11y").isPresent) filter.excludeTestsMatching("*A11yCaptureTest")
 }
 
 /** Pinned bundletool (resolved from Google Maven like any dependency). Usage: ./gradlew :app:bundletool -Pargs="validate --bundle=..." */
@@ -187,5 +190,6 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.accessibility.test.framework)
     debugImplementation(libs.compose.ui.test.manifest)
 }

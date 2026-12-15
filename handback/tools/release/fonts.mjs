@@ -28,3 +28,17 @@ export function fontLinks(script, play) {
   return { links, stack };
 }
 
+
+/**
+ * Line breaking and line height per script. Nastaliq (ur) and scripts with tall stacks need more room; clipping a
+ * line box cuts their glyphs (seen in the first ur feature graphic). Hyphenation only where the browser has
+ * dictionaries and the convention exists; Korean breaks between words, not syllables.
+ */
+const TALL = ['Mymr', 'Sinh', 'Khmr', 'Laoo', 'Thai', 'Taml', 'Mlym', 'Knda', 'Telu', 'Beng', 'Deva', 'Gujr', 'Guru',
+  'Ethi', 'Arab', 'Hebr', 'Geor', 'Armn', 'Tibt'];
+export function scriptText(script, play) {
+  const lineHeight = play === 'ur' ? 2.0 : TALL.includes(script) ? 1.4 : 1.2;
+  const hyphens = ['Latn', 'Cyrl', 'Grek'].includes(script) ? 'auto' : 'manual';
+  const wordBreak = script === 'Kore' ? 'keep-all' : 'normal';
+  return { lineHeight, css: `line-height:${lineHeight};hyphens:${hyphens};word-break:${wordBreak};overflow-wrap:normal;` };
+}

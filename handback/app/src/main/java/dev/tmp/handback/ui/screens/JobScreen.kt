@@ -32,6 +32,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -154,7 +156,10 @@ private fun ClosedBanner(vm: JobViewModel) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.job_closed_banner), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            TextButton(onClick = { vm.run { e, d -> e.reopen(d.state) } }) { Text(stringResource(R.string.reopen)) }
+            // Long labels ("Повторно отваряне на проекта") wrap instead of squeezing the banner text to a column.
+            TextButton(onClick = { vm.run { e, d -> e.reopen(d.state) } }, modifier = Modifier.widthIn(max = 168.dp)) {
+                Text(stringResource(R.string.reopen), textAlign = TextAlign.Center)
+            }
         }
     }
 }

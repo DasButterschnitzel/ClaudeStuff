@@ -2,9 +2,6 @@ package dev.tmp.handback
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.os.Handler
-import android.os.Looper
-import android.view.PixelCopy
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -12,7 +9,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
-import dev.tmp.handback.data.ExampleSeeder
 import dev.tmp.handback.domain.engine.Engine
 import dev.tmp.handback.domain.engine.Outcome
 import dev.tmp.handback.domain.model.ItemKind
@@ -33,8 +29,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.Shadows.shadowOf
-import org.robolectric.shadows.ShadowStatFs
 import java.io.File
 
 /**
@@ -85,27 +79,7 @@ class StoreCaptureTest(private val play: String) {
         RuntimeEnvironment.setQualifiers("${qualifier(play)}${if (rtl) "-ldrtl" else "-ldltr"}-$size-notnight-$density")
     }
 
-    private fun seed(graph: AppGraph): Pair<String, JobState> = runBlocking {
-        ShadowStatFs.registerStats(ctx.filesDir, 1_000_000, 900_000, 900_000)
-        ShadowStatFs.registerStats(ctx.cacheDir, 1_000_000, 900_000, 900_000)
-        graph.settings.setExampleSeeded(true)
-        val id = ExampleSeeder(graph).seed()
-        val s0 = graph.repo.load(id)!!.state
-        val chairs = s0.liveItems.first { it.number == 1 }.id
-        val signs = s0.liveItems.first { it.number == 2 }.id
-        val table = s0.liveItems.first { it.number == 3 }.id
-        val key = s0.liveItems.first { it.kind == ItemKind.TASK }.id
-        suspend fun run(cmd: (Engine, JobState) -> Outcome) { check(graph.repo.execute(id) { e, d -> cmd(e, d.state) } == null) }
-        // The "4 left" moment of the promo: 9 of 12 chairs and the table back, one sign missing, the key task still open.
-        run { e, s -> e.setReturnedExactly(s, chairs, 9) }
-        run { e, s -> e.returnAll(s, table) }
-        run { e, s -> e.returnOne(s, signs) }
-        run { e, s -> e.block(s, signs, 1, ctx.getString(R.string.example_sign_reason)) }
-        val state = graph.repo.observe(id).value!!.state
-        check(dev.tmp.handback.domain.query.Queries.summary(state).left == 4) { "store seed must read 4 left" }
-        check(key.isNotEmpty())
-        id to state
-    }
+    private fun seed(graph: AppGraph): Pair<String, JobState> = CaptureSupport.seed(ctx, graph)
 
     private fun settle() {
         repeat(6) {
@@ -131,19 +105,7 @@ class StoreCaptureTest(private val play: String) {
         }
     }
 
-    /**
-     * Copies the whole window through PixelCopy (Robolectric renders it with the hardware renderer when
-     * robolectric.pixelCopyRenderMode=hardware). captureToImage() waits for a redraw that never comes under the paused looper.
-     */
-    private fun pixelCopy(activity: ComponentActivity): Bitmap {
-        val decor = activity.window.decorView
-        val out = Bitmap.createBitmap(decor.width, decor.height, Bitmap.Config.ARGB_8888)
-        var result = -1
-        PixelCopy.request(activity.window, out, { result = it }, Handler(Looper.getMainLooper()))
-        shadowOf(Looper.getMainLooper()).idle()
-        check(result == PixelCopy.SUCCESS) { "PixelCopy failed: $result" }
-        return out
-    }
+    private fun pixelCopy(activity: ComponentActivity): Bitmap = CaptureSupport.pixelCopy(activity)
 
     private fun click(res: Int) {
         compose.onNodeWithText(ctx.getString(res), useUnmergedTree = true).performClick()

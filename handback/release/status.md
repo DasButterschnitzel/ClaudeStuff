@@ -39,15 +39,45 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 - Two Play apps already titled "Handback"; 3 pending US HANDBACK filings (classes 9, 9+42, 45). Preliminary search only, **not legal clearance**.
 
 ## Checkpoints
-| # | Time (UTC) | Commit | What | Result |
+| # | Time (UTC, 2026-12-15) | Commit | What | Result |
 |---|---|---|---|---|
-| 0 | 2026-12-15 06:40 | (pre-commit) | SDK install, toolchain probe, Artlist read-only connector test (plan "Max Pro", search OK) | PASS (connector reachable) |
-| 1 | 2026-12-15 | see git log | Scaffold + debug APK of minimal app built | PASS (assembleDebug) |
+| 0 | 06:40 | (pre-commit) | SDK install, toolchain probe, Artlist read-only connector test | PASS (connector reachable) |
+| 1 | 07:09 | f99eeb0 | Scaffold, pinned toolchain, domain model, market research | PASS (assembleDebug) |
+| 2 | 07:28 | 69ef199 | Domain: privacy raster, PDF writer, metadata stripper, hand-off, bridge protocol, acceptance tests | PASS (JVM tests) |
+| 3 | 08:11 | f1498eb / 37d3f3c | Compose app, storage, exports, 3D host; web3d bundle + Chromium smoke tests | PASS (JVM + headless Chromium) |
+| 4 | 22:05 | 2ddbf7a | Store capture test, task runner, release audit, store art, Artlist evidence | PASS (audit all PASS) |
+| 5 | 22:24 | 85af817 | 81 app languages / 86 store locales (LLM), synthetic room, promo pipeline, release drafts | PASS (l10n check 0 errors) |
+| 6 | (this commit) | see git log | Gates, gallery, accessibility captures, all-locale screenshots, feature graphics, promos | see `release/gates.json` |
 
-## Last good artifact
-- `app/build/outputs/apk/debug/app-debug.apk` (scaffold only; superseded).
+## Where things are
+| What | Path | In Git? |
+|---|---|---|
+| Gate verdicts (generated) | `release/gates.json`, `./tools/run.sh gates` | yes |
+| Review gallery (generated, open from disk) | `release/gallery.html` | yes (images it shows are local) |
+| Unsigned release bundle, test-signed QA APK, bundle-derived APKs, mapping | `release/out/` (`SHA256SUMS`, `bundletool-size.csv`) | checksums only |
+| Store copy per locale | `store/<play>/` (title, short, full, release notes, alt text, captions, video title/description, keywords, experiment) | yes |
+| Phone/tablet screenshots, feature graphics | `store/<play>/phone|tablet/`, `store/<play>/feature.png` | en-US and de-DE only; the rest regenerate with `capture-all-locales` / `store-art` |
+| Promo video (licensed Artlist music) | `store/<play>/promo.mp4` | **no** (licensed audio; local only) |
+| Artlist masters | `/root/artlist-masters/` (outside the repo) | **no** |
+| Raw captures | `evidence/raw/<play>/` | no (regenerable) |
+| Accessibility evidence | `evidence/a11y/` | yes |
+| Play Console drafts, privacy page draft | `store/listing/`, `store/privacy/` | yes |
+| Worksheets | `release/paid-worksheet.md`, `release/cost-worksheet.md`, `release/closed-testing.md` | yes |
+
+## Known open items (found by review, not yet verifiable here)
+- Digits in plurals under Robolectric: in bn the `left_count` / `missing_count` plurals render with Latin digits while other strings use Bengali digits. The JVM formats bn with Bengali digits and the framework uses the same configuration locale for both paths, so this is most likely a Robolectric artifact. Check on a device (bn, mr, ne, my, ar, fa).
+- The store copy (captions, alt text) writes counts with Latin digits in every language; the app uses the locale's digits. Native reviewers should decide per language.
+
+## Owner actions before any release
+1. Decide the name (HIGH conflict risk) and the verified publisher namespace; replace `dev.tmp.handback` before the first upload.
+2. Provide the upload key through approved secret storage (or enrol in Play App Signing with a new upload key you create); then sign the bundle.
+3. Run the device gates on a phone, a tablet and a 16 KB page-size image (`./tools/run.sh offline-install-test` with `adb` attached).
+4. Native-speaker review of the 81 app languages / 86 store locales (start with de-DE).
+5. Review the Artlist license terms for Play/YouTube use and listen to the final mix.
+6. Publisher name, contact e-mail and a hosted privacy URL; then the Play Console listing, content rating and data-safety form.
+7. Separately authorize: Play upload, closed testing (12 testers / 14 days), YouTube upload.
 
 ## Next command
 ```
-cd handback && ./tools/run.sh verify
+cd handback && ./tools/run.sh verify && ./tools/run.sh build && ./tools/run.sh audit && ./tools/run.sh gates
 ```

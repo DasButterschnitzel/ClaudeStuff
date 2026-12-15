@@ -109,7 +109,7 @@ audit() {
   python3 tools/release/audit.py all --out "$EVID/release/audit.json"
 }
 
-gates() { python3 tools/release/gates.py; }
+gates() { python3 tools/release/gates.py; local rc=$?; python3 tools/release/gallery.py; return $rc; }
 
 cmd="${1:-help}"; shift || true
 case "$cmd" in
@@ -124,5 +124,5 @@ case "$cmd" in
   render-final-with-existing-rights) render_final_with_existing_rights "$@" ;;
   audit) audit ;;
   gates) gates ;;
-  *) sed -n '2,3p' "$0"; echo "commands: web3d verify build offline-install-test capture-one-locale <code> capture-all-locales store-art render-review [code] render-final-with-existing-rights [code|all] audit gates" ;;
+  *) sed -n '2,3p' "$0"; echo "commands: web3d verify build offline-install-test capture-one-locale <code> capture-all-locales store-art render-review [code] render-final-with-existing-rights [code|all] audit gates (also writes release/gallery.html)" ;;
 esac

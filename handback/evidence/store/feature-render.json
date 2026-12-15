@@ -1,7 +1,122 @@
 [
  {
-  "file": "store/icon.png",
-  "size": "512x512"
+  "play": "af",
+  "tagline": "Sit dinge terug",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "am",
+  "tagline": "ዕቃዎችን ወደ ቦታቸው ይመልሱ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ar",
+  "tagline": "أعِد الأشياء إلى أماكنها",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "az-AZ",
+  "tagline": "Hər şeyi yerinə qoy",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "be",
+  "tagline": "Усё на свае месцы",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "bg",
+  "tagline": "Всичко по местата си",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "bn-BD",
+  "tagline": "জিনিস ফিরিয়ে রাখুন",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ca",
+  "tagline": "Cada cosa al seu lloc",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "cs-CZ",
+  "tagline": "Věci zpět na místo",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "da-DK",
+  "tagline": "Sæt tingene på plads",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "de-DE",
+  "tagline": "Alles zurück an seinen Platz",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "el-GR",
+  "tagline": "Όλα πίσω στη θέση τους",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "en-AU",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "en-CA",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "en-GB",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "en-IN",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "en-SG",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
  },
  {
   "play": "en-US",
@@ -11,8 +126,481 @@
   "fontsCover": true
  },
  {
+  "play": "en-ZA",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "es-419",
+  "tagline": "Todo de vuelta a su lugar",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "es-ES",
+  "tagline": "Todo de vuelta a su sitio",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "es-US",
+  "tagline": "Todo de vuelta a su lugar",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "et",
+  "tagline": "Asjad oma kohale",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "eu-ES",
+  "tagline": "Gauzak bere lekura",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fa",
+  "tagline": "هر چیز سر جای خودش",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fa-AE",
+  "tagline": "هر چیز سر جای خودش",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fa-AF",
+  "tagline": "هر چیز سر جای خودش",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fa-IR",
+  "tagline": "هر چیز سر جای خودش",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fi-FI",
+  "tagline": "Tavarat paikoilleen",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fil",
+  "tagline": "Ibalik sa lugar",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fr-CA",
+  "tagline": "Tout replacer",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "fr-FR",
+  "tagline": "Tout remettre en place",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "gl-ES",
+  "tagline": "Cada cousa no seu sitio",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "gu",
+  "tagline": "વસ્તુઓ પાછી મૂકો",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "hi-IN",
+  "tagline": "सामान वापस रखें",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "hr",
+  "tagline": "Vrati stvari na mjesto",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "hu-HU",
+  "tagline": "Mindent vissza a helyére",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "hy-AM",
+  "tagline": "Ամեն ինչ իր տեղը",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "id",
+  "tagline": "Kembalikan ke tempatnya",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "is-IS",
+  "tagline": "Allt á sinn stað",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "it-IT",
+  "tagline": "Rimetti tutto a posto",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "iw-IL",
+  "tagline": "מחזירים הכול למקום",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ja-JP",
+  "tagline": "元の場所に戻す",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ka-GE",
+  "tagline": "ყველაფერი ადგილზე",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "kk",
+  "tagline": "Бәрін орнына қою",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "km-KH",
+  "tagline": "ដាក់របស់ទៅកន្លែងដើមវិញ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "kn-IN",
+  "tagline": "ವಸ್ತುಗಳನ್ನು ಮರಳಿ ಇಡಿ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ko-KR",
+  "tagline": "제자리에 돌려놓기",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ky-KG",
+  "tagline": "Баарын ордуна коюу",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "lo-LA",
+  "tagline": "ເກັບເຄື່ອງຄືນບ່ອນ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "lt",
+  "tagline": "Viskas į savo vietas",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "lv",
+  "tagline": "Viss savās vietās",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "mk-MK",
+  "tagline": "Врати ги работите на место",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ml-IN",
+  "tagline": "സാധനങ്ങൾ തിരികെ വയ്ക്കൂ",
+  "fontSize": 62,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "mn-MN",
+  "tagline": "Бүгдийг байранд нь",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "mr-IN",
+  "tagline": "वस्तू जागेवर ठेवा",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ms",
+  "tagline": "Letak semula barang",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ms-MY",
+  "tagline": "Letak semula barang",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "my-MM",
+  "tagline": "ပစ္စည်းများ နေရာပြန်ထားရန်",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ne-NP",
+  "tagline": "सामान फिर्ता राख्नुहोस्",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "nl-NL",
+  "tagline": "Alles terug op zijn plek",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "no-NO",
+  "tagline": "Sett ting på plass",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "pa",
+  "tagline": "ਚੀਜ਼ਾਂ ਵਾਪਸ ਰੱਖੋ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "pl-PL",
+  "tagline": "Odłóż rzeczy na miejsce",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "pt-BR",
+  "tagline": "Tudo de volta ao seu lugar",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "pt-PT",
+  "tagline": "Tudo de volta ao seu sítio",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "rm",
+  "tagline": "Mintga chaussa a ses lieu",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ro",
+  "tagline": "Totul înapoi la loc",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ru-RU",
+  "tagline": "Всё на свои места",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "si-LK",
+  "tagline": "බඩු ආපසු තබන්න",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "sk",
+  "tagline": "Veci späť na miesto",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "sl",
+  "tagline": "Vse nazaj na mesto",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "sq",
+  "tagline": "Kthe gjërat në vend",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "sr",
+  "tagline": "Врати ствари на место",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "file": "store/icon.png",
+  "size": "512x512"
+ },
+ {
+  "play": "sv-SE",
+  "tagline": "Ställ tillbaka allt",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "sw",
+  "tagline": "Rudisha vitu mahali pake",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ta-IN",
+  "tagline": "பொருட்களைத் திரும்ப வைக்கவும்",
+  "fontSize": 52,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "te-IN",
+  "tagline": "వస్తువులను తిరిగి పెట్టండి",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "th",
+  "tagline": "เก็บของเข้าที่",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "tr-TR",
+  "tagline": "Her şey yerli yerine",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "uk",
+  "tagline": "Усе на свої місця",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
   "play": "ur",
   "tagline": "چیزیں واپس رکھیں",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "vi",
+  "tagline": "Trả đồ về chỗ cũ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "zh-CN",
+  "tagline": "物归原位",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "zh-HK",
+  "tagline": "物歸原位",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "zh-TW",
+  "tagline": "物歸原位",
   "fontSize": 64,
   "fits": true,
   "fontsCover": true
