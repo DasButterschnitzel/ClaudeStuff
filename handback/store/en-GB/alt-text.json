@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Put back list for a community hall with a large number 4 left and the remaining items grouped by place.",
+    "02": "Photo of a hall with yellow numbered markers; the folding chairs are marked from two different angles as one item.",
+    "03": "Item screen for folding chairs showing 9 of 12 back with a plus one button and an all back button.",
+    "04": "Before and after photos of the hall compared with a draggable wipe line.",
+    "05": "A direction sign marked as missing with the reason, kept separate from the returned items.",
+    "06": "Hand over screen with a printable checklist, a text summary and a job file for a helper."
+  },
+  "tablet": {
+    "01": "Tablet layout with the put back list on one side and the selected item's photo on the other.",
+    "02": "Tablet showing a before photo and an after photo side by side.",
+    "03": "Overview of each place with numbered tokens for what is left and a tray for what is done.",
+    "04": "Tablet hand over screen with checklist, summary and privacy options."
+  },
+  "feature": "Yellow numbered marker returning to its dashed place next to the words Put things back.",
+  "icon": "Yellow round marker with the number 1 beside a dashed circle on a dark background."
+}

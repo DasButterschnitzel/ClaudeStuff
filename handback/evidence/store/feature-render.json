@@ -1,0 +1,45 @@
+[
+ {
+  "file": "store/icon.png",
+  "size": "512x512"
+ },
+ {
+  "play": "en-US",
+  "tagline": "Put things back",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "de-DE",
+  "tagline": "Alles zurück an seinen Platz",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "hi-IN",
+  "tagline": "सामान वापस रखें",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ja-JP",
+  "tagline": "元の場所に戻す",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "am",
+  "tagline": "ዕቃዎችን ወደ ቦታቸው ይመልሱ",
+  "fontSize": 64,
+  "fits": true,
+  "fontsCover": true
+ },
+ {
+  "play": "ur",
+  "error": "missing feature-tagline.txt"
+ }
+]

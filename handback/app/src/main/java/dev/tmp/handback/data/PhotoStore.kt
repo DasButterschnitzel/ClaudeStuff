@@ -193,6 +193,9 @@ class PhotoStore(private val context: Context, private val db: Db) {
     /** Display decode, subsampled so the longest side is at least [maxSide] but never the full original. */
     suspend fun bitmap(photoId: String, maxSide: Int): Bitmap? = withContext(Dispatchers.IO) { bitmapBlocking(photoId, maxSide) }
 
+    /** The decoded bitmap if it is already in memory, without touching storage. */
+    fun cached(photoId: String, maxSide: Int): Bitmap? = cache.get("$photoId@$maxSide")?.takeIf { !it.isRecycled }
+
     fun bitmapBlocking(photoId: String, maxSide: Int): Bitmap? {
         val key = "$photoId@$maxSide"
         cache.get(key)?.let { if (!it.isRecycled) return it }

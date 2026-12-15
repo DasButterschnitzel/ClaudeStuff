@@ -133,10 +133,12 @@ fun rememberZoom(vararg keys: Any?) = rememberSaveable(*keys, saver = ZoomState.
 @Composable
 fun rememberPhoto(photoId: String?, maxSide: Int): Pair<ImageBitmap?, Boolean> {
     val graph = LocalGraph.current
-    var bmp by remember(photoId, maxSide) { mutableStateOf<ImageBitmap?>(null) }
+    // Already-decoded photos show immediately, so coming back to a screen never flashes an empty frame.
+    var bmp by remember(photoId, maxSide) { mutableStateOf(photoId?.let { graph.photos.cached(it, maxSide) }?.asImageBitmap()) }
     var missing by remember(photoId, maxSide) { mutableStateOf(false) }
     LaunchedEffect(photoId, maxSide) {
         if (photoId == null) { missing = true; return@LaunchedEffect }
+        if (bmp != null) return@LaunchedEffect
         val b = graph.photos.bitmap(photoId, maxSide)
         if (b == null) missing = true else bmp = b.asImageBitmap()
     }

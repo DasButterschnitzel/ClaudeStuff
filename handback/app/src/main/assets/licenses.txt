@@ -3,11 +3,14 @@ Handback uses the following open-source software. Thank you to everyone who buil
 Apache License 2.0
 - AndroidX libraries (Activity, AppCompat, Compose UI, Foundation, Material 3, Core, DataStore, ExifInterface, Lifecycle, WebKit, Window) - The Android Open Source Project
 - Kotlin standard library, kotlinx.coroutines, kotlinx.serialization - JetBrains s.r.o. and Kotlin contributors
+- Okio 3.17.0 (file I/O used by DataStore) - Square, Inc.
+- Guava ListenableFuture 1.0 - The Guava Authors
+- JSpecify annotations 1.0.0 - The JSpecify Authors
 
 MIT License
 - three.js 0.187.0 - three.js authors (used only inside the optional 3D overview)
 
-The full licence texts follow.
+The full license texts follow.
 
 ======================================================================
 

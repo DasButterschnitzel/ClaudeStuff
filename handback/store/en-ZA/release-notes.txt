@@ -1,0 +1,1 @@
+First release: mark where things belong on your photos, put them back with live counts, compare before and after, and hand over a checklist. Works fully offline.

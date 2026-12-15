@@ -125,7 +125,8 @@ fun SettingsScreen(app: AppViewModel, nav: Navigator) {
             title = { Text(stringResource(R.string.settings_language)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    val options = listOf<String?>(null) + AppLocales.TAGS
+                    // Each language in its own name, alphabetically by that name.
+                    val options = listOf<String?>(null) + AppLocales.TAGS.sortedBy { displayName(Locale.forLanguageTag(it)).lowercase(Locale.ROOT) }
                     options.forEach { tag ->
                         val selected = if (tag == null) current == null else current?.toLanguageTag() == tag
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, role = Role.RadioButton) {

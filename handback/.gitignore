@@ -15,3 +15,18 @@ evidence/private/
 !evidence/artlist/README.md
 .kotlin/
 captures/
+
+# Built binaries are reproducible with tools/run.sh build; only checksums and reports are committed.
+release/out/*.aab
+release/out/*.apk
+release/out/*.apks
+release/out/mapping-release.txt
+# Final promos carry licensed Artlist audio (public repository): never committed.
+store/*/promo.mp4
+review-only/*.mp4
+review-only/frames/
+# Synthetic-room renderer dependencies
+tools/synthroom/node_modules/
+tools/synthroom/debug/
+tools/release/node_modules/
+tools/release/.feature.html

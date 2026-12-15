@@ -350,7 +350,7 @@
     <string name="overview_flat">Flat view</string>
     <string name="overview_3d">3D view</string>
     <string name="overview_schematic">Schematic only: places are set out in order, not as a floor plan.</string>
-    <string name="overview_unavailable">The 3D view isn’t available on this phone. Showing the flat view.</string>
+    <string name="overview_unavailable">The 3D view isn’t available on this device. Showing the flat view.</string>
     <string name="overview_failed">The 3D view stopped. Showing the flat view.</string>
     <string name="overview_reset">Reset view</string>
     <string name="overview_rotate_left">Turn left</string>
@@ -381,7 +381,7 @@
     <string name="settings_example_done">Example hall restored</string>
     <string name="settings_help">Help</string>
     <string name="settings_privacy">Privacy</string>
-    <string name="settings_licenses">Open-source licences</string>
+    <string name="settings_licenses">Open-source licenses</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_reset">Reset settings</string>
     <string name="settings_reset_done">Settings reset</string>
@@ -410,8 +410,8 @@
     <string name="privacy_page_title">Privacy</string>
     <string name="privacy_page_body">Handback works entirely on this phone. It has no internet permission, no account, no ads, no analytics and no tracking.\n\nPhotos you choose or take are copied into the app’s private storage. Location and camera details are removed when a photo is saved. Your original photo is never changed.\n\nNothing leaves the phone unless you share or save a file yourself. Before sharing you can black out parts of photos and preview exactly what will be shared. Private notes are never included in shared files.\n\nThe app’s data is excluded from cloud backup and device transfer. “Delete permanently” and “Delete all data” remove the data from this phone. Copies you already shared or saved elsewhere are outside the app and aren’t affected.</string>
 
-    <!-- Licences -->
-    <string name="licenses_title">Open-source licences</string>
+    <!-- Licenses -->
+    <string name="licenses_title">Open-source licenses</string>
 
     <!-- Example hall -->
     <string name="example_title">Example: community hall</string>
@@ -425,6 +425,7 @@
     <string name="example_table_dest">Against the right-hand wall</string>
     <string name="example_key_task">Return the key to the host</string>
     <string name="example_chairs_now">Stacked by the right wall</string>
+    <string name="example_sign_reason">Not in the storage room</string>
 
     <!-- Hand-over document (PDF and text). Placeholders are pre-formatted. -->
     <string name="doc_heading">%1$s</string>

@@ -1,0 +1,258 @@
+{
+  "mode": "all",
+  "results": [
+    {
+      "check": "No network permission in merged manifest (qa APK = release config + test key)",
+      "status": "PASS",
+      "evidence": {
+        "permissions": [
+          "dev.tmp.handback.qa.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ]
+      }
+    },
+    {
+      "check": "No dangerous runtime permission",
+      "status": "PASS",
+      "evidence": {
+        "dangerous": []
+      }
+    },
+    {
+      "check": "No network permission in release bundle manifest (bundletool dump manifest)",
+      "status": "PASS",
+      "evidence": {
+        "uses-permission": [
+          "dev.tmp.handback.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ]
+      }
+    },
+    {
+      "check": "targetSdk >= 36",
+      "status": "PASS",
+      "evidence": {
+        "targetSdkVersion": 36
+      }
+    },
+    {
+      "check": "No orientation lock",
+      "status": "PASS",
+      "evidence": {
+        "manifest_has_screenOrientation": false
+      }
+    },
+    {
+      "check": "Predictive back enabled",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "check": "Locale config present",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "check": "No HTTP client, ads, Firebase, billing or licensing classes in dex",
+      "status": "PASS",
+      "evidence": {
+        "found": [],
+        "note": "java.net.URL may still be referenced by the platform WebView loader; no HttpURLConnection use was found."
+      }
+    },
+    {
+      "check": "16KB ELF LOAD alignment (aab, 64-bit ABIs)",
+      "status": "PASS",
+      "evidence": {
+        "libraries": 8,
+        "misaligned": {}
+      }
+    },
+    {
+      "check": "16KB ELF LOAD alignment (qa-apk, 64-bit ABIs)",
+      "status": "PASS",
+      "evidence": {
+        "libraries": 8,
+        "misaligned": {}
+      }
+    },
+    {
+      "check": "16KB zip alignment of uncompressed .so (qa APK, zipalign -c -P 16)",
+      "status": "PASS",
+      "evidence": {
+        "zipalign_exit": 0,
+        "so_entries": [
+          " 1785856 lib/arm64-v8a/libandroidx.graphics.path.so (OK)",
+          " 1802240 lib/arm64-v8a/libdatastore_shared_counter.so (OK)",
+          " 1818624 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)",
+          " 1835008 lib/armeabi-v7a/libdatastore_shared_counter.so (OK)",
+          " 1851392 lib/x86/libandroidx.graphics.path.so (OK)",
+          " 1867776 lib/x86/libdatastore_shared_counter.so (OK)",
+          " 1884160 lib/x86_64/libandroidx.graphics.path.so (OK)",
+          " 1900544 lib/x86_64/libdatastore_shared_counter.so (OK)"
+        ]
+      }
+    },
+    {
+      "check": "qa APK: only allow-listed assets, no audio/video/project media",
+      "status": "PASS",
+      "evidence": {
+        "assets": [
+          "assets/dexopt/baseline.prof",
+          "assets/dexopt/baseline.profm",
+          "assets/example/hall-entrance.jpg",
+          "assets/example/hall-stage.jpg",
+          "assets/licenses.txt",
+          "assets/web3d/index.html",
+          "assets/web3d/overview.css",
+          "assets/web3d/overview.js"
+        ],
+        "unexpected": [],
+        "media": []
+      }
+    },
+    {
+      "check": "release AAB: only allow-listed assets, no audio/video/project media",
+      "status": "PASS",
+      "evidence": {
+        "assets": [
+          "assets/example/hall-entrance.jpg",
+          "assets/example/hall-stage.jpg",
+          "assets/licenses.txt",
+          "assets/web3d/index.html",
+          "assets/web3d/overview.css",
+          "assets/web3d/overview.js"
+        ],
+        "unexpected": [],
+        "media": []
+      }
+    },
+    {
+      "check": "Release bundle is unsigned (no upload identity available)",
+      "status": "PASS",
+      "evidence": {
+        "signature_files": [],
+        "signing_gate": "BLOCKED: no verified upload key in approved secret storage"
+      }
+    },
+    {
+      "check": "QA APK verifies with the local Android debug test key",
+      "status": "PASS",
+      "evidence": {
+        "apksigner": [
+          "Signer #1 certificate DN: C=US, O=Android, CN=Android Debug",
+          "Signer #1 certificate SHA-256 digest: ff4c920ddbbcd97401a78d15c3c1e16de8096dfaefbeddd9e72c177fe2a8ca83",
+          "Signer #1 certificate SHA-1 digest: 00779c685ef9cdff7f5ccb09b25f44bef8ac6c1f"
+        ]
+      }
+    },
+    {
+      "check": "No secrets or signed URLs in tracked/untracked files",
+      "status": "PASS",
+      "evidence": {
+        "files": []
+      }
+    },
+    {
+      "check": "No personal e-mail addresses in the tree",
+      "status": "PASS",
+      "evidence": {
+        "files": []
+      }
+    },
+    {
+      "check": "No keystores in the tree",
+      "status": "PASS",
+      "evidence": {
+        "files": []
+      }
+    },
+    {
+      "check": "No licensed or raw audio/video committed (store/*/promo.mp4 and review cuts are git-ignored)",
+      "status": "PASS",
+      "evidence": {
+        "media_files_visible_to_git": []
+      }
+    },
+    {
+      "check": "Runtime dependency inventory: AndroidX, Kotlin, Okio (via DataStore) and annotation libraries only",
+      "status": "PASS",
+      "evidence": {
+        "count": 139,
+        "groups": [
+          "androidx.activity",
+          "androidx.annotation",
+          "androidx.appcompat",
+          "androidx.arch.core",
+          "androidx.autofill",
+          "androidx.collection",
+          "androidx.compose",
+          "androidx.compose.animation",
+          "androidx.compose.foundation",
+          "androidx.compose.material",
+          "androidx.compose.material3",
+          "androidx.compose.runtime",
+          "androidx.compose.ui",
+          "androidx.concurrent",
+          "androidx.core",
+          "androidx.cursoradapter",
+          "androidx.customview",
+          "androidx.datastore",
+          "androidx.documentfile",
+          "androidx.drawerlayout",
+          "androidx.dynamicanimation",
+          "androidx.emoji2",
+          "androidx.exifinterface",
+          "androidx.fragment",
+          "androidx.graphics",
+          "androidx.interpolator",
+          "androidx.legacy",
+          "androidx.lifecycle",
+          "androidx.loader",
+          "androidx.localbroadcastmanager",
+          "androidx.navigationevent",
+          "androidx.print",
+          "androidx.profileinstaller",
+          "androidx.resourceinspection",
+          "androidx.savedstate",
+          "androidx.startup",
+          "androidx.tracing",
+          "androidx.transition",
+          "androidx.vectordrawable",
+          "androidx.versionedparcelable",
+          "androidx.viewpager",
+          "androidx.webkit",
+          "androidx.window",
+          "com.google.guava",
+          "com.squareup.okio",
+          "org.jetbrains",
+          "org.jetbrains.kotlin",
+          "org.jetbrains.kotlinx",
+          "org.jspecify"
+        ],
+        "unexpected": [],
+        "file": "evidence/release/dependencies.txt"
+      }
+    },
+    {
+      "check": "Artifacts present with checksums",
+      "status": "PASS",
+      "evidence": {
+        "handback-debug.apk": {
+          "bytes": 17357476,
+          "sha256": "2916a03e33705f33d422ad4408478ec6c05851989fef4d4c28c50a9067274bad"
+        },
+        "handback-from-bundle-TEST-SIGNED.apks": {
+          "bytes": 9775005,
+          "sha256": "cd66eb441e2d911cc8eb04c0f2fe9cd4816ecb99a221d51e2ad06bb31510ac63"
+        },
+        "handback-qa-TEST-SIGNED.apk": {
+          "bytes": 3892983,
+          "sha256": "9819f47eadbb286fe06ced90cf0ff835900dd99f22d4e2344f6da7a2bc87bdb2"
+        },
+        "handback-release-UNSIGNED.aab": {
+          "bytes": 6440963,
+          "sha256": "45457a970ebd78a70b6ef3670c22e263dbde29bec9a2a36d1787e3f08c0dcc00"
+        }
+      }
+    }
+  ]
+}

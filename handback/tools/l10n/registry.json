@@ -1,0 +1,1242 @@
+{
+ "version": 1,
+ "updated": "2026-12-15",
+ "source": "en-US",
+ "notes": [
+  "Play codes follow Play Console; iw-IL is served from values-iw (BCP 47 he-IL), id from values-in, no-NO from values-nb.",
+  "Pseudolocales en-XA and ar-XB are enabled in debug builds only and are never listed in Play.",
+  "Language splits are disabled in the bundle so the in-app language picker always works."
+ ],
+ "locales": [
+  {
+   "play": "af",
+   "bcp47": "af",
+   "res": "values-af",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/af",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "sq",
+   "bcp47": "sq",
+   "res": "values-sq",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/sq",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "am",
+   "bcp47": "am",
+   "res": "values-am",
+   "dir": "ltr",
+   "script": "Ethi",
+   "store": "store/am",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ar",
+   "bcp47": "ar",
+   "res": "values-ar",
+   "dir": "rtl",
+   "script": "Arab",
+   "store": "store/ar",
+   "plurals": [
+    "zero",
+    "one",
+    "two",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "hy-AM",
+   "bcp47": "hy-AM",
+   "res": "values-hy",
+   "dir": "ltr",
+   "script": "Armn",
+   "store": "store/hy-AM",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "az-AZ",
+   "bcp47": "az-AZ",
+   "res": "values-az",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/az-AZ",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "bn-BD",
+   "bcp47": "bn-BD",
+   "res": "values-bn",
+   "dir": "ltr",
+   "script": "Beng",
+   "store": "store/bn-BD",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "eu-ES",
+   "bcp47": "eu-ES",
+   "res": "values-eu",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/eu-ES",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "be",
+   "bcp47": "be",
+   "res": "values-be",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/be",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "bg",
+   "bcp47": "bg",
+   "res": "values-bg",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/bg",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "my-MM",
+   "bcp47": "my-MM",
+   "res": "values-my",
+   "dir": "ltr",
+   "script": "Mymr",
+   "store": "store/my-MM",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ca",
+   "bcp47": "ca",
+   "res": "values-ca",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/ca",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "zh-HK",
+   "bcp47": "zh-Hant-HK",
+   "res": "values-zh-rHK",
+   "dir": "ltr",
+   "script": "Hant",
+   "store": "store/zh-HK",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "zh-CN",
+   "bcp47": "zh-Hans-CN",
+   "res": "values-zh-rCN",
+   "dir": "ltr",
+   "script": "Hans",
+   "store": "store/zh-CN",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "zh-TW",
+   "bcp47": "zh-Hant-TW",
+   "res": "values-zh-rTW",
+   "dir": "ltr",
+   "script": "Hant",
+   "store": "store/zh-TW",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "hr",
+   "bcp47": "hr",
+   "res": "values-hr",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/hr",
+   "plurals": [
+    "one",
+    "few",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "cs-CZ",
+   "bcp47": "cs-CZ",
+   "res": "values-cs",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/cs-CZ",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "da-DK",
+   "bcp47": "da-DK",
+   "res": "values-da",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/da-DK",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "nl-NL",
+   "bcp47": "nl-NL",
+   "res": "values-nl",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/nl-NL",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "en-AU",
+   "bcp47": "en-AU",
+   "res": "values-en-rAU",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-AU",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "regional override of en-US (spelling only)"
+  },
+  {
+   "play": "en-CA",
+   "bcp47": "en-CA",
+   "res": "values-en-rCA",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-CA",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "regional override of en-US (spelling only)"
+  },
+  {
+   "play": "en-US",
+   "bcp47": "en-US",
+   "res": "values",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-US",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "source": true,
+   "translation": "source (en-US, written in English)"
+  },
+  {
+   "play": "en-GB",
+   "bcp47": "en-GB",
+   "res": "values-en-rGB",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-GB",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "regional override of en-US (spelling only)"
+  },
+  {
+   "play": "en-IN",
+   "bcp47": "en-IN",
+   "res": "values-en-rIN",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "regional override of en-US (spelling only)"
+  },
+  {
+   "play": "en-SG",
+   "bcp47": "en-SG",
+   "res": "values-en-rSG",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-SG",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "regional override of en-US (spelling only)"
+  },
+  {
+   "play": "en-ZA",
+   "bcp47": "en-ZA",
+   "res": "values-en-rZA",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/en-ZA",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "regional override of en-US (spelling only)"
+  },
+  {
+   "play": "et",
+   "bcp47": "et",
+   "res": "values-et",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/et",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "fil",
+   "bcp47": "fil",
+   "res": "values-fil",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/fil",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "fi-FI",
+   "bcp47": "fi-FI",
+   "res": "values-fi",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/fi-FI",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "fr-CA",
+   "bcp47": "fr-CA",
+   "res": "values-fr-rCA",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/fr-CA",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "fr-FR",
+   "bcp47": "fr-FR",
+   "res": "values-fr",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/fr-FR",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "gl-ES",
+   "bcp47": "gl-ES",
+   "res": "values-gl",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/gl-ES",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ka-GE",
+   "bcp47": "ka-GE",
+   "res": "values-ka",
+   "dir": "ltr",
+   "script": "Geor",
+   "store": "store/ka-GE",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "de-DE",
+   "bcp47": "de-DE",
+   "res": "values-de",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/de-DE",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "el-GR",
+   "bcp47": "el-GR",
+   "res": "values-el",
+   "dir": "ltr",
+   "script": "Grek",
+   "store": "store/el-GR",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "gu",
+   "bcp47": "gu",
+   "res": "values-gu",
+   "dir": "ltr",
+   "script": "Gujr",
+   "store": "store/gu",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "iw-IL",
+   "bcp47": "he-IL",
+   "res": "values-iw",
+   "dir": "rtl",
+   "script": "Hebr",
+   "store": "store/iw-IL",
+   "plurals": [
+    "one",
+    "two",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "hi-IN",
+   "bcp47": "hi-IN",
+   "res": "values-hi",
+   "dir": "ltr",
+   "script": "Deva",
+   "store": "store/hi-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "hu-HU",
+   "bcp47": "hu-HU",
+   "res": "values-hu",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/hu-HU",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "is-IS",
+   "bcp47": "is-IS",
+   "res": "values-is",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/is-IS",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "id",
+   "bcp47": "id",
+   "res": "values-in",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/id",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "it-IT",
+   "bcp47": "it-IT",
+   "res": "values-it",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/it-IT",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ja-JP",
+   "bcp47": "ja-JP",
+   "res": "values-ja",
+   "dir": "ltr",
+   "script": "Jpan",
+   "store": "store/ja-JP",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "kn-IN",
+   "bcp47": "kn-IN",
+   "res": "values-kn",
+   "dir": "ltr",
+   "script": "Knda",
+   "store": "store/kn-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "kk",
+   "bcp47": "kk",
+   "res": "values-kk",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/kk",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "km-KH",
+   "bcp47": "km-KH",
+   "res": "values-km",
+   "dir": "ltr",
+   "script": "Khmr",
+   "store": "store/km-KH",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ko-KR",
+   "bcp47": "ko-KR",
+   "res": "values-ko",
+   "dir": "ltr",
+   "script": "Kore",
+   "store": "store/ko-KR",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ky-KG",
+   "bcp47": "ky-KG",
+   "res": "values-ky",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/ky-KG",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "lo-LA",
+   "bcp47": "lo-LA",
+   "res": "values-lo",
+   "dir": "ltr",
+   "script": "Laoo",
+   "store": "store/lo-LA",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "lv",
+   "bcp47": "lv",
+   "res": "values-lv",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/lv",
+   "plurals": [
+    "zero",
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "lt",
+   "bcp47": "lt",
+   "res": "values-lt",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/lt",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "mk-MK",
+   "bcp47": "mk-MK",
+   "res": "values-mk",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/mk-MK",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ms-MY",
+   "bcp47": "ms-MY",
+   "res": "values-ms",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/ms-MY",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "ms",
+   "res_shared_with": "ms",
+   "translation": "app strings shared with ms; store copy shared with ms"
+  },
+  {
+   "play": "ms",
+   "bcp47": "ms",
+   "res": "values-ms",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/ms",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ml-IN",
+   "bcp47": "ml-IN",
+   "res": "values-ml",
+   "dir": "ltr",
+   "script": "Mlym",
+   "store": "store/ml-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "mr-IN",
+   "bcp47": "mr-IN",
+   "res": "values-mr",
+   "dir": "ltr",
+   "script": "Deva",
+   "store": "store/mr-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "mn-MN",
+   "bcp47": "mn-MN",
+   "res": "values-mn",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/mn-MN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ne-NP",
+   "bcp47": "ne-NP",
+   "res": "values-ne",
+   "dir": "ltr",
+   "script": "Deva",
+   "store": "store/ne-NP",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "no-NO",
+   "bcp47": "nb-NO",
+   "res": "values-nb",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/no-NO",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "fa",
+   "bcp47": "fa",
+   "res": "values-fa",
+   "dir": "rtl",
+   "script": "Arab",
+   "store": "store/fa",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "fa-AE",
+   "bcp47": "fa-AE",
+   "res": "values-fa",
+   "dir": "rtl",
+   "script": "Arab",
+   "store": "store/fa-AE",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "fa",
+   "res_shared_with": "fa",
+   "translation": "app strings and store copy shared with fa; no regional review"
+  },
+  {
+   "play": "fa-AF",
+   "bcp47": "fa-AF",
+   "res": "values-fa",
+   "dir": "rtl",
+   "script": "Arab",
+   "store": "store/fa-AF",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "fa",
+   "res_shared_with": "fa",
+   "translation": "app strings and store copy shared with fa; no regional review"
+  },
+  {
+   "play": "fa-IR",
+   "bcp47": "fa-IR",
+   "res": "values-fa",
+   "dir": "rtl",
+   "script": "Arab",
+   "store": "store/fa-IR",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "fa",
+   "res_shared_with": "fa",
+   "translation": "app strings and store copy shared with fa; no regional review"
+  },
+  {
+   "play": "pl-PL",
+   "bcp47": "pl-PL",
+   "res": "values-pl",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/pl-PL",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "pt-BR",
+   "bcp47": "pt-BR",
+   "res": "values-pt",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/pt-BR",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "pt-PT",
+   "bcp47": "pt-PT",
+   "res": "values-pt-rPT",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/pt-PT",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "pa",
+   "bcp47": "pa-Guru",
+   "res": "values-pa",
+   "dir": "ltr",
+   "script": "Guru",
+   "store": "store/pa",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ro",
+   "bcp47": "ro",
+   "res": "values-ro",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/ro",
+   "plurals": [
+    "one",
+    "few",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "rm",
+   "bcp47": "rm",
+   "res": "values-rm",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/rm",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ru-RU",
+   "bcp47": "ru-RU",
+   "res": "values-ru",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/ru-RU",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "sr",
+   "bcp47": "sr-Cyrl",
+   "res": "values-sr",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/sr",
+   "plurals": [
+    "one",
+    "few",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "si-LK",
+   "bcp47": "si-LK",
+   "res": "values-si",
+   "dir": "ltr",
+   "script": "Sinh",
+   "store": "store/si-LK",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "sk",
+   "bcp47": "sk",
+   "res": "values-sk",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/sk",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "sl",
+   "bcp47": "sl",
+   "res": "values-sl",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/sl",
+   "plurals": [
+    "one",
+    "two",
+    "few",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "es-419",
+   "bcp47": "es-419",
+   "res": "values-b+es+419",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/es-419",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "es-ES",
+   "bcp47": "es-ES",
+   "res": "values-es",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/es-ES",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "es-US",
+   "bcp47": "es-US",
+   "res": "values-b+es+419",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/es-US",
+   "plurals": [
+    "one",
+    "many",
+    "other"
+   ],
+   "fallback": "es-419",
+   "res_shared_with": "es-419",
+   "translation": "app strings from es-419 (Android parent locale es-419); store copy adapted from es-419"
+  },
+  {
+   "play": "sw",
+   "bcp47": "sw",
+   "res": "values-sw",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/sw",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "sv-SE",
+   "bcp47": "sv-SE",
+   "res": "values-sv",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/sv-SE",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ta-IN",
+   "bcp47": "ta-IN",
+   "res": "values-ta",
+   "dir": "ltr",
+   "script": "Taml",
+   "store": "store/ta-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "te-IN",
+   "bcp47": "te-IN",
+   "res": "values-te",
+   "dir": "ltr",
+   "script": "Telu",
+   "store": "store/te-IN",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "th",
+   "bcp47": "th",
+   "res": "values-th",
+   "dir": "ltr",
+   "script": "Thai",
+   "store": "store/th",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "tr-TR",
+   "bcp47": "tr-TR",
+   "res": "values-tr",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/tr-TR",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "uk",
+   "bcp47": "uk",
+   "res": "values-uk",
+   "dir": "ltr",
+   "script": "Cyrl",
+   "store": "store/uk",
+   "plurals": [
+    "one",
+    "few",
+    "many",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "ur",
+   "bcp47": "ur",
+   "res": "values-ur",
+   "dir": "rtl",
+   "script": "Arab",
+   "store": "store/ur",
+   "plurals": [
+    "one",
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  },
+  {
+   "play": "vi",
+   "bcp47": "vi",
+   "res": "values-vi",
+   "dir": "ltr",
+   "script": "Latn",
+   "store": "store/vi",
+   "plurals": [
+    "other"
+   ],
+   "fallback": "en-US",
+   "translation": "LLM translation, not reviewed by a native speaker"
+  }
+ ]
+}

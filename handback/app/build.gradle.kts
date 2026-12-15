@@ -63,6 +63,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // en-XA (long, accented) and ar-XB (mirrored) for layout testing only; never in release or Play.
+            isPseudoLocalesEnabled = true
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -123,12 +127,28 @@ android {
             all {
                 it.maxHeapSize = "4g"
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                it.systemProperty("handback.captureTablet", providers.gradleProperty("handback.captureTablet").getOrElse("true"))
                 it.systemProperty("handback.captureOut", rootProject.layout.projectDirectory.dir("evidence/raw").asFile.absolutePath)
                 it.systemProperty("handback.locales", providers.gradleProperty("handback.captureLocales").getOrElse(""))
                 it.systemProperty("handback.reportOut", layout.buildDirectory.dir("reports/handback").get().asFile.absolutePath)
             }
         }
     }
+}
+
+// Store screenshots only run when asked for: -Phandback.captureLocales=en-US,de-DE (or "all").
+tasks.withType<Test>().configureEach {
+    if (!providers.gradleProperty("handback.captureLocales").isPresent) filter.excludeTestsMatching("*StoreCaptureTest")
+}
+
+/** Pinned bundletool (resolved from Google Maven like any dependency). Usage: ./gradlew :app:bundletool -Pargs="validate --bundle=..." */
+val bundletoolClasspath: Configuration by configurations.creating { isCanBeConsumed = false }
+tasks.register<JavaExec>("bundletool") {
+    classpath = bundletoolClasspath
+    mainClass.set("com.android.tools.build.bundletool.BundleToolMain")
+    args = providers.gradleProperty("args").getOrElse("version").split(" ").filter { it.isNotBlank() }
+    workingDir = rootProject.projectDir
 }
 
 androidComponents {
@@ -142,6 +162,7 @@ kotlin {
 }
 
 dependencies {
+    bundletoolClasspath(libs.bundletool)
     implementation(project(":domain"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

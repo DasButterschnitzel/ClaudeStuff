@@ -1,0 +1,42 @@
+{
+  "schema": "handback.artlist-rights/1",
+  "recorded_utc": "2026-12-15T08:30:00Z",
+  "status": "DOWNLOADED_UNDER_EXISTING_PLAN",
+  "legal_clearance": "NOT CLAIMED. The license basis below is what the Artlist connector reported for the signed-in plan. Nobody has reviewed the Artlist license terms against Google Play / YouTube promo use for this product.",
+  "connector": "Artlist MCP connector, authenticated by the host (no token stored in this repository)",
+  "plan": {"name": "Max Pro", "ai_credits_before": 7500, "ai_credits_after": 7500, "credits_spent": 0,
+           "note": "Catalog downloads count toward the plan's daily download limit and are recorded by Artlist as licensed downloads. No AI generation was run, nothing was purchased, the plan was not changed."},
+  "selection_method": "Metadata only (search rank for the brief's exact query, BPM, instrumental version, duration). No human listening took place in this run; an owner audition is required before publishing (gate promo_music_audition = UNTESTED).",
+  "previews_used_in_render": false,
+  "assets": [
+    {
+      "role": "music bed",
+      "kind": "music",
+      "title": "Lavender - Instrumental version",
+      "artist": "Louis Island",
+      "catalog_url": "https://artlist.io/royalty-free-music/song/lavender-instrumental-version/6002665",
+      "bpm": 80,
+      "duration_s": 170.25,
+      "format": "WAV PCM 24-bit 44.1 kHz stereo",
+      "watermarked": false,
+      "sha256": "3e95e250297bf63a4dcf488bfedf248b2bac19c31d2c2b500e4664a7466201bd",
+      "integrated_loudness_master_lufs": -13.2,
+      "stored_at": "/root/artlist-masters/music.wav (outside the repository; container-local, not committed, not in the APK)"
+    },
+    {
+      "role": "token placement sound",
+      "kind": "sfx",
+      "title": "Wood UI - Typing  Tap",
+      "artist": "Chad Grove",
+      "pack": "Wood UI",
+      "catalog_url": "https://artlist.io/sfx/track/wood-ui---typing--tap/125991",
+      "format": "WAV PCM 24-bit 96 kHz mono",
+      "duration_s": 0.255,
+      "watermarked": false,
+      "sha256": "13b330c4915318d4e9c56055d25e44ad31bcb25f153efb73a8981ccb804352a6",
+      "stored_at": "/root/artlist-masters/sfx.wav (outside the repository; container-local, not committed, not in the APK)"
+    }
+  ],
+  "where_used": "store/<play-code>/promo.mp4 final renders (git-ignored because this repository is public and redistribution of the source audio is not expressly covered). The committed review cut is silent.",
+  "repository_policy": "No licensed audio, preview, stem or download link is committed. Signed download links were deleted after use."
+}

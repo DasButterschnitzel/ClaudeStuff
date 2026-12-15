@@ -14,8 +14,10 @@ import dev.tmp.handback.domain.model.LandmarkPair
 import dev.tmp.handback.domain.model.NRect
 import dev.tmp.handback.domain.model.PhotoRef
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -43,18 +45,28 @@ class ExampleSeeder(private val graph: AppGraph) {
 
     data class Pt(val x: Double, val y: Double)
 
+    /**
+     * Visible objects and landmarks of one image from objects.json (schema handback.example.objects/1):
+     * `images[]` entries with `file`, `objects[]` and `landmarks[]`, each with `id`, normalized `x`/`y` (null when
+     * out of frame or absent) and `visible`. Hidden or absent things are left out, so no pin lands on a wall.
+     */
     private fun objects(image: String): Map<String, Pt> {
         val text = runCatching { graph.app.assets.open("example/objects.json").bufferedReader().use { it.readText() } }.getOrNull() ?: return emptyMap()
-        val root = Json.parseToJsonElement(text).jsonObject
-        val img = (root["images"]?.jsonObject ?: root)[image]?.jsonObject ?: return emptyMap()
-        val objs = img["objects"]?.jsonObject ?: img
-        return objs.mapNotNull { (k, v) ->
-            val o = v as? JsonObject ?: return@mapNotNull null
-            val x = o["x"]?.jsonPrimitive?.doubleOrNull ?: return@mapNotNull null
-            val y = o["y"]?.jsonPrimitive?.doubleOrNull ?: return@mapNotNull null
-            val visible = o["visible"]?.jsonPrimitive?.booleanOrNull ?: true
-            if (!visible || x !in 0.0..1.0 || y !in 0.0..1.0) null else k to Pt(x, y)
-        }.toMap()
+        val root = runCatching { Json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return emptyMap()
+        val img = (root["images"] as? JsonArray)?.firstOrNull { (it as? JsonObject)?.get("file")?.jsonPrimitive?.contentOrNull == image } as? JsonObject
+            ?: return emptyMap()
+        val out = LinkedHashMap<String, Pt>()
+        for (key in listOf("objects", "landmarks")) {
+            for (el in (img[key] as? JsonArray).orEmpty()) {
+                val o = el as? JsonObject ?: continue
+                val id = o["id"]?.jsonPrimitive?.contentOrNull ?: continue
+                val x = o["x"]?.jsonPrimitive?.doubleOrNull ?: continue
+                val y = o["y"]?.jsonPrimitive?.doubleOrNull ?: continue
+                val visible = o["visible"]?.jsonPrimitive?.booleanOrNull ?: false
+                if (visible && x in 0.0..1.0 && y in 0.0..1.0) out[id] = Pt(x, y)
+            }
+        }
+        return out
     }
 
     private suspend fun photo(name: String): PhotoRef? =

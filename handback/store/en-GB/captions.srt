@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 left to put back
+
+2
+00:00:03,000 --> 00:00:09,000
+Three chairs back. Done items move to the tray.
+
+3
+00:00:09,000 --> 00:00:16,000
+Last task done. The missing sign is found.
+
+4
+00:00:16,000 --> 00:00:22,000
+Before and after, lined up. Ready to hand over.
+
+5
+00:00:22,000 --> 00:00:24,000
+Handback. Put things back.
