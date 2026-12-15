@@ -1,0 +1,1 @@
+Prima versiune: marcați pe fotografii unde stă fiecare lucru, puneți-le la loc cu numărătoare în timp real, comparați înainte și după și predați o listă de verificare. Funcționează complet offline.

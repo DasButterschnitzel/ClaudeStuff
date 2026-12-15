@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Liste over ting, der skal på plads i et forsamlingshus, med et stort tal 4 tilbage og de resterende genstande grupperet efter sted.",
+    "02": "Billede af en sal med gule nummererede markeringer; klapstolene er markeret fra to forskellige vinkler som én genstand.",
+    "03": "Genstandsskærm for klapstole, der viser 9 af 12 tilbage, med en plus én-knap og en alle tilbage-knap.",
+    "04": "Før- og efter-billeder af salen sammenlignet med en skyder, der kan trækkes.",
+    "05": "Et henvisningsskilt markeret som manglende med begrundelsen, holdt adskilt fra de genstande, der er sat på plads.",
+    "06": "Overdragelsesskærm med en tjekliste til udskrift, en tekstoversigt og en opgavefil til en hjælper."
+  },
+  "tablet": {
+    "01": "Tabletlayout med listen over ting, der skal på plads, i den ene side og billedet af den valgte genstand i den anden.",
+    "02": "Tablet, der viser et før-billede og et efter-billede side om side.",
+    "03": "Oversigt over hvert sted med nummererede brikker for det, der er tilbage, og en bakke til det, der er færdigt.",
+    "04": "Overdragelsesskærm på tablet med tjekliste, oversigt og privatlivsindstillinger."
+  },
+  "feature": "Gul nummereret markering, der vender tilbage til sin stiplede plads, ved siden af ordene Sæt tingene på plads.",
+  "icon": "Gul rund markering med tallet 1 ved siden af en stiplet cirkel på mørk baggrund."
+}

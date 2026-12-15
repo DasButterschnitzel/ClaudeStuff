@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Terugzetlijst voor een buurthuis met een groot getal 4 over en de resterende voorwerpen gegroepeerd per plek.",
+    "02": "Foto van een zaal met gele genummerde markeringen; de klapstoelen zijn vanuit twee verschillende standpunten gemarkeerd als één voorwerp.",
+    "03": "Voorwerpscherm voor klapstoelen met 9 van 12 terug, een knop plus één en een knop alles terug.",
+    "04": "Voor- en na-foto’s van de zaal, vergeleken met een versleepbare schuiflijn.",
+    "05": "Een wegwijzer gemarkeerd als ontbrekend met de reden, apart gehouden van de teruggezette voorwerpen.",
+    "06": "Overdrachtsscherm met een afdrukbare checklist, een tekstoverzicht en een klusbestand voor een helper."
+  },
+  "tablet": {
+    "01": "Tabletindeling met de terugzetlijst aan de ene kant en de foto van het gekozen voorwerp aan de andere kant.",
+    "02": "Tablet met een voorfoto en een na-foto naast elkaar.",
+    "03": "Overzicht van elke plek met genummerde fiches voor wat er nog over is en een bak voor wat klaar is.",
+    "04": "Overdrachtsscherm op een tablet met checklist, overzicht en privacyopties."
+  },
+  "feature": "Gele genummerde markering die terugkeert naar haar gestippelde plek, naast de woorden Alles terug op zijn plek.",
+  "icon": "Gele ronde markering met het cijfer 1 naast een gestippelde cirkel op een donkere achtergrond."
+}

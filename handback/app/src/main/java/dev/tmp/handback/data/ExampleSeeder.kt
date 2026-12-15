@@ -97,7 +97,7 @@ class ExampleSeeder(private val graph: AppGraph) {
             c.step(e.addZone(c.state, room, r.getString(R.string.example_zone_seating), zone))
             val vStage = UUID.randomUUID().toString(); val vEntrance = UUID.randomUUID().toString()
             if (stage != null) c.step(e.addView(c.state, room, null, r.getString(R.string.angle_from_stage), stage, vStage))
-            if (entrance != null) c.step(e.addView(c.state, room, null, r.getString(R.string.angle_facing_entrance), entrance, vEntrance))
+            if (entrance != null) c.step(e.addView(c.state, room, null, r.getString(R.string.angle_from_door), entrance, vEntrance))
 
             val chairs = UUID.randomUUID().toString(); val signs = UUID.randomUUID().toString(); val table = UUID.randomUUID().toString()
             fun chairPts(m: Map<String, Pt>) = (1..12).mapNotNull { m["chair-$it"] }

@@ -129,6 +129,7 @@ android {
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 it.systemProperty("handback.captureTablet", providers.gradleProperty("handback.captureTablet").getOrElse("true"))
+                it.systemProperty("handback.capturePromo", providers.gradleProperty("handback.capturePromo").getOrElse("false"))
                 it.systemProperty("handback.captureOut", rootProject.layout.projectDirectory.dir("evidence/raw").asFile.absolutePath)
                 it.systemProperty("handback.locales", providers.gradleProperty("handback.captureLocales").getOrElse(""))
                 it.systemProperty("handback.reportOut", layout.buildDirectory.dir("reports/handback").get().asFile.absolutePath)

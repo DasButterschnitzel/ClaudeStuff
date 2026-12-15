@@ -79,7 +79,7 @@ offline_install_test() {
 capture() {
   local locales="$1"
   log "store captures from the real Compose UI (Robolectric native graphics) for: $locales"
-  "${GRADLE[@]}" :app:testDebugUnitTest --tests 'dev.tmp.handback.StoreCaptureTest' -Phandback.captureLocales="$locales"
+  "${GRADLE[@]}" :app:testDebugUnitTest --tests 'dev.tmp.handback.StoreCaptureTest' -Phandback.captureLocales="$locales" -Phandback.capturePromo=true
   python3 tools/release/shots.py "$locales"
 }
 

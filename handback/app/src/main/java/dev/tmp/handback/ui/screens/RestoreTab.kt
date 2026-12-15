@@ -1,5 +1,7 @@
 package dev.tmp.handback.ui.screens
 
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -159,15 +161,21 @@ fun QuickCount(vm: JobViewModel, item: Item, closed: Boolean) {
     val cd = stringResource(R.string.plus_one_cd, item.label)
     if (item.kind == ItemKind.TASK) {
         Button(onClick = { vm.run(msg(R.string.returned_snack, item.number, item.label, undo = true)) { e, d -> e.returnOne(d.state, item.id) } },
-            enabled = !closed, modifier = Modifier.sizeIn(minHeight = dimens.touch),
-            colors = ButtonDefaults.buttonColors(containerColor = Brand.Marker, contentColor = Brand.Ink)) { Text(stringResource(R.string.task_done)) }
+            // Capped width: long labels (am, bn, ...) wrap inside the button instead of squeezing the item name.
+            enabled = !closed, modifier = Modifier.sizeIn(minHeight = dimens.touch, maxWidth = 148.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Brand.Marker, contentColor = Brand.Ink)) {
+            Text(stringResource(R.string.task_done), textAlign = TextAlign.Center)
+        }
     } else {
         Button(
             onClick = { vm.run(msg(R.string.counts_back, item.counts.returned + 1, item.counts.required, undo = true)) { e, d -> e.returnOne(d.state, item.id) } },
             enabled = !closed,
             modifier = Modifier.sizeIn(minWidth = dimens.bigButton, minHeight = dimens.touch).semantics { contentDescription = cd },
             colors = ButtonDefaults.buttonColors(containerColor = Brand.Marker, contentColor = Brand.Ink),
-        ) { Text(stringResource(R.string.plus_one), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
+        ) {
+            // "+1" is a number with a sign: keep it left-to-right so RTL layouts do not show "1+".
+            Text(stringResource(R.string.plus_one), style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr), fontWeight = FontWeight.Bold)
+        }
     }
     RowGap(4)
 }

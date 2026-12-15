@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ta-IN. LLM translation, not reviewed by a native speaker. -->
+<resources>
+    <!-- Common actions -->
+    <string name="action_save">சேமி</string>
+    <string name="action_cancel">ரத்துசெய்</string>
+    <string name="action_done">முடிந்தது</string>
+    <string name="action_delete">நீக்கு</string>
+    <string name="action_undo">செயல்தவிர்</string>
+    <string name="action_edit">திருத்து</string>
+    <string name="action_close">மூடு</string>
+    <string name="action_back">பின்செல்</string>
+    <string name="action_retry">மீண்டும் முயல்க</string>
+    <string name="action_ok">சரி</string>
+    <string name="action_add">சேர்</string>
+    <string name="action_share">பகிர்</string>
+    <string name="action_copy">நகலெடு</string>
+    <string name="action_more">மேலும் விருப்பங்கள்</string>
+    <string name="action_search">தேடு</string>
+    <string name="copied">நகலெடுக்கப்பட்டது</string>
+    <string name="undone">செயல்தவிர்க்கப்பட்டது</string>
+    <string name="nothing_to_undo">செயல்தவிர்க்க எதுவும் இல்லை</string>
+
+    <!-- Home -->
+    <string name="home_remember">இந்த அறையை நினைவில் வைக்கவும்</string>
+    <string name="home_remember_sub">ஒரு படம் எடுக்கவும் அல்லது தேர்ந்தெடுக்கவும், பிறகு எந்தப் பொருள் எங்கே இருக்க வேண்டும் எனக் குறிக்கவும்.</string>
+    <string name="home_put_back">பொருட்களைத் திரும்ப வைக்கவும்</string>
+    <string name="home_put_back_sub">அறைவாரியாக, இன்னும் எதைத் திரும்ப வைக்க வேண்டும் எனப் பாருங்கள்.</string>
+    <string name="home_jobs">உங்கள் வேலைகள்</string>
+    <string name="home_templates">இட டெம்ப்ளேட்டுகள்</string>
+    <string name="home_empty">இன்னும் வேலைகள் இல்லை. “இந்த அறையை நினைவில் வைக்கவும்” என்பதில் தொடங்குங்கள், அல்லது மாதிரி அரங்கத்தைப் பாருங்கள்.</string>
+    <string name="home_pick_job">எந்த வேலை?</string>
+    <string name="home_import">வேலைக் கோப்பைத் திற</string>
+    <string name="home_settings">அமைப்புகள்</string>
+    <string name="home_help">உதவி</string>
+    <string name="badge_example">மாதிரி</string>
+    <string name="badge_template">டெம்ப்ளேட்</string>
+    <string name="badge_imported">இறக்கிய ஸ்னாப்ஷாட்</string>
+    <string name="updated_at">புதுப்பித்தது: %1$s</string>
+
+    <plurals name="left_count">
+        <item quantity="one">%d மீதம்</item>
+        <item quantity="other">%d மீதம்</item>
+    </plurals>
+    <plurals name="missing_count">
+        <item quantity="one">%d காணவில்லை</item>
+        <item quantity="other">%d காணவில்லை</item>
+    </plurals>
+
+    <string name="status_empty">இன்னும் எதுவும் சேர்க்கப்படவில்லை</string>
+    <string name="status_open">நடந்துகொண்டிருக்கிறது</string>
+    <string name="status_ready">மூடத் தயார்</string>
+    <string name="status_ready_exceptions">விதிவிலக்குகளுடன் மூடத் தயார்</string>
+    <string name="status_closed_all">எல்லாம் திரும்ப வைக்கப்பட்டது</string>
+    <string name="status_closed_exceptions">விதிவிலக்குகளுடன் மூடப்பட்டது</string>
+
+    <!-- New job -->
+    <string name="new_job_name">இந்த வேலையின் பெயர்</string>
+    <string name="new_job_name_hint">எ.கா. சனிக்கிழமை ஒத்திகை</string>
+    <string name="new_job_default">அறை %1$s</string>
+    <string name="room_name">அறையின் பெயர்</string>
+    <string name="room_default">முதன்மை அறை</string>
+    <string name="photo_pick">ஒரு படத்தைத் தேர்ந்தெடு</string>
+    <string name="photo_pick_many">படங்களைத் தேர்ந்தெடு</string>
+    <string name="photo_take">படம் எடு</string>
+    <string name="photo_take_sub">உங்கள் கேமரா ஆப் திறக்கும்</string>
+    <string name="photo_no_camera">கேமரா ஆப் எதுவும் இல்லை. அதற்குப் பதிலாக ஒரு படத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="photo_cancelled">படம் எதுவும் சேர்க்கப்படவில்லை.</string>
+    <string name="start_without_photo">படம் இல்லாமல் தொடங்கு</string>
+    <string name="importing">படம் சேமிக்கப்படுகிறது…</string>
+    <string name="import_access_lost">இந்தப் படத்தை இனி திறக்க முடியாது. மீண்டும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="import_not_image">இந்தக் கோப்பு ஒரு படம் அல்ல.</string>
+    <string name="import_damaged">படம் சேதமடைந்ததுபோல் தெரிகிறது, திறக்க முடியவில்லை.</string>
+    <string name="import_too_large">இந்தப் படம் இந்த ஃபோனில் திறக்க மிகப் பெரியது.</string>
+    <string name="import_no_space">உங்கள் ஃபோனில் இடம் கிட்டத்தட்ட தீர்ந்துவிட்டது. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்.</string>
+    <string name="import_unsupported">இந்த ஃபோனால் இந்தப் பட வடிவத்தைத் திறக்க முடியாது.</string>
+    <plurals name="import_some_failed">
+        <item quantity="one">%d படத்தைச் சேர்க்க முடியவில்லை.</item>
+        <item quantity="other">%d படங்களைச் சேர்க்க முடியவில்லை.</item>
+    </plurals>
+
+    <!-- Angles -->
+    <string name="angle_question">நீங்கள் எங்கே நிற்கிறீர்கள்?</string>
+    <string name="angle_from_stage">மேடையிலிருந்து</string>
+    <string name="angle_facing_entrance">நுழைவாயிலை நோக்கி</string>
+    <string name="angle_from_door">கதவிலிருந்து</string>
+    <string name="angle_from_window">ஜன்னலிலிருந்து</string>
+    <string name="angle_other">வேறு கோணம்</string>
+    <string name="angle_label">கோணத்தின் பெயர்</string>
+    <string name="add_angle">கோணத்தைச் சேர்</string>
+    <string name="rename_angle">கோணத்தின் பெயரை மாற்று</string>
+    <string name="replace_photo">படத்தை மாற்று</string>
+    <string name="replace_photo_explain">குறிகள் அப்படியே இருக்கும். இனி பொருந்தாத குறிகள் தனியாகக் காட்டப்படும், அவற்றை நீங்கள் நகர்த்தலாம்.</string>
+    <string name="remove_angle">கோணத்தை அகற்று</string>
+    <string name="add_room">அறையைச் சேர்</string>
+    <string name="add_zone">பகுதியைச் சேர்</string>
+    <string name="zone_name">பகுதியின் பெயர்</string>
+    <string name="rooms">அறைகள்</string>
+    <string name="no_zone">முழு அறை</string>
+
+    <!-- Job tabs -->
+    <string name="tab_mark">குறி</string>
+    <string name="tab_restore">திரும்ப வை</string>
+    <string name="tab_compare">ஒப்பிடு</string>
+    <string name="tab_handover">ஒப்படை</string>
+    <string name="job_menu_overview">ஒரே பார்வையில்</string>
+    <string name="job_menu_before_start">தொடங்கும் முன்</string>
+    <string name="job_menu_close">வேலையை மூடு</string>
+    <string name="job_menu_rename">வேலையின் பெயரை மாற்று</string>
+    <string name="job_menu_delete">வேலையை நீக்கு</string>
+
+    <!-- Mark -->
+    <string name="mark_hint">குறிக்க ஒரு பொருளைத் தட்டவும்.</string>
+    <string name="mark_hint_area">ஒரு பகுதியைச் சுற்றி வரைய படத்தின் மேல் இழுக்கவும்.</string>
+    <string name="mark_mode_point">புள்ளி</string>
+    <string name="mark_mode_area">பகுதி</string>
+    <string name="mark_without_photo">படம் இல்லாமல் சேர்</string>
+    <string name="mark_list">இந்தப் படத்தில் உள்ள குறிகள்</string>
+    <string name="mark_none">இந்தக் கோணத்தில் இன்னும் குறிகள் இல்லை.</string>
+    <string name="mark_needs_remap">படம் மாற்றப்பட்டது: இந்தக் குறியைச் சரியான இடத்துக்கு இழுக்கவும்</string>
+    <string name="mark_move">குறியை நகர்த்து</string>
+    <string name="mark_remove">குறியை அகற்று</string>
+    <string name="mark_no_photo_room">இந்த அறைக்கு இன்னும் படம் இல்லை.</string>
+    <string name="show_all">அனைத்தையும் காட்டு</string>
+    <string name="show_open">மீதமுள்ளதை மட்டும் காட்டு</string>
+    <plurals name="marks_on_photo">
+        <item quantity="one">இந்தப் படத்தில் %d குறி</item>
+        <item quantity="other">இந்தப் படத்தில் %d குறிகள்</item>
+    </plurals>
+
+    <!-- Item editor -->
+    <string name="item_new">புதிய பொருள்</string>
+    <string name="item_edit">பொருளைத் திருத்து</string>
+    <string name="item_label">இது என்ன?</string>
+    <string name="item_label_hint">எ.கா. மடக்கு நாற்காலிகள்</string>
+    <string name="item_qty">எத்தனை?</string>
+    <string name="item_qty_less">ஒன்று குறைவு</string>
+    <string name="item_qty_more">ஒன்று கூடுதல்</string>
+    <string name="item_dest_room">திரும்ப வைக்கும் இடம்</string>
+    <string name="item_dest_zone">பகுதி</string>
+    <string name="item_dest_note">சரியான இடம் (விருப்பத்தேர்வு)</string>
+    <string name="item_dest_note_hint">எ.கா. மேடையை நோக்கி இரண்டு வரிசைகள்</string>
+    <string name="item_is_task">இது பொருள் அல்ல, ஒரு பணி</string>
+    <string name="task_hint">எ.கா. சாவியை உரிமையாளரிடம் திருப்பித் தரவும்</string>
+    <string name="task_explain">பணிகளை நீங்களே முடிந்ததாகக் குறிக்கிறீர்கள். ஒரு பணி முடிந்ததை எந்தப் படமும் ஒருபோதும் நிரூபிக்காது.</string>
+    <string name="item_reuse">வேறு கோணத்திலிருந்து ஏற்கெனவே குறித்துவிட்டீர்களா?</string>
+    <string name="item_reuse_none">இந்த அறையில் இன்னும் வேறு எதுவும் குறிக்கப்படவில்லை.</string>
+    <string name="item_link">#%1$d %2$s-ஐ இணை</string>
+    <string name="item_linked">#%1$d இந்தக் கோணத்துடன் இணைக்கப்பட்டது</string>
+    <string name="item_added">#%1$d சேர்க்கப்பட்டது</string>
+    <string name="item_duplicate">#%1$d “%2$s” அதே பொருள் போல் தெரிகிறது. மீண்டும் சேர்ப்பதற்குப் பதிலாக இணைக்கவா?</string>
+    <string name="item_link_instead">ஏற்கெனவே உள்ளதுடன் இணை</string>
+    <string name="item_add_anyway">பரவாயில்லை, சேர்</string>
+    <string name="item_label_required">ஒரு சிறிய பெயர் கொடுக்கவும்.</string>
+    <string name="item_number">#%1$d</string>
+    <string name="item_delete_confirm">#%1$d %2$s-ஐ நீக்கவா? இதைச் செயல்தவிர்க்கலாம்.</string>
+    <string name="item_deleted">#%1$d நீக்கப்பட்டது</string>
+    <string name="qty_below_accounted">%1$d ஏற்கெனவே திரும்ப வைக்கப்பட்டவை அல்லது காணவில்லை எனக் குறிக்கப்பட்டவை. முதலில் அவற்றைத் திருத்தவும்.</string>
+    <string name="item_split">வெவ்வேறு இடங்களுக்குப் பிரி</string>
+    <string name="item_split_explain">பகுதிகளின் கூட்டுத்தொகை %1$d ஆக இருக்க வேண்டும். ஒவ்வொரு பகுதிக்கும் தனி எண்ணிக்கை இருக்கும்.</string>
+    <string name="item_split_part">பகுதி %1$d</string>
+    <string name="item_split_sum">பகுதிகள்: %2$d-இல் %1$d</string>
+    <string name="item_split_counts">எதையும் எண்ணுவதற்கு முன் பிரிக்கவும்.</string>
+    <string name="item_group">#%1$d %2$s-இன் பகுதி</string>
+
+    <!-- Temporary changes -->
+    <string name="temp_section">தற்காலிக மாற்றம்</string>
+    <string name="temp_now_at">இப்போது இது எங்கே உள்ளது?</string>
+    <string name="temp_now_at_hint">எ.கா. மேடைக்குப் பின்னால் அடுக்கி வைக்கப்பட்டுள்ளது</string>
+    <string name="temp_box">பெட்டி அல்லது கொள்கலன்</string>
+    <string name="temp_box_hint">எ.கா. நீலப் பெட்டி 3</string>
+    <string name="temp_source_photo">இப்போது இருக்கும் இடத்தின் படம்</string>
+    <string name="detail_photo">அருகிலிருந்து எடுத்த படம்</string>
+    <string name="detail_add">அருகிலிருந்து எடுத்த படத்தைச் சேர்</string>
+    <string name="bundle_create">தொகுப்பை உருவாக்கு</string>
+    <string name="bundle_name">தொகுப்பின் பெயர்</string>
+    <string name="bundle_name_hint">எ.கா. மீண்டும் டிராயரில்</string>
+    <string name="bundle_return">இந்தத் தொகுப்பில் உள்ள அனைத்தும் திரும்ப வைக்கப்பட்டன</string>
+    <string name="bundles">தொகுப்புகள்</string>
+    <string name="bundle_members">இந்தத் தொகுப்புக்கான பொருட்களைத் தேர்ந்தெடு</string>
+
+    <!-- Before we start -->
+    <string name="check_title">தொடங்கும் முன்</string>
+    <string name="check_ok">எல்லாம் தயாராக இருப்பதுபோல் தெரிகிறது.</string>
+    <string name="issue_no_rooms">இன்னும் அறைகள் இல்லை.</string>
+    <string name="issue_no_items">இன்னும் பொருட்கள் இல்லை.</string>
+    <string name="issue_room_no_photo">%1$s-இல் பொருட்கள் உள்ளன, ஆனால் படம் இல்லை.</string>
+    <string name="issue_view_no_label">ஒரு கோணத்துக்குப் பெயர் இல்லை.</string>
+    <string name="issue_item_no_place">#%1$d %2$s-க்குத் திரும்ப வைக்கும் இடம் இல்லை.</string>
+    <string name="issue_remap">#%1$d %2$s: படம் மாற்றப்பட்டதால் இதன் குறியை நகர்த்த வேண்டும்.</string>
+    <string name="issue_duplicate">#%1$d, #%2$d இரண்டும் ஒரே பொருளாக இருக்கலாம்.</string>
+    <string name="search_hint">பொருட்கள், அறைகள், குறிப்புகள் அல்லது #எண்ணைத் தேடவும்</string>
+    <string name="search_none">எதுவும் கிடைக்கவில்லை.</string>
+
+    <!-- Put back -->
+    <string name="restore_caption">திரும்ப வைக்க மீதம்</string>
+    <string name="restore_all_back">திரும்ப வைக்க எதுவும் மீதமில்லை</string>
+    <string name="filter_open">மீதம்</string>
+    <string name="filter_missing">காணவில்லை</string>
+    <string name="filter_all">அனைத்தையும் காட்டு</string>
+    <string name="restore_empty_filter">இங்கே எதுவும் இல்லை.</string>
+    <string name="counts_back">%2$d-இல் %1$d திரும்ப வைக்கப்பட்டது</string>
+    <string name="counts_task_done">முடிந்தது</string>
+    <string name="counts_task_open">மீதம்</string>
+    <string name="counts_task_blocked">செய்ய முடியவில்லை</string>
+    <string name="plus_one">+1</string>
+    <string name="plus_one_cd">%1$s: இன்னொன்று திரும்ப வைக்கப்பட்டது</string>
+    <string name="return_all">அனைத்தும் திரும்ப</string>
+    <string name="task_done">முடிந்ததாகக் குறி</string>
+    <string name="returned_snack">#%1$d %2$s: அனைத்தும் திரும்ப வைக்கப்பட்டன</string>
+    <string name="set_exact">சரியான எண்ணிக்கையை உள்ளிடு</string>
+    <string name="exact_title">எத்தனை திரும்ப வைக்கப்பட்டன?</string>
+    <string name="block">சில காணவில்லை</string>
+    <string name="block_title">காணவில்லை எனக் குறி</string>
+    <string name="block_qty">எத்தனை காணவில்லை?</string>
+    <string name="block_reason">என்ன நடந்தது?</string>
+    <string name="block_reason_hint">எ.கா. சேமிப்பு அறையில் இல்லை</string>
+    <string name="block_reason_required">உரிமையாளருக்குத் தெரியும்படி ஒரு சிறிய காரணத்தை எழுதவும்.</string>
+    <string name="recover">கிடைத்தது</string>
+    <string name="recover_title">எத்தனை கிடைத்தன?</string>
+    <string name="unblock">உண்மையில் காணாமல் போகவில்லை</string>
+    <string name="host_review">உரிமையாளரிடம் கேள்</string>
+    <string name="host_review_on">உரிமையாளருக்காகக் குறிக்கப்பட்டது</string>
+    <string name="host_review_off">உரிமையாளர் குறியை அகற்று</string>
+    <string name="note_add">குறிப்பைச் சேர்</string>
+    <string name="note_hint">குறிப்பு</string>
+    <string name="note_private">எனக்கு மட்டும் (ஒருபோதும் பகிரப்படாது)</string>
+    <string name="note_private_badge">தனிப்பட்டது</string>
+    <string name="notes">குறிப்புகள்</string>
+    <string name="other_angles">மற்ற கோணங்கள்</string>
+    <string name="no_photo_item">இந்தப் பொருளுக்குப் படம் இல்லை.</string>
+    <string name="restore_manual_only">எது திரும்ப வைக்கப்பட்டது என்பதை நீங்களே குறிக்கிறீர்கள். ஆப் இதைப் படங்களிலிருந்து ஒருபோதும் தீர்மானிக்காது.</string>
+    <string name="goes_to">வைக்கும் இடம்: %1$s</string>
+    <string name="now_at">இப்போது: %1$s</string>
+    <string name="in_box">இதில்: %1$s</string>
+    <string name="missing_reason">காணவில்லை: %1$s</string>
+    <string name="unplaced">இடம் குறிக்கப்படவில்லை</string>
+    <string name="room_zone">%1$s · %2$s</string>
+
+    <!-- Compare -->
+    <string name="compare_need_after">ஒப்பிட, அதே இடத்திலிருந்து ஒரு “பின்” படம் எடுக்கவும்.</string>
+    <string name="compare_take_after">பின் படம் எடு</string>
+    <string name="compare_pick_after">பின் படத்தைத் தேர்ந்தெடு</string>
+    <string name="compare_mode_side">அருகருகே</string>
+    <string name="compare_mode_wipe">ஸ்லைடர்</string>
+    <string name="compare_mode_fade">மங்கல்</string>
+    <string name="compare_blink">மாறிமாறிப் பார்க்க அழுத்திப் பிடி</string>
+    <string name="compare_fade_amount">பின் படம் எவ்வளவு தெரிய வேண்டும்</string>
+    <string name="compare_wipe_handle">ஸ்லைடர் நிலை</string>
+    <string name="compare_align">படங்களைப் பொருத்து</string>
+    <string name="compare_align_explain">முன் படத்திலும் பிறகு பின் படத்திலும் ஒரே நிலையான புள்ளியை (கதவின் மூலை, ஜன்னலின் ஓரம்) தட்டவும். இரண்டு ஜோடிகள் போதும்; கூடுதல் ஜோடிகள் பொருத்தத்தைச் சரிபார்க்கும்.</string>
+    <string name="compare_align_ref">முன் படத்தில் புள்ளி %1$d-ஐத் தட்டவும்</string>
+    <string name="compare_align_after">பின் படத்தில் புள்ளி %1$d-ஐத் தட்டவும்</string>
+    <string name="compare_align_apply">இந்தப் புள்ளிகளைப் பயன்படுத்து</string>
+    <string name="compare_align_clear">புள்ளிகளை அழி</string>
+    <string name="align_good">நன்றாகப் பொருந்துகிறது.</string>
+    <string name="align_rough">ஓரளவு பொருந்துகிறது. கண்ணால் சரிபார்க்கவும்.</string>
+    <string name="align_poor">இந்தப் படங்கள் சரியாகப் பொருந்தவில்லை. அருகருகே காட்டப்படுகின்றன.</string>
+    <string name="align_too_few">குறைந்தது இரண்டு ஜோடி புள்ளிகளைச் சேர்க்கவும்.</string>
+    <string name="align_coincident">ஒன்றுக்கொன்று தொலைவில் உள்ள புள்ளிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="align_mirrored">புள்ளிகள் தலைகீழாக உள்ளதுபோல் தெரிகிறது. அவற்றின் வரிசையைச் சரிபார்க்கவும்.</string>
+    <string name="align_unstable">இந்தப் புள்ளிகளால் படங்களை நம்பகமாகப் பொருத்த முடியாது.</string>
+    <string name="reset_zoom">மீட்டமை</string>
+    <string name="compare_disclaimer">ஒப்பீடு உங்கள் கண்களுக்கு உதவுகிறது. இது தானியங்கி சரிபார்ப்போ எதற்குமான சான்றோ அல்ல.</string>
+    <string name="compare_reference">முன்</string>
+    <string name="compare_after">பின்</string>
+    <string name="compare_remove_after">பின் படத்தை அகற்று</string>
+
+    <!-- Hand over -->
+    <string name="pdf_checklist">அச்சிடக்கூடிய சரிபார்ப்புப் பட்டியல் (PDF)</string>
+    <string name="pdf_checklist_sub">அறைவாரியாக, எண்கள், எண்ணிக்கைகள், குறிப்புகள், சிறு படங்களுடன்.</string>
+    <plurals name="pdf_draft_note">
+        <item quantity="one">இன்னும் %d மீதமிருப்பதால் வரைவாகச் சேமிக்கப்பட்டது.</item>
+        <item quantity="other">இன்னும் %d மீதமிருப்பதால் வரைவாகச் சேமிக்கப்பட்டது.</item>
+    </plurals>
+    <string name="pdf_with_photos">சிறு படங்களைச் சேர்</string>
+    <string name="text_summary">உரைச் சுருக்கம்</string>
+    <string name="text_summary_sub">படங்கள் இல்லை, தனிப்பட்ட குறிப்புகள் இல்லை. எந்த ஃபோனிலும் படிக்கலாம்.</string>
+    <string name="archive_share">உதவியாளருக்கான வேலைக் கோப்பு</string>
+    <string name="archive_share_sub">தனிப்பட்ட குறிப்புகள் நீக்கப்படும். படங்களில் நீங்கள் மறைத்தவை மறைக்கப்பட்டே இருக்கும்.</string>
+    <string name="archive_backup">தனிப்பட்ட காப்புப்பிரதி</string>
+    <string name="archive_backup_sub">தனிப்பட்ட குறிப்புகள் உட்பட அனைத்தும். இதை உங்களிடமே வைத்திருங்கள்.</string>
+    <string name="snapshot_warning">வேலைக் கோப்பு ஒரு ஸ்னாப்ஷாட். இரண்டு ஃபோன்களில் செய்யும் மாற்றங்கள் ஒத்திசைக்கப்படாது.</string>
+    <string name="privacy_title">படத் தனியுரிமை</string>
+    <string name="privacy_explain">பகிரும் முன் முகங்கள், முகவரிகள் அல்லது தனிப்பட்ட எதையும் மறைக்கவும். இருப்பிடம், கேமரா விவரங்கள் எப்போதும் நீக்கப்படும்.</string>
+    <string name="privacy_mask">மறை</string>
+    <string name="privacy_crop">செதுக்கு</string>
+    <string name="privacy_clear">அழி</string>
+    <string name="privacy_preview">எது பகிரப்படும் எனப் பார்</string>
+    <string name="privacy_preview_title">ஃபோனிலிருந்து சரியாக இதுதான் வெளியே செல்லும்</string>
+    <string name="privacy_drag_hint">படத்தின் மேல் இழுக்கவும்.</string>
+    <string name="export_saving">தயாராகிறது…</string>
+    <string name="export_saved">சேமிக்கப்பட்டது</string>
+    <string name="export_failed">முடிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="export_no_space">கோப்பைத் தயாரிக்கப் போதுமான இடம் இல்லை.</string>
+    <string name="save_to_files">கோப்புகளில் சேமி</string>
+    <string name="photo_unavailable">படம் கிடைக்கவில்லை</string>
+
+    <!-- Import -->
+    <string name="import_title">வேலைக் கோப்பைத் திற</string>
+    <string name="import_created">உருவாக்கியது: %1$s</string>
+    <string name="import_version">பதிப்பு %1$s-இல் உருவாக்கப்பட்டது · வடிவம் %2$d</string>
+    <string name="import_kind_share">பகிரப்பட்ட வேலைக் கோப்பு</string>
+    <string name="import_kind_backup">தனிப்பட்ட காப்புப்பிரதி</string>
+    <string name="import_as_new">புதிய வேலையாக இறக்கு</string>
+    <string name="import_done">புதிய வேலையாக இறக்கப்பட்டது</string>
+    <string name="import_failed_corrupt">இந்தக் கோப்பு சேதமடைந்துள்ளது அல்லது வேலைக் கோப்பு அல்ல.</string>
+    <string name="import_failed_version">இந்தக் கோப்பு ஆப்பின் புதிய பதிப்பில் உருவாக்கப்பட்டது.</string>
+    <string name="import_failed_large">இந்தக் கோப்பு மிகப் பெரியது.</string>
+    <string name="import_failed_unsafe">இந்தக் கோப்பில் எதிர்பாராத உள்ளடக்கம் உள்ளது, அதனால் திறக்கப்படவில்லை.</string>
+    <string name="imported_from">இறக்கிய ஸ்னாப்ஷாட் · உருவாக்கியது: %1$s</string>
+
+    <!-- Close -->
+    <string name="close_title">வேலையை மூடு</string>
+    <string name="close_all_returned">மூடு: அனைத்தும் திரும்ப வைக்கப்பட்டன</string>
+    <string name="close_with_exceptions">விதிவிலக்குகளுடன் மூடு</string>
+    <plurals name="close_still_open">
+        <item quantity="one">இன்னும் %d திரும்ப வைக்க வேண்டும்</item>
+        <item quantity="other">இன்னும் %d திரும்ப வைக்க வேண்டும்</item>
+    </plurals>
+    <string name="close_review">எண்ணிக்கைகளைச் சரிபார்</string>
+    <string name="close_blocked_list">இவை காணவில்லை:</string>
+    <string name="close_ack">காணவில்லை எனக் குறித்த அனைத்தையும் சரிபார்த்தேன்</string>
+    <string name="close_final_compare">இறுதி ஒப்பீடு (விருப்பத்தேர்வு)</string>
+    <string name="close_preview">ஒப்படைக்கும் முன் பார்</string>
+    <string name="close_empty">மூடுவதற்கு முன் ஏதாவது சேர்க்கவும்.</string>
+    <string name="closed_all">மூடப்பட்டது: அனைத்தும் திரும்ப வைக்கப்பட்டன</string>
+    <string name="closed_exceptions">விதிவிலக்குகளுடன் மூடப்பட்டது</string>
+    <string name="reopen">வேலையை மீண்டும் திற</string>
+    <string name="job_closed_banner">இந்த வேலை மூடப்பட்டுள்ளது. எதையாவது மாற்ற அதை மீண்டும் திறக்கவும்.</string>
+    <string name="template_save">இட டெம்ப்ளேட்டாகச் சேமி</string>
+    <string name="template_name">இடத்தின் பெயர்</string>
+    <string name="template_reuse_images">இந்தப் படங்களை டெம்ப்ளேட்டில் மீண்டும் பயன்படுத்து</string>
+    <string name="template_explain">அறைகள், கோணங்கள், பொருட்கள், எண்ணிக்கைகள், திரும்ப வைக்கும் இடங்கள் மட்டுமே வைக்கப்படும். எண்ணியவை, காணவில்லை எனக் குறித்தவை, குறிப்புகள், தற்காலிக மாற்றங்கள், பின் படங்கள், மூடிய நிலை ஆகியவை ஒருபோதும் நகலெடுக்கப்படாது.</string>
+    <string name="template_saved">டெம்ப்ளேட் சேமிக்கப்பட்டது</string>
+    <string name="template_start">இந்த டெம்ப்ளேட்டிலிருந்து வேலையைத் தொடங்கு</string>
+    <string name="template_new_job">%1$s, புதிய வேலை</string>
+    <string name="delete_job">நிரந்தரமாக நீக்கு</string>
+    <string name="delete_job_explain">இந்த வேலையை இந்த ஃபோனிலிருந்து நீக்கும்: அதன் பதிவுகள், வேறு எந்த வேலையும் பயன்படுத்தாத படங்கள், சிறுபடங்கள், தயாரிக்கப்பட்ட ஏற்றுமதிகள். நீங்கள் ஏற்கெனவே பகிர்ந்த அல்லது வேறு இடத்தில் சேமித்த நகல்கள் பாதிக்கப்படாது.</string>
+    <string name="deleted">நீக்கப்பட்டது</string>
+    <string name="rename_job">பெயரை மாற்று</string>
+
+    <!-- Overview -->
+    <string name="overview_title">ஒரே பார்வையில்</string>
+    <string name="overview_flat">தட்டையான காட்சி</string>
+    <string name="overview_3d">3D காட்சி</string>
+    <string name="overview_schematic">வரைபடம் மட்டும்: இடங்கள் வரிசையாக அமைக்கப்பட்டுள்ளன, தரைத் திட்டம் போல அல்ல.</string>
+    <string name="overview_unavailable">இந்தச் சாதனத்தில் 3D காட்சி கிடைக்காது. தட்டையான காட்சி காட்டப்படுகிறது.</string>
+    <string name="overview_failed">3D காட்சி நின்றுவிட்டது. தட்டையான காட்சி காட்டப்படுகிறது.</string>
+    <string name="overview_reset">காட்சியை மீட்டமை</string>
+    <string name="overview_rotate_left">இடப்பக்கம் சுழற்று</string>
+    <string name="overview_rotate_right">வலப்பக்கம் சுழற்று</string>
+    <string name="overview_zoom_in">பெரிதாக்கு</string>
+    <string name="overview_zoom_out">சிறிதாக்கு</string>
+    <string name="overview_done">முடிந்தது</string>
+    <string name="overview_left">மீதம்</string>
+    <string name="overview_missing">காணவில்லை</string>
+    <string name="overview_list">பட்டியல்</string>
+    <string name="cd_token">#%1$d %2$s, %3$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_language">மொழி</string>
+    <string name="settings_language_system">ஃபோனின் மொழி</string>
+    <string name="settings_theme">தீம்</string>
+    <string name="settings_theme_system">ஃபோனைப் பின்பற்று</string>
+    <string name="settings_theme_light">வெளிர்</string>
+    <string name="settings_theme_dark">இருண்ட</string>
+    <string name="settings_evening">மாலைப் பயன்முறை</string>
+    <string name="settings_evening_sub">அமைதியானது, அதிக கான்ட்ராஸ்ட், பெரிய பட்டன்கள்.</string>
+    <string name="settings_motion">அசைவுகளைக் குறை</string>
+    <string name="settings_motion_sub">நகரும் அல்லது மின்னும் அனிமேஷன்கள் இல்லை.</string>
+    <string name="settings_overview">3D காட்சி</string>
+    <string name="settings_overview_sub">எப்போதும் தட்டையான காட்சியைப் பயன்படுத்த இதை முடக்கவும்.</string>
+    <string name="settings_example">மாதிரி அரங்கத்தை மீட்டமை</string>
+    <string name="settings_example_done">மாதிரி அரங்கம் மீட்டமைக்கப்பட்டது</string>
+    <string name="settings_help">உதவி</string>
+    <string name="settings_privacy">தனியுரிமை</string>
+    <string name="settings_licenses">ஓப்பன் சோர்ஸ் உரிமங்கள்</string>
+    <string name="settings_version">பதிப்பு %1$s</string>
+    <string name="settings_reset">அமைப்புகளை மீட்டமை</string>
+    <string name="settings_reset_done">அமைப்புகள் மீட்டமைக்கப்பட்டன</string>
+    <string name="settings_delete_all">எல்லாத் தரவையும் நீக்கு</string>
+    <string name="settings_delete_all_explain">இந்த ஆப் இந்த ஃபோனில் சேமித்த அனைத்து வேலைகள், டெம்ப்ளேட்டுகள், படங்களை நீக்கும். நீங்கள் முன்பு ஏற்றுமதி செய்த கோப்புகள் பாதிக்கப்படாது.</string>
+    <string name="settings_delete_all_done">எல்லாத் தரவும் நீக்கப்பட்டது</string>
+    <string name="settings_storage">இந்த ஃபோனில் சேமிக்கப்பட்டது: %1$s</string>
+    <string name="settings_offline">ஆஃப்லைனில் இயங்கும். கணக்கு இல்லை, விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை.</string>
+
+    <!-- Help -->
+    <string name="help_title">உதவி</string>
+    <string name="help_mark_title">எந்தப் பொருள் எங்கே இருக்க வேண்டும் எனக் குறிக்கவும்</string>
+    <string name="help_mark_body">எதையும் நகர்த்தும் முன், மீண்டும் கண்டுபிடிக்கக்கூடிய ஓர் இடத்திலிருந்து படம் எடுக்கவும். ஒவ்வொரு பொருளையும் தட்டி, எத்தனை உள்ளன, எங்கே திரும்பச் செல்ல வேண்டும் என எழுதவும். இன்னொரு கோணத்தைச் சேர்த்து, அதே பொருளை இரண்டு முறை சேர்ப்பதற்குப் பதிலாக இணைக்கவும்.</string>
+    <string name="help_move_title">நகர்த்தியதைக் குறித்துக்கொள்ளவும்</string>
+    <string name="help_move_body">ஒரு பொருள் சிறிது நேரம் வேறு இடத்துக்குச் சென்றால், அது இப்போது எங்கே உள்ளது அல்லது எந்தப் பெட்டியில் உள்ளது எனக் குறித்துக்கொள்ளவும். “சாவியைத் திருப்பித் தரவும்” போன்ற பணிகளுக்குப் படம் தேவையில்லை.</string>
+    <string name="help_restore_title">பொருட்களைத் திரும்ப வைக்கவும்</string>
+    <string name="help_restore_body">பட்டியலில் மீதமுள்ளவை மட்டுமே அறைவாரியாகக் காட்டப்படும். திரும்ப வைக்கும்போது +1-ஐத் தட்டவும், அல்லது “அனைத்தும் திரும்ப”-ஐத் தட்டவும். ஏதாவது காணவில்லை என்றால், சிறிய காரணத்துடன் காணவில்லை எனக் குறிக்கவும். எல்லாவற்றையும் செயல்தவிர்க்கலாம்.</string>
+    <string name="help_compare_title">முன்னும் பின்னும் ஒப்பிடவும்</string>
+    <string name="help_compare_body">அதே இடத்திலிருந்து பின் படம் எடுக்கவும். ஸ்லைடர், மங்கல் அல்லது மாறிமாறிப் பார்க்க அழுத்திப் பிடிக்கவும். படங்கள் பொருந்தவில்லை என்றால், இரண்டிலும் அதே நிலையான புள்ளிகளைத் தட்டவும். இது உங்கள் கண்களுக்கு உதவுகிறது; இது சான்று அல்ல.</string>
+    <string name="help_handover_title">ஒப்படைக்கவும்</string>
+    <string name="help_handover_body">அச்சிடக்கூடிய சரிபார்ப்புப் பட்டியல், உரைச் சுருக்கம் அல்லது உதவியாளருக்கான வேலைக் கோப்பைப் பகிரவும். முதலில் தனிப்பட்ட எதையும் மறைக்கவும். பகிர்ந்த கோப்புகள் ஸ்னாப்ஷாட்கள்: இரண்டு ஃபோன்கள் ஒன்றோடொன்று ஒத்திசைக்காது.</string>
+    <string name="help_close_title">மூடி, மீண்டும் பயன்படுத்தவும்</string>
+    <string name="help_close_body">அனைத்தும் திரும்ப வைக்கப்பட்டதும் மூடவும், அல்லது காணாமல் போனவற்றைச் சரிபார்த்த பிறகு விதிவிலக்குகளுடன் மூடவும். அடுத்த முறைக்கு இடத்தை டெம்ப்ளேட்டாகச் சேமிக்கவும்: எண்ணிக்கைகளும் குறிப்புகளும் புதிதாகத் தொடங்கும்.</string>
+
+    <!-- Privacy (in-app) -->
+    <string name="privacy_page_title">தனியுரிமை</string>
+    <string name="privacy_page_body">Handback முழுவதும் இந்த ஃபோனிலேயே இயங்குகிறது. இதற்கு இணைய அனுமதி இல்லை, கணக்கு, விளம்பரங்கள், அனலிட்டிக்ஸ், கண்காணிப்பு எதுவும் இல்லை.\n\nநீங்கள் தேர்ந்தெடுக்கும் அல்லது எடுக்கும் படங்கள் ஆப்பின் தனிப்பட்ட சேமிப்பகத்தில் நகலெடுக்கப்படும். படம் சேமிக்கப்படும்போது இருப்பிடம், கேமரா விவரங்கள் நீக்கப்படும். உங்கள் அசல் படங்கள் ஒருபோதும் மாற்றப்படுவதில்லை.\n\nநீங்களே ஒரு கோப்பைப் பகிர்ந்தாலோ சேமித்தாலோ தவிர, எதுவும் ஃபோனை விட்டு வெளியே செல்லாது. பகிரும் முன் படங்களின் பகுதிகளை மறைக்கலாம், எது பகிரப்படும் என்பதைச் சரியாகப் பார்க்கலாம். பகிரப்படும் கோப்புகளில் தனிப்பட்ட குறிப்புகள் ஒருபோதும் சேர்க்கப்படாது.\n\nஆப்பின் தரவு கிளவுட் காப்புப்பிரதியிலும் சாதன இடமாற்றத்திலும் சேர்க்கப்படாது. “நிரந்தரமாக நீக்கு”, “எல்லாத் தரவையும் நீக்கு” ஆகியவை இந்த ஃபோனிலிருந்து தரவை நீக்கும். நீங்கள் ஏற்கெனவே பகிர்ந்த அல்லது வேறு இடத்தில் சேமித்த நகல்கள் ஆப்புக்கு வெளியே உள்ளன, அவை பாதிக்கப்படாது.</string>
+
+    <!-- Licenses -->
+    <string name="licenses_title">ஓப்பன் சோர்ஸ் உரிமங்கள்</string>
+
+    <!-- Example hall -->
+    <string name="example_title">மாதிரி: சமூகக் கூடம்</string>
+    <string name="example_room">கூடம்</string>
+    <string name="example_zone_seating">இருக்கைப் பகுதி</string>
+    <string name="example_chairs">மடக்கு நாற்காலிகள்</string>
+    <string name="example_chairs_dest">மேடையை நோக்கி ஆறு ஆறாக இரண்டு வரிசைகள்</string>
+    <string name="example_signs">திசைப் பலகைகள்</string>
+    <string name="example_signs_dest">ஒன்று நுழைவாயில் அருகே, ஒன்று மேடைப் படிகள் அருகே</string>
+    <string name="example_table">மடக்கு மேசை</string>
+    <string name="example_table_dest">வலது சுவரை ஒட்டி</string>
+    <string name="example_key_task">சாவியை உரிமையாளரிடம் திருப்பித் தரவும்</string>
+    <string name="example_chairs_now">வலது சுவர் அருகே அடுக்கி வைக்கப்பட்டுள்ளன</string>
+    <string name="example_sign_reason">சேமிப்பு அறையில் இல்லை</string>
+
+    <!-- Hand-over document (PDF and text). Placeholders are pre-formatted. -->
+    <string name="doc_heading">%1$s</string>
+    <string name="doc_draft">வரைவு: %1$s</string>
+    <string name="doc_totals">%2$d-இல் %1$d திரும்ப வைக்கப்பட்டது · %3$d காணவில்லை · %4$d திரும்ப வைக்க மீதம்</string>
+    <string name="doc_tasks">பணிகள்: %2$d-இல் %1$d முடிந்தது · %3$d செய்ய முடியவில்லை</string>
+    <string name="doc_room_none">அறை குறிக்கப்படவில்லை</string>
+    <string name="doc_line">#%1$d %2$s · %3$s</string>
+    <string name="doc_line_task">#%1$d %2$s · %3$s</string>
+    <string name="doc_destination">வைக்கும் இடம்: %1$s</string>
+    <string name="doc_now_at">இப்போது: %1$s</string>
+    <string name="doc_in_box">இதில்: %1$s</string>
+    <string name="doc_blocked">#%1$d %2$s: %3$d காணவில்லை · %4$s</string>
+    <string name="doc_blocked_task">#%1$d %2$s: செய்ய முடியவில்லை · %3$s</string>
+    <string name="doc_note">குறிப்பு: %1$s</string>
+    <string name="doc_exceptions">காணவில்லை அல்லது செய்ய முடியவில்லை</string>
+    <string name="doc_host_review">உரிமையாளர் சரிபார்க்க</string>
+    <string name="doc_footer">Handback மூலம் உருவாக்கப்பட்டது. எண்ணிக்கைகள் கையால் உள்ளிடப்பட்டவை; படங்கள் வழிகாட்டுதலுக்கு மட்டுமே.</string>
+    <string name="doc_page">பக்கம் %1$d / %2$d</string>
+    <string name="doc_reason_none">காரணம் கொடுக்கப்படவில்லை</string>
+
+    <!-- Accessibility -->
+    <string name="cd_marker">#%1$d %2$s, %3$s</string>
+    <string name="cd_reference_photo">முன் படம், %1$s</string>
+    <string name="cd_after_photo">பின் படம், %1$s</string>
+    <string name="cd_detail_photo">%1$s-இன் அருகிலிருந்து எடுத்த படம்</string>
+    <string name="cd_illustration">விளக்கப்படம்</string>
+    <string name="error_generic">ஏதோ தவறு நடந்தது. எதுவும் மாற்றப்படவில்லை.</string>
+    <string name="error_closed">இந்த வேலை மூடப்பட்டுள்ளது. மாற்றங்கள் செய்ய அதை மீண்டும் திறக்கவும்.</string>
+    <string name="error_not_enough">%1$d மட்டுமே உள்ளன.</string>
+</resources>

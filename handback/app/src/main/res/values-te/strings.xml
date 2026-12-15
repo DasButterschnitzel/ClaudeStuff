@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- te-IN. LLM translation, not reviewed by a native speaker. -->
+<resources>
+    <!-- Common actions -->
+    <string name="action_save">సేవ్ చేయండి</string>
+    <string name="action_cancel">రద్దు చేయండి</string>
+    <string name="action_done">పూర్తయింది</string>
+    <string name="action_delete">తొలగించండి</string>
+    <string name="action_undo">అన్‌డూ చేయండి</string>
+    <string name="action_edit">ఎడిట్ చేయండి</string>
+    <string name="action_close">మూసివేయండి</string>
+    <string name="action_back">వెనుకకు</string>
+    <string name="action_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="action_ok">సరే</string>
+    <string name="action_add">జోడించండి</string>
+    <string name="action_share">షేర్ చేయండి</string>
+    <string name="action_copy">కాపీ చేయండి</string>
+    <string name="action_more">మరిన్ని ఆప్షన్‌లు</string>
+    <string name="action_search">వెతకండి</string>
+    <string name="copied">కాపీ అయింది</string>
+    <string name="undone">అన్‌డూ అయింది</string>
+    <string name="nothing_to_undo">అన్‌డూ చేయడానికి ఏమీ లేదు</string>
+
+    <!-- Home -->
+    <string name="home_remember">ఈ గదిని గుర్తుంచుకోండి</string>
+    <string name="home_remember_sub">ఫోటో తీయండి లేదా ఎంచుకోండి, ఆపై ఏ వస్తువు ఎక్కడ ఉండాలో గుర్తు పెట్టండి.</string>
+    <string name="home_put_back">వస్తువులను తిరిగి పెట్టండి</string>
+    <string name="home_put_back_sub">గది వారీగా, ఇంకా ఏవి తిరిగి పెట్టాలో చూడండి.</string>
+    <string name="home_jobs">మీ పనులు</string>
+    <string name="home_templates">స్థల టెంప్లేట్‌లు</string>
+    <string name="home_empty">ఇంకా పనులు లేవు. “ఈ గదిని గుర్తుంచుకోండి”తో మొదలుపెట్టండి లేదా ఉదాహరణ హాల్‌ను చూడండి.</string>
+    <string name="home_pick_job">ఏ పని?</string>
+    <string name="home_import">పని ఫైల్‌ను తెరవండి</string>
+    <string name="home_settings">సెట్టింగ్‌లు</string>
+    <string name="home_help">సహాయం</string>
+    <string name="badge_example">ఉదాహరణ</string>
+    <string name="badge_template">టెంప్లేట్</string>
+    <string name="badge_imported">ఇంపోర్ట్ చేసిన స్నాప్‌షాట్</string>
+    <string name="updated_at">అప్‌డేట్: %1$s</string>
+
+    <plurals name="left_count">
+        <item quantity="one">%d మిగిలింది</item>
+        <item quantity="other">%d మిగిలాయి</item>
+    </plurals>
+    <plurals name="missing_count">
+        <item quantity="one">%d కనిపించలేదు</item>
+        <item quantity="other">%d కనిపించలేదు</item>
+    </plurals>
+
+    <string name="status_empty">ఇంకా ఏమీ జోడించలేదు</string>
+    <string name="status_open">ఇంకా జరుగుతోంది</string>
+    <string name="status_ready">మూసివేయడానికి సిద్ధం</string>
+    <string name="status_ready_exceptions">మినహాయింపులతో మూసివేయడానికి సిద్ధం</string>
+    <string name="status_closed_all">అన్నీ తిరిగి పెట్టబడ్డాయి</string>
+    <string name="status_closed_exceptions">మినహాయింపులతో మూసివేయబడింది</string>
+
+    <!-- New job -->
+    <string name="new_job_name">ఈ పని పేరు</string>
+    <string name="new_job_name_hint">ఉదా. శనివారం రిహార్సల్</string>
+    <string name="new_job_default">గది %1$s</string>
+    <string name="room_name">గది పేరు</string>
+    <string name="room_default">ప్రధాన గది</string>
+    <string name="photo_pick">ఫోటోను ఎంచుకోండి</string>
+    <string name="photo_pick_many">ఫోటోలను ఎంచుకోండి</string>
+    <string name="photo_take">ఫోటో తీయండి</string>
+    <string name="photo_take_sub">మీ కెమెరా యాప్ తెరుచుకుంటుంది</string>
+    <string name="photo_no_camera">కెమెరా యాప్ ఏదీ అందుబాటులో లేదు. బదులుగా ఒక ఫోటోను ఎంచుకోండి.</string>
+    <string name="photo_cancelled">ఫోటో ఏదీ జోడించలేదు.</string>
+    <string name="start_without_photo">ఫోటో లేకుండా మొదలుపెట్టండి</string>
+    <string name="importing">ఫోటో సేవ్ అవుతోంది…</string>
+    <string name="import_access_lost">ఈ ఫోటోను ఇకపై తెరవలేము. దాన్ని మళ్లీ ఎంచుకోండి.</string>
+    <string name="import_not_image">ఈ ఫైల్ చిత్రం కాదు.</string>
+    <string name="import_damaged">చిత్రం పాడైనట్లు ఉంది, తెరవడం కుదరలేదు.</string>
+    <string name="import_too_large">ఈ ఫోన్‌లో తెరవడానికి ఈ చిత్రం చాలా పెద్దది.</string>
+    <string name="import_no_space">మీ ఫోన్‌లో స్థలం దాదాపు నిండిపోయింది. కొంత స్థలం ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="import_unsupported">ఈ ఫోన్ ఈ చిత్ర ఫార్మాట్‌ను తెరవలేదు.</string>
+    <plurals name="import_some_failed">
+        <item quantity="one">%d ఫోటోను జోడించడం కుదరలేదు.</item>
+        <item quantity="other">%d ఫోటోలను జోడించడం కుదరలేదు.</item>
+    </plurals>
+
+    <!-- Angles -->
+    <string name="angle_question">మీరు ఎక్కడ నిలబడి ఉన్నారు?</string>
+    <string name="angle_from_stage">స్టేజ్ నుండి</string>
+    <string name="angle_facing_entrance">ప్రవేశ ద్వారం వైపు</string>
+    <string name="angle_from_door">తలుపు నుండి</string>
+    <string name="angle_from_window">కిటికీ నుండి</string>
+    <string name="angle_other">వేరే కోణం</string>
+    <string name="angle_label">కోణం పేరు</string>
+    <string name="add_angle">కోణాన్ని జోడించండి</string>
+    <string name="rename_angle">కోణం పేరు మార్చండి</string>
+    <string name="replace_photo">ఫోటోను మార్చండి</string>
+    <string name="replace_photo_explain">గుర్తులు అలాగే ఉంటాయి. ఇకపై సరిపోని గుర్తులు విడిగా చూపబడతాయి, వాటిని మీరు జరపవచ్చు.</string>
+    <string name="remove_angle">కోణాన్ని తీసివేయండి</string>
+    <string name="add_room">గదిని జోడించండి</string>
+    <string name="add_zone">భాగాన్ని జోడించండి</string>
+    <string name="zone_name">భాగం పేరు</string>
+    <string name="rooms">గదులు</string>
+    <string name="no_zone">గది మొత్తం</string>
+
+    <!-- Job tabs -->
+    <string name="tab_mark">గుర్తు పెట్టండి</string>
+    <string name="tab_restore">తిరిగి పెట్టండి</string>
+    <string name="tab_compare">పోల్చండి</string>
+    <string name="tab_handover">అప్పగించండి</string>
+    <string name="job_menu_overview">ఒక్క చూపులో</string>
+    <string name="job_menu_before_start">మొదలుపెట్టే ముందు</string>
+    <string name="job_menu_close">పనిని మూసివేయండి</string>
+    <string name="job_menu_rename">పని పేరు మార్చండి</string>
+    <string name="job_menu_delete">పనిని తొలగించండి</string>
+
+    <!-- Mark -->
+    <string name="mark_hint">గుర్తు పెట్టడానికి ఒక వస్తువుపై నొక్కండి.</string>
+    <string name="mark_hint_area">ఒక ప్రాంతం చుట్టూ గీయడానికి ఫోటోపై లాగండి.</string>
+    <string name="mark_mode_point">పాయింట్</string>
+    <string name="mark_mode_area">ప్రాంతం</string>
+    <string name="mark_without_photo">ఫోటో లేకుండా జోడించండి</string>
+    <string name="mark_list">ఈ ఫోటోలోని గుర్తులు</string>
+    <string name="mark_none">ఈ కోణంలో ఇంకా గుర్తులు లేవు.</string>
+    <string name="mark_needs_remap">ఫోటో మారింది: ఈ గుర్తును సరైన చోటికి లాగండి</string>
+    <string name="mark_move">గుర్తును జరపండి</string>
+    <string name="mark_remove">గుర్తును తీసివేయండి</string>
+    <string name="mark_no_photo_room">ఈ గదికి ఇంకా ఫోటో లేదు.</string>
+    <string name="show_all">అన్నీ చూపించండి</string>
+    <string name="show_open">మిగిలినవి మాత్రమే చూపించండి</string>
+    <plurals name="marks_on_photo">
+        <item quantity="one">ఈ ఫోటోలో %d గుర్తు</item>
+        <item quantity="other">ఈ ఫోటోలో %d గుర్తులు</item>
+    </plurals>
+
+    <!-- Item editor -->
+    <string name="item_new">కొత్త వస్తువు</string>
+    <string name="item_edit">వస్తువును ఎడిట్ చేయండి</string>
+    <string name="item_label">ఇది ఏమిటి?</string>
+    <string name="item_label_hint">ఉదా. మడత కుర్చీలు</string>
+    <string name="item_qty">ఎన్ని?</string>
+    <string name="item_qty_less">ఒకటి తక్కువ</string>
+    <string name="item_qty_more">ఒకటి ఎక్కువ</string>
+    <string name="item_dest_room">తిరిగి పెట్టాల్సిన చోటు</string>
+    <string name="item_dest_zone">భాగం</string>
+    <string name="item_dest_note">కచ్చితమైన చోటు (ఐచ్ఛికం)</string>
+    <string name="item_dest_note_hint">ఉదా. స్టేజ్ వైపు రెండు వరుసలు</string>
+    <string name="item_is_task">ఇది వస్తువు కాదు, టాస్క్</string>
+    <string name="task_hint">ఉదా. తాళంచెవిని యజమానికి తిరిగి ఇవ్వండి</string>
+    <string name="task_explain">టాస్క్‌లను మీరే పూర్తయినట్లు గుర్తు పెడతారు. ఒక టాస్క్ పూర్తయిందని ఏ ఫోటో కూడా ఎప్పుడూ నిరూపించదు.</string>
+    <string name="item_reuse">వేరే కోణం నుండి ఇప్పటికే గుర్తు పెట్టారా?</string>
+    <string name="item_reuse_none">ఈ గదిలో ఇంకా వేరే ఏదీ గుర్తు పెట్టలేదు.</string>
+    <string name="item_link">#%1$d %2$sను లింక్ చేయండి</string>
+    <string name="item_linked">#%1$d ఈ కోణానికి లింక్ అయింది</string>
+    <string name="item_added">#%1$d జోడించబడింది</string>
+    <string name="item_duplicate">#%1$d “%2$s” అదే వస్తువులా ఉంది. మళ్లీ జోడించడానికి బదులుగా లింక్ చేయాలా?</string>
+    <string name="item_link_instead">ఉన్నదానికి లింక్ చేయండి</string>
+    <string name="item_add_anyway">అయినా జోడించండి</string>
+    <string name="item_label_required">చిన్న పేరు ఇవ్వండి.</string>
+    <string name="item_number">#%1$d</string>
+    <string name="item_delete_confirm">#%1$d %2$sను తొలగించాలా? దీన్ని అన్‌డూ చేయవచ్చు.</string>
+    <string name="item_deleted">#%1$d తొలగించబడింది</string>
+    <string name="qty_below_accounted">%1$d ఇప్పటికే తిరిగి పెట్టినట్లు లేదా కనిపించలేదని గుర్తు పెట్టారు. ముందుగా వాటిని సరిచేయండి.</string>
+    <string name="item_split">వేర్వేరు చోట్లకు విభజించండి</string>
+    <string name="item_split_explain">భాగాల మొత్తం %1$d కావాలి. ప్రతి భాగానికి వేరుగా లెక్క ఉంటుంది.</string>
+    <string name="item_split_part">భాగం %1$d</string>
+    <string name="item_split_sum">భాగాలు: %2$dలో %1$d</string>
+    <string name="item_split_counts">ఏదైనా లెక్కించే ముందే విభజించండి.</string>
+    <string name="item_group">#%1$d %2$sలో భాగం</string>
+
+    <!-- Temporary changes -->
+    <string name="temp_section">తాత్కాలిక మార్పు</string>
+    <string name="temp_now_at">ఇది ఇప్పుడు ఎక్కడ ఉంది?</string>
+    <string name="temp_now_at_hint">ఉదా. స్టేజ్ వెనుక పేర్చి ఉంది</string>
+    <string name="temp_box">పెట్టె లేదా కంటైనర్</string>
+    <string name="temp_box_hint">ఉదా. నీలం క్రేట్ 3</string>
+    <string name="temp_source_photo">ఇప్పుడు ఉన్న చోటి ఫోటో</string>
+    <string name="detail_photo">క్లోజ్-అప్ ఫోటో</string>
+    <string name="detail_add">క్లోజ్-అప్ ఫోటోను జోడించండి</string>
+    <string name="bundle_create">బండిల్‌ను సృష్టించండి</string>
+    <string name="bundle_name">బండిల్ పేరు</string>
+    <string name="bundle_name_hint">ఉదా. తిరిగి డ్రాయర్‌లోకి</string>
+    <string name="bundle_return">ఈ బండిల్‌లోని అన్నీ తిరిగి పెట్టబడ్డాయి</string>
+    <string name="bundles">బండిల్‌లు</string>
+    <string name="bundle_members">ఈ బండిల్ కోసం వస్తువులను ఎంచుకోండి</string>
+
+    <!-- Before we start -->
+    <string name="check_title">మొదలుపెట్టే ముందు</string>
+    <string name="check_ok">అంతా సిద్ధంగా ఉన్నట్లుంది.</string>
+    <string name="issue_no_rooms">ఇంకా గదులు లేవు.</string>
+    <string name="issue_no_items">ఇంకా వస్తువులు లేవు.</string>
+    <string name="issue_room_no_photo">%1$sలో వస్తువులు ఉన్నాయి, కానీ ఫోటో లేదు.</string>
+    <string name="issue_view_no_label">ఒక కోణానికి పేరు లేదు.</string>
+    <string name="issue_item_no_place">#%1$d %2$sకు తిరిగి పెట్టాల్సిన చోటు లేదు.</string>
+    <string name="issue_remap">#%1$d %2$s: ఫోటో మారినందున దీని గుర్తును జరపాలి.</string>
+    <string name="issue_duplicate">#%1$d, #%2$d బహుశా ఒకే వస్తువు కావచ్చు.</string>
+    <string name="search_hint">వస్తువులు, గదులు, నోట్‌లు లేదా #నంబర్ కోసం వెతకండి</string>
+    <string name="search_none">ఏమీ దొరకలేదు.</string>
+
+    <!-- Put back -->
+    <string name="restore_caption">తిరిగి పెట్టాల్సినవి</string>
+    <string name="restore_all_back">తిరిగి పెట్టాల్సింది ఏమీ మిగల్లేదు</string>
+    <string name="filter_open">మిగిలినవి</string>
+    <string name="filter_missing">కనిపించలేదు</string>
+    <string name="filter_all">అన్నీ చూపించండి</string>
+    <string name="restore_empty_filter">ఇక్కడ ఏమీ లేదు.</string>
+    <string name="counts_back">%2$dలో %1$d తిరిగి పెట్టారు</string>
+    <string name="counts_task_done">పూర్తయింది</string>
+    <string name="counts_task_open">మిగిలింది</string>
+    <string name="counts_task_blocked">సాధ్యం కాలేదు</string>
+    <string name="plus_one">+1</string>
+    <string name="plus_one_cd">%1$s: ఇంకొకటి తిరిగి పెట్టారు</string>
+    <string name="return_all">అన్నీ తిరిగి</string>
+    <string name="task_done">పూర్తయినట్లు గుర్తు పెట్టండి</string>
+    <string name="returned_snack">#%1$d %2$s: అన్నీ తిరిగి పెట్టారు</string>
+    <string name="set_exact">కచ్చితమైన సంఖ్యను ఇవ్వండి</string>
+    <string name="exact_title">ఎన్ని తిరిగి పెట్టారు?</string>
+    <string name="block">కొన్ని కనిపించలేదు</string>
+    <string name="block_title">కనిపించలేదని గుర్తు పెట్టండి</string>
+    <string name="block_qty">ఎన్ని కనిపించలేదు?</string>
+    <string name="block_reason">ఏమైంది?</string>
+    <string name="block_reason_hint">ఉదా. స్టోర్ రూమ్‌లో లేదు</string>
+    <string name="block_reason_required">యజమానికి తెలిసేలా చిన్న కారణం రాయండి.</string>
+    <string name="recover">దొరికింది</string>
+    <string name="recover_title">ఎన్ని దొరికాయి?</string>
+    <string name="unblock">నిజానికి కనిపించకుండా పోలేదు</string>
+    <string name="host_review">యజమానిని అడగండి</string>
+    <string name="host_review_on">యజమాని కోసం గుర్తు పెట్టబడింది</string>
+    <string name="host_review_off">యజమాని గుర్తును తీసివేయండి</string>
+    <string name="note_add">నోట్ జోడించండి</string>
+    <string name="note_hint">నోట్</string>
+    <string name="note_private">నాకు మాత్రమే (ఎప్పుడూ షేర్ కాదు)</string>
+    <string name="note_private_badge">ప్రైవేట్</string>
+    <string name="notes">నోట్‌లు</string>
+    <string name="other_angles">ఇతర కోణాలు</string>
+    <string name="no_photo_item">ఈ వస్తువుకు ఫోటో లేదు.</string>
+    <string name="restore_manual_only">ఏవి తిరిగి పెట్టారో మీరే గుర్తు పెడతారు. యాప్ దీన్ని ఎప్పుడూ ఫోటోల నుండి నిర్ణయించదు.</string>
+    <string name="goes_to">పెట్టాల్సిన చోటు: %1$s</string>
+    <string name="now_at">ఇప్పుడు: %1$s</string>
+    <string name="in_box">దీనిలో: %1$s</string>
+    <string name="missing_reason">కనిపించలేదు: %1$s</string>
+    <string name="unplaced">చోటు నిర్ణయించలేదు</string>
+    <string name="room_zone">%1$s · %2$s</string>
+
+    <!-- Compare -->
+    <string name="compare_need_after">పోల్చడానికి, అదే చోటు నుండి “తర్వాతి” ఫోటో తీయండి.</string>
+    <string name="compare_take_after">తర్వాతి ఫోటో తీయండి</string>
+    <string name="compare_pick_after">తర్వాతి ఫోటోను ఎంచుకోండి</string>
+    <string name="compare_mode_side">పక్కపక్కనే</string>
+    <string name="compare_mode_wipe">స్లైడర్</string>
+    <string name="compare_mode_fade">ఫేడ్</string>
+    <string name="compare_blink">మార్చి మార్చి చూడటానికి నొక్కి పట్టుకోండి</string>
+    <string name="compare_fade_amount">తర్వాతి ఫోటో ఎంత కనిపించాలి</string>
+    <string name="compare_wipe_handle">స్లైడర్ స్థానం</string>
+    <string name="compare_align">ఫోటోలను సరిపోల్చండి</string>
+    <string name="compare_align_explain">ముందటి ఫోటోలో, ఆపై తర్వాతి ఫోటోలో ఒకే స్థిరమైన పాయింట్‌పై (తలుపు మూల, కిటికీ అంచు) నొక్కండి. రెండు జతలు చాలు; ఎక్కువ జతలు సరిపోలికను తనిఖీ చేస్తాయి.</string>
+    <string name="compare_align_ref">ముందటి ఫోటోలో పాయింట్ %1$dపై నొక్కండి</string>
+    <string name="compare_align_after">తర్వాతి ఫోటోలో పాయింట్ %1$dపై నొక్కండి</string>
+    <string name="compare_align_apply">ఈ పాయింట్‌లను ఉపయోగించండి</string>
+    <string name="compare_align_clear">పాయింట్‌లను తీసివేయండి</string>
+    <string name="align_good">బాగా సరిపోయింది.</string>
+    <string name="align_rough">సుమారుగా సరిపోయింది. కంటితో తనిఖీ చేయండి.</string>
+    <string name="align_poor">ఈ ఫోటోలు బాగా సరిపోవడం లేదు. పక్కపక్కనే చూపిస్తున్నాం.</string>
+    <string name="align_too_few">కనీసం రెండు జతల పాయింట్‌లను జోడించండి.</string>
+    <string name="align_coincident">ఒకదానికొకటి దూరంగా ఉన్న పాయింట్‌లను ఎంచుకోండి.</string>
+    <string name="align_mirrored">పాయింట్‌లు తారుమారైనట్లు ఉన్నాయి. వాటి క్రమాన్ని తనిఖీ చేయండి.</string>
+    <string name="align_unstable">ఈ పాయింట్‌లతో ఫోటోలను నమ్మకంగా సరిపోల్చలేము.</string>
+    <string name="reset_zoom">రీసెట్ చేయండి</string>
+    <string name="compare_disclaimer">పోలిక మీ కళ్లకు సహాయపడుతుంది. ఇది ఆటోమేటిక్ తనిఖీ కాదు, దేనికీ రుజువు కాదు.</string>
+    <string name="compare_reference">ముందు</string>
+    <string name="compare_after">తర్వాత</string>
+    <string name="compare_remove_after">తర్వాతి ఫోటోను తీసివేయండి</string>
+
+    <!-- Hand over -->
+    <string name="pdf_checklist">ప్రింట్ చేయగల చెక్‌లిస్ట్ (PDF)</string>
+    <string name="pdf_checklist_sub">గది వారీగా, నంబర్‌లు, లెక్కలు, నోట్‌లు, చిన్న ఫోటోలతో.</string>
+    <plurals name="pdf_draft_note">
+        <item quantity="one">ఇంకా %d మిగిలి ఉన్నందున డ్రాఫ్ట్‌గా సేవ్ చేయబడింది.</item>
+        <item quantity="other">ఇంకా %d మిగిలి ఉన్నందున డ్రాఫ్ట్‌గా సేవ్ చేయబడింది.</item>
+    </plurals>
+    <string name="pdf_with_photos">చిన్న ఫోటోలను చేర్చండి</string>
+    <string name="text_summary">టెక్స్ట్ సారాంశం</string>
+    <string name="text_summary_sub">ఫోటోలు లేవు, ప్రైవేట్ నోట్‌లు లేవు. ఏ ఫోన్‌లోనైనా చదవవచ్చు.</string>
+    <string name="archive_share">సహాయకుడి కోసం పని ఫైల్</string>
+    <string name="archive_share_sub">ప్రైవేట్ నోట్‌లు తీసివేయబడతాయి. ఫోటోలలో మీరు కప్పిన భాగాలు కప్పే ఉంటాయి.</string>
+    <string name="archive_backup">ప్రైవేట్ బ్యాకప్</string>
+    <string name="archive_backup_sub">ప్రైవేట్ నోట్‌లతో సహా అన్నీ. దీన్ని మీ దగ్గరే ఉంచుకోండి.</string>
+    <string name="snapshot_warning">పని ఫైల్ ఒక స్నాప్‌షాట్. రెండు ఫోన్‌లలో చేసే మార్పులు సింక్ కావు.</string>
+    <string name="privacy_title">ఫోటో గోప్యత</string>
+    <string name="privacy_explain">షేర్ చేసే ముందు ముఖాలు, చిరునామాలు లేదా ప్రైవేట్‌గా ఉండాల్సిన దేన్నైనా కప్పండి. లొకేషన్, కెమెరా వివరాలు ఎప్పుడూ తీసివేయబడతాయి.</string>
+    <string name="privacy_mask">కప్పండి</string>
+    <string name="privacy_crop">క్రాప్ చేయండి</string>
+    <string name="privacy_clear">క్లియర్ చేయండి</string>
+    <string name="privacy_preview">ఏమి షేర్ అవుతుందో చూడండి</string>
+    <string name="privacy_preview_title">ఫోన్ నుండి కచ్చితంగా ఇదే బయటకు వెళ్తుంది</string>
+    <string name="privacy_drag_hint">ఫోటోపై లాగండి.</string>
+    <string name="export_saving">సిద్ధం చేస్తోంది…</string>
+    <string name="export_saved">సేవ్ అయింది</string>
+    <string name="export_failed">పూర్తి చేయలేకపోయాం. ఏమీ మారలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="export_no_space">ఫైల్‌ను సిద్ధం చేయడానికి తగినంత స్థలం లేదు.</string>
+    <string name="save_to_files">ఫైల్స్‌లో సేవ్ చేయండి</string>
+    <string name="photo_unavailable">ఫోటో అందుబాటులో లేదు</string>
+
+    <!-- Import -->
+    <string name="import_title">పని ఫైల్‌ను తెరవండి</string>
+    <string name="import_created">సృష్టించినది: %1$s</string>
+    <string name="import_version">వెర్షన్ %1$sతో సృష్టించబడింది · ఫార్మాట్ %2$d</string>
+    <string name="import_kind_share">షేర్ చేసిన పని ఫైల్</string>
+    <string name="import_kind_backup">ప్రైవేట్ బ్యాకప్</string>
+    <string name="import_as_new">కొత్త పనిగా ఇంపోర్ట్ చేయండి</string>
+    <string name="import_done">కొత్త పనిగా ఇంపోర్ట్ అయింది</string>
+    <string name="import_failed_corrupt">ఈ ఫైల్ పాడైంది లేదా ఇది పని ఫైల్ కాదు.</string>
+    <string name="import_failed_version">ఈ ఫైల్ యాప్ కొత్త వెర్షన్‌తో సృష్టించబడింది.</string>
+    <string name="import_failed_large">ఈ ఫైల్ చాలా పెద్దది.</string>
+    <string name="import_failed_unsafe">ఈ ఫైల్‌లో ఊహించని కంటెంట్ ఉంది, కాబట్టి దీన్ని తెరవలేదు.</string>
+    <string name="imported_from">ఇంపోర్ట్ చేసిన స్నాప్‌షాట్ · సృష్టించినది: %1$s</string>
+
+    <!-- Close -->
+    <string name="close_title">పనిని మూసివేయండి</string>
+    <string name="close_all_returned">మూసివేయండి: అన్నీ తిరిగి పెట్టబడ్డాయి</string>
+    <string name="close_with_exceptions">మినహాయింపులతో మూసివేయండి</string>
+    <plurals name="close_still_open">
+        <item quantity="one">ఇంకా %d తిరిగి పెట్టాలి</item>
+        <item quantity="other">ఇంకా %d తిరిగి పెట్టాలి</item>
+    </plurals>
+    <string name="close_review">లెక్కలను సమీక్షించండి</string>
+    <string name="close_blocked_list">ఇవి కనిపించలేదు:</string>
+    <string name="close_ack">కనిపించలేదని గుర్తు పెట్టిన అన్నింటినీ సమీక్షించాను</string>
+    <string name="close_final_compare">చివరి పోలిక (ఐచ్ఛికం)</string>
+    <string name="close_preview">అప్పగించే ముందు చూడండి</string>
+    <string name="close_empty">మూసివేయడానికి ముందు ఏదైనా జోడించండి.</string>
+    <string name="closed_all">మూసివేయబడింది: అన్నీ తిరిగి పెట్టబడ్డాయి</string>
+    <string name="closed_exceptions">మినహాయింపులతో మూసివేయబడింది</string>
+    <string name="reopen">పనిని మళ్లీ తెరవండి</string>
+    <string name="job_closed_banner">ఈ పని మూసివేయబడింది. ఏదైనా మార్చడానికి దీన్ని మళ్లీ తెరవండి.</string>
+    <string name="template_save">స్థల టెంప్లేట్‌గా సేవ్ చేయండి</string>
+    <string name="template_name">స్థలం పేరు</string>
+    <string name="template_reuse_images">ఈ ఫోటోలను టెంప్లేట్‌లో మళ్లీ ఉపయోగించండి</string>
+    <string name="template_explain">గదులు, కోణాలు, వస్తువులు, సంఖ్యలు, తిరిగి పెట్టాల్సిన చోట్లు మాత్రమే ఉంచబడతాయి. లెక్కలు, కనిపించలేదని గుర్తు పెట్టినవి, నోట్‌లు, తాత్కాలిక మార్పులు, తర్వాతి ఫోటోలు, మూసివేసిన స్థితి ఎప్పుడూ కాపీ కావు.</string>
+    <string name="template_saved">టెంప్లేట్ సేవ్ అయింది</string>
+    <string name="template_start">ఈ టెంప్లేట్ నుండి పనిని మొదలుపెట్టండి</string>
+    <string name="template_new_job">%1$s, కొత్త పని</string>
+    <string name="delete_job">శాశ్వతంగా తొలగించండి</string>
+    <string name="delete_job_explain">ఈ పనిని ఈ ఫోన్ నుండి తీసివేస్తుంది: దాని రికార్డులు, వేరే ఏ పనీ ఉపయోగించని ఫోటోలు, థంబ్‌నెయిల్‌లు, సిద్ధం చేసిన ఎక్స్‌పోర్ట్‌లు. మీరు ఇప్పటికే షేర్ చేసిన లేదా వేరే చోట సేవ్ చేసిన కాపీలపై ప్రభావం ఉండదు.</string>
+    <string name="deleted">తొలగించబడింది</string>
+    <string name="rename_job">పేరు మార్చండి</string>
+
+    <!-- Overview -->
+    <string name="overview_title">ఒక్క చూపులో</string>
+    <string name="overview_flat">ఫ్లాట్ వ్యూ</string>
+    <string name="overview_3d">3D వ్యూ</string>
+    <string name="overview_schematic">రేఖాచిత్రం మాత్రమే: స్థలాలు వరుసగా అమర్చబడ్డాయి, ఫ్లోర్ ప్లాన్‌లా కాదు.</string>
+    <string name="overview_unavailable">ఈ పరికరంలో 3D వ్యూ అందుబాటులో లేదు. ఫ్లాట్ వ్యూ చూపిస్తున్నాం.</string>
+    <string name="overview_failed">3D వ్యూ ఆగిపోయింది. ఫ్లాట్ వ్యూ చూపిస్తున్నాం.</string>
+    <string name="overview_reset">వ్యూను రీసెట్ చేయండి</string>
+    <string name="overview_rotate_left">ఎడమకు తిప్పండి</string>
+    <string name="overview_rotate_right">కుడికి తిప్పండి</string>
+    <string name="overview_zoom_in">జూమ్ ఇన్ చేయండి</string>
+    <string name="overview_zoom_out">జూమ్ అవుట్ చేయండి</string>
+    <string name="overview_done">పూర్తయింది</string>
+    <string name="overview_left">మిగిలినవి</string>
+    <string name="overview_missing">కనిపించలేదు</string>
+    <string name="overview_list">జాబితా</string>
+    <string name="cd_token">#%1$d %2$s, %3$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">సెట్టింగ్‌లు</string>
+    <string name="settings_language">భాష</string>
+    <string name="settings_language_system">ఫోన్ భాష</string>
+    <string name="settings_theme">థీమ్</string>
+    <string name="settings_theme_system">ఫోన్ ప్రకారం</string>
+    <string name="settings_theme_light">లైట్</string>
+    <string name="settings_theme_dark">డార్క్</string>
+    <string name="settings_evening">సాయంత్రం మోడ్</string>
+    <string name="settings_evening_sub">ప్రశాంతంగా, ఎక్కువ కాంట్రాస్ట్, పెద్ద బటన్‌లు.</string>
+    <string name="settings_motion">కదలికలను తగ్గించండి</string>
+    <string name="settings_motion_sub">కదిలే లేదా మెరిసే యానిమేషన్‌లు ఉండవు.</string>
+    <string name="settings_overview">3D వ్యూ</string>
+    <string name="settings_overview_sub">ఎప్పుడూ ఫ్లాట్ వ్యూను ఉపయోగించడానికి దీన్ని ఆఫ్ చేయండి.</string>
+    <string name="settings_example">ఉదాహరణ హాల్‌ను మళ్లీ తీసుకురండి</string>
+    <string name="settings_example_done">ఉదాహరణ హాల్ మళ్లీ వచ్చింది</string>
+    <string name="settings_help">సహాయం</string>
+    <string name="settings_privacy">గోప్యత</string>
+    <string name="settings_licenses">ఓపెన్ సోర్స్ లైసెన్స్‌లు</string>
+    <string name="settings_version">వెర్షన్ %1$s</string>
+    <string name="settings_reset">సెట్టింగ్‌లను రీసెట్ చేయండి</string>
+    <string name="settings_reset_done">సెట్టింగ్‌లు రీసెట్ అయ్యాయి</string>
+    <string name="settings_delete_all">మొత్తం డేటాను తొలగించండి</string>
+    <string name="settings_delete_all_explain">ఈ యాప్ ఈ ఫోన్‌లో ఉంచిన అన్ని పనులు, టెంప్లేట్‌లు, ఫోటోలను తొలగిస్తుంది. మీరు ఇంతకు ముందు ఎక్స్‌పోర్ట్ చేసిన ఫైల్‌లపై ప్రభావం ఉండదు.</string>
+    <string name="settings_delete_all_done">మొత్తం డేటా తొలగించబడింది</string>
+    <string name="settings_storage">ఈ ఫోన్‌లో నిల్వ అయింది: %1$s</string>
+    <string name="settings_offline">ఆఫ్‌లైన్‌లో పనిచేస్తుంది. ఖాతా లేదు, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు.</string>
+
+    <!-- Help -->
+    <string name="help_title">సహాయం</string>
+    <string name="help_mark_title">ఏ వస్తువు ఎక్కడ ఉండాలో గుర్తు పెట్టండి</string>
+    <string name="help_mark_body">ఏదైనా జరిపే ముందు, మళ్లీ కనుక్కోగలిగే చోటు నుండి ఫోటో తీయండి. ప్రతి వస్తువుపై నొక్కి, అవి ఎన్ని ఉన్నాయో, ఎక్కడికి తిరిగి వెళ్లాలో రాయండి. ఇంకో కోణాన్ని జోడించి, అదే వస్తువును రెండుసార్లు జోడించడానికి బదులుగా లింక్ చేయండి.</string>
+    <string name="help_move_title">మీరు జరిపినవి నోట్ చేసుకోండి</string>
+    <string name="help_move_body">ఏదైనా వస్తువు కొంతసేపు వేరే చోటికి వెళ్తే, అది ఇప్పుడు ఎక్కడ ఉందో లేదా ఏ పెట్టెలో ఉందో నోట్ చేసుకోండి. “తాళంచెవిని తిరిగి ఇవ్వండి” వంటి టాస్క్‌లకు ఫోటో అవసరం లేదు.</string>
+    <string name="help_restore_title">వస్తువులను తిరిగి పెట్టండి</string>
+    <string name="help_restore_body">జాబితాలో మిగిలినవి మాత్రమే గది వారీగా కనిపిస్తాయి. వస్తువులు తిరిగి పెడుతూ +1పై నొక్కండి, లేదా “అన్నీ తిరిగి”పై నొక్కండి. ఏదైనా కనిపించకపోతే, చిన్న కారణంతో కనిపించలేదని గుర్తు పెట్టండి. ప్రతిదాన్నీ అన్‌డూ చేయవచ్చు.</string>
+    <string name="help_compare_title">ముందు, తర్వాత పోల్చండి</string>
+    <string name="help_compare_body">అదే చోటు నుండి తర్వాతి ఫోటో తీయండి. స్లైడర్, ఫేడ్ లేదా మార్చి మార్చి చూడటానికి నొక్కి పట్టుకోండి. ఫోటోలు సరిపోకపోతే, రెండింటిలోనూ అవే స్థిరమైన పాయింట్‌లపై నొక్కండి. ఇది మీ కళ్లకు సహాయపడుతుంది; ఇది రుజువు కాదు.</string>
+    <string name="help_handover_title">అప్పగించండి</string>
+    <string name="help_handover_body">ప్రింట్ చేయగల చెక్‌లిస్ట్, టెక్స్ట్ సారాంశం లేదా సహాయకుడి కోసం పని ఫైల్‌ను షేర్ చేయండి. ముందుగా ప్రైవేట్‌గా ఉండాల్సిన దేన్నైనా కప్పండి. షేర్ చేసిన ఫైల్‌లు స్నాప్‌షాట్‌లు: రెండు ఫోన్‌లు ఒకదానితో ఒకటి సింక్ కావు.</string>
+    <string name="help_close_title">మూసివేసి, మళ్లీ ఉపయోగించండి</string>
+    <string name="help_close_body">అన్నీ తిరిగి పెట్టిన తర్వాత మూసివేయండి, లేదా కనిపించనివాటిని సమీక్షించి మినహాయింపులతో మూసివేయండి. తర్వాతి సారి కోసం స్థలాన్ని టెంప్లేట్‌గా సేవ్ చేయండి: లెక్కలు, నోట్‌లు కొత్తగా మొదలవుతాయి.</string>
+
+    <!-- Privacy (in-app) -->
+    <string name="privacy_page_title">గోప్యత</string>
+    <string name="privacy_page_body">Handback పూర్తిగా ఈ ఫోన్‌లోనే పనిచేస్తుంది. దీనికి ఇంటర్నెట్ అనుమతి లేదు, ఖాతా, ప్రకటనలు, అనలిటిక్స్ లేదా ట్రాకింగ్ ఏవీ లేవు.\n\nమీరు ఎంచుకునే లేదా తీసే ఫోటోలు యాప్ ప్రైవేట్ స్టోరేజ్‌లోకి కాపీ అవుతాయి. ఫోటో సేవ్ అయ్యేటప్పుడు లొకేషన్, కెమెరా వివరాలు తీసివేయబడతాయి. మీ అసలు ఫోటోలు ఎప్పుడూ మారవు.\n\nమీరే ఏదైనా ఫైల్‌ను షేర్ చేస్తే లేదా సేవ్ చేస్తే తప్ప, ఫోన్ నుండి ఏదీ బయటకు వెళ్లదు. షేర్ చేసే ముందు ఫోటోలలోని భాగాలను కప్పవచ్చు, కచ్చితంగా ఏమి షేర్ అవుతుందో చూడవచ్చు. షేర్ చేసే ఫైల్‌లలో ప్రైవేట్ నోట్‌లు ఎప్పుడూ ఉండవు.\n\nయాప్ డేటా క్లౌడ్ బ్యాకప్‌లలో, పరికర బదిలీలలో చేరదు. “శాశ్వతంగా తొలగించండి”, “మొత్తం డేటాను తొలగించండి” ఈ ఫోన్ నుండి డేటాను తీసివేస్తాయి. మీరు ఇప్పటికే షేర్ చేసిన లేదా వేరే చోట సేవ్ చేసిన కాపీలు యాప్ బయట ఉంటాయి, వాటిపై ప్రభావం ఉండదు.</string>
+
+    <!-- Licenses -->
+    <string name="licenses_title">ఓపెన్ సోర్స్ లైసెన్స్‌లు</string>
+
+    <!-- Example hall -->
+    <string name="example_title">ఉదాహరణ: కమ్యూనిటీ హాల్</string>
+    <string name="example_room">హాల్</string>
+    <string name="example_zone_seating">కూర్చునే ప్రాంతం</string>
+    <string name="example_chairs">మడత కుర్చీలు</string>
+    <string name="example_chairs_dest">స్టేజ్ వైపు ఆరేసి కుర్చీలతో రెండు వరుసలు</string>
+    <string name="example_signs">దారి చూపే బోర్డులు</string>
+    <string name="example_signs_dest">ఒకటి ప్రవేశ ద్వారం దగ్గర, ఒకటి స్టేజ్ మెట్ల దగ్గర</string>
+    <string name="example_table">మడత బల్ల</string>
+    <string name="example_table_dest">కుడి గోడకు ఆనించి</string>
+    <string name="example_key_task">తాళంచెవిని యజమానికి తిరిగి ఇవ్వండి</string>
+    <string name="example_chairs_now">కుడి గోడ దగ్గర పేర్చి ఉన్నాయి</string>
+    <string name="example_sign_reason">స్టోర్ రూమ్‌లో లేదు</string>
+
+    <!-- Hand-over document (PDF and text). Placeholders are pre-formatted. -->
+    <string name="doc_heading">%1$s</string>
+    <string name="doc_draft">డ్రాఫ్ట్: %1$s</string>
+    <string name="doc_totals">%2$dలో %1$d తిరిగి పెట్టారు · %3$d కనిపించలేదు · %4$d తిరిగి పెట్టాలి</string>
+    <string name="doc_tasks">టాస్క్‌లు: %2$dలో %1$d పూర్తయ్యాయి · %3$d సాధ్యం కాలేదు</string>
+    <string name="doc_room_none">గది నిర్ణయించలేదు</string>
+    <string name="doc_line">#%1$d %2$s · %3$s</string>
+    <string name="doc_line_task">#%1$d %2$s · %3$s</string>
+    <string name="doc_destination">పెట్టాల్సిన చోటు: %1$s</string>
+    <string name="doc_now_at">ఇప్పుడు: %1$s</string>
+    <string name="doc_in_box">దీనిలో: %1$s</string>
+    <string name="doc_blocked">#%1$d %2$s: %3$d కనిపించలేదు · %4$s</string>
+    <string name="doc_blocked_task">#%1$d %2$s: సాధ్యం కాలేదు · %3$s</string>
+    <string name="doc_note">నోట్: %1$s</string>
+    <string name="doc_exceptions">కనిపించనివి లేదా సాధ్యం కానివి</string>
+    <string name="doc_host_review">యజమాని పరిశీలన కోసం</string>
+    <string name="doc_footer">Handbackతో సృష్టించబడింది. లెక్కలు చేతితో నమోదు చేసినవి; ఫోటోలు మార్గదర్శనానికి మాత్రమే.</string>
+    <string name="doc_page">పేజీ %1$d / %2$d</string>
+    <string name="doc_reason_none">కారణం ఇవ్వలేదు</string>
+
+    <!-- Accessibility -->
+    <string name="cd_marker">#%1$d %2$s, %3$s</string>
+    <string name="cd_reference_photo">ముందటి ఫోటో, %1$s</string>
+    <string name="cd_after_photo">తర్వాతి ఫోటో, %1$s</string>
+    <string name="cd_detail_photo">%1$s క్లోజ్-అప్ ఫోటో</string>
+    <string name="cd_illustration">చిత్రం</string>
+    <string name="error_generic">ఏదో పొరపాటు జరిగింది. ఏమీ మారలేదు.</string>
+    <string name="error_closed">ఈ పని మూసివేయబడింది. మార్పులు చేయడానికి దీన్ని మళ్లీ తెరవండి.</string>
+    <string name="error_not_enough">%1$d మాత్రమే అందుబాటులో ఉన్నాయి.</string>
+</resources>

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Liko grąžinti 4
+
+2
+00:00:03,000 --> 00:00:09,000
+Trys kėdės grąžintos. Kas atlikta, nukeliauja į padėklą.
+
+3
+00:00:09,000 --> 00:00:16,000
+Paskutinė užduotis atlikta. Trūkstamas ženklas rastas.
+
+4
+00:00:16,000 --> 00:00:22,000
+Prieš ir po, sulygiuota. Paruošta perduoti.
+
+5
+00:00:22,000 --> 00:00:24,000
+Handback. Viskas į savo vietas.

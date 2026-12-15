@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista do odłożenia dla świetlicy z dużą liczbą 4 do odłożenia i pozostałymi przedmiotami pogrupowanymi według miejsca.",
+    "02": "Zdjęcie sali z żółtymi numerowanymi znacznikami; krzesła składane są zaznaczone z dwóch różnych ujęć jako jeden przedmiot.",
+    "03": "Ekran przedmiotu dla krzeseł składanych: 9 z 12 na miejscu, z przyciskiem plus jeden i przyciskiem wszystko na miejscu.",
+    "04": "Zdjęcia sali przed i po porównane za pomocą przesuwanej linii suwaka.",
+    "05": "Tabliczka kierunkowa oznaczona jako brakująca z podanym powodem, oddzielona od odłożonych przedmiotów.",
+    "06": "Ekran przekazania z listą kontrolną do druku, podsumowaniem tekstowym i plikiem zlecenia dla pomocnika."
+  },
+  "tablet": {
+    "01": "Układ na tablecie z listą do odłożenia po jednej stronie i zdjęciem wybranego przedmiotu po drugiej.",
+    "02": "Tablet pokazujący zdjęcie przed i zdjęcie po obok siebie.",
+    "03": "Przegląd każdego miejsca z numerowanymi żetonami tego, co zostało, i tacką na to, co zrobione.",
+    "04": "Ekran przekazania na tablecie z listą kontrolną, podsumowaniem i opcjami prywatności."
+  },
+  "feature": "Żółty numerowany znacznik wracający na swoje miejsce oznaczone przerywaną linią, obok napisu Odłóż rzeczy na miejsce.",
+  "icon": "Żółty okrągły znacznik z numerem 1 obok przerywanego okręgu na ciemnym tle."
+}

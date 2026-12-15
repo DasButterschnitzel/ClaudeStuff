@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Grąžintinų daiktų sąrašas bendruomenės namų salei su dideliu skaičiumi 4, liko, ir likusiais daiktais, sugrupuotais pagal vietą.",
+    "02": "Salės nuotrauka su geltonomis numeruotomis žymėmis; sulankstomos kėdės pažymėtos iš dviejų skirtingų rakursų kaip vienas daiktas.",
+    "03": "Sulankstomų kėdžių daikto ekranas, kuriame rodoma grąžinta 9 iš 12, mygtukas plius vienas ir mygtukas visi grąžinti.",
+    "04": "Salės nuotraukos prieš ir po, palygintos su tempiama slankiklio linija.",
+    "05": "Nuorodų ženklas, pažymėtas kaip trūkstamas, su priežastimi, atskirtas nuo grąžintų daiktų.",
+    "06": "Perdavimo ekranas su spausdinamu kontroliniu sąrašu, tekstine santrauka ir darbo failu padėjėjui."
+  },
+  "tablet": {
+    "01": "Planšetės išdėstymas su grąžintinų daiktų sąrašu vienoje pusėje ir pasirinkto daikto nuotrauka kitoje.",
+    "02": "Planšetė, kurioje greta rodoma nuotrauka prieš ir nuotrauka po.",
+    "03": "Kiekvienos vietos apžvalga su numeruotais žetonais tam, kas liko, ir padėklu tam, kas atlikta.",
+    "04": "Planšetės perdavimo ekranas su kontroliniu sąrašu, santrauka ir privatumo parinktimis."
+  },
+  "feature": "Geltona numeruota žymė grįžta į savo punktyrinę vietą šalia žodžių Viskas į savo vietas.",
+  "icon": "Geltona apvali žymė su skaičiumi 1 šalia punktyrinio apskritimo tamsiame fone."
+}

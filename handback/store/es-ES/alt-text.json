@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista para recolocar de un salón social con un número 4 grande pendiente y los objetos restantes agrupados por lugar.",
+    "02": "Foto de un salón con marcas amarillas numeradas; las sillas plegables están marcadas desde dos ángulos distintos como un solo objeto.",
+    "03": "Pantalla del objeto sillas plegables que muestra 9 de 12 en su sitio, con un botón de más uno y un botón de todo en su sitio.",
+    "04": "Fotos del antes y el después del salón comparadas con una línea de cortinilla que se puede arrastrar.",
+    "05": "Un cartel indicador marcado como faltante con el motivo, separado de los objetos ya devueltos.",
+    "06": "Pantalla de entrega con una lista de comprobación para imprimir, un resumen en texto y un archivo de proyecto para quien ayuda."
+  },
+  "tablet": {
+    "01": "Diseño de tableta con la lista para recolocar a un lado y la foto del objeto seleccionado al otro.",
+    "02": "Tableta que muestra una foto del antes y una foto del después lado a lado.",
+    "03": "Vista general de cada lugar con fichas numeradas para lo que queda y una bandeja para lo que está hecho.",
+    "04": "Pantalla de entrega en tableta con lista de comprobación, resumen y opciones de privacidad."
+  },
+  "feature": "Marca amarilla numerada que vuelve a su sitio punteado, junto a las palabras Todo de vuelta a su sitio.",
+  "icon": "Marca amarilla redonda con el número 1 junto a un círculo punteado sobre fondo oscuro."
+}

@@ -1,5 +1,7 @@
 package dev.tmp.handback.ui.screens
 
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -190,7 +192,11 @@ fun ItemPanel(vm: JobViewModel, doc: JobDoc, item: Item, nav: Navigator) {
                     onClick = { vm.run(msg(R.string.counts_back, c.returned + 1, c.required, undo = true)) { e, d -> e.returnOne(d.state, item.id) } },
                     enabled = !closed, modifier = Modifier.weight(1f).heightIn(min = dimens.bigButton),
                     colors = ButtonDefaults.buttonColors(containerColor = Brand.Marker, contentColor = Brand.Ink),
-                ) { Text(if (item.kind == ItemKind.TASK) stringResource(R.string.task_done) else stringResource(R.string.plus_one), style = MaterialTheme.typography.headlineSmall) }
+                ) {
+                    Text(if (item.kind == ItemKind.TASK) stringResource(R.string.task_done) else stringResource(R.string.plus_one),
+                        style = MaterialTheme.typography.headlineSmall.copy(textDirection = if (item.kind == ItemKind.TASK) TextDirection.Content else TextDirection.Ltr),
+                        textAlign = TextAlign.Center)
+                }
                 if (item.kind == ItemKind.PHYSICAL && c.pending > 1) FilledTonalButton(
                     onClick = { vm.run(msg(R.string.returned_snack, item.number, item.label, undo = true)) { e, d -> e.returnAll(d.state, item.id) } },
                     enabled = !closed, modifier = Modifier.weight(1f).heightIn(min = dimens.bigButton),

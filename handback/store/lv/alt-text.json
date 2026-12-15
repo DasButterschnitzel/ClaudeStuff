@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Atpakaļ novietojamo lietu saraksts tautas nama zālei ar lielu skaitli 4 atlikuši un pārējiem priekšmetiem, kas sagrupēti pēc vietas.",
+    "02": "Zāles fotoattēls ar dzeltenām numurētām atzīmēm; saliekamie krēsli ir atzīmēti no diviem dažādiem skatpunktiem kā viens priekšmets.",
+    "03": "Saliekamo krēslu priekšmeta ekrāns, kurā redzams 9 no 12 atpakaļ, poga plus viens un poga visi atpakaļ.",
+    "04": "Zāles fotoattēli pirms un pēc, salīdzināti ar velkamu slīdņa līniju.",
+    "05": "Norādes zīme, kas atzīmēta kā trūkstoša, ar iemeslu, nodalīta no atgrieztajiem priekšmetiem.",
+    "06": "Nodošanas ekrāns ar drukājamu kontrolsarakstu, teksta kopsavilkumu un darba failu palīgam."
+  },
+  "tablet": {
+    "01": "Planšetdatora izkārtojums ar atpakaļ novietojamo lietu sarakstu vienā pusē un izvēlētā priekšmeta fotoattēlu otrā.",
+    "02": "Planšetdators, kurā blakus redzams fotoattēls pirms un fotoattēls pēc.",
+    "03": "Katras vietas pārskats ar numurētiem kauliņiem tam, kas atlicis, un paplāti paveiktajam.",
+    "04": "Planšetdatora nodošanas ekrāns ar kontrolsarakstu, kopsavilkumu un privātuma iespējām."
+  },
+  "feature": "Dzeltena numurēta atzīme atgriežas savā svītrotajā vietā blakus vārdiem Viss savās vietās.",
+  "icon": "Dzeltena apaļa atzīme ar skaitli 1 blakus svītrotam aplim uz tumša fona."
+}

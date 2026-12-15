@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Frágangslisti fyrir samkomusal með stórri tölu, 4 eftir, og hlutunum sem eftir eru flokkuðum eftir stað.",
+    "02": "Mynd af sal með gulum númeruðum merkjum; klappstólarnir eru merktir frá tveimur ólíkum sjónarhornum sem einn hlutur.",
+    "03": "Hlutaskjár fyrir klappstóla sem sýnir 9 af 12 komna til baka, með plús einn-hnappi og allt til baka-hnappi.",
+    "04": "Fyrir- og eftir-myndir af salnum bornar saman með færanlegri skillínu.",
+    "05": "Vegvísir merktur þannig að hann vanti, með ástæðunni, aðskilinn frá hlutunum sem eru komnir á sinn stað.",
+    "06": "Afhendingarskjár með gátlista til prentunar, textayfirliti og verkefnisskrá fyrir aðstoðarmann."
+  },
+  "tablet": {
+    "01": "Spjaldtölvuútlit með frágangslistanum öðrum megin og mynd af völdum hlut hinum megin.",
+    "02": "Spjaldtölva sem sýnir fyrir-mynd og eftir-mynd hlið við hlið.",
+    "03": "Yfirlit yfir hvern stað með númeruðum peðum fyrir það sem er eftir og bakka fyrir það sem er lokið.",
+    "04": "Afhendingarskjár á spjaldtölvu með gátlista, yfirliti og persónuverndarvalkostum."
+  },
+  "feature": "Gult númerað merki sem snýr aftur á strikaðan stað sinn, við hlið orðanna Allt á sinn stað.",
+  "icon": "Gult kringlótt merki með tölunni 1 við hlið strikaðs hrings á dökkum bakgrunni."
+}

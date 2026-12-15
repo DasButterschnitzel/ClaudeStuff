@@ -1,0 +1,1 @@
+Primeira versão: marque nas suas fotos onde fica cada coisa, reponha tudo com contagens em tempo real, compare o antes e o depois e entregue uma lista de verificação. Funciona totalmente offline.

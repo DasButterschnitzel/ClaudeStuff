@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 de pus la loc
+
+2
+00:00:03,000 --> 00:00:09,000
+Trei scaune la loc. Ce e gata trece în tavă.
+
+3
+00:00:09,000 --> 00:00:16,000
+Ultima sarcină e făcută. Indicatorul lipsă s-a găsit.
+
+4
+00:00:16,000 --> 00:00:22,000
+Înainte și după, aliniate. Gata de predare.
+
+5
+00:00:22,000 --> 00:00:24,000
+Handback. Totul înapoi la loc.

@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista por repor de um salão comunitário com um número 4 grande por repor e os objetos restantes agrupados por local.",
+    "02": "Fotografia de um salão com marcadores amarelos numerados; as cadeiras dobráveis estão marcadas de dois ângulos diferentes como um único objeto.",
+    "03": "Ecrã do objeto cadeiras dobráveis a mostrar 9 de 12 no sítio, com um botão de mais um e um botão de tudo no sítio.",
+    "04": "Fotografias do antes e do depois do salão comparadas com uma linha de cortina que se pode arrastar.",
+    "05": "Uma placa de sinalização marcada como em falta com o motivo, mantida à parte dos objetos repostos.",
+    "06": "Ecrã de entrega com uma lista de verificação para imprimir, um resumo em texto e um ficheiro do projeto para quem ajuda."
+  },
+  "tablet": {
+    "01": "Esquema para tablet com a lista por repor de um lado e a fotografia do objeto selecionado do outro.",
+    "02": "Tablet a mostrar uma fotografia do antes e uma fotografia do depois lado a lado.",
+    "03": "Vista geral de cada local com fichas numeradas para o que falta e um tabuleiro para o que está feito.",
+    "04": "Ecrã de entrega no tablet com lista de verificação, resumo e opções de privacidade."
+  },
+  "feature": "Marcador amarelo numerado a voltar ao seu lugar tracejado, ao lado das palavras Tudo de volta ao seu sítio.",
+  "icon": "Marcador amarelo redondo com o número 1 ao lado de um círculo tracejado sobre fundo escuro."
+}

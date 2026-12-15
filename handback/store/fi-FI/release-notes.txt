@@ -1,0 +1,1 @@
+Ensimmäinen versio: merkitse kuviin, mihin tavarat kuuluvat, laita ne paikoilleen reaaliaikaisella laskurilla, vertaa ennen ja jälkeen ja luovuta tarkistuslista. Toimii täysin ilman verkkoyhteyttä.

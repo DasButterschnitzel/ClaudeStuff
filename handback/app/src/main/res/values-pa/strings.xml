@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pa. LLM translation, not reviewed by a native speaker. -->
+<resources>
+    <!-- Common actions -->
+    <string name="action_save">ਸੇਵ ਕਰੋ</string>
+    <string name="action_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="action_done">ਹੋ ਗਿਆ</string>
+    <string name="action_delete">ਮਿਟਾਓ</string>
+    <string name="action_undo">ਅਣਕੀਤਾ ਕਰੋ</string>
+    <string name="action_edit">ਸੋਧੋ</string>
+    <string name="action_close">ਬੰਦ ਕਰੋ</string>
+    <string name="action_back">ਪਿੱਛੇ ਜਾਓ</string>
+    <string name="action_retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="action_ok">ਠੀਕ ਹੈ</string>
+    <string name="action_add">ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="action_share">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="action_copy">ਕਾਪੀ ਕਰੋ</string>
+    <string name="action_more">ਹੋਰ ਵਿਕਲਪ</string>
+    <string name="action_search">ਖੋਜੋ</string>
+    <string name="copied">ਕਾਪੀ ਹੋ ਗਿਆ</string>
+    <string name="undone">ਅਣਕੀਤਾ ਕੀਤਾ ਗਿਆ</string>
+    <string name="nothing_to_undo">ਅਣਕੀਤਾ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ</string>
+
+    <!-- Home -->
+    <string name="home_remember">ਇਹ ਕਮਰਾ ਯਾਦ ਰੱਖੋ</string>
+    <string name="home_remember_sub">ਫ਼ੋਟੋ ਖਿੱਚੋ ਜਾਂ ਚੁਣੋ, ਫਿਰ ਨਿਸ਼ਾਨ ਲਗਾਓ ਕਿ ਕਿਹੜੀ ਚੀਜ਼ ਕਿੱਥੇ ਦੀ ਹੈ।</string>
+    <string name="home_put_back">ਚੀਜ਼ਾਂ ਵਾਪਸ ਰੱਖੋ</string>
+    <string name="home_put_back_sub">ਕਮਰੇ-ਦਰ-ਕਮਰਾ ਦੇਖੋ ਕਿ ਅਜੇ ਕੀ ਵਾਪਸ ਰੱਖਣਾ ਬਾਕੀ ਹੈ।</string>
+    <string name="home_jobs">ਤੁਹਾਡੇ ਕੰਮ</string>
+    <string name="home_templates">ਥਾਂ ਦੇ ਟੈਂਪਲੇਟ</string>
+    <string name="home_empty">ਅਜੇ ਕੋਈ ਕੰਮ ਨਹੀਂ। “ਇਹ ਕਮਰਾ ਯਾਦ ਰੱਖੋ” ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ ਜਾਂ ਉਦਾਹਰਨ ਵਾਲਾ ਹਾਲ ਅਜ਼ਮਾਓ।</string>
+    <string name="home_pick_job">ਕਿਹੜਾ ਕੰਮ?</string>
+    <string name="home_import">ਕੰਮ ਦੀ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
+    <string name="home_settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="home_help">ਮਦਦ</string>
+    <string name="badge_example">ਉਦਾਹਰਨ</string>
+    <string name="badge_template">ਟੈਂਪਲੇਟ</string>
+    <string name="badge_imported">ਇੰਪੋਰਟ ਕੀਤਾ ਸਨੈਪਸ਼ਾਟ</string>
+    <string name="updated_at">ਅੱਪਡੇਟ: %1$s</string>
+
+    <plurals name="left_count">
+        <item quantity="one">%d ਬਾਕੀ</item>
+        <item quantity="other">%d ਬਾਕੀ</item>
+    </plurals>
+    <plurals name="missing_count">
+        <item quantity="one">%d ਗੁੰਮ</item>
+        <item quantity="other">%d ਗੁੰਮ</item>
+    </plurals>
+
+    <string name="status_empty">ਅਜੇ ਕੁਝ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ</string>
+    <string name="status_open">ਅਜੇ ਜਾਰੀ ਹੈ</string>
+    <string name="status_ready">ਬੰਦ ਕਰਨ ਲਈ ਤਿਆਰ</string>
+    <string name="status_ready_exceptions">ਅਪਵਾਦਾਂ ਨਾਲ ਬੰਦ ਕਰਨ ਲਈ ਤਿਆਰ</string>
+    <string name="status_closed_all">ਸਭ ਵਾਪਸ ਰੱਖਿਆ ਗਿਆ</string>
+    <string name="status_closed_exceptions">ਅਪਵਾਦਾਂ ਨਾਲ ਬੰਦ ਕੀਤਾ</string>
+
+    <!-- New job -->
+    <string name="new_job_name">ਇਸ ਕੰਮ ਦਾ ਨਾਮ</string>
+    <string name="new_job_name_hint">ਜਿਵੇਂ, ਸ਼ਨੀਵਾਰ ਦੀ ਰਿਹਰਸਲ</string>
+    <string name="new_job_default">ਕਮਰਾ %1$s</string>
+    <string name="room_name">ਕਮਰੇ ਦਾ ਨਾਮ</string>
+    <string name="room_default">ਮੁੱਖ ਕਮਰਾ</string>
+    <string name="photo_pick">ਇੱਕ ਫ਼ੋਟੋ ਚੁਣੋ</string>
+    <string name="photo_pick_many">ਫ਼ੋਟੋਆਂ ਚੁਣੋ</string>
+    <string name="photo_take">ਫ਼ੋਟੋ ਖਿੱਚੋ</string>
+    <string name="photo_take_sub">ਤੁਹਾਡੀ ਕੈਮਰਾ ਐਪ ਖੁੱਲ੍ਹੇਗੀ</string>
+    <string name="photo_no_camera">ਕੋਈ ਕੈਮਰਾ ਐਪ ਉਪਲਬਧ ਨਹੀਂ। ਇਸਦੀ ਥਾਂ ਕੋਈ ਫ਼ੋਟੋ ਚੁਣੋ।</string>
+    <string name="photo_cancelled">ਕੋਈ ਫ਼ੋਟੋ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ ਗਈ।</string>
+    <string name="start_without_photo">ਫ਼ੋਟੋ ਤੋਂ ਬਿਨਾਂ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="importing">ਫ਼ੋਟੋ ਸੇਵ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="import_access_lost">ਇਹ ਫ਼ੋਟੋ ਹੁਣ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਦੀ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਚੁਣੋ।</string>
+    <string name="import_not_image">ਇਹ ਫ਼ਾਈਲ ਤਸਵੀਰ ਨਹੀਂ ਹੈ।</string>
+    <string name="import_damaged">ਤਸਵੀਰ ਖ਼ਰਾਬ ਲੱਗਦੀ ਹੈ ਅਤੇ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਦੀ।</string>
+    <string name="import_too_large">ਇਹ ਤਸਵੀਰ ਇਸ ਫ਼ੋਨ ’ਤੇ ਖੋਲ੍ਹਣ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।</string>
+    <string name="import_no_space">ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਜਗ੍ਹਾ ਲਗਭਗ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਕੁਝ ਜਗ੍ਹਾ ਖਾਲੀ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="import_unsupported">ਤਸਵੀਰ ਦਾ ਇਹ ਫ਼ਾਰਮੈਟ ਇਸ ਫ਼ੋਨ ’ਤੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਦਾ।</string>
+    <plurals name="import_some_failed">
+        <item quantity="one">%d ਫ਼ੋਟੋ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</item>
+        <item quantity="other">%d ਫ਼ੋਟੋਆਂ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ।</item>
+    </plurals>
+
+    <!-- Angles -->
+    <string name="angle_question">ਤੁਸੀਂ ਕਿੱਥੇ ਖੜ੍ਹੇ ਹੋ?</string>
+    <string name="angle_from_stage">ਸਟੇਜ ਤੋਂ</string>
+    <string name="angle_facing_entrance">ਦਾਖ਼ਲੇ ਵੱਲ ਮੂੰਹ ਕਰਕੇ</string>
+    <string name="angle_from_door">ਦਰਵਾਜ਼ੇ ਤੋਂ</string>
+    <string name="angle_from_window">ਖਿੜਕੀ ਤੋਂ</string>
+    <string name="angle_other">ਹੋਰ ਐਂਗਲ</string>
+    <string name="angle_label">ਐਂਗਲ ਦਾ ਨਾਮ</string>
+    <string name="add_angle">ਐਂਗਲ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="rename_angle">ਐਂਗਲ ਦਾ ਨਾਮ ਬਦਲੋ</string>
+    <string name="replace_photo">ਫ਼ੋਟੋ ਬਦਲੋ</string>
+    <string name="replace_photo_explain">ਨਿਸ਼ਾਨ ਬਣੇ ਰਹਿੰਦੇ ਹਨ। ਜੋ ਹੁਣ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ, ਉਹਨਾਂ ਨੂੰ ਫ਼ਲੈਗ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਖਿਸਕਾ ਸਕੋ।</string>
+    <string name="remove_angle">ਐਂਗਲ ਹਟਾਓ</string>
+    <string name="add_room">ਕਮਰਾ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="add_zone">ਹਿੱਸਾ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="zone_name">ਹਿੱਸੇ ਦਾ ਨਾਮ</string>
+    <string name="rooms">ਕਮਰੇ</string>
+    <string name="no_zone">ਪੂਰਾ ਕਮਰਾ</string>
+
+    <!-- Job tabs -->
+    <string name="tab_mark">ਨਿਸ਼ਾਨ ਲਗਾਓ</string>
+    <string name="tab_restore">ਵਾਪਸ ਰੱਖੋ</string>
+    <string name="tab_compare">ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="tab_handover">ਸੌਂਪੋ</string>
+    <string name="job_menu_overview">ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ</string>
+    <string name="job_menu_before_start">ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ</string>
+    <string name="job_menu_close">ਕੰਮ ਬੰਦ ਕਰੋ</string>
+    <string name="job_menu_rename">ਕੰਮ ਦਾ ਨਾਮ ਬਦਲੋ</string>
+    <string name="job_menu_delete">ਕੰਮ ਮਿਟਾਓ</string>
+
+    <!-- Mark -->
+    <string name="mark_hint">ਨਿਸ਼ਾਨ ਲਗਾਉਣ ਲਈ ਕਿਸੇ ਚੀਜ਼ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="mark_hint_area">ਕੋਈ ਖੇਤਰ ਘੇਰਨ ਲਈ ਫ਼ੋਟੋ ’ਤੇ ਉਂਗਲ ਖਿੱਚੋ।</string>
+    <string name="mark_mode_point">ਬਿੰਦੂ</string>
+    <string name="mark_mode_area">ਖੇਤਰ</string>
+    <string name="mark_without_photo">ਫ਼ੋਟੋ ਤੋਂ ਬਿਨਾਂ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="mark_list">ਇਸ ਫ਼ੋਟੋ ’ਤੇ ਨਿਸ਼ਾਨ</string>
+    <string name="mark_none">ਇਸ ਐਂਗਲ ’ਤੇ ਅਜੇ ਕੋਈ ਨਿਸ਼ਾਨ ਨਹੀਂ।</string>
+    <string name="mark_needs_remap">ਫ਼ੋਟੋ ਬਦਲੀ ਗਈ: ਇਸ ਨਿਸ਼ਾਨ ਨੂੰ ਸਹੀ ਥਾਂ ’ਤੇ ਖਿੱਚੋ</string>
+    <string name="mark_move">ਨਿਸ਼ਾਨ ਖਿਸਕਾਓ</string>
+    <string name="mark_remove">ਨਿਸ਼ਾਨ ਹਟਾਓ</string>
+    <string name="mark_no_photo_room">ਇਸ ਕਮਰੇ ਦੀ ਅਜੇ ਕੋਈ ਫ਼ੋਟੋ ਨਹੀਂ।</string>
+    <string name="show_all">ਸਭ ਦਿਖਾਓ</string>
+    <string name="show_open">ਸਿਰਫ਼ ਬਾਕੀ ਦਿਖਾਓ</string>
+    <plurals name="marks_on_photo">
+        <item quantity="one">ਇਸ ਫ਼ੋਟੋ ’ਤੇ %d ਨਿਸ਼ਾਨ</item>
+        <item quantity="other">ਇਸ ਫ਼ੋਟੋ ’ਤੇ %d ਨਿਸ਼ਾਨ</item>
+    </plurals>
+
+    <!-- Item editor -->
+    <string name="item_new">ਨਵੀਂ ਚੀਜ਼</string>
+    <string name="item_edit">ਚੀਜ਼ ਸੋਧੋ</string>
+    <string name="item_label">ਇਹ ਕੀ ਹੈ?</string>
+    <string name="item_label_hint">ਜਿਵੇਂ, ਫੋਲਡਿੰਗ ਕੁਰਸੀਆਂ</string>
+    <string name="item_qty">ਕਿੰਨੇ ਹਨ?</string>
+    <string name="item_qty_less">ਇੱਕ ਘੱਟ</string>
+    <string name="item_qty_more">ਇੱਕ ਹੋਰ</string>
+    <string name="item_dest_room">ਵਾਪਸ ਰੱਖਣ ਦੀ ਥਾਂ</string>
+    <string name="item_dest_zone">ਹਿੱਸਾ</string>
+    <string name="item_dest_note">ਠੀਕ ਥਾਂ (ਵਿਕਲਪਿਕ)</string>
+    <string name="item_dest_note_hint">ਜਿਵੇਂ, ਸਟੇਜ ਵੱਲ ਮੂੰਹ ਕਰਕੇ ਦੋ ਕਤਾਰਾਂ</string>
+    <string name="item_is_task">ਇਹ ਚੀਜ਼ ਨਹੀਂ, ਟਾਸਕ ਹੈ</string>
+    <string name="task_hint">ਜਿਵੇਂ, ਹੋਸਟ ਨੂੰ ਚਾਬੀ ਵਾਪਸ ਕਰੋ</string>
+    <string name="task_explain">ਟਾਸਕ ’ਤੇ ਤੁਸੀਂ ਖੁਦ ਟਿੱਕ ਲਗਾਉਂਦੇ ਹੋ। ਫ਼ੋਟੋ ਨਾਲ ਕਦੇ ਸਾਬਤ ਨਹੀਂ ਹੁੰਦਾ ਕਿ ਟਾਸਕ ਪੂਰਾ ਹੋ ਗਿਆ।</string>
+    <string name="item_reuse">ਕਿਸੇ ਹੋਰ ਐਂਗਲ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਨਿਸ਼ਾਨ ਲੱਗਾ ਹੈ?</string>
+    <string name="item_reuse_none">ਇਸ ਕਮਰੇ ਵਿੱਚ ਅਜੇ ਕਿਸੇ ਹੋਰ ਚੀਜ਼ ’ਤੇ ਨਿਸ਼ਾਨ ਨਹੀਂ ਲੱਗਾ।</string>
+    <string name="item_link">#%1$d %2$s ਨੂੰ ਲਿੰਕ ਕਰੋ</string>
+    <string name="item_linked">#%1$d ਇਸ ਐਂਗਲ ਨਾਲ ਲਿੰਕ ਹੋ ਗਿਆ</string>
+    <string name="item_added">#%1$d ਸ਼ਾਮਲ ਕੀਤਾ</string>
+    <string name="item_duplicate">#%1$d “%2$s” ਉਹੀ ਚੀਜ਼ ਲੱਗਦੀ ਹੈ। ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਬਜਾਏ ਇਸਨੂੰ ਲਿੰਕ ਕਰਨਾ ਹੈ?</string>
+    <string name="item_link_instead">ਮੌਜੂਦਾ ਨਾਲ ਲਿੰਕ ਕਰੋ</string>
+    <string name="item_add_anyway">ਫਿਰ ਵੀ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="item_label_required">ਇਸਨੂੰ ਇੱਕ ਛੋਟਾ ਨਾਮ ਦਿਓ।</string>
+    <string name="item_number">#%1$d</string>
+    <string name="item_delete_confirm">#%1$d %2$s ਮਿਟਾਉਣਾ ਹੈ? ਤੁਸੀਂ ਇਸਨੂੰ ਅਣਕੀਤਾ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="item_deleted">#%1$d ਮਿਟਾਇਆ ਗਿਆ</string>
+    <string name="qty_below_accounted">%1$d ਪਹਿਲਾਂ ਹੀ ਵਾਪਸ ਰੱਖੇ ਜਾ ਚੁੱਕੇ ਹਨ ਜਾਂ ਗੁੰਮ ਹਨ। ਪਹਿਲਾਂ ਉਹਨਾਂ ਨੂੰ ਠੀਕ ਕਰੋ।</string>
+    <string name="item_split">ਵੱਖ-ਵੱਖ ਥਾਵਾਂ ’ਤੇ ਵੰਡੋ</string>
+    <string name="item_split_explain">ਸਾਰੇ ਭਾਗਾਂ ਦਾ ਜੋੜ %1$d ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਹਰ ਭਾਗ ਦੀ ਗਿਣਤੀ ਵੱਖਰੀ ਰਹਿੰਦੀ ਹੈ।</string>
+    <string name="item_split_part">ਭਾਗ %1$d</string>
+    <string name="item_split_sum">ਭਾਗਾਂ ਦਾ ਜੋੜ: %2$d ਵਿੱਚੋਂ %1$d</string>
+    <string name="item_split_counts">ਕੁਝ ਵੀ ਗਿਣਨ ਤੋਂ ਪਹਿਲਾਂ ਵੰਡੋ।</string>
+    <string name="item_group">#%1$d %2$s ਦਾ ਭਾਗ</string>
+
+    <!-- Temporary changes -->
+    <string name="temp_section">ਕੁਝ ਸਮੇਂ ਲਈ ਬਦਲਾਅ</string>
+    <string name="temp_now_at">ਹੁਣ ਇਹ ਕਿੱਥੇ ਹੈ?</string>
+    <string name="temp_now_at_hint">ਜਿਵੇਂ, ਸਟੇਜ ਦੇ ਪਿੱਛੇ ਇੱਕ ਦੇ ਉੱਤੇ ਇੱਕ ਰੱਖੀਆਂ</string>
+    <string name="temp_box">ਡੱਬਾ ਜਾਂ ਕੰਟੇਨਰ</string>
+    <string name="temp_box_hint">ਜਿਵੇਂ, ਨੀਲਾ ਕਰੇਟ 3</string>
+    <string name="temp_source_photo">ਹੁਣ ਜਿੱਥੇ ਹੈ, ਉਸਦੀ ਫ਼ੋਟੋ</string>
+    <string name="detail_photo">ਕਲੋਜ਼-ਅੱਪ ਫ਼ੋਟੋ</string>
+    <string name="detail_add">ਕਲੋਜ਼-ਅੱਪ ਫ਼ੋਟੋ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="bundle_create">ਬੰਡਲ ਬਣਾਓ</string>
+    <string name="bundle_name">ਬੰਡਲ ਦਾ ਨਾਮ</string>
+    <string name="bundle_name_hint">ਜਿਵੇਂ, ਵਾਪਸ ਅਲਮਾਰੀ ਵਿੱਚ</string>
+    <string name="bundle_return">ਇਸ ਬੰਡਲ ਦੀ ਹਰ ਚੀਜ਼ ਵਾਪਸ ਰੱਖ ਦਿੱਤੀ ਗਈ</string>
+    <string name="bundles">ਬੰਡਲ</string>
+    <string name="bundle_members">ਇਸ ਬੰਡਲ ਲਈ ਚੀਜ਼ਾਂ ਚੁਣੋ</string>
+
+    <!-- Before we start -->
+    <string name="check_title">ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ</string>
+    <string name="check_ok">ਸਭ ਕੁਝ ਤਿਆਰ ਲੱਗਦਾ ਹੈ।</string>
+    <string name="issue_no_rooms">ਅਜੇ ਕੋਈ ਕਮਰਾ ਨਹੀਂ।</string>
+    <string name="issue_no_items">ਅਜੇ ਕੋਈ ਚੀਜ਼ ਨਹੀਂ।</string>
+    <string name="issue_room_no_photo">%1$s ਵਿੱਚ ਚੀਜ਼ਾਂ ਹਨ, ਪਰ ਕੋਈ ਫ਼ੋਟੋ ਨਹੀਂ।</string>
+    <string name="issue_view_no_label">ਇੱਕ ਐਂਗਲ ਦਾ ਕੋਈ ਨਾਮ ਨਹੀਂ।</string>
+    <string name="issue_item_no_place">#%1$d %2$s ਨੂੰ ਵਾਪਸ ਰੱਖਣ ਦੀ ਕੋਈ ਥਾਂ ਤੈਅ ਨਹੀਂ।</string>
+    <string name="issue_remap">#%1$d %2$s: ਫ਼ੋਟੋ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਇਸਦਾ ਨਿਸ਼ਾਨ ਖਿਸਕਾਉਣਾ ਪਵੇਗਾ।</string>
+    <string name="issue_duplicate">#%1$d ਅਤੇ #%2$d ਸ਼ਾਇਦ ਇੱਕੋ ਚੀਜ਼ ਹਨ।</string>
+    <string name="search_hint">ਚੀਜ਼ਾਂ, ਕਮਰੇ, ਨੋਟ ਜਾਂ #ਨੰਬਰ ਖੋਜੋ</string>
+    <string name="search_none">ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</string>
+
+    <!-- Put back -->
+    <string name="restore_caption">ਵਾਪਸ ਰੱਖਣੇ ਹਨ</string>
+    <string name="restore_all_back">ਵਾਪਸ ਰੱਖਣ ਲਈ ਕੁਝ ਨਹੀਂ ਬਚਿਆ</string>
+    <string name="filter_open">ਬਾਕੀ</string>
+    <string name="filter_missing">ਗੁੰਮ</string>
+    <string name="filter_all">ਸਭ ਦਿਖਾਓ</string>
+    <string name="restore_empty_filter">ਇੱਥੇ ਕੁਝ ਨਹੀਂ।</string>
+    <string name="counts_back">%2$d ਵਿੱਚੋਂ %1$d ਵਾਪਸ</string>
+    <string name="counts_task_done">ਹੋ ਗਿਆ</string>
+    <string name="counts_task_open">ਬਾਕੀ</string>
+    <string name="counts_task_blocked">ਸੰਭਵ ਨਹੀਂ</string>
+    <string name="plus_one">+1</string>
+    <string name="plus_one_cd">%1$s: ਇੱਕ ਹੋਰ ਵਾਪਸ ਰੱਖਿਆ</string>
+    <string name="return_all">ਸਭ ਵਾਪਸ</string>
+    <string name="task_done">ਹੋ ਗਿਆ ਵਜੋਂ ਟਿੱਕ ਕਰੋ</string>
+    <string name="returned_snack">#%1$d %2$s: ਸਭ ਵਾਪਸ</string>
+    <string name="set_exact">ਸਹੀ ਗਿਣਤੀ ਪਾਓ</string>
+    <string name="exact_title">ਕਿੰਨੇ ਵਾਪਸ ਰੱਖੇ ਗਏ?</string>
+    <string name="block">ਕੁਝ ਨਹੀਂ ਮਿਲ ਰਹੇ</string>
+    <string name="block_title">ਗੁੰਮ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ</string>
+    <string name="block_qty">ਕਿੰਨੇ ਗੁੰਮ ਹਨ?</string>
+    <string name="block_reason">ਕੀ ਹੋਇਆ?</string>
+    <string name="block_reason_hint">ਜਿਵੇਂ, ਸਟੋਰ ਰੂਮ ਵਿੱਚ ਨਹੀਂ</string>
+    <string name="block_reason_required">ਥੋੜ੍ਹੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਕਾਰਨ ਦੱਸੋ, ਤਾਂ ਜੋ ਹੋਸਟ ਨੂੰ ਪਤਾ ਰਹੇ।</string>
+    <string name="recover">ਮਿਲ ਗਿਆ</string>
+    <string name="recover_title">ਤੁਹਾਨੂੰ ਕਿੰਨੇ ਮਿਲੇ?</string>
+    <string name="unblock">ਅਸਲ ਵਿੱਚ ਗੁੰਮ ਨਹੀਂ</string>
+    <string name="host_review">ਹੋਸਟ ਨੂੰ ਪੁੱਛੋ</string>
+    <string name="host_review_on">ਹੋਸਟ ਲਈ ਫ਼ਲੈਗ ਕੀਤਾ</string>
+    <string name="host_review_off">ਹੋਸਟ ਵਾਲਾ ਫ਼ਲੈਗ ਹਟਾਓ</string>
+    <string name="note_add">ਨੋਟ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="note_hint">ਨੋਟ</string>
+    <string name="note_private">ਸਿਰਫ਼ ਮੇਰੇ ਲਈ (ਕਦੇ ਸਾਂਝਾ ਨਹੀਂ ਹੋਵੇਗਾ)</string>
+    <string name="note_private_badge">ਨਿੱਜੀ</string>
+    <string name="notes">ਨੋਟ</string>
+    <string name="other_angles">ਹੋਰ ਐਂਗਲ</string>
+    <string name="no_photo_item">ਇਸ ਚੀਜ਼ ਦੀ ਕੋਈ ਫ਼ੋਟੋ ਨਹੀਂ।</string>
+    <string name="restore_manual_only">ਕਿਹੜੀਆਂ ਚੀਜ਼ਾਂ ਵਾਪਸ ਰੱਖੀਆਂ ਗਈਆਂ, ਇਸਦਾ ਨਿਸ਼ਾਨ ਤੁਸੀਂ ਖੁਦ ਲਗਾਉਂਦੇ ਹੋ। ਐਪ ਕਦੇ ਵੀ ਫ਼ੋਟੋ ਦੇਖ ਕੇ ਇਹ ਤੈਅ ਨਹੀਂ ਕਰਦੀ।</string>
+    <string name="goes_to">ਇੱਥੇ ਰੱਖੋ: %1$s</string>
+    <string name="now_at">ਹੁਣ ਇੱਥੇ: %1$s</string>
+    <string name="in_box">ਇਸ ਵਿੱਚ: %1$s</string>
+    <string name="missing_reason">ਗੁੰਮ: %1$s</string>
+    <string name="unplaced">ਕੋਈ ਥਾਂ ਤੈਅ ਨਹੀਂ</string>
+    <string name="room_zone">%1$s · %2$s</string>
+
+    <!-- Compare -->
+    <string name="compare_need_after">ਤੁਲਨਾ ਲਈ ਉਸੇ ਥਾਂ ਤੋਂ “ਬਾਅਦ ਦੀ” ਫ਼ੋਟੋ ਖਿੱਚੋ।</string>
+    <string name="compare_take_after">ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ਖਿੱਚੋ</string>
+    <string name="compare_pick_after">ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ਚੁਣੋ</string>
+    <string name="compare_mode_side">ਨਾਲ-ਨਾਲ</string>
+    <string name="compare_mode_wipe">ਸਲਾਈਡਰ</string>
+    <string name="compare_mode_fade">ਫ਼ੇਡ</string>
+    <string name="compare_blink">ਵਾਰੀ-ਵਾਰੀ ਦੇਖਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ</string>
+    <string name="compare_fade_amount">ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ਕਿੰਨੀ ਦਿਸੇ</string>
+    <string name="compare_wipe_handle">ਸਲਾਈਡਰ ਦੀ ਥਾਂ</string>
+    <string name="compare_align">ਫ਼ੋਟੋਆਂ ਇੱਕ ਸੇਧ ਵਿੱਚ ਕਰੋ</string>
+    <string name="compare_align_explain">ਪਹਿਲਾਂ ਵਾਲੀ ਫ਼ੋਟੋ ਵਿੱਚ, ਫਿਰ ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ਵਿੱਚ ਇੱਕੋ ਸਥਿਰ ਬਿੰਦੂ (ਦਰਵਾਜ਼ੇ ਦਾ ਕੋਨਾ, ਖਿੜਕੀ ਦਾ ਕਿਨਾਰਾ) ’ਤੇ ਟੈਪ ਕਰੋ। ਦੋ ਜੋੜੇ ਕਾਫ਼ੀ ਹਨ; ਵੱਧ ਜੋੜਿਆਂ ਨਾਲ ਮੇਲ ਦੀ ਜਾਂਚ ਹੁੰਦੀ ਹੈ।</string>
+    <string name="compare_align_ref">ਪਹਿਲਾਂ ਵਾਲੀ ਫ਼ੋਟੋ ’ਤੇ ਬਿੰਦੂ %1$d ’ਤੇ ਟੈਪ ਕਰੋ</string>
+    <string name="compare_align_after">ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ’ਤੇ ਬਿੰਦੂ %1$d ’ਤੇ ਟੈਪ ਕਰੋ</string>
+    <string name="compare_align_apply">ਇਹ ਬਿੰਦੂ ਵਰਤੋ</string>
+    <string name="compare_align_clear">ਬਿੰਦੂ ਹਟਾਓ</string>
+    <string name="align_good">ਚੰਗੀ ਤਰ੍ਹਾਂ ਮਿਲ ਗਈਆਂ।</string>
+    <string name="align_rough">ਲਗਭਗ ਮਿਲ ਗਈਆਂ। ਅੱਖਾਂ ਨਾਲ ਜਾਂਚ ਲਓ।</string>
+    <string name="align_poor">ਇਹ ਫ਼ੋਟੋਆਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਨਹੀਂ ਮਿਲਦੀਆਂ। ਇਹਨਾਂ ਨੂੰ ਨਾਲ-ਨਾਲ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।</string>
+    <string name="align_too_few">ਘੱਟੋ-ਘੱਟ ਦੋ ਜੋੜੇ ਬਿੰਦੂ ਸ਼ਾਮਲ ਕਰੋ।</string>
+    <string name="align_coincident">ਇੱਕ-ਦੂਜੇ ਤੋਂ ਵੱਧ ਦੂਰ ਬਿੰਦੂ ਚੁਣੋ।</string>
+    <string name="align_mirrored">ਬਿੰਦੂ ਉਲਟੇ ਲੱਗਦੇ ਹਨ। ਉਹਨਾਂ ਦਾ ਕ੍ਰਮ ਜਾਂਚੋ।</string>
+    <string name="align_unstable">ਇਹਨਾਂ ਬਿੰਦੂਆਂ ਨਾਲ ਫ਼ੋਟੋਆਂ ਠੀਕ ਤਰ੍ਹਾਂ ਨਹੀਂ ਮਿਲਦੀਆਂ।</string>
+    <string name="reset_zoom">ਰੀਸੈੱਟ ਕਰੋ</string>
+    <string name="compare_disclaimer">ਤੁਲਨਾ ਤੁਹਾਡੀਆਂ ਅੱਖਾਂ ਦੀ ਮਦਦ ਕਰਦੀ ਹੈ। ਇਹ ਆਪਣੇ-ਆਪ ਹੋਣ ਵਾਲੀ ਜਾਂਚ ਜਾਂ ਕਿਸੇ ਗੱਲ ਦਾ ਸਬੂਤ ਨਹੀਂ ਹੈ।</string>
+    <string name="compare_reference">ਪਹਿਲਾਂ</string>
+    <string name="compare_after">ਬਾਅਦ ਵਿੱਚ</string>
+    <string name="compare_remove_after">ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ਹਟਾਓ</string>
+
+    <!-- Hand over -->
+    <string name="pdf_checklist">ਪ੍ਰਿੰਟ ਕਰਨ ਯੋਗ ਚੈੱਕਲਿਸਟ (PDF)</string>
+    <string name="pdf_checklist_sub">ਕਮਰੇ-ਦਰ-ਕਮਰਾ, ਨੰਬਰਾਂ, ਗਿਣਤੀ, ਨੋਟਾਂ ਅਤੇ ਫ਼ੋਟੋ ਦੇ ਛੋਟੇ ਟੁਕੜਿਆਂ ਨਾਲ।</string>
+    <plurals name="pdf_draft_note">
+        <item quantity="one">ਡਰਾਫ਼ਟ ਵਜੋਂ ਸੇਵ ਕੀਤਾ, ਕਿਉਂਕਿ ਅਜੇ %d ਬਾਕੀ ਹੈ।</item>
+        <item quantity="other">ਡਰਾਫ਼ਟ ਵਜੋਂ ਸੇਵ ਕੀਤਾ, ਕਿਉਂਕਿ ਅਜੇ %d ਬਾਕੀ ਹਨ।</item>
+    </plurals>
+    <string name="pdf_with_photos">ਫ਼ੋਟੋ ਦੇ ਛੋਟੇ ਟੁਕੜੇ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="text_summary">ਟੈਕਸਟ ਸਾਰ</string>
+    <string name="text_summary_sub">ਕੋਈ ਫ਼ੋਟੋ ਨਹੀਂ, ਕੋਈ ਨਿੱਜੀ ਨੋਟ ਨਹੀਂ। ਕਿਸੇ ਵੀ ਫ਼ੋਨ ’ਤੇ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
+    <string name="archive_share">ਮਦਦਗਾਰ ਲਈ ਕੰਮ ਦੀ ਫ਼ਾਈਲ</string>
+    <string name="archive_share_sub">ਨਿੱਜੀ ਨੋਟ ਹਟਾਏ ਜਾਂਦੇ ਹਨ। ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਤੁਹਾਡੇ ਢਕੇ ਹੋਏ ਹਿੱਸੇ ਢਕੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="archive_backup">ਨਿੱਜੀ ਬੈਕਅੱਪ</string>
+    <string name="archive_backup_sub">ਸਭ ਕੁਝ, ਨਿੱਜੀ ਨੋਟਾਂ ਸਮੇਤ। ਇਸਨੂੰ ਆਪਣੇ ਕੋਲ ਹੀ ਰੱਖੋ।</string>
+    <string name="snapshot_warning">ਕੰਮ ਦੀ ਫ਼ਾਈਲ ਇੱਕ ਸਨੈਪਸ਼ਾਟ ਹੈ। ਦੋ ਫ਼ੋਨਾਂ ’ਤੇ ਕੀਤੇ ਬਦਲਾਅ ਸਿੰਕ ਨਹੀਂ ਹੁੰਦੇ।</string>
+    <string name="privacy_title">ਫ਼ੋਟੋ ਦੀ ਨਿੱਜਤਾ</string>
+    <string name="privacy_explain">ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਚਿਹਰੇ, ਪਤੇ ਜਾਂ ਕੋਈ ਵੀ ਨਿੱਜੀ ਚੀਜ਼ ਢਕ ਦਿਓ। ਟਿਕਾਣੇ ਅਤੇ ਕੈਮਰੇ ਦੀ ਜਾਣਕਾਰੀ ਹਮੇਸ਼ਾ ਹਟਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="privacy_mask">ਢਕੋ</string>
+    <string name="privacy_crop">ਕਰੌਪ ਕਰੋ</string>
+    <string name="privacy_clear">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="privacy_preview">ਦੇਖੋ ਕੀ ਸਾਂਝਾ ਹੋਵੇਗਾ</string>
+    <string name="privacy_preview_title">ਫ਼ੋਨ ਤੋਂ ਬਿਲਕੁਲ ਇਹੀ ਬਾਹਰ ਜਾਵੇਗਾ</string>
+    <string name="privacy_drag_hint">ਫ਼ੋਟੋ ’ਤੇ ਉਂਗਲ ਖਿੱਚੋ।</string>
+    <string name="export_saving">ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="export_saved">ਸੇਵ ਹੋ ਗਿਆ</string>
+    <string name="export_failed">ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="export_no_space">ਫ਼ਾਈਲ ਤਿਆਰ ਕਰਨ ਲਈ ਲੋੜੀਂਦੀ ਥਾਂ ਨਹੀਂ।</string>
+    <string name="save_to_files">ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਸੇਵ ਕਰੋ</string>
+    <string name="photo_unavailable">ਫ਼ੋਟੋ ਉਪਲਬਧ ਨਹੀਂ</string>
+
+    <!-- Import -->
+    <string name="import_title">ਕੰਮ ਦੀ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
+    <string name="import_created">ਬਣਾਈ ਗਈ: %1$s</string>
+    <string name="import_version">ਵਰਜਨ %1$s ਨਾਲ ਬਣੀ · ਫ਼ਾਰਮੈਟ %2$d</string>
+    <string name="import_kind_share">ਸਾਂਝੀ ਕੀਤੀ ਕੰਮ ਦੀ ਫ਼ਾਈਲ</string>
+    <string name="import_kind_backup">ਨਿੱਜੀ ਬੈਕਅੱਪ</string>
+    <string name="import_as_new">ਨਵੇਂ ਕੰਮ ਵਜੋਂ ਇੰਪੋਰਟ ਕਰੋ</string>
+    <string name="import_done">ਨਵੇਂ ਕੰਮ ਵਜੋਂ ਇੰਪੋਰਟ ਕੀਤਾ</string>
+    <string name="import_failed_corrupt">ਇਹ ਫ਼ਾਈਲ ਖ਼ਰਾਬ ਹੈ ਜਾਂ ਕੰਮ ਦੀ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ।</string>
+    <string name="import_failed_version">ਇਹ ਫ਼ਾਈਲ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜਨ ਨਾਲ ਬਣੀ ਹੈ।</string>
+    <string name="import_failed_large">ਇਹ ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।</string>
+    <string name="import_failed_unsafe">ਇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਅਣਕਿਆਸੀ ਸਮੱਗਰੀ ਹੈ, ਇਸ ਲਈ ਇਸਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਗਿਆ।</string>
+    <string name="imported_from">ਇੰਪੋਰਟ ਕੀਤਾ ਸਨੈਪਸ਼ਾਟ · ਬਣਾਇਆ: %1$s</string>
+
+    <!-- Close -->
+    <string name="close_title">ਕੰਮ ਬੰਦ ਕਰੋ</string>
+    <string name="close_all_returned">ਬੰਦ ਕਰੋ: ਸਭ ਵਾਪਸ ਰੱਖਿਆ ਗਿਆ</string>
+    <string name="close_with_exceptions">ਅਪਵਾਦਾਂ ਨਾਲ ਬੰਦ ਕਰੋ</string>
+    <plurals name="close_still_open">
+        <item quantity="one">ਅਜੇ ਜਾਰੀ: %d ਵਾਪਸ ਰੱਖਣਾ ਬਾਕੀ</item>
+        <item quantity="other">ਅਜੇ ਜਾਰੀ: %d ਵਾਪਸ ਰੱਖਣੇ ਬਾਕੀ</item>
+    </plurals>
+    <string name="close_review">ਗਿਣਤੀ ਜਾਂਚੋ</string>
+    <string name="close_blocked_list">ਇਹ ਗੁੰਮ ਹਨ:</string>
+    <string name="close_ack">ਮੈਂ ਹਰ ਗੁੰਮ ਚੀਜ਼ ਦੇਖ ਲਈ ਹੈ</string>
+    <string name="close_final_compare">ਆਖ਼ਰੀ ਤੁਲਨਾ (ਵਿਕਲਪਿਕ)</string>
+    <string name="close_preview">ਸੌਂਪਣ ਤੋਂ ਪਹਿਲਾਂ ਦੇਖੋ</string>
+    <string name="close_empty">ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਸ਼ਾਮਲ ਕਰੋ।</string>
+    <string name="closed_all">ਬੰਦ: ਸਭ ਵਾਪਸ ਰੱਖਿਆ ਗਿਆ</string>
+    <string name="closed_exceptions">ਅਪਵਾਦਾਂ ਨਾਲ ਬੰਦ</string>
+    <string name="reopen">ਕੰਮ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ</string>
+    <string name="job_closed_banner">ਇਹ ਕੰਮ ਬੰਦ ਹੈ। ਕੁਝ ਵੀ ਬਦਲਣ ਲਈ ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="template_save">ਥਾਂ ਦੇ ਟੈਂਪਲੇਟ ਵਜੋਂ ਸੇਵ ਕਰੋ</string>
+    <string name="template_name">ਥਾਂ ਦਾ ਨਾਮ</string>
+    <string name="template_reuse_images">ਇਹ ਫ਼ੋਟੋਆਂ ਟੈਂਪਲੇਟ ਵਿੱਚ ਦੁਬਾਰਾ ਵਰਤੋ</string>
+    <string name="template_explain">ਸਿਰਫ਼ ਕਮਰੇ, ਐਂਗਲ, ਚੀਜ਼ਾਂ, ਮਾਤਰਾ ਅਤੇ ਵਾਪਸ ਰੱਖਣ ਦੀਆਂ ਥਾਵਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਗਿਣਤੀ, ਗੁੰਮ ਚੀਜ਼ਾਂ, ਨੋਟ, ਕੁਝ ਸਮੇਂ ਦੇ ਬਦਲਾਅ, ਬਾਅਦ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਅਤੇ ਬੰਦ ਹੋਣ ਦੀ ਸਥਿਤੀ ਕਦੇ ਕਾਪੀ ਨਹੀਂ ਹੁੰਦੀ।</string>
+    <string name="template_saved">ਟੈਂਪਲੇਟ ਸੇਵ ਹੋ ਗਿਆ</string>
+    <string name="template_start">ਇਸ ਟੈਂਪਲੇਟ ਤੋਂ ਕੰਮ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="template_new_job">%1$s, ਨਵਾਂ ਕੰਮ</string>
+    <string name="delete_job">ਪੱਕੇ ਤੌਰ ’ਤੇ ਮਿਟਾਓ</string>
+    <string name="delete_job_explain">ਇਸ ਕੰਮ ਨੂੰ ਇਸ ਫ਼ੋਨ ਤੋਂ ਹਟਾਉਂਦਾ ਹੈ: ਇਸਦਾ ਰਿਕਾਰਡ, ਉਹ ਫ਼ੋਟੋਆਂ ਜੋ ਕੋਈ ਹੋਰ ਕੰਮ ਨਹੀਂ ਵਰਤਦਾ, ਥੰਬਨੇਲ ਅਤੇ ਤਿਆਰ ਕੀਤੇ ਐਕਸਪੋਰਟ। ਜੋ ਕਾਪੀਆਂ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਸਾਂਝੀਆਂ ਕਰ ਚੁੱਕੇ ਹੋ ਜਾਂ ਕਿਤੇ ਹੋਰ ਸੇਵ ਕਰ ਚੁੱਕੇ ਹੋ, ਉਹਨਾਂ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।</string>
+    <string name="deleted">ਮਿਟਾਇਆ ਗਿਆ</string>
+    <string name="rename_job">ਨਾਮ ਬਦਲੋ</string>
+
+    <!-- Overview -->
+    <string name="overview_title">ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ</string>
+    <string name="overview_flat">ਸਮਤਲ ਵਿਊ</string>
+    <string name="overview_3d">3D ਵਿਊ</string>
+    <string name="overview_schematic">ਸਿਰਫ਼ ਖਾਕਾ: ਥਾਵਾਂ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ, ਫ਼ਲੋਰ ਪਲਾਨ ਵਾਂਗ ਨਹੀਂ।</string>
+    <string name="overview_unavailable">ਇਸ ਡੀਵਾਈਸ ’ਤੇ 3D ਵਿਊ ਉਪਲਬਧ ਨਹੀਂ। ਸਮਤਲ ਵਿਊ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।</string>
+    <string name="overview_failed">3D ਵਿਊ ਰੁਕ ਗਿਆ। ਸਮਤਲ ਵਿਊ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।</string>
+    <string name="overview_reset">ਵਿਊ ਰੀਸੈੱਟ ਕਰੋ</string>
+    <string name="overview_rotate_left">ਖੱਬੇ ਘੁਮਾਓ</string>
+    <string name="overview_rotate_right">ਸੱਜੇ ਘੁਮਾਓ</string>
+    <string name="overview_zoom_in">ਜ਼ੂਮ ਇਨ ਕਰੋ</string>
+    <string name="overview_zoom_out">ਜ਼ੂਮ ਆਊਟ ਕਰੋ</string>
+    <string name="overview_done">ਹੋ ਗਿਆ</string>
+    <string name="overview_left">ਬਾਕੀ</string>
+    <string name="overview_missing">ਗੁੰਮ</string>
+    <string name="overview_list">ਸੂਚੀ</string>
+    <string name="cd_token">#%1$d %2$s, %3$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
+    <string name="settings_language">ਭਾਸ਼ਾ</string>
+    <string name="settings_language_system">ਫ਼ੋਨ ਦੀ ਭਾਸ਼ਾ</string>
+    <string name="settings_theme">ਥੀਮ</string>
+    <string name="settings_theme_system">ਫ਼ੋਨ ਮੁਤਾਬਕ</string>
+    <string name="settings_theme_light">ਲਾਈਟ</string>
+    <string name="settings_theme_dark">ਡਾਰਕ</string>
+    <string name="settings_evening">ਸ਼ਾਮ ਵਾਲਾ ਮੋਡ</string>
+    <string name="settings_evening_sub">ਸ਼ਾਂਤ, ਵੱਧ ਕੰਟ੍ਰਾਸਟ ਅਤੇ ਵੱਡੇ ਬਟਨ।</string>
+    <string name="settings_motion">ਐਨੀਮੇਸ਼ਨ ਘਟਾਓ</string>
+    <string name="settings_motion_sub">ਖਿਸਕਣ ਜਾਂ ਝਪਕਣ ਵਾਲੇ ਐਨੀਮੇਸ਼ਨ ਨਹੀਂ।</string>
+    <string name="settings_overview">3D ਵਿਊ</string>
+    <string name="settings_overview_sub">ਹਮੇਸ਼ਾ ਸਮਤਲ ਵਿਊ ਵਰਤਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।</string>
+    <string name="settings_example">ਉਦਾਹਰਨ ਵਾਲਾ ਹਾਲ ਵਾਪਸ ਲਿਆਓ</string>
+    <string name="settings_example_done">ਉਦਾਹਰਨ ਵਾਲਾ ਹਾਲ ਵਾਪਸ ਆ ਗਿਆ</string>
+    <string name="settings_help">ਮਦਦ</string>
+    <string name="settings_privacy">ਨਿੱਜਤਾ</string>
+    <string name="settings_licenses">ਓਪਨ-ਸੋਰਸ ਲਾਇਸੰਸ</string>
+    <string name="settings_version">ਵਰਜਨ %1$s</string>
+    <string name="settings_reset">ਸੈਟਿੰਗਾਂ ਰੀਸੈੱਟ ਕਰੋ</string>
+    <string name="settings_reset_done">ਸੈਟਿੰਗਾਂ ਰੀਸੈੱਟ ਹੋ ਗਈਆਂ</string>
+    <string name="settings_delete_all">ਸਾਰਾ ਡਾਟਾ ਮਿਟਾਓ</string>
+    <string name="settings_delete_all_explain">ਇਸ ਐਪ ਵੱਲੋਂ ਇਸ ਫ਼ੋਨ ’ਤੇ ਰੱਖੇ ਸਾਰੇ ਕੰਮ, ਟੈਂਪਲੇਟ ਅਤੇ ਫ਼ੋਟੋਆਂ ਮਿਟਾ ਦਿੰਦਾ ਹੈ। ਪਹਿਲਾਂ ਐਕਸਪੋਰਟ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।</string>
+    <string name="settings_delete_all_done">ਸਾਰਾ ਡਾਟਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ</string>
+    <string name="settings_storage">ਇਸ ਫ਼ੋਨ ’ਤੇ ਸਟੋਰ: %1$s</string>
+    <string name="settings_offline">ਆਫ਼ਲਾਈਨ ਚੱਲਦੀ ਹੈ। ਕੋਈ ਖਾਤਾ ਨਹੀਂ, ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਟਰੈਕਿੰਗ ਨਹੀਂ।</string>
+
+    <!-- Help -->
+    <string name="help_title">ਮਦਦ</string>
+    <string name="help_mark_title">ਨਿਸ਼ਾਨ ਲਗਾਓ ਕਿ ਕਿਹੜੀ ਚੀਜ਼ ਕਿੱਥੇ ਦੀ ਹੈ</string>
+    <string name="help_mark_body">ਕੁਝ ਵੀ ਹਿਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਅਜਿਹੀ ਥਾਂ ਤੋਂ ਫ਼ੋਟੋ ਖਿੱਚੋ ਜਿੱਥੇ ਤੁਸੀਂ ਦੁਬਾਰਾ ਖੜ੍ਹੇ ਹੋ ਸਕੋ। ਹਰ ਚੀਜ਼ ’ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਦੱਸੋ ਕਿ ਉਹ ਕਿੰਨੀਆਂ ਹਨ ਅਤੇ ਕਿੱਥੇ ਵਾਪਸ ਜਾਂਦੀਆਂ ਹਨ। ਦੂਜਾ ਐਂਗਲ ਸ਼ਾਮਲ ਕਰੋ ਅਤੇ ਉਹੀ ਚੀਜ਼ ਦੋ ਵਾਰ ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਬਜਾਏ ਲਿੰਕ ਕਰੋ।</string>
+    <string name="help_move_title">ਜੋ ਹਿਲਾਇਆ, ਉਸਦਾ ਨੋਟ ਕਰੋ</string>
+    <string name="help_move_body">ਜਦੋਂ ਕੋਈ ਚੀਜ਼ ਕੁਝ ਸਮੇਂ ਲਈ ਕਿਤੇ ਹੋਰ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਨੋਟ ਕਰੋ ਕਿ ਉਹ ਹੁਣ ਕਿੱਥੇ ਹੈ ਜਾਂ ਕਿਸ ਡੱਬੇ ਵਿੱਚ ਹੈ। “ਚਾਬੀ ਵਾਪਸ ਕਰੋ” ਵਰਗੇ ਟਾਸਕ ਲਈ ਫ਼ੋਟੋ ਦੀ ਲੋੜ ਨਹੀਂ।</string>
+    <string name="help_restore_title">ਚੀਜ਼ਾਂ ਵਾਪਸ ਰੱਖੋ</string>
+    <string name="help_restore_body">ਸੂਚੀ ਵਿੱਚ ਸਿਰਫ਼ ਉਹੀ ਦਿਸਦਾ ਹੈ ਜੋ ਬਾਕੀ ਹੈ, ਕਮਰੇ-ਦਰ-ਕਮਰਾ। ਰੱਖਦੇ-ਰੱਖਦੇ +1 ’ਤੇ ਟੈਪ ਕਰੋ, ਜਾਂ “ਸਭ ਵਾਪਸ” ’ਤੇ। ਜੇ ਕੁਝ ਨਾ ਮਿਲੇ, ਤਾਂ ਛੋਟੇ ਜਿਹੇ ਕਾਰਨ ਨਾਲ ਉਸਨੂੰ ਗੁੰਮ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ। ਸਭ ਕੁਝ ਅਣਕੀਤਾ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।</string>
+    <string name="help_compare_title">ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਦੀ ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="help_compare_body">ਉਸੇ ਥਾਂ ਤੋਂ ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ ਖਿੱਚੋ। ਸਲਾਈਡਰ, ਫ਼ੇਡ, ਜਾਂ ਵਾਰੀ-ਵਾਰੀ ਦੇਖਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ। ਜੇ ਫ਼ੋਟੋਆਂ ਨਾ ਮਿਲਣ, ਤਾਂ ਦੋਵਾਂ ਵਿੱਚ ਇੱਕੋ ਜਿਹੇ ਸਥਿਰ ਬਿੰਦੂਆਂ ’ਤੇ ਟੈਪ ਕਰੋ। ਇਹ ਤੁਹਾਡੀਆਂ ਅੱਖਾਂ ਦੀ ਮਦਦ ਕਰਦਾ ਹੈ; ਇਹ ਸਬੂਤ ਨਹੀਂ ਹੈ।</string>
+    <string name="help_handover_title">ਸੌਂਪੋ</string>
+    <string name="help_handover_body">ਪ੍ਰਿੰਟ ਕਰਨ ਯੋਗ ਚੈੱਕਲਿਸਟ, ਟੈਕਸਟ ਸਾਰ ਜਾਂ ਮਦਦਗਾਰ ਲਈ ਕੰਮ ਦੀ ਫ਼ਾਈਲ ਸਾਂਝੀ ਕਰੋ। ਪਹਿਲਾਂ ਕੋਈ ਵੀ ਨਿੱਜੀ ਚੀਜ਼ ਢਕ ਦਿਓ। ਸਾਂਝੀਆਂ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ ਸਨੈਪਸ਼ਾਟ ਹੁੰਦੀਆਂ ਹਨ: ਦੋ ਫ਼ੋਨ ਆਪਸ ਵਿੱਚ ਸਿੰਕ ਨਹੀਂ ਹੁੰਦੇ।</string>
+    <string name="help_close_title">ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਵਰਤੋ</string>
+    <string name="help_close_body">ਸਭ ਕੁਝ ਵਾਪਸ ਰੱਖਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਕਰੋ, ਜਾਂ ਗੁੰਮ ਚੀਜ਼ਾਂ ਦੇਖਣ ਤੋਂ ਬਾਅਦ ਅਪਵਾਦਾਂ ਨਾਲ ਬੰਦ ਕਰੋ। ਅਗਲੀ ਵਾਰ ਲਈ ਥਾਂ ਨੂੰ ਟੈਂਪਲੇਟ ਵਜੋਂ ਸੇਵ ਕਰੋ: ਗਿਣਤੀ ਅਤੇ ਨੋਟ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋਣਗੇ।</string>
+
+    <!-- Privacy (in-app) -->
+    <string name="privacy_page_title">ਨਿੱਜਤਾ</string>
+    <string name="privacy_page_body">Handback ਪੂਰੀ ਤਰ੍ਹਾਂ ਇਸੇ ਫ਼ੋਨ ’ਤੇ ਚੱਲਦੀ ਹੈ। ਇਸ ਕੋਲ ਇੰਟਰਨੈੱਟ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ, ਅਤੇ ਇਸ ਵਿੱਚ ਕੋਈ ਖਾਤਾ, ਇਸ਼ਤਿਹਾਰ, ਐਨਾਲਿਟਿਕਸ ਜਾਂ ਟਰੈਕਿੰਗ ਨਹੀਂ ਹੈ।\n\nਤੁਸੀਂ ਜੋ ਫ਼ੋਟੋਆਂ ਚੁਣਦੇ ਜਾਂ ਖਿੱਚਦੇ ਹੋ, ਉਹ ਐਪ ਦੀ ਨਿੱਜੀ ਸਟੋਰੇਜ ਵਿੱਚ ਕਾਪੀ ਹੁੰਦੀਆਂ ਹਨ। ਫ਼ੋਟੋ ਸੇਵ ਹੋਣ ਵੇਲੇ ਟਿਕਾਣੇ ਅਤੇ ਕੈਮਰੇ ਦੀ ਜਾਣਕਾਰੀ ਹਟਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਤੁਹਾਡੀ ਅਸਲ ਫ਼ੋਟੋ ਕਦੇ ਨਹੀਂ ਬਦਲੀ ਜਾਂਦੀ।\n\nਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਖੁਦ ਕੋਈ ਫ਼ਾਈਲ ਸਾਂਝੀ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕਰਦੇ, ਫ਼ੋਨ ਤੋਂ ਕੁਝ ਵੀ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ। ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਫ਼ੋਟੋਆਂ ਦੇ ਹਿੱਸੇ ਢਕ ਸਕਦੇ ਹੋ ਅਤੇ ਬਿਲਕੁਲ ਦੇਖ ਸਕਦੇ ਹੋ ਕਿ ਕੀ ਸਾਂਝਾ ਹੋਵੇਗਾ। ਸਾਂਝੀਆਂ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਨਿੱਜੀ ਨੋਟ ਕਦੇ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੇ।\n\nਐਪ ਦਾ ਡਾਟਾ ਕਲਾਊਡ ਬੈਕਅੱਪ ਅਤੇ ਡੀਵਾਈਸ ਟ੍ਰਾਂਸਫ਼ਰ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦਾ। “ਪੱਕੇ ਤੌਰ ’ਤੇ ਮਿਟਾਓ” ਅਤੇ “ਸਾਰਾ ਡਾਟਾ ਮਿਟਾਓ” ਇਸ ਫ਼ੋਨ ਤੋਂ ਡਾਟਾ ਹਟਾ ਦਿੰਦੇ ਹਨ। ਜੋ ਕਾਪੀਆਂ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਸਾਂਝੀਆਂ ਕਰ ਚੁੱਕੇ ਹੋ ਜਾਂ ਕਿਤੇ ਹੋਰ ਸੇਵ ਕਰ ਚੁੱਕੇ ਹੋ, ਉਹ ਐਪ ਤੋਂ ਬਾਹਰ ਹਨ ਅਤੇ ਉਹਨਾਂ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।</string>
+
+    <!-- Licenses -->
+    <string name="licenses_title">ਓਪਨ-ਸੋਰਸ ਲਾਇਸੰਸ</string>
+
+    <!-- Example hall -->
+    <string name="example_title">ਉਦਾਹਰਨ: ਕਮਿਊਨਿਟੀ ਹਾਲ</string>
+    <string name="example_room">ਹਾਲ</string>
+    <string name="example_zone_seating">ਬੈਠਣ ਦੀ ਥਾਂ</string>
+    <string name="example_chairs">ਫੋਲਡਿੰਗ ਕੁਰਸੀਆਂ</string>
+    <string name="example_chairs_dest">ਸਟੇਜ ਵੱਲ ਮੂੰਹ ਕਰਕੇ ਛੇ-ਛੇ ਦੀਆਂ ਦੋ ਕਤਾਰਾਂ</string>
+    <string name="example_signs">ਦਿਸ਼ਾ ਦੱਸਣ ਵਾਲੇ ਬੋਰਡ</string>
+    <string name="example_signs_dest">ਇੱਕ ਦਾਖ਼ਲੇ ਕੋਲ, ਇੱਕ ਸਟੇਜ ਦੀਆਂ ਪੌੜੀਆਂ ਕੋਲ</string>
+    <string name="example_table">ਫੋਲਡਿੰਗ ਮੇਜ਼</string>
+    <string name="example_table_dest">ਸੱਜੀ ਕੰਧ ਨਾਲ ਲਗਾ ਕੇ</string>
+    <string name="example_key_task">ਹੋਸਟ ਨੂੰ ਚਾਬੀ ਵਾਪਸ ਕਰੋ</string>
+    <string name="example_chairs_now">ਸੱਜੀ ਕੰਧ ਕੋਲ ਇੱਕ ਦੇ ਉੱਤੇ ਇੱਕ ਰੱਖੀਆਂ</string>
+    <string name="example_sign_reason">ਸਟੋਰ ਰੂਮ ਵਿੱਚ ਨਹੀਂ</string>
+
+    <!-- Hand-over document (PDF and text). Placeholders are pre-formatted. -->
+    <string name="doc_heading">%1$s</string>
+    <string name="doc_draft">ਡਰਾਫ਼ਟ: %1$s</string>
+    <string name="doc_totals">%2$d ਵਿੱਚੋਂ %1$d ਵਾਪਸ · %3$d ਗੁੰਮ · %4$d ਵਾਪਸ ਰੱਖਣੇ ਬਾਕੀ</string>
+    <string name="doc_tasks">ਟਾਸਕ: %2$d ਵਿੱਚੋਂ %1$d ਪੂਰੇ · %3$d ਸੰਭਵ ਨਹੀਂ</string>
+    <string name="doc_room_none">ਕੋਈ ਕਮਰਾ ਤੈਅ ਨਹੀਂ</string>
+    <string name="doc_line">#%1$d %2$s · %3$s</string>
+    <string name="doc_line_task">#%1$d %2$s · %3$s</string>
+    <string name="doc_destination">ਇੱਥੇ ਰੱਖੋ: %1$s</string>
+    <string name="doc_now_at">ਹੁਣ ਇੱਥੇ: %1$s</string>
+    <string name="doc_in_box">ਇਸ ਵਿੱਚ: %1$s</string>
+    <string name="doc_blocked">#%1$d %2$s: %3$d ਗੁੰਮ · %4$s</string>
+    <string name="doc_blocked_task">#%1$d %2$s: ਸੰਭਵ ਨਹੀਂ · %3$s</string>
+    <string name="doc_note">ਨੋਟ: %1$s</string>
+    <string name="doc_exceptions">ਗੁੰਮ ਜਾਂ ਸੰਭਵ ਨਹੀਂ</string>
+    <string name="doc_host_review">ਹੋਸਟ ਦੇ ਜਾਂਚਣ ਲਈ</string>
+    <string name="doc_footer">Handback ਨਾਲ ਬਣਾਇਆ। ਗਿਣਤੀ ਹੱਥ ਨਾਲ ਭਰੀ ਗਈ ਹੈ; ਫ਼ੋਟੋਆਂ ਸਿਰਫ਼ ਅੰਦਾਜ਼ੇ ਲਈ ਹਨ।</string>
+    <string name="doc_page">ਸਫ਼ਾ %1$d / %2$d</string>
+    <string name="doc_reason_none">ਕੋਈ ਕਾਰਨ ਨਹੀਂ ਦਿੱਤਾ</string>
+
+    <!-- Accessibility -->
+    <string name="cd_marker">#%1$d %2$s, %3$s</string>
+    <string name="cd_reference_photo">ਪਹਿਲਾਂ ਵਾਲੀ ਫ਼ੋਟੋ, %1$s</string>
+    <string name="cd_after_photo">ਬਾਅਦ ਦੀ ਫ਼ੋਟੋ, %1$s</string>
+    <string name="cd_detail_photo">%1$s ਦੀ ਕਲੋਜ਼-ਅੱਪ ਫ਼ੋਟੋ</string>
+    <string name="cd_illustration">ਚਿੱਤਰ</string>
+    <string name="error_generic">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।</string>
+    <string name="error_closed">ਇਹ ਕੰਮ ਬੰਦ ਹੈ। ਬਦਲਾਅ ਕਰਨ ਲਈ ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="error_not_enough">ਸਿਰਫ਼ %1$d ਉਪਲਬਧ ਹਨ।</string>
+</resources>

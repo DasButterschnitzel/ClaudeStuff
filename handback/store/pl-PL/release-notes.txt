@@ -1,0 +1,1 @@
+Pierwsze wydanie: zaznaczaj na zdjęciach, gdzie co stoi, odkładaj rzeczy na miejsce z bieżącym licznikiem, porównuj przed i po i przekazuj listę kontrolną. Działa w pełni offline.

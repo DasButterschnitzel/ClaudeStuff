@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Llista per tornar a lloc d’una sala d’actes amb un número 4 gran pendent i els objectes que queden agrupats per lloc.",
+    "02": "Foto d’una sala amb marques grogues numerades; les cadires plegables estan marcades des de dos angles diferents com un sol objecte.",
+    "03": "Pantalla de l’objecte cadires plegables que mostra 9 de 12 a lloc, amb un botó de més u i un botó de tot a lloc.",
+    "04": "Fotos de l’abans i el després de la sala comparades amb una línia de cortineta que es pot arrossegar.",
+    "05": "Un rètol indicador marcat com a mancant amb el motiu, separat dels objectes retornats.",
+    "06": "Pantalla de lliurament amb una llista de comprovació per imprimir, un resum en text i un fitxer del projecte per a qui ajuda."
+  },
+  "tablet": {
+    "01": "Disposició de tauleta amb la llista per tornar a lloc a un costat i la foto de l’objecte seleccionat a l’altre.",
+    "02": "Tauleta que mostra una foto de l’abans i una foto del després una al costat de l’altra.",
+    "03": "Visió general de cada lloc amb fitxes numerades per al que queda i una safata per al que està fet.",
+    "04": "Pantalla de lliurament a la tauleta amb llista de comprovació, resum i opcions de privadesa."
+  },
+  "feature": "Marca groga numerada que torna al seu lloc puntejat, al costat de les paraules Cada cosa al seu lloc.",
+  "icon": "Marca groga rodona amb el número 1 al costat d’un cercle puntejat sobre fons fosc."
+}

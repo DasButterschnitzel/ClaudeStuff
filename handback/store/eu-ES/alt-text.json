@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Auzoko areto baterako itzultze-zerrenda, 4 geratzen dira dioen zenbaki handi batekin eta gainerako objektuak lekuaren arabera taldekatuta.",
+    "02": "Areto baten argazkia zenbakidun marka horiekin; aulki tolesgarriak bi ikuspegi desberdinetatik markatuta daude objektu bakar gisa.",
+    "03": "Aulki tolesgarrien objektu-pantaila, 12tik 9 itzulita erakusten dituena, gehi bat botoiarekin eta dena itzulita botoiarekin.",
+    "04": "Aretoaren aurreko eta ondorengo argazkiak, arrastatu daitekeen lerratze-lerro batekin alderatuta.",
+    "05": "Aurkitu gabe gisa markatutako norabide-seinale bat, arrazoiarekin, itzulitako objektuetatik bereizita.",
+    "06": "Entrega-pantaila, inprimatzeko egiaztapen-zerrenda, testu-laburpena eta laguntzaile batentzako lan-fitxategia dituena."
+  },
+  "tablet": {
+    "01": "Tabletaren diseinua, alde batean itzultze-zerrenda eta bestean hautatutako objektuaren argazkia dituena.",
+    "02": "Aurreko argazki bat eta ondorengo argazki bat elkarren ondoan erakusten dituen tableta.",
+    "03": "Leku bakoitzaren ikuspegi orokorra, geratzen denarentzako fitxa zenbakidunekin eta egindakoarentzako erretilu batekin.",
+    "04": "Tabletako entrega-pantaila, egiaztapen-zerrenda, laburpena eta pribatutasun-aukerak dituena."
+  },
+  "feature": "Zenbakidun marka hori bat bere leku marratura itzultzen, Gauzak bere lekura hitzen ondoan.",
+  "icon": "Marka hori biribila 1 zenbakiarekin, zirkulu marratu baten ondoan, atzeko plano ilunean."
+}

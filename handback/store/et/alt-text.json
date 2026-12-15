@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Rahvamaja saali tagasipanekuloend suure numbriga 4 jäänud ja ülejäänud esemetega, mis on rühmitatud kohtade kaupa.",
+    "02": "Foto saalist kollaste nummerdatud märgistega; klapptoolid on märgitud kahest eri vaatenurgast ühe esemena.",
+    "03": "Klapptoolide esemevaade, kus on 9 / 12 tagasi, pluss ühe nupp ja kõik tagasi nupp.",
+    "04": "Saali enne- ja pärast-fotod, võrreldud lohistatava liuguriga.",
+    "05": "Puuduvaks märgitud suunaviit koos põhjusega, tagasi pandud esemetest eraldi.",
+    "06": "Üleandmisvaade prinditava kontrollnimekirja, tekstikokkuvõtte ja abilisele mõeldud tööfailiga."
+  },
+  "tablet": {
+    "01": "Tahvelarvuti paigutus, kus ühel pool on tagasipanekuloend ja teisel pool valitud eseme foto.",
+    "02": "Tahvelarvuti, kus enne-foto ja pärast-foto on kõrvuti.",
+    "03": "Iga koha ülevaade nummerdatud nuppudega selle jaoks, mis on jäänud, ja kandikuga tehtu jaoks.",
+    "04": "Tahvelarvuti üleandmisvaade kontrollnimekirja, kokkuvõtte ja privaatsusvalikutega."
+  },
+  "feature": "Kollane nummerdatud märgis naaseb oma punktiirjoonega kohale, kõrval sõnad Asjad oma kohale.",
+  "icon": "Kollane ümar märgis numbriga 1 punktiirjoonega ringi kõrval tumedal taustal."
+}

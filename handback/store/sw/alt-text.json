@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Orodha ya kurudisha vitu ya ukumbi wa jamii yenye namba kubwa 4 vimebaki na vitu vilivyobaki vimepangwa kulingana na mahali.",
+    "02": "Picha ya ukumbi yenye alama za njano zenye namba; viti vya kukunja vimewekewa alama kutoka mionekano miwili tofauti kama kitu kimoja.",
+    "03": "Skrini ya kitu kwa viti vya kukunja ikionyesha 9 kati ya 12 vimerudishwa, pamoja na kitufe cha kuongeza kimoja na kitufe cha vyote vimerudi.",
+    "04": "Picha za kabla na baada za ukumbi zikilinganishwa kwa mstari wa kutelezesha unaoweza kuburutwa.",
+    "05": "Kibao cha maelekezo kilichowekewa alama kuwa kinakosekana pamoja na sababu, kikiwa kimetengwa na vitu vilivyorudishwa.",
+    "06": "Skrini ya kukabidhi yenye orodha hakiki inayochapishika, muhtasari wa maandishi na faili ya kazi kwa msaidizi."
+  },
+  "tablet": {
+    "01": "Mpangilio wa kompyuta kibao wenye orodha ya kurudisha upande mmoja na picha ya kitu kilichochaguliwa upande mwingine.",
+    "02": "Kompyuta kibao ikionyesha picha ya kabla na picha ya baada kando kwa kando.",
+    "03": "Muhtasari wa kila mahali wenye vipande vyenye namba kwa vilivyobaki na trei kwa vilivyokamilika.",
+    "04": "Skrini ya kukabidhi kwenye kompyuta kibao yenye orodha hakiki, muhtasari na chaguo za faragha."
+  },
+  "feature": "Alama ya njano yenye namba ikirudi mahali pake palipochorwa kwa vistari, kando ya maneno Rudisha vitu mahali pake.",
+  "icon": "Alama ya njano ya mviringo yenye namba 1 kando ya duara la vistari kwenye mandharinyuma meusi."
+}

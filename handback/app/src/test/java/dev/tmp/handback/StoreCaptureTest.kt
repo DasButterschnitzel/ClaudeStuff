@@ -164,6 +164,32 @@ class StoreCaptureTest(private val play: String) {
         graph.db.close()
     }
 
+    /**
+     * Real app states for the promo beats (-Phandback.capturePromo=true): 4 left -> chairs back -> key task done and
+     * the missing sign recovered -> aligned comparison -> closed hand-over. Each state is reached through the engine,
+     * exactly as a user's taps would; nothing is drawn into the screens afterwards.
+     */
+    @Test fun promo() {
+        assumeTrue(System.getProperty("handback.capturePromo", "false") == "true")
+        configure("w360dp-h640dp-port", "xxhdpi")
+        val graph = AppGraph(ctx, "capture-promo-$play.db")
+        val (id, s) = seed(graph)
+        val chairs = s.liveItems.first { it.number == 1 }.id
+        val signs = s.liveItems.first { it.number == 2 }.id
+        val key = s.liveItems.first { it.kind == ItemKind.TASK }.id
+        fun step(cmd: (Engine, JobState) -> Outcome) = runBlocking { check(graph.repo.execute(id) { e, d -> cmd(e, d.state) } == null) }
+        shot("promo-01", Route.Job(id, Route.TAB_RESTORE), graph)
+        step { e, st -> e.setReturnedExactly(st, chairs, 12) }
+        shot("promo-02", Route.Job(id, Route.TAB_RESTORE), graph)
+        step { e, st -> e.returnAll(st, key) }
+        step { e, st -> e.recover(st, signs, 1) }
+        shot("promo-03", Route.Job(id, Route.TAB_RESTORE), graph)
+        shot("promo-04", Route.Job(id, Route.TAB_COMPARE), graph) { click(R.string.compare_mode_wipe) }
+        step { e, st -> e.closeAllReturned(st) }
+        shot("promo-05", Route.Job(id, Route.TAB_HANDOVER), graph)
+        graph.db.close()
+    }
+
     @Test fun tablet() {
         assumeTrue(System.getProperty("handback.captureTablet", "true") == "true")
         configure("w960dp-h540dp-land", "xhdpi")

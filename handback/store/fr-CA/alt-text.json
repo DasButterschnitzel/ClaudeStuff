@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Liste des choses à replacer pour une salle communautaire, avec un grand chiffre 4 restant et les objets restants regroupés par endroit.",
+    "02": "Photo d’une salle avec des repères jaunes numérotés; les chaises pliantes sont repérées sous deux angles différents comme un seul objet.",
+    "03": "Écran d’objet pour les chaises pliantes indiquant 9 sur 12 en place, avec un bouton plus un et un bouton tout en place.",
+    "04": "Photos avant et après de la salle comparées avec une ligne de balayage que l’on peut faire glisser.",
+    "05": "Une affiche directionnelle marquée comme manquante avec la raison, gardée à part des objets replacés.",
+    "06": "Écran de transmission avec une liste de vérification imprimable, un résumé texte et un fichier de mission pour une personne qui aide."
+  },
+  "tablet": {
+    "01": "Disposition tablette avec la liste des choses à replacer d’un côté et la photo de l’objet sélectionné de l’autre.",
+    "02": "Tablette affichant une photo avant et une photo après côte à côte.",
+    "03": "Vue d’ensemble de chaque endroit avec des jetons numérotés pour ce qui reste et un plateau pour ce qui est fait.",
+    "04": "Écran de transmission sur tablette avec liste de vérification, résumé et options de confidentialité."
+  },
+  "feature": "Repère jaune numéroté qui retourne à sa place en pointillés, à côté des mots Tout replacer.",
+  "icon": "Repère rond jaune avec le chiffre 1 à côté d’un cercle en pointillés sur fond foncé."
+}

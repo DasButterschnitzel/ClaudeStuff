@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Zoznam na vrátenie pre spoločenskú sálu s veľkým číslom 4 a zostávajúcimi položkami zoskupenými podľa miesta.",
+    "02": "Fotka sály so žltými číslovanými značkami; skladacie stoličky sú označené z dvoch rôznych záberov ako jedna položka.",
+    "03": "Obrazovka položky pre skladacie stoličky: 9 z 12 späť, s tlačidlom plus jedna a tlačidlom všetko späť.",
+    "04": "Fotky sály pred a po porovnané posuvnou deliacou čiarou.",
+    "05": "Smerová tabuľa označená ako chýbajúca aj s dôvodom, oddelená od vrátených položiek.",
+    "06": "Obrazovka odovzdania s tlačiteľným kontrolným zoznamom, textovým zhrnutím a súborom akcie pre pomocníka."
+  },
+  "tablet": {
+    "01": "Rozloženie na tablete so zoznamom na vrátenie na jednej strane a fotkou vybranej položky na druhej.",
+    "02": "Tablet zobrazujúci fotku pred a fotku po vedľa seba.",
+    "03": "Prehľad jednotlivých miest s číslovanými žetónmi toho, čo zostáva, a priehradkou pre hotové.",
+    "04": "Obrazovka odovzdania na tablete s kontrolným zoznamom, zhrnutím a možnosťami súkromia."
+  },
+  "feature": "Žltá číslovaná značka sa vracia na svoje čiarkované miesto vedľa nápisu Veci späť na miesto.",
+  "icon": "Žltá okrúhla značka s číslom 1 vedľa čiarkovaného kruhu na tmavom pozadí."
+}

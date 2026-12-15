@@ -1,0 +1,1 @@
+Primera versió: marca a les teves fotos on va cada cosa, torna-ho tot a lloc amb recomptes en directe, compara l’abans i el després i lliura una llista de comprovació. Funciona del tot sense connexió.

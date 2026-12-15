@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 k vrácení
+
+2
+00:00:03,000 --> 00:00:09,000
+Tři židle zpět. Hotové položky jdou do přihrádky.
+
+3
+00:00:09,000 --> 00:00:16,000
+Poslední úkol hotový. Chybějící cedule se našla.
+
+4
+00:00:16,000 --> 00:00:22,000
+Před a po, srovnané. Připraveno k předání.
+
+5
+00:00:22,000 --> 00:00:24,000
+Handback. Věci zpět na místo.

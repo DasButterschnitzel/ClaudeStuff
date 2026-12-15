@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 tagasi panna
+
+2
+00:00:03,000 --> 00:00:09,000
+Kolm tooli tagasi. Tehtud asjad liiguvad kandikule.
+
+3
+00:00:09,000 --> 00:00:16,000
+Viimane ülesanne tehtud. Puuduv suunaviit on leitud.
+
+4
+00:00:16,000 --> 00:00:22,000
+Enne ja pärast, joondatud. Valmis üleandmiseks.
+
+5
+00:00:22,000 --> 00:00:24,000
+Handback. Asjad oma kohale.

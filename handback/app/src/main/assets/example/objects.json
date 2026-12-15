@@ -1,0 +1,1291 @@
+{
+  "schema": "handback.example.objects/1",
+  "generator": "tools/synthroom/render.mjs (three.js 0.187.0, procedural geometry and textures only)",
+  "coordinates": "Normalized image coordinates in [0,1]^2: x to the right, y downwards, origin at the top-left corner of the upright image. Points were obtained by projecting the 3D points with the exact render camera (THREE.Vector3.project).",
+  "fields": {
+    "x_y": "Projected point; null when the point is outside the frame or the object is absent from this photo.",
+    "present": "false when the object is not in the room in this photo (e.g. the entrance sign in the after photo).",
+    "inFrame": "Point projects inside the image.",
+    "visible": "inFrame and the object itself is what is seen at (x, y): the first surface hit along the camera ray belongs to the object (or nothing occludes the point). False when another object or the room hides it.",
+    "pointOccluded": "The exact 3D point is hidden by any surface, possibly the object's own parts (e.g. a seat centre seen behind its own backrest).",
+    "stackLevel": "For stacked chairs: 0 = bottom of the stack.",
+    "world": "3D point in hall coordinates (metres, Y up; x in [-6,6], z in [-8,8], stage at z < -5, entrance at z = 8)."
+  },
+  "points": {
+    "chair": "centre of the seat top",
+    "sign": "centre of the sign panel",
+    "table": "centre of the table top"
+  },
+  "images": [
+    {
+      "file": "hall-stage.jpg",
+      "width": 1600,
+      "height": 1200,
+      "label": "From the stage",
+      "view": "Phone held at 1.5 m by a person standing on the stage (eye 2.1 m above the hall floor), looking toward the entrance.",
+      "variant": "base",
+      "lighting": "day",
+      "camera": {
+        "position": [
+          -0.3,
+          2.1,
+          -7.55
+        ],
+        "yawDeg": -7,
+        "pitchDeg": -10,
+        "rollDeg": 0.4,
+        "vfovDeg": 56.8,
+        "aspect": 1.3333
+      },
+      "objects": [
+        {
+          "id": "chair-1",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5395,
+          "y": 0.5629,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.499,
+            0.46,
+            -1.005
+          ]
+        },
+        {
+          "id": "chair-2",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4788,
+          "y": 0.5644,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.9,
+            0.46,
+            -0.996
+          ]
+        },
+        {
+          "id": "chair-3",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4175,
+          "y": 0.5665,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.306,
+            0.46,
+            -1.002
+          ]
+        },
+        {
+          "id": "chair-4",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3533,
+          "y": 0.5682,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.302,
+            0.46,
+            -0.994
+          ]
+        },
+        {
+          "id": "chair-5",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2887,
+          "y": 0.5699,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.903,
+            0.46,
+            -0.988
+          ]
+        },
+        {
+          "id": "chair-6",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2222,
+          "y": 0.572,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.506,
+            0.46,
+            -0.991
+          ]
+        },
+        {
+          "id": "chair-7",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5251,
+          "y": 0.5371,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.497,
+            0.46,
+            -0.109
+          ]
+        },
+        {
+          "id": "chair-8",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4721,
+          "y": 0.5385,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.907,
+            0.46,
+            -0.109
+          ]
+        },
+        {
+          "id": "chair-9",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4174,
+          "y": 0.5399,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.309,
+            0.46,
+            -0.107
+          ]
+        },
+        {
+          "id": "chair-10",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3608,
+          "y": 0.5411,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.298,
+            0.46,
+            -0.098
+          ]
+        },
+        {
+          "id": "chair-11",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3026,
+          "y": 0.5427,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.91,
+            0.46,
+            -0.103
+          ]
+        },
+        {
+          "id": "chair-12",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2445,
+          "y": 0.5444,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.509,
+            0.46,
+            -0.11
+          ]
+        },
+        {
+          "id": "sign-entrance",
+          "kind": "sign",
+          "present": true,
+          "x": 0.3081,
+          "y": 0.405,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.8,
+            1.08,
+            6.55
+          ]
+        },
+        {
+          "id": "sign-stage",
+          "kind": "sign",
+          "present": true,
+          "x": 0.1217,
+          "y": 0.5582,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.5,
+            1.08,
+            -3.15
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "table",
+          "present": true,
+          "x": 0.8911,
+          "y": 0.5051,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -5.575,
+            0.74,
+            -0.5
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lm-1",
+          "description": "Entrance door frame (architrave), top-left outer corner as seen from the stage",
+          "x": 0.3551,
+          "y": 0.3249,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-2",
+          "description": "Entrance door frame (architrave), top-right outer corner as seen from the stage",
+          "x": 0.445,
+          "y": 0.3259,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            -0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-3",
+          "description": "Stage front-left top corner as seen facing the stage (stage-right end, x = -4)",
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "world": [
+            -4.02,
+            0.6,
+            -4.975
+          ]
+        },
+        {
+          "id": "lm-4",
+          "description": "Window opening top corner, entrance-side, of the window nearer the entrance (long wall)",
+          "x": 0.0485,
+          "y": 0.2316,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            6,
+            3.4,
+            5.8
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hall-entrance.jpg",
+      "width": 1200,
+      "height": 1600,
+      "view": "Phone held at 1.5 m just inside the entrance doors, looking toward the stage (portrait).",
+      "variant": "base",
+      "lighting": "day",
+      "camera": {
+        "position": [
+          -0.6,
+          1.5,
+          7.2
+        ],
+        "yawDeg": 187.5,
+        "pitchDeg": -3.5,
+        "rollDeg": -0.5,
+        "vfovDeg": 71.6,
+        "aspect": 0.75
+      },
+      "objects": [
+        {
+          "id": "chair-1",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5205,
+          "y": 0.5445,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.499,
+            0.46,
+            -1.005
+          ]
+        },
+        {
+          "id": "chair-2",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5875,
+          "y": 0.545,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.9,
+            0.46,
+            -0.996
+          ]
+        },
+        {
+          "id": "chair-3",
+          "kind": "chair",
+          "present": true,
+          "x": 0.6552,
+          "y": 0.5453,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.306,
+            0.46,
+            -1.002
+          ]
+        },
+        {
+          "id": "chair-4",
+          "kind": "chair",
+          "present": true,
+          "x": 0.7259,
+          "y": 0.5458,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.302,
+            0.46,
+            -0.994
+          ]
+        },
+        {
+          "id": "chair-5",
+          "kind": "chair",
+          "present": true,
+          "x": 0.7973,
+          "y": 0.5463,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.903,
+            0.46,
+            -0.988
+          ]
+        },
+        {
+          "id": "chair-6",
+          "kind": "chair",
+          "present": true,
+          "x": 0.8702,
+          "y": 0.5467,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.506,
+            0.46,
+            -0.991
+          ]
+        },
+        {
+          "id": "chair-7",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5088,
+          "y": 0.555,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.497,
+            0.46,
+            -0.109
+          ]
+        },
+        {
+          "id": "chair-8",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5825,
+          "y": 0.5555,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.907,
+            0.46,
+            -0.109
+          ]
+        },
+        {
+          "id": "chair-9",
+          "kind": "chair",
+          "present": true,
+          "x": 0.6589,
+          "y": 0.5561,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.309,
+            0.46,
+            -0.107
+          ]
+        },
+        {
+          "id": "chair-10",
+          "kind": "chair",
+          "present": true,
+          "x": 0.7383,
+          "y": 0.5568,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.298,
+            0.46,
+            -0.098
+          ]
+        },
+        {
+          "id": "chair-11",
+          "kind": "chair",
+          "present": true,
+          "x": 0.82,
+          "y": 0.5573,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.91,
+            0.46,
+            -0.103
+          ]
+        },
+        {
+          "id": "chair-12",
+          "kind": "chair",
+          "present": true,
+          "x": 0.9014,
+          "y": 0.5578,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.509,
+            0.46,
+            -0.11
+          ]
+        },
+        {
+          "id": "sign-entrance",
+          "kind": "sign",
+          "present": true,
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "pointOccluded": null,
+          "occludedBy": null,
+          "world": [
+            1.8,
+            1.08,
+            6.55
+          ]
+        },
+        {
+          "id": "sign-stage",
+          "kind": "sign",
+          "present": true,
+          "x": 0.8173,
+          "y": 0.4847,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.5,
+            1.08,
+            -3.15
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "table",
+          "present": true,
+          "x": 0.0636,
+          "y": 0.5239,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -5.575,
+            0.74,
+            -0.5
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lm-1",
+          "description": "Entrance door frame (architrave), top-left outer corner as seen from the stage",
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "world": [
+            0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-2",
+          "description": "Entrance door frame (architrave), top-right outer corner as seen from the stage",
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "world": [
+            -0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-3",
+          "description": "Stage front-left top corner as seen facing the stage (stage-right end, x = -4)",
+          "x": 0.3674,
+          "y": 0.5083,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            -4.02,
+            0.6,
+            -4.975
+          ]
+        },
+        {
+          "id": "lm-4",
+          "description": "Window opening top corner, entrance-side, of the window nearer the entrance (long wall)",
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "world": [
+            6,
+            3.4,
+            5.8
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hall-stage-after.jpg",
+      "width": 1600,
+      "height": 1200,
+      "label": "From the stage",
+      "view": "After photo of the \"From the stage\" angle, taken mid-restoration from a slightly different spot (0.25 m to the right, 3 deg yaw to the left, 5% wider FOV, slightly lower and tilted).",
+      "variant": "after",
+      "lighting": "day",
+      "camera": {
+        "position": [
+          -0.55,
+          2.06,
+          -7.52
+        ],
+        "yawDeg": -4,
+        "pitchDeg": -9.2,
+        "rollDeg": -0.6,
+        "vfovDeg": 59.64,
+        "aspect": 1.3333
+      },
+      "objects": [
+        {
+          "id": "chair-1",
+          "kind": "chair",
+          "present": true,
+          "x": 0.551,
+          "y": 0.5679,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.526,
+            0.46,
+            -1.009
+          ]
+        },
+        {
+          "id": "chair-2",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4889,
+          "y": 0.569,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.888,
+            0.46,
+            -0.971
+          ]
+        },
+        {
+          "id": "chair-3",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4291,
+          "y": 0.572,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.277,
+            0.46,
+            -0.997
+          ]
+        },
+        {
+          "id": "chair-4",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3718,
+          "y": 0.5733,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.303,
+            0.46,
+            -0.973
+          ]
+        },
+        {
+          "id": "chair-5",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3126,
+          "y": 0.5758,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.892,
+            0.46,
+            -0.985
+          ]
+        },
+        {
+          "id": "chair-6",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2546,
+          "y": 0.5776,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.466,
+            0.46,
+            -0.974
+          ]
+        },
+        {
+          "id": "chair-7",
+          "kind": "chair",
+          "present": true,
+          "x": 0.7507,
+          "y": 0.4873,
+          "inFrame": true,
+          "visible": false,
+          "pointOccluded": true,
+          "occludedBy": "chair-8",
+          "stackLevel": 0,
+          "world": [
+            -5.38,
+            0.46,
+            2.75
+          ]
+        },
+        {
+          "id": "chair-8",
+          "kind": "chair",
+          "present": true,
+          "x": 0.7517,
+          "y": 0.481,
+          "inFrame": true,
+          "visible": false,
+          "pointOccluded": true,
+          "occludedBy": "chair-9",
+          "stackLevel": 1,
+          "world": [
+            -5.394,
+            0.538,
+            2.754
+          ]
+        },
+        {
+          "id": "chair-9",
+          "kind": "chair",
+          "present": true,
+          "x": 0.7526,
+          "y": 0.4746,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "stackLevel": 2,
+          "world": [
+            -5.408,
+            0.616,
+            2.758
+          ]
+        },
+        {
+          "id": "chair-10",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3805,
+          "y": 0.5491,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.307,
+            0.46,
+            -0.113
+          ]
+        },
+        {
+          "id": "chair-11",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3299,
+          "y": 0.5506,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.88,
+            0.46,
+            -0.104
+          ]
+        },
+        {
+          "id": "chair-12",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2736,
+          "y": 0.5517,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.517,
+            0.46,
+            -0.072
+          ]
+        },
+        {
+          "id": "sign-entrance",
+          "kind": "sign",
+          "present": false,
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "pointOccluded": null,
+          "occludedBy": null,
+          "world": [
+            1.8,
+            1.08,
+            6.55
+          ]
+        },
+        {
+          "id": "sign-stage",
+          "kind": "sign",
+          "present": true,
+          "x": 0.1445,
+          "y": 0.5642,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.5,
+            1.08,
+            -3.15
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "table",
+          "present": true,
+          "x": 0.8963,
+          "y": 0.5093,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -5.575,
+            0.74,
+            -0.5
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lm-1",
+          "description": "Entrance door frame (architrave), top-left outer corner as seen from the stage",
+          "x": 0.3864,
+          "y": 0.348,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-2",
+          "description": "Entrance door frame (architrave), top-right outer corner as seen from the stage",
+          "x": 0.4704,
+          "y": 0.3469,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            -0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-3",
+          "description": "Stage front-left top corner as seen facing the stage (stage-right end, x = -4)",
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "world": [
+            -4.02,
+            0.6,
+            -4.975
+          ]
+        },
+        {
+          "id": "lm-4",
+          "description": "Window opening top corner, entrance-side, of the window nearer the entrance (long wall)",
+          "x": 0.106,
+          "y": 0.2691,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            6,
+            3.4,
+            5.8
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hall-stage-dusk.jpg",
+      "width": 1600,
+      "height": 1200,
+      "label": "From the stage",
+      "view": "Same angle as hall-stage.jpg in warm evening light with the pendant lamps dominant.",
+      "variant": "base",
+      "lighting": "dusk",
+      "camera": {
+        "position": [
+          -0.3,
+          2.1,
+          -7.55
+        ],
+        "yawDeg": -7,
+        "pitchDeg": -10,
+        "rollDeg": 0.4,
+        "vfovDeg": 56.8,
+        "aspect": 1.3333
+      },
+      "objects": [
+        {
+          "id": "chair-1",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5395,
+          "y": 0.5629,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.499,
+            0.46,
+            -1.005
+          ]
+        },
+        {
+          "id": "chair-2",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4788,
+          "y": 0.5644,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.9,
+            0.46,
+            -0.996
+          ]
+        },
+        {
+          "id": "chair-3",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4175,
+          "y": 0.5665,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.306,
+            0.46,
+            -1.002
+          ]
+        },
+        {
+          "id": "chair-4",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3533,
+          "y": 0.5682,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.302,
+            0.46,
+            -0.994
+          ]
+        },
+        {
+          "id": "chair-5",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2887,
+          "y": 0.5699,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.903,
+            0.46,
+            -0.988
+          ]
+        },
+        {
+          "id": "chair-6",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2222,
+          "y": 0.572,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.506,
+            0.46,
+            -0.991
+          ]
+        },
+        {
+          "id": "chair-7",
+          "kind": "chair",
+          "present": true,
+          "x": 0.5251,
+          "y": 0.5371,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -1.497,
+            0.46,
+            -0.109
+          ]
+        },
+        {
+          "id": "chair-8",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4721,
+          "y": 0.5385,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.907,
+            0.46,
+            -0.109
+          ]
+        },
+        {
+          "id": "chair-9",
+          "kind": "chair",
+          "present": true,
+          "x": 0.4174,
+          "y": 0.5399,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -0.309,
+            0.46,
+            -0.107
+          ]
+        },
+        {
+          "id": "chair-10",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3608,
+          "y": 0.5411,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.298,
+            0.46,
+            -0.098
+          ]
+        },
+        {
+          "id": "chair-11",
+          "kind": "chair",
+          "present": true,
+          "x": 0.3026,
+          "y": 0.5427,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            0.91,
+            0.46,
+            -0.103
+          ]
+        },
+        {
+          "id": "chair-12",
+          "kind": "chair",
+          "present": true,
+          "x": 0.2445,
+          "y": 0.5444,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.509,
+            0.46,
+            -0.11
+          ]
+        },
+        {
+          "id": "sign-entrance",
+          "kind": "sign",
+          "present": true,
+          "x": 0.3081,
+          "y": 0.405,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.8,
+            1.08,
+            6.55
+          ]
+        },
+        {
+          "id": "sign-stage",
+          "kind": "sign",
+          "present": true,
+          "x": 0.1217,
+          "y": 0.5582,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            1.5,
+            1.08,
+            -3.15
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "table",
+          "present": true,
+          "x": 0.8911,
+          "y": 0.5051,
+          "inFrame": true,
+          "visible": true,
+          "pointOccluded": false,
+          "occludedBy": null,
+          "world": [
+            -5.575,
+            0.74,
+            -0.5
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lm-1",
+          "description": "Entrance door frame (architrave), top-left outer corner as seen from the stage",
+          "x": 0.3551,
+          "y": 0.3249,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-2",
+          "description": "Entrance door frame (architrave), top-right outer corner as seen from the stage",
+          "x": 0.445,
+          "y": 0.3259,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            -0.97,
+            2.27,
+            7.975
+          ]
+        },
+        {
+          "id": "lm-3",
+          "description": "Stage front-left top corner as seen facing the stage (stage-right end, x = -4)",
+          "x": null,
+          "y": null,
+          "inFrame": false,
+          "visible": false,
+          "world": [
+            -4.02,
+            0.6,
+            -4.975
+          ]
+        },
+        {
+          "id": "lm-4",
+          "description": "Window opening top corner, entrance-side, of the window nearer the entrance (long wall)",
+          "x": 0.0485,
+          "y": 0.2316,
+          "inFrame": true,
+          "visible": true,
+          "world": [
+            6,
+            3.4,
+            5.8
+          ]
+        }
+      ]
+    }
+  ]
+}

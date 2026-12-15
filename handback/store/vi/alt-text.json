@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Danh sách trả đồ về chỗ cho một hội trường cộng đồng, với số lớn còn 4 và các món còn lại được nhóm theo vị trí.",
+    "02": "Ảnh một hội trường có các dấu đánh số màu vàng; ghế gấp được đánh dấu từ hai góc chụp khác nhau như cùng một món.",
+    "03": "Màn hình món đồ cho ghế gấp, hiện đã về 9/12, với nút cộng một và nút đã về hết.",
+    "04": "Ảnh trước và sau của hội trường được so sánh bằng một đường trượt kéo được.",
+    "05": "Một biển chỉ dẫn được đánh dấu là thiếu kèm lý do, tách riêng khỏi các món đã trả về.",
+    "06": "Màn hình bàn giao với danh sách kiểm tra để in, bản tóm tắt dạng chữ và tệp công việc cho người giúp."
+  },
+  "tablet": {
+    "01": "Bố cục máy tính bảng với danh sách trả đồ về chỗ ở một bên và ảnh của món đồ đang chọn ở bên kia.",
+    "02": "Máy tính bảng hiển thị ảnh trước và ảnh sau cạnh nhau.",
+    "03": "Tổng quan từng vị trí với các thẻ đánh số cho những gì còn lại và một khay cho những gì đã xong.",
+    "04": "Màn hình bàn giao trên máy tính bảng với danh sách kiểm tra, bản tóm tắt và các tùy chọn quyền riêng tư."
+  },
+  "feature": "Dấu đánh số màu vàng quay về chỗ viền nét đứt của nó, bên cạnh dòng chữ Trả đồ về chỗ cũ.",
+  "icon": "Dấu tròn màu vàng có số 1 bên cạnh một vòng tròn nét đứt trên nền tối."
+}

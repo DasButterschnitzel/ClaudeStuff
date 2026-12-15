@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista de pus la loc pentru sala căminului cultural, cu un număr mare 4 și obiectele rămase grupate pe locuri.",
+    "02": "Fotografie a sălii cu marcaje galbene numerotate; scaunele pliante sunt marcate din două unghiuri diferite ca un singur obiect.",
+    "03": "Ecranul obiectului pentru scaunele pliante: 9 din 12 la loc, cu un buton plus unu și un buton toate la loc.",
+    "04": "Fotografiile sălii înainte și după, comparate cu o linie de separare glisantă.",
+    "05": "Un indicator marcat ca lipsă, cu motivul, ținut separat de obiectele puse la loc.",
+    "06": "Ecranul de predare cu o listă de verificare imprimabilă, un rezumat text și un fișier de lucrare pentru un ajutor."
+  },
+  "tablet": {
+    "01": "Aspect pe tabletă cu lista de pus la loc într-o parte și fotografia obiectului selectat în cealaltă.",
+    "02": "Tabletă care arată o fotografie înainte și o fotografie după, una lângă alta.",
+    "03": "Prezentarea fiecărui loc cu jetoane numerotate pentru ce a rămas și o tavă pentru ce e gata.",
+    "04": "Ecranul de predare pe tabletă, cu lista de verificare, rezumatul și opțiunile de confidențialitate."
+  },
+  "feature": "Marcaj galben numerotat care revine la locul său punctat, lângă cuvintele Totul înapoi la loc.",
+  "icon": "Marcaj galben rotund cu numărul 1 lângă un cerc punctat, pe fundal închis."
+}

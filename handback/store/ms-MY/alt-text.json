@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Senarai letak semula untuk dewan orang ramai dengan nombor besar 4 lagi dan baki barang dikumpulkan mengikut tempat.",
+    "02": "Foto dewan dengan penanda kuning bernombor; kerusi lipat ditandakan dari dua sudut berbeza sebagai satu barang.",
+    "03": "Skrin barang untuk kerusi lipat yang menunjukkan 9 daripada 12 sudah kembali, dengan butang tambah satu dan butang semua sudah kembali.",
+    "04": "Foto sebelum dan selepas dewan dibandingkan dengan garis sapuan yang boleh diseret.",
+    "05": "Papan tanda arah ditandakan sebagai tidak dijumpai bersama sebabnya, diasingkan daripada barang yang sudah kembali.",
+    "06": "Skrin serahan dengan senarai semak boleh cetak, ringkasan teks dan fail aktiviti untuk rakan yang membantu."
+  },
+  "tablet": {
+    "01": "Susun atur tablet dengan senarai letak semula di satu sisi dan foto barang yang dipilih di sisi lain.",
+    "02": "Tablet yang menunjukkan foto sebelum dan foto selepas secara bersebelahan.",
+    "03": "Gambaran keseluruhan setiap tempat dengan token bernombor untuk yang masih tinggal dan dulang untuk yang sudah selesai.",
+    "04": "Skrin serahan pada tablet dengan senarai semak, ringkasan dan pilihan privasi."
+  },
+  "feature": "Penanda kuning bernombor kembali ke tempatnya yang bergaris putus-putus, di sebelah perkataan Letak semula barang.",
+  "icon": "Penanda bulat kuning dengan nombor 1 di sebelah bulatan putus-putus pada latar belakang gelap."
+}

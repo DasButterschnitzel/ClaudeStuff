@@ -1,0 +1,25 @@
+[
+ {
+  "play": "en-US",
+  "status": "PASS",
+  "textFits": {
+   "cue1.png": true,
+   "cue2.png": true,
+   "cue3.png": true,
+   "cue4.png": true,
+   "cue5.png": true,
+   "tagline.png": true
+  },
+  "out": "store/en-US/promo.mp4",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "duration_s": 24,
+  "frames": 720,
+  "lufs": -15.9,
+  "true_peak_dbfs": -2.7,
+  "music_start_s": 69,
+  "silent": false
+ }
+]

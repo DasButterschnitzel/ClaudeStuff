@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Faltam 4 para recolocar
+
+2
+00:00:03,000 --> 00:00:09,000
+Três cadeiras no lugar. O que está feito vai para a bandeja.
+
+3
+00:00:09,000 --> 00:00:16,000
+Última tarefa feita. A placa que faltava foi encontrada.
+
+4
+00:00:16,000 --> 00:00:22,000
+Antes e depois, alinhados. Pronto para entregar.
+
+5
+00:00:22,000 --> 00:00:24,000
+Handback. Tudo de volta ao seu lugar.

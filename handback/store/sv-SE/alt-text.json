@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista över vad som ska ställas tillbaka i en samlingslokal, med en stor siffra 4 kvar och de återstående föremålen grupperade efter plats.",
+    "02": "Foto av en sal med gula numrerade markeringar; fällstolarna är markerade från två olika vinklar som ett föremål.",
+    "03": "Föremålsvy för fällstolar som visar 9 av 12 tillbaka, med en plus ett-knapp och en alla tillbaka-knapp.",
+    "04": "Före- och efter-foton av salen jämförda med en svepbar delningslinje.",
+    "05": "En vägvisningsskylt markerad som saknad med orsaken, hållen åtskild från de föremål som har ställts tillbaka.",
+    "06": "Överlämningsvy med en utskrivbar checklista, en textsammanfattning och en uppdragsfil för en medhjälpare."
+  },
+  "tablet": {
+    "01": "Surfplattelayout med listan över vad som ska tillbaka på ena sidan och fotot av det valda föremålet på den andra.",
+    "02": "Surfplatta som visar ett före-foto och ett efter-foto sida vid sida.",
+    "03": "Översikt över varje plats med numrerade pjäser för det som är kvar och en bricka för det som är klart.",
+    "04": "Överlämningsvy på surfplatta med checklista, sammanfattning och sekretessalternativ."
+  },
+  "feature": "Gul numrerad markering som återvänder till sin streckade plats, bredvid orden Ställ tillbaka allt.",
+  "icon": "Gul rund markering med siffran 1 bredvid en streckad cirkel på mörk bakgrund."
+}
