@@ -1,0 +1,433 @@
+# Google Play name searches (Handback + alternative titles), fetched logged-out 2026-12-15 (UTC).
+## alt_DE_AsFound.html (results parsed: 11; top 8 shown)
+1 com.iqoora.asfound | AsFound / iQoora
+2 com.ashafinpro.ashafinpro | ASHA FINPRO / ASHA FINPRO
+3 co.shopney.ashourshoes | Ashour Shoes - 1954's Elegance / Bakeriell Apps
+4 com.allfoundries.allfoundries | AllFoundries / Loven Group B.V.
+5 com.base699dac0b9c3ebcfeac490660.app | ASHLERA / HAPSROX
+6 com.ashwaq.app | Ashwaq / PT ASHWAQ CAHAYA NUSANTARA
+7 co.robin.kjzne | Ashirwaad / Education Robin Media
+8 co.median.android.qdpwqez | ASSHA - CMTF / Entreprise
+## alt_DE_AsItWas.html (results parsed: 30; top 8 shown)
+1 com.ashmusic | AshMusic / lalezar.app
+2 ai.moises | Moises: Die App für Musiker / Moises Systems / 4,5
+3 fr.gbouxin.mukizblindtest | Mukiz - Erraten das Lied / Mukiz / 4,0
+4 com.genius.android | Genius: Songtexte & Mehr / Genius Media Group, Inc. / 3,8
+5 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4,2
+6 com.google.android.youtube | YouTube / Google LLC / 3,8
+7 com.camerasideas.instashot | InShot - video bearbeiten / InShot Video Editor / 4,8
+8 com.shazam.android | Shazam: Finde Musik, Konzerte / Apple Inc. / 4,7
+## alt_DE_As_It_Was.html (results parsed: 27; top 8 shown)
+1 com.spotify.music | Spotify: Musik und Podcasts / Spotify AB / 4,2
+2 com.instagram.android | Instagram / Instagram / 4,2
+3 com.android.chrome | Google Chrome / Google LLC / 4,1
+4 com.zhiliaoapp.musically | TikTok: Videos, Shop und LIVE / TikTok Pte. Ltd. / 3,9
+5 org.telegram.messenger | Telegram / Telegram FZ-LLC / 4,0
+6 com.zhiliaoapp.musically.go | TikTok Lite – einfach schnell / TikTok Pte. Ltd. / 4,3
+7 com.brave.browser | Brave Private VPN Browser / Brave Software / 4,8
+8 org.mozilla.firefox | Firefox: Privater Browser / Mozilla / 4,7
+## alt_DE_Placeback.html (results parsed: 23; top 8 shown)
+1 com.playbackbone.android | Backbone / Backbone / 4,2
+2 com.backrobo.bc03global | backrobo / AIWORKS GLOBAL, INC
+3 com.backapp.app | Backapp - Remove back pain / KODE LLC
+4 journey.puzzle.blast.block | Block Place - Journey Puzzle / STELLASOFT GAMES / 4,9
+5 de.payback.client.android | PAYBACK - Karte und Coupons / PAYBACK / 4,7
+6 com.rapidfiregames.backpackbrawl | Backpack Brawl — Helden-Taktik / Azur Interactive Games Limited / 4,6
+7 net.apex_designs.payback2 | Payback 2 - Kampfspielplatz / Apex Designs Games LLP / 4,4
+8 com.kg.placeb | placeB / placeB - Self Storage
+## alt_DE_PutBack.html (results parsed: 20; top 8 shown)
+1 com.finandflow.outbackopalsort | Outback Opal Sort / Fin & Flow
+2 me.zone7.outbackace | Outback Ace: Seaplane Rescue / Zone7 Studios
+3 com.outback.android.app824 | Outback Way / The Outback Way APP
+4 com.outbacksolitaire.cards | Outback Solitaire / Terovell
+5 com.au.outbackcomms.fusionapp | Outback Comms Fusion / CQ Comms Pty Ltd
+6 com.pixelpotion.outbackpeaks | Outback Peaks: Solitaire / Pixel Potion
+7 au.com.tovelly.outbacktiles | Outback Tiles: Tile Matching / Tovelly Pty Ltd
+8 com.microsoft.office.outlook | Microsoft Outlook / Microsoft Corporation / 4,2
+## alt_DE_Put_back.html (results parsed: 30; top 8 shown)
+1 com.ackad.putitback | Put It Back: Bilderrätsel / ACKAD Developer.
+2 com.google.android.apps.bard | Google Gemini / Google LLC / 4,5
+3 com.android.chrome | Google Chrome / Google LLC / 4,1
+4 com.google.android.apps.photos | Google Fotos / Google LLC / 4,3
+5 com.snapchat.android | Snapchat / Snap Inc / 4,1
+6 com.facebook.lite | Facebook Lite / Meta Platforms, Inc. / 4,4
+7 org.telegram.messenger | Telegram / Telegram FZ-LLC / 4,0
+8 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4,2
+## alt_DE_Restage.html (results parsed: 50; top 8 shown)
+1 fr.exolis.restage | reSTAGE / ICM portail
+2 com.saucer.reStage.android | ReStage / saucer-inc
+3 com.oldgregstavern.app | Old Greg's Tavern / Old Greg's Tavern / 4,6
+4 com.qvyshift.timer | Stages — Workout Timer / Qvyshift LLC
+5 com.tinystage.tinystage | TinyStage / Luvu, Inc. / 3,7
+6 com.thinkczar.rejig | RejiG: Brain Training & Social / RejiG Technologies Inc
+7 com.run.tower.defense | Kingshot / Century Games PTE. LTD. / 4,2
+8 com.innovationdreamtech.tsr | Time Space Rebuild / Innovation Dream Tech Limited
+## alt_DE_RoomReset.html (results parsed: 50; top 8 shown)
+1 app.roomreset.room_reset | Room Reset: Tidy & Declutter / Fenix Lab
+2 com.nomadarcade.roomreset | Room Reset: 15 Minute Tidy / Intentionally Creative
+3 com.MobilAppsRoomReset | Room Reset / SizzlingGrab
+4 app.neatpilot.neat_pilot_mobile | Room Organizer AI: Declutter / WebAppsToGo
+5 com.ekinsdrow.roomsy | Roomsy: Haushalt & Putzen / Ivan Kolchev / 4,1
+6 be.cheqroom | Cheqroom - Asset Management / Cheqroom
+7 app.heyroom | heyroom - WG's suchen & finden / heyroom.app / 4,2
+8 com.tidywell.app | Tidywell: Putzplan & Haushalt / Betterday Studios / 4,5
+## alt_DE_Roomback.html (results parsed: 30; top 8 shown)
+1 com.FireproofStudios.TheRoom2 | The Room Two / Fireproof Games / 4,9 / 2,39 €
+2 com.yourcompany.adarkroom | A Dark Room ® / Amir Rajan / 4,7 / 2,09 €
+3 com.FireproofStudios.TheRoom | The Room / Fireproof Games / 4,8 / 1,09 €
+4 com.FireproofStudios.TheRoom4 | The Room: Old Sins / Fireproof Games / 4,9 / 5,49 €
+5 de.payback.client.android | PAYBACK - Karte und Coupons / PAYBACK / 4,7
+6 com.FireproofStudios.TheRoom3 | The Room Three / Fireproof Games / 4,9 / 4,39 €
+7 com.rivuspurus.nbackchallenge | N-Back Challenge / Rivuspurus / 4,1
+8 com.lemix.mc1 | Monster Castle / Lemix game / 4,0
+## alt_FR_AsFound.html (results parsed: 18; top 8 shown)
+1 com.iqoora.asfound | AsFound / iQoora
+2 com.ashafinpro.ashafinpro | ASHA FINPRO / ASHA FINPRO
+3 co.median.android.qdpwqez | ASSHA - CMTF / Entreprise
+4 com.allfoundries.allfoundries | AllFoundries / Loven Group B.V.
+5 co.shopney.ashourshoes | Ashour Shoes - 1954's Elegance / Bakeriell Apps
+6 com.easytor.asafhadad | Asaf Hadad / EasyTor
+7 com.orangepixel.ashworld | Ashworld / OrangePixel / 7,99 €
+8 com.quarzo.asoutn | ASOUTN / QUARZO
+## alt_FR_AsItWas.html (results parsed: 30; top 8 shown)
+1 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4,3
+2 com.camerasideas.instashot | InShot - Montage Video / InShot Video Editor / 4,8
+3 com.shazam.android | Shazam : musique et concerts / Apple Inc. / 4,8
+4 com.google.android.deskclock | Horloge / Google LLC / 3,6
+5 com.suno.android | Suno - Musique et Chansons IA / Suno, Inc / 4,8
+6 com.amazon.mp3 | Amazon Music: Podcasts et plus / Amazon Mobile LLC / 4,6
+7 com.soundcloud.android | SoundCloud: Découvre ton son / SoundCloud / 4,6
+8 com.apple.android.music | Apple Music / Apple / 4,3
+## alt_FR_As_It_Was.html (results parsed: 30; top 8 shown)
+1 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4,3
+2 com.facebook.katana | Facebook / Meta Platforms, Inc. / 4,5
+3 com.whatsapp | WhatsApp Messenger / WhatsApp LLC / 4,5
+4 com.instagram.android | Instagram / Instagram / 4,2
+5 com.google.android.youtube | YouTube / Google LLC / 4,0
+6 com.spotify.music | Spotify: Musique & podcasts / Spotify AB / 4,4
+7 com.lemon.lvoverseas | CapCut - Éditeur vidéo / Bytedance Pte. Ltd. / 4,1
+8 com.zhiliaoapp.musically | TikTok : Vidéos, LIVE, Musique / TikTok Pte. Ltd. / 4,1
+## alt_FR_Placeback.html (results parsed: 30; top 8 shown)
+1 com.backmarket | Back Market : Achat & Vente / Back Market / 4,6
+2 com.playbackbone.android | Backbone / Backbone / 4,2
+3 com.backrobo.bc03global | backrobo / AIWORKS GLOBAL, INC
+4 com.fairywalls.bhapp | GetBack / GetBack
+5 com.bakkme.app | BakkMe / BakkMe / 4,6
+6 com.backable.ai | Backable / Backable
+7 com.backapp.app | Backapp - Remove back pain / KODE LLC
+8 com.rapidfiregames.backpackbrawl | Backpack Brawl / Azur Interactive Games Limited / 4,6
+## alt_FR_PutBack.html (results parsed: 29; top 8 shown)
+1 com.imyfone.dback | D-Back: Data Recovery Tool / Wheatfield Guard Technology Co., Ltd.
+2 com.earmonic.toneback | Toneback: Sound Memory Game / Earmonic Games
+3 com.rapidfiregames.backpackbrawl | Backpack Brawl / Azur Interactive Games Limited / 4,6
+4 dk.selfback.selfback | SelfBack / SelfBack / 2,8
+5 com.qobuz.music | Qobuz : Musique & Editorial / Qobuz / 4,6
+6 com.redbacktech.redbackv2 | Redback / Redback Technologies
+7 com.catchbackcards.android | Catchback Cards / Catchback Cards
+8 com.bandainamcogames.dbzdokkanww | DRAGON BALL Z DOKKAN BATTLE / Bandai Namco Entertainment Inc. / 4,5
+## alt_FR_Put_back.html (results parsed: 30; top 8 shown)
+1 com.ackad.putitback | Put It Back : Puzzle photo / ACKAD Developer.
+2 app.putitback.repairlog | Put It Back / WhitesnakeApps / 4,89 €
+3 com.yangmeistudios.backtoback | Back to Back: Party Game / Yangmei Studios
+4 mhashim6.android.putback | Put Back: Lazy Reminder / mhashim6
+5 com.backapp.app | Backapp - Remove back pain / KODE LLC
+6 com.ptwired.backtoyoupt | Back to You / PT Wired Inc.
+7 com.snapchat.android | Snapchat / Snap Inc / 4,4
+8 com.agni.backedapp | Backed: Posture & Back Pain / Agniverse AI
+## alt_FR_Restage.html (results parsed: 29; top 8 shown)
+1 fr.exolis.restage | reSTAGE / ICM portail
+2 com.tinystage.tinystage | TinyStage / Luvu, Inc. / 4,6
+3 com.qvyshift.timer | Stages — Minuteur Sport / Qvyshift LLC
+4 com.thinkczar.rejig | RejiG: Brain Training & Social / RejiG Technologies Inc
+5 com.run.tower.defense | Kingshot / Century Games PTE. LTD. / 4,2
+6 com.sega.ColorfulStage.en | HATSUNE MIKU: COLORFUL STAGE! / SEGA CORPORATION / 4,4
+7 com.stagescloud.homeapp | Stages Studio+ / SPIA Cycling Inc
+8 com.nianticproject.ingress | Ingress / Niantic Spatial Inc / 3,8
+## alt_FR_RoomReset.html (results parsed: 23; top 8 shown)
+1 app.roomreset.room_reset | Room Reset: Tidy & Declutter / Fenix Lab
+2 com.nomadarcade.roomreset | Room Reset: 15 Minute Tidy / Intentionally Creative
+3 app.easymode.chores | Chores : Planning ménage / EasyMode
+4 app.neatpilot.neat_pilot_mobile | Room Organizer AI: Declutter / WebAppsToGo
+5 com.MobilAppsRoomReset | Room Reset / SizzlingGrab
+6 com.unpacking.rooms.decor.makeover | Tidy Room: Decor House / GameSky Lab
+7 insiders.reload.android | Reload: Reset Life & Lock In / Reload App / 5,0
+8 nl.smartinnovationpartners.slidev2 | Slide Gordijnen / Smart Innovation Partners B.V.
+## alt_FR_Roomback.html (results parsed: 29; top 8 shown)
+1 com.tapps.healder | Healder: Exercices mal de dos / t-Apps
+2 com.gamee.gossip.home.story.decor.match3.puzzle | Gossip Town: Puzzle et drame / Gamee Global
+3 com.mergedomhomedesign.game | Mergedom: Jeu de Fusion Maison / Carry1st / 4,3
+4 com.krupa.roomrescuesort | Room Rescue Sort / Krupa Sagar
+5 world.dobra.bearroom | Bear Room: stress relief / DOBRA / 4,7
+6 com.pixery.homeai | Déco Intérieure IA - Renovo / Pixery Bilgi Teknolojileri
+7 com.trappat.realestatecamera | كاميرا العقارات AI: Staging / Block Browser
+8 com.chq.VirtualMemorialDC | WWI Memorial "Virtual Explorer / the Doughboy Foundation
+## alt_GB_AsFound.html (results parsed: 29; top 8 shown)
+1 com.iqoora.asfound | AsFound / iQoora
+2 com.ashafinpro.ashafinpro | ASHA FINPRO / ASHA FINPRO
+3 com.asharfi.asharfifinancial | ASHARFI FINANCIAL HUB / ASHARFI FINANCIAL HUB
+4 com.ashafin.ashafin | Ashafin / ASHA FINANCIAL SERVICES
+5 co.robin.kjzne | Ashirwaad / Education Robin Media
+6 com.allfoundries.allfoundries | AllFoundries / Loven Group B.V.
+7 co.median.android.qdpwqez | ASSHA - CMTF / Entreprise
+8 com.lnfound.mobile.app | LnFound / Ingenum
+## alt_GB_AsItWas.html (results parsed: 29; top 8 shown)
+1 microinvest.Hotessa | Hotessa / Microinvest
+2 com.GravityGames.Ginst | Ginst - Arcade Music Game / Gravity Games Ltd.
+3 pl.asizt.mobile.asizt | ASIZT / Empirias Kancelaria Techniczna Sp. z o. o.
+4 ca.asisoftware.app | ASI Software / ASI Software Inc.
+5 com.camerasideas.instashot | InShot - Video Editor & Maker / InShot Video Editor / 4.8
+6 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4.2
+7 com.google.android.youtube | YouTube / Google LLC / 3.7
+8 com.zhiliaoapp.musically | TikTok: Videos, Music & LIVE / TikTok Pte. Ltd. / 3.9
+## alt_GB_As_It_Was.html (results parsed: 30; top 8 shown)
+1 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4.2
+2 com.spotify.music | Spotify: Music and Podcasts / Spotify AB / 4.3
+3 com.google.android.apps.maps | Google Maps / Google LLC / 3.4
+4 com.google.android.youtube | YouTube / Google LLC / 3.7
+5 com.facebook.katana | Facebook / Meta Platforms, Inc. / 4.5
+6 com.whatsapp | WhatsApp / WhatsApp LLC / 4.6
+7 com.instagram.android | Instagram / Instagram / 4.1
+8 com.android.chrome | Google Chrome / Google LLC / 4.1
+## alt_GB_Placeback.html (results parsed: 30; top 8 shown)
+1 com.playbackbone.android | Backbone — Next-Level Play / Backbone / 4.4
+2 com.androxus.playback | Playback: background play / Androxus / 4.3
+3 uk.co.britishland.myplace | My Place by British Land / Portman Cluster
+4 com.kg.placeb | placeB / placeB - Self Storage
+5 com.bplaced.predatorhx | bplaced / bplaced
+6 com.base69ab3ca3993c695127240c33.app | FindBack : Objets & Animaux / Quentin BOTHET
+7 com.backapp.app | Backapp - Remove back pain / KODE LLC
+8 digital.placed.tenantapp | Placed / Placed GmbH
+## alt_GB_PutBack.html (results parsed: 20; top 8 shown)
+1 com.finandflow.outbackopalsort | Outback Opal Sort / Fin & Flow
+2 me.zone7.outbackace | Outback Ace: Seaplane Rescue / Zone7 Studios
+3 com.outback.android.app824 | Outback Way / The Outback Way APP
+4 com.microsoft.office.outlook | Microsoft Outlook / Microsoft Corporation / 4.3
+5 com.kamin.outbackheroes | Outback Heroes: Tower Defense / Little Stone Games
+6 com.ubercab.eats | Uber Eats: Food and Groceries / Uber Technologies, Inc. / 4.6
+7 com.audible.application | Audible: Audiobooks & Podcasts / Audible, Inc. / 4.6
+8 com.deliveroo.orderapp | Deliveroo: Food & Shopping / Deliveroo / 4.6
+## alt_GB_Put_back.html (results parsed: 30; top 8 shown)
+1 com.ackad.putitback | Put It Back – Picture Puzzle / ACKAD Developer.
+2 app.putitback.repairlog | Put It Back / WhitesnakeApps / £4.19
+3 com.yangmeistudios.backtoback | Back to Back: Party Game / Yangmei Studios
+4 com.backapp.app | Backapp - Remove back pain / KODE LLC
+5 ace.jun.simpleback | Swipe Back / coolAce / 4.1
+6 com.backbuttonapps.onlybackbutton.release | Only Back Button - 1 tap Back / InnovationMoods : Computer Launcher Apps
+7 com.onlyback.backkey.floatbutton | Only Back - Custom Back Button / VPN Fastest
+8 com.verblike.back | Back Workout & Posture Fix / DictionaryAndTranslator / 4.6
+## alt_GB_Restage.html (results parsed: 30; top 8 shown)
+1 fr.exolis.restage | reSTAGE / ICM portail
+2 com.saucer.reStage.android | ReStage / saucer-inc
+3 com.tinystage.tinystage | TinyStage / Luvu, Inc. / 4.3
+4 uk.co.thestage.magazine | The Stage: Theatre News & Jobs / Playbook Media Trading Company Limited / 4.2
+5 com.qvyshift.timer | Stages — Workout Timer / Qvyshift LLC
+6 com.thinkczar.rejig | RejiG: Brain Training & Social / RejiG Technologies Inc
+7 com.rehearser.rehearser3free | Script Rehearser / Engram Ltd / 4.2
+8 com.stagerai | Stager AI Home Virtual Staging / Tramontana Tech SL
+## alt_GB_RoomReset.html (results parsed: 29; top 8 shown)
+1 app.roomreset.room_reset | Room Reset: Tidy & Declutter / Fenix Lab
+2 com.nomadarcade.roomreset | Room Reset: 15 Minute Tidy / Intentionally Creative
+3 com.MobilAppsRoomReset | Room Reset / SizzlingGrab
+4 app.neatpilot.neat_pilot_mobile | Room Organizer AI: Declutter / WebAppsToGo
+5 com.roomclean.checklist | Room Cleaning Checklist / SHONG SING PTE. LTD.
+6 com.tidywell.app | Tidywell: Daily Chore Tracker / Betterday Studios / 4.6
+7 be.cheqroom | Cheqroom - Asset Management / Cheqroom
+8 com.ekinsdrow.roomsy | Roomsy: Home Cleaning Schedule / Ivan Kolchev
+## alt_GB_Roomback.html (results parsed: 14; top 8 shown)
+1 com.SushiStudios.BackroomsDescent | Backrooms Descent: Horror Game / Sushi Studios / 4.3
+2 com.backrooms.horrorgame | Backrooms Horror Game / ART-KAR, LLC / 4.0
+3 com.starmoon.lobby | Backrooms Level 0: The Lobby / star-moon games
+4 com.icemoongames.backroomsanomalylevel4 | Backrooms Anomaly Level 4 / IceMoon Games
+5 com.GrizziStudio.BACKROOMSTheEnd | BACKROOMS: The End / Grizzi Studio
+6 com.MoustacheBanana.BackroomsBuffDoge | Backrooms Buff Doge Horror / Moustache Banana / 4.0
+7 com.hh.backrooms.horror.game | Backrooms: Survival Horror / HH Games
+8 com.MORPH.BackroomsLiminality | Backrooms Liminality / MORPH
+## alt_US_AsFound.html (results parsed: 29; top 8 shown)
+1 com.iqoora.asfound | AsFound / iQoora
+2 com.astound | My Astound / Astound Broadband / 2.8
+3 com.astound.mobile.rcn | Astound Mobile / Astound Broadband / 3.3
+4 com.metaswitch.cp.RCN_Communications_18934 | Astound Phone / Astound Broadband / 3.7
+5 com.ashafinpro.ashafinpro | ASHA FINPRO / ASHA FINPRO
+6 com.fintamath | Fintamath: Fast Math Solver / Fintamath
+7 com.tivo.android.astound | Astound TV+ / Astound Broadband / 2.4
+8 com.tivo.androidtv.astound | Astound TV+ RCN/Grande/WAVE / Astound Broadband / 1.9
+## alt_US_AsItWas.html (results parsed: 30; top 8 shown)
+1 com.ashmusic | AshMusic / lalezar.app / 4.2
+2 com.oceanhouse_media.msomspirituallifecoaching | Awakenings with Iyanla Vanzant / Oceanhouse Media, Inc. / 4.3
+3 com.GravityGames.Ginst | Ginst - Arcade Music Game / Gravity Games Ltd. / 3.9
+4 com.doubleloopgames.sprout | Ashe Cove: A Merge Mystery / Double Twizzle Games
+5 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4.4
+6 com.camerasideas.instashot | Video Editor & Maker - InShot / InShot Video Editor / 4.8
+7 com.google.android.youtube | YouTube / Google LLC / 3.8
+8 com.zhiliaoapp.musically | TikTok - Videos, Shop & LIVE / TikTok Pte. Ltd. / 3.9
+## alt_US_As_It_Was.html (results parsed: 30; top 8 shown)
+1 com.google.android.apps.youtube.music | YouTube Music / Google LLC / 4.4
+2 com.spotify.music | Spotify: Music and Podcasts / Spotify AB / 4.3
+3 com.google.android.apps.maps | Google Maps / Google LLC / 3.5
+4 com.facebook.katana | Facebook / Meta Platforms, Inc. / 4.6
+5 com.whatsapp | WhatsApp / WhatsApp LLC / 4.6
+6 com.google.android.youtube | YouTube / Google LLC / 3.8
+7 com.instagram.android | Instagram / Instagram / 4.0
+8 com.zhiliaoapp.musically | TikTok - Videos, Shop & LIVE / TikTok Pte. Ltd. / 3.9
+## alt_US_Placeback.html (results parsed: 30; top 8 shown)
+1 com.kg.placeb | placeB / placeB - Self Storage
+2 com.androxus.playback | Playback: background play / Androxus / 4.2
+3 com.playbackbone.android | Backbone — Next-Level Play / Backbone / 4.5
+4 com.bplaced.predatorhx | bplaced / bplaced
+5 uk.co.britishland.myplace | My Place by British Land / Portman Cluster
+6 com.base69ab3ca3993c695127240c33.app | FindBack : Objets & Animaux / Quentin BOTHET
+7 digital.placed.tenantapp | Placed / Placed GmbH
+8 com.truebill | Rocket Money - Bills & Budgets / Rocket Money - Bills & Budgets / 4.5
+## alt_US_PutBack.html (results parsed: 20; top 8 shown)
+1 com.outback.tampa | 
+2 com.starbucks.mobilecard | Starbucks / Starbucks Coffee Company / 4.8
+3 com.dd.doordash | DoorDash: Food, Grocery, More / DoorDash / 4.7
+4 com.relevantmobile.texasroadhouse | Texas Roadhouse / Texas Roadhouse, Inc / 4.8
+5 com.yelp.android | Yelp: Food, Delivery & Reviews / Yelp, Inc / 4.6
+6 com.ubercab.eats | Uber Eats: Food and Grocery / Uber Technologies, Inc. / 4.7
+7 com.doordash.driverapp | DoorDash - Dasher / DoorDash / 4.5
+8 com.opentable | OpenTable: Dining Reservations / OpenTable / 4.6
+## alt_US_Put_back.html (results parsed: 30; top 8 shown)
+1 app.putitback.repairlog | Put It Back / WhitesnakeApps / $4.59
+2 com.yangmeistudios.backtoback | Back to Back: Party Game / Yangmei Studios / 3.4
+3 com.backapp.app | Backapp - Remove back pain / KODE LLC
+4 com.backrehabfinal | Back Rehab: Spine Pain Relief / DobroLabs
+5 com.nianticlabs.pokemongo | Pokémon GO / Scopely Explore, Inc. / 3.4
+6 ace.jun.simpleback | Swipe Back / coolAce / 4.5
+7 com.kashkick.kashkickapp | KashKick: Get paid to have fun / Besitos Corporation LLC / 4.5
+8 com.badoo.mobile | Badoo Dating App: Meet & Date / Badoo / 4.0
+## alt_US_Restage.html (results parsed: 29; top 8 shown)
+1 fr.exolis.restage | reSTAGE / ICM portail
+2 com.saucer.reStage.android | ReStage / saucer-inc
+3 com.qvyshift.timer | Stages — Workout Timer / Qvyshift LLC
+4 com.mystage.th | MyStage / mystage.th
+5 com.tinystage.tinystage | TinyStage: Voice Act Rewards / Luvu, Inc. / 3.8
+6 com.stagescloud.homeapp | Stages Studio+ / SPIA Cycling Inc / 2.6
+7 com.thinkczar.rejig | RejiG: Brain Training & Social / RejiG Technologies Inc
+8 com.bzzyczynio.rkotest | Resus Time / Stowarzyszenie Forum Intensywnej Terapii
+## alt_US_RoomReset.html (results parsed: 28; top 8 shown)
+1 app.roomreset.room_reset | Room Reset: Tidy & Declutter / Fenix Lab
+2 com.nomadarcade.roomreset | Room Reset: 15 Minute Tidy / Intentionally Creative
+3 com.MobilAppsRoomReset | Room Reset / SizzlingGrab
+4 app.neatpilot.neat_pilot_mobile | Room Organizer AI: Declutter / WebAppsToGo / 4.3
+5 com.roomclean.checklist | Room Cleaning Checklist / SHONG SING PTE. LTD.
+6 com.settle.app | Settle: Nervous System Reset / Sola Studios / 4.6
+7 io.manolis.adhd | Panic Clean: ADHD Room Timer / APHVN
+8 be.cheqroom | Cheqroom - Asset Management / Cheqroom / 3.6
+## alt_US_Roomback.html (results parsed: 10; top 8 shown)
+1 com.SushiStudios.BackroomsDescent | Backrooms Descent: Horror Game / Sushi Studios / 4.5
+2 com.backrooms.horrorgame | Backrooms Horror Game / ART-KAR, LLC / 3.3
+3 com.MoustacheBanana.BackroomsBuffDoge | Backrooms Buff Doge Horror / Moustache Banana / 4.3
+4 com.GrizziStudio.BACKROOMSTheEnd | BACKROOMS: The End / Grizzi Studio
+5 com.starmoon.lobby | Backrooms Level 0: The Lobby / star-moon games
+6 com.icemoongames.backroomsanomalylevel4 | Backrooms Anomaly Level 4 / IceMoon Games
+7 com.icemoongames.backroomslostfootagelevel1 | Backrooms Lost Footage Level 1 / IceMoon Games / 2.5
+8 com.MORPH.BackroomsLiminality | Backrooms Liminality / MORPH
+## name_DE_HandBack_app.html (results parsed: 30; top 8 shown)
+1 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4,6
+2 com.catchbackcards.android | Catchback Cards / Catchback Cards
+3 dk.selfback.selfback | SelfBack / SelfBack
+4 com.codejoy.clapback.aos | ClapBack -Klatschen zum Finden / CodeJoy / 3,7
+5 com.carerhandover.app | Carer Handover Sheet / NovaMax Apps
+6 com.handover.pdi | Handover: Car PDI and Rental / zSellr (OPC) Private Limited
+7 com.pepsin.handover | Handover / SmartTeku
+8 com.handover.clientreports | Handover: Arbeitsbericht PDF / Mathieu Bolard
+## name_DE_Hand_back.html (results parsed: 30; top 8 shown)
+1 com.yangmeistudios.backtoback | Back to Back: Party Game / Yangmei Studios
+2 com.magic.hand.control.tracking.gesture.maker | Hand Control - Gesture Master / Mobile Smart Growth / 4,3
+3 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4,6
+4 app.meiiapp.hansen | Backbord / meiiapp / 4,6
+5 com.imagineear.handtherapy | Hand Therapy / Imagineear ltd
+6 com.handbattle.gesturearena.game | Hand Control: Hand Battles / GjangHa
+7 com.twofrogs.twovsrobots | Back 2 Back: 2-Spieler-Koop / Two Frogs / 4,2
+8 com.hand.control.card.maker | Hand Control: Magic Card Maker / GjangHa / 3,7
+## name_DE_Handback.html (results parsed: 30; top 8 shown)
+1 com.catchbackcards.android | Catchback Cards / Catchback Cards
+2 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4,6
+3 com.twobrightsparks.SyncBackTouch | SyncBack Touch / 2BrightSparks Pte. Ltd. / 4,3
+4 dk.selfback.selfback | SelfBack / SelfBack
+5 com.redbacktech.redbackv2 | Redback / Redback Technologies
+6 com.hipoint.snipbackai | SnipBack / HiPOINT
+7 com.codejoy.clapback.aos | ClapBack -Klatschen zum Finden / CodeJoy / 3,7
+8 com.inforcegames.blackdeck | Black Deck - Das Kartenspiel / SayGames Ltd / 4,0
+## name_FR_HandBack_app.html (results parsed: 29; top 8 shown)
+1 dk.selfback.selfback | SelfBack / SelfBack / 2,8
+2 com.catchbackcards.android | Catchback Cards / Catchback Cards
+3 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4,8
+4 com.hipoint.snipbackai | SnipBack / HiPOINT
+5 com.codejoy.clapback.aos | Tapez & Siffler pour trouver / CodeJoy / 3,9
+6 com.idealofmed.hairtransplantation | Hair Back App / Age Back Co.
+7 com.imyfone.dback | D-Back: Data Recovery Tool / Wheatfield Guard Technology Co., Ltd.
+8 com.redbacktech.redbackv2 | Redback / Redback Technologies
+## name_FR_Hand_back.html (results parsed: 13; top 8 shown)
+1 air.conectagames.handandfoot | Canasta Hand and Foot / ConectaGames.com
+2 com.yangmeistudios.backtoback | Back to Back: Party Game / Yangmei Studios
+3 com.worldonecommunication.handandfootcanasta | Canasta Hand & Foot : Gros jeu / WorldOneCom
+4 com.magic.hand.control.tracking.gesture.maker | Hand Control - Gesture Master / Mobile Smart Growth / 4,5
+5 com.imagineear.handtherapy | Hand Therapy / Imagineear ltd
+6 com.handbattle.gesturearena.game | Hand Control: Hand Battles / GjangHa
+7 com.handstandacademyonline | Online Handstand Academy / Online Handstand Academy
+8 com.android.chrome | Google Chrome / Google LLC / 4,1
+## name_FR_Handback.html (results parsed: 29; top 8 shown)
+1 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4,8
+2 com.catchbackcards.android | Catchback Cards / Catchback Cards
+3 dk.selfback.selfback | SelfBack / SelfBack / 2,8
+4 com.redbacktech.redbackv2 | Redback / Redback Technologies
+5 com.inforcegames.blackdeck | Black Deck / SayGames Ltd / 4,2
+6 com.hipoint.snipbackai | SnipBack / HiPOINT
+7 com.base69ab3ca3993c695127240c33.app | FindBack : Objets & Animaux / Quentin BOTHET
+8 com.idealofmed.hairtransplantation | Hair Back App / Age Back Co.
+## name_GB_HandBack_app.html (results parsed: 30; top 8 shown)
+1 com.driverhandbook.driverhandbook2 | The Driver Handbook / The Handbook Group Limited / 3.9
+2 com.khcrbxqkyyof.handbackhqiqkr | Handback / Caldera Notch Consortium
+3 com.thehandbookgroup.app | The Handbook / The Handbook Group Limited
+4 dev.anaes.qrh | Quick Reference Handbook (QRH) / Matt Round / 4.9
+5 com.innotech.roadsignsquiz | DMV Practice Test 2026: Permit / InnoTech Apps
+6 com.lunar.ntsaprep | NTSA Questions & Answers 2026 / Stephen Ndegwa
+7 com.backmarket | Back Market: Refurbished Tech / Back Market / 4.7
+8 com.shopping.handbag.purses.shoppingonline.onlineshopping.coachbags.bags | Cheap bags, purses, backpacks / MarcusBohlig
+## name_GB_Hand_back.html (results parsed: 30; top 8 shown)
+1 com.happyverse.mehndidesign | Mehendi Designs Henna Tattoos / Happy-verse
+2 com.android.chrome | Google Chrome / Google LLC / 4.1
+3 com.google.android.apps.subscriptions.red | Google One / Google LLC / 3.8
+4 com.sec.android.app.sbrowser | Samsung Browser / Samsung Electronics Co.,  Ltd. / 4.1
+5 com.mobile.legends | Mobile Legends: Bang Bang / MOONTON / 3.9
+6 fr.vinted | Vinted: Shop & sell pre-loved / Vinted / 4.2
+7 com.meesho.supply | Meesho: Online Shopping App / Meesho / 4.5
+8 com.boundless.jawaker | Jawaker Hand, Tarneeb & Trix / Jawaker / 4.7
+## name_GB_Handback.html (results parsed: 29; top 8 shown)
+1 com.khcrbxqkyyof.handbackhqiqkr | Handback / Caldera Notch Consortium
+2 com.catchbackcards.android | Catchback Cards / Catchback Cards / 4.0
+3 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4.7
+4 com.redbacktech.redbackv2 | Redback / Redback Technologies
+5 com.codejoy.clapback.aos | ClapBack-Clap to find my phone / CodeJoy / 3.9
+6 com.twobrightsparks.SyncBackTouch | SyncBack Touch / 2BrightSparks Pte. Ltd. / 3.8
+7 com.hipoint.snipbackai | SnipBack / HiPOINT
+8 dk.selfback.selfback | SelfBack / SelfBack
+## name_US_HandBack_app.html (results parsed: 14; top 8 shown)
+1 com.radsoftinc.handback | Handback / Rad Soft
+2 com.lunar.ntsaprep | NTSA Questions & Answers 2026 / Stephen Ndegwa
+3 com.bmwgroup.driversguide.usa | BMW Driver's Guide / BMW / 4.2
+4 com.istack.electrichandbook | Electrician Handbook: Wiring / iStack
+5 com.google.android.apps.youtube.producer | YouTube Create: Video editor / Google LLC / 4.7
+6 com.belk.android.belk | Belk – Shopping App / Belk / 3.7
+7 com.panera.bread | Panera Bread / Panera Bread / 4.9
+8 com.arbys.android.arbysapp | Arby’s - Pickup or Delivery / Arby's Restaurant Group, Inc. / 4.6
+## name_US_Hand_back.html (results parsed: 14; top 8 shown)
+1 com.happyverse.mehndidesign | Mehendi Designs Henna Tattoos / Happy-verse / 4.8
+2 com.radsoftinc.handback | Handback / Rad Soft
+3 com.yangmeistudios.backtoback | Back to Back: Party Game / Yangmei Studios / 3.4
+4 com.twofrogs.twovsrobots | Back2Back: 2 Player Co-op Game / Two Frogs / 4.6
+5 com.magic.hand.control.tracking.gesture.maker | Hand Control - Gesture Master / Mobile Smart Growth / 4.5
+6 com.onehandcontrol.app | One Hand Control: Gestures / Nir Paniri / 4.6
+7 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4.5
+8 flud.fludnav.fludnavbar | Swipe Back Navigation Gesture / Balint Infotech / 3.8
+## name_US_Handback.html (results parsed: 30; top 8 shown)
+1 com.radsoftinc.handback | Handback / Rad Soft
+2 com.catchbackcards.android | Catchback Cards / Catchback Cards / 4.5
+3 com.codejoy.clapback.aos | ClapBack-Clap to find my phone / CodeJoy / 4.1
+4 com.twobrightsparks.SyncBackTouch | SyncBack Touch / 2BrightSparks Pte. Ltd. / 3.3
+5 com.lance.dualn_back | Dual N-Back Ultimate / neurolance / 4.5
+6 com.redbacktech.redbackv2 | Redback / Redback Technologies
+7 dk.selfback.selfback | SelfBack / SelfBack
+8 com.handbattle.gesturearena.game | Hand Control: Hand Battles / GjangHa

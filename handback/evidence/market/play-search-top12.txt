@@ -1,0 +1,431 @@
+# Google Play search result cards, fetched logged-out 2026-12-15 (UTC). Order = order in served HTML.
+# Ratings/prices are as rendered on the card; empty = not shown.
+## search2_DE_Möbel_zurückstellen.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 moebel.de | moebel.de: Möbel, Deko, Lampen / moebel.de Einrichten & Wohnen GmbH / 4,2
+2 de.roller.twa | ROLLER - Möbel & Coupons / ROLLER GmbH & Co. KG / 3,0
+3 de.swf.colourdesigner | SWF Colour Designer / SCHÖNER WOHNEN-Farbe / 1,2
+4 de.truncad.trunapp | Möbel planen mit TrunAPP / TrunCAD GmbH / 2,9
+5 com.xxxlutz.app | Mein XXXLutz / XXXLutz KG / 2,8
+6 com.furniture.ai | Furniture AI: Möbel gestalten / Emre Baris Goktogan
+7 eizu.shelf | Shelving Unit Closet Maker Pro / Eizuberg
+8 com.futureplan.wardrobedesigner | Closet Design App / Future Plan Co Pty Ltd
+9 de.hutterunger.muellerditschlerapp | Modehaus Müller-Ditschler / Hutter & Unger GmbH / 4,0
+10 com.melnyk.shafa | Wardrobe Designer: Schrank 3D / Melnyk
+11 com.lascade.wallpaper | Paint My Wall・Farbe Anzeigen / Lascade / 3,8
+12 fr.moblo | Moblo – Möbelplaner 3D / MYTIforge / 4,1
+## search2_DE_Raumübergabe_Checkliste.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 de.wohnungscheck.app | Übergabe-App: WohnungsCheck / Wohnungscheck / 4,3
+2 com.flatastic.app | Haushalt & WG App - Flatastic / Flatastic / 4,6
+3 io.hometasker.android | Putzplan & Haushaltsplaner App / HOME TASKER - CLEANING SCHEDULE ORGANIZER LTD / 4,2
+4 com.ventodigitale.homehunter | Home Hunter – Haus Checkliste / Vento Digitale
+5 com.woohoosoftware.simpletravelchecklist | Packliste: Reise-Checkliste / Woohoo Software
+6 com.YRH.PackPoint | PackPoint Reisepackliste / Wawwo / 4,2
+7 com.happyverse.todolist | To-do-Liste: Tagesplaner / Happy-verse
+8 com.tasks.android | Aufgaben: Aufgabenliste / Pocket Brilliance Limited / 4,8
+9 com.youreducationalapp.cleaning_schedule | Dein Putzplan - Aufräumen / Educational quizzes / 4,5
+10 com.junhwank.habitjar | Gewohnheiten, To-Dos: HabitJar / SmallQuest Studio / 4,8
+11 app.dailychecklist | Daily Checklist - Aufgaben / Naoki Otsu / 4,2
+12 glocal.xcite.flutter | X-CITE IMMO Wohnungsübergaben / X-CITE / 4,1
+## search2_FR_plan_de_salle_photo.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.bo.fotoo | Fotoo - Cadre photo diaporama / Bopp Studio / 3,9
+2 com.kvadgroup.photostudio | Photo Studio: Éditeur photo / KVADGroup App Studio / 4,7
+3 nz.co.activedevelopment.picframe_android | PicFrame - Photo Collage Maker / Active Development / 3,9
+4 com.uniquepixelstudio.phinsh.collagemaker | Phinsh: Montage Photo Collage / Unique Pixel Studio / 4,7
+5 com.lascade.pico | Pico・Photo Organizer / Lascade
+6 com.digitalpalette.pizap | piZap: Design & Edit Photos / piZap / 4,1
+7 com.kvadgroup.photostudio_pro | Photo Studio PRO Montage photo / KVADGroup App Studio / 4,7 / 49,99 €
+8 jp.mydns.dream_soft.tabletphotoframe | Tablet de Photo Frame / Naka-Kazz
+9 photocollage.photoeditor.collagemaker | Montage Photo & Collage Photo / Photo Editor & Collage Maker / 4,9
+10 com.collagemaker.photoframes.editor.ai.bg.changer | Créateur de Collages & Cadres / ETOS Way
+11 com.photopills.android.photopills | PhotoPills / PhotoPills, SL / 4,6 / 10,99 €
+12 com.palmeralabs.photo_frames.wall_photo_frames | Bois Cadres photo murale / Palmera Labs / 4,2
+## search2_FR_remise_en_place_mobilier.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.homemagic.ai.design.editor.app | AI Home Design: Magic Remodel / Pham Kieu Oanh
+2 me.by.make | MakeByMe / Dassault Systèmes SE / 4,1
+3 ai.reimage.remodel | Remodel AI - Home Design / ReImage AI Inc. / 4,4
+4 com.furniture.ai | Furniture AI: Relooker meubles / Emre Baris Goktogan
+5 com.houzz.app | Houzz Décoration et rénovation / Houzz Inc. / 4,5
+6 in.loop.hdmakeover | Home Design Makeover / Storm8 Studios / 4,4
+7 pro.airemodel.android | AI Remodel: Déco & Maison 3D / PulseApps Solutions OÜ / 4,2
+8 com.nar.royaldecor | Royal Decor: Design & Makeover / Narcade / 4,5
+9 com.housedecor.match3game | Dream Decor：Makeover Match / LETS FUN - publisher of match 3 puzzle game / 4,7
+10 com.mansionmakeover | Déco Maison Match 3 Puzzle / PALCY GAMES / 4,5
+11 com.home24.android | home24 | Meubles lampes & déco / home24 SE / 4,6
+12 ai.home.room.designer | Décoration Intérieur・AI Design / GRIMLAX TRADE, S.L.
+## search2_US_furniture_placement_photo.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.bookmari.measure | Furniture Layout: Room Planner / Bookmari / 3.8
+2 com.houzz.app | Houzz - Home Design & Remodel / Houzz Inc. / 4.6
+3 com.wallpicture.full | WallPicture2 - Art room design / Milan Zarecky / 3.8
+4 com.planner5d.planner5d | Planner 5D: AI Home Design / Planner 5D / 4.5
+5 ai.interior.design.home.renovation.app | AI Home Design: Interior DecAI / Smart AI DEV / 4.6
+6 com.drawingdata.funiturelayoutai | Furniture Layout AI / DrawingData
+7 interior.home.design.ai | Home AI - AI Interior Design / HubX / 4.3
+8 me.by.make | MakeByMe: 3D Furniture Design / Dassault Systèmes SE / 3.9
+9 co.appnation.interiordesigner | Arch - AI Home Design / APPNATION AS / 4.3
+10 co.techpositive.photosplit | Grid Maker: PhotoSplit / Tech+Beyond / 4.3
+11 com.icandesignapp.all | Home Planner AI: Room Interior / Room Planner Ltd / 4.0
+12 ai.home.room.designer | Home Interior Decor: AI Design / GRIMLAX TRADE, S.L. / 4.4
+## search2_US_put_things_back_where_they_were.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 io.betidy.BeTidy | BeTidy: Home Cleaning Schedule / BeTidy GmbH / 4.5
+2 app.neatpilot.neat_pilot_mobile | Room Organizer AI: Declutter / WebAppsToGo / 4.3
+3 com.tidywell.app | Tidywell: Daily Chore Tracker / Betterday Studios / 4.4
+4 com.miquelcms.homeorganizer | Find my stuff: Home inventory / Miquel Martinez / 4.8
+5 com.google.android.keep | Google Keep - Notes and lists / Google LLC / 4.7
+6 app.sweepy.sweepy | Sweepy: Home Cleaning Schedule / Appsent / 4.5
+7 com.prismtree.sponge | Sponge - Gallery Cleaner / prismtree / 4.5
+8 com.CircleGames.TidyRoom | Tidy Room! / Circle Games Teknoloji A.Ş. / 4.6
+9 com.sinyee.babybus.organized | Baby Panda Gets Organized / BabyBus / 3.9
+10 com.socialnmobile.dictapps.notepad.color.note | ColorNote Notepad Notes / Notes / 4.9
+11 com.FlyLady.Premium | FlyLady: Routines & Cleaning / FlyLadyPlus / 4.3
+12 com.snapchat.android | Snapchat / Snap Inc / 4.1
+## search2_US_venue_walkthrough_checklist.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 wedding.planner.checklist | Wedding Planner Checklist / StarBirds Studio
+2 com.weddingrsvpresponse | Wedding Planner & Budget Tools / Nerdsway IT Consulting Inc.
+3 com.tanzsoft.tullebook | Wedding Checklist - TulleBook / tanzsoft
+4 com.checklist.android | Checklist: Tasks & Routines / Checklist.com / 2.0
+5 com.birthdayparty.eventplanner | Event Planner - Wedding, Party / Money Saver & Shopping List & Event Planner / 4.2
+6 com.sitters.managemywedding | Manage My Wedding Planner / Yvette Sitters / 4.2
+7 app.mywed.android | Wedding Planner App – MyWed / Wedding Planner App / 4.4
+8 com.wasmylearnapps.weddingplanner | Wedding Planner & Countdown / wasmy learn  apps
+9 com.atelier.weddingview | Venue - Wedding 3D Planner / 주식회사 아틀리에마티에르
+10 fi.someset.haat | I Do Plan: Wedding Planner / Someset Oy
+11 com.planne.planne | Planne: Wedding Planner / SpesTech
+12 com.htmedia.weddingplan | Wedding Budget Tracker, Guests / HTMedia
+## search_DE_Event_Aufbau_Checkliste.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.tasks.android | Aufgaben: Aufgabenliste / Pocket Brilliance Limited / 4,8
+2 app.topevent.android | Eventplaner: Geburtstag, Party / Wedding Planner App / 3,7
+3 com.useguestlist.guestlist | Guestlist: Event Check-In App / Pixable s.r.o.
+4 com.birthdayparty.eventplanner | Event- & Hochzeitsplaner / Money Saver & Shopping List & Event Planner
+5 com.amitech.alleventsorg | Event Manager - AllEvents / Amitech Business Solutions / 4,1
+6 com.pocketbrilliance.reminders | Erinnerungen: To-Do-Liste / Pocket Brilliance Limited / 4,4
+7 com.ssrc.appfiesta | Party Planner & Guest List / SSRC
+8 com.happyverse.todolist | To-do-Liste: Tagesplaner / Happy-verse
+9 com.fexo.event_planner | Event Planner App & Organizer / Fexo FZC LLC
+10 todolist.scheduleplanner.dailyplanner.todo.reminders | To-Do List - Schedule Planner / Dairy App & Notes & Audio Editor & Voice Recorder / 4,8
+11 com.simpletix.boxoffice | Event Organizer / Simpletix.com LLC
+12 com.splendapps.splendo | To Do Liste / Splend Apps / 4,5
+## search_DE_Foto_beschriften_Checkliste.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.picdiary.app | PicDiary: Mein Foto Tagebuch / Benedikt Kehl-Waas / 4,9
+2 com.textonphoto.writeonphotos | Text auf Foto-Bild beschriften / Simple & Easy / 3,6
+3 com.organize.data | Picture Notes - Visual Notepad / Nebulae GCV / 3,7
+4 image.text.addtext.textonphoto | Text auf Foto / Coolexp / 4,8
+5 com.lensoft.photonotes | Fotonotizen Plus / Lensoft / 3,1
+6 com.nand.addtext | Text auf Foto hinzufügen / Nareck / 4,6
+7 com.text.art.addtext.textonphoto | Text auf Foto・Schrift auf Bild / ZipoApps / 4,5
+8 com.winterso.markup.annotable | iMarkup: Foto: Text & Zeichnen / Winterso Team / 4,5
+9 com.HighTouch.SafeNotes | Safe Notes -Hide notes, images / HighTouch Innovation / 4,5
+10 com.irisstudio.textopro | TEXTO Pro - Schreiben on Fotos / Iris Studios and Services / 4,8
+11 com.addtextonphoto.quotecreator | Text auf Foto hinzufügen / Galaxy studio apps / 4,5
+12 com.youthhr.phonto | Phonto - Text auf Fotos / youthhr / 4,6
+## search_DE_Inventar_Checkliste_Foto.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.picdiary.app | PicDiary: Mein Foto Tagebuch / Benedikt Kehl-Waas / 4,9
+2 com.lascade.pico | Pico・Photo Organizer / Lascade
+3 com.organize.data | Picture Notes - Visual Notepad / Nebulae GCV / 3,7
+4 de.regerapps.checklist | 1aChecklist - Todo Checkliste / Simon Reger / 4,5
+5 com.lensoft.photonotes | Fotonotizen Plus / Lensoft / 3,1
+6 com.martinguillon.internshipfirstapp | einfache Liste / -Martin Guillon
+7 co.slidebox | Slidebox - Photo Cleaner / Slidebox LLC / 4,5
+8 com.checklist.android | Checklist: Aufgaben & Routinen / Checklist.com / 3,5
+9 social.onelife | Dots Memories: Deine Story / Dots dot calendar / 4,0
+10 dev.koalalab.storeandforget | Store & Forget: Inventar / Hyper Koala Studio
+11 com.myheritage.photos | Fotoscanner von ReImagine / MyHeritage.com / 4,2
+12 com.shapkindev.checklistbucketlistchallenge | Bucket List: Planer & Aufgaben / ShapkinDev - My Games And Apps
+## search_DE_Inventar_Fotos.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 us.mitene | FamilyAlbum: Fotos & Videos / MIXI, Inc. / 4,7
+2 photocollage.photoeditor.collagemaker | Collage Erstellen-Foto Collage / Photo Editor & Collage Maker / 4,8
+3 photoeditor.layout.collagemaker | Fotocollagen - Fotobearbeitung / Photo Editor & Collage Maker / 4,8
+4 com.lascade.pico | Pico・Photo Organizer / Lascade
+5 ru.tech.imageresizershrinker | Image Toolbox - Edit & Convert / ProgiX / 4,7
+6 social.onelife | Dots Memories: Deine Story / Dots dot calendar / 4,0
+7 co.slidebox | Slidebox - Photo Cleaner / Slidebox LLC / 4,5
+8 com.capty.wedbox | Die Hochzeits-Fotoapp - Wedbox / Wedsly Group / 2,8
+9 mobi.charmer.fotocollage | Foto Collage-Bilder Bearbeiten / Pic Collage Maker & Photo Editor / 4,8
+10 com.cardinalblue.piccollage.google | PicCollage: Bilder Bearbeiten / Cardinal Blue Software, Inc. / 4,6
+11 com.zombodroid.imagecombinerfree | Image Combiner & Editor / ZomboDroid / 3,6
+12 ai.photo.generator.editor.fotos.ai.image.app.free | KI-Bilder & KI-Video - Muselab / Shotcut Video Workshop / 4,5
+## search_DE_Raum_Inventar.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.chestersw.homelist | Inventar & Einkäufe : InvenDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+2 ro.bino.inventory | Mobile Inventory: Inventur / Bino Solutions / 4,1
+3 se.filimundus.inventioneers | Inventioneers / Filimundus AB / 4,2
+4 com.ppapps.collections | Sammlungen & Inventar / Pavel Poley / 4,5
+5 com.syndustry | Inventar / Inventar
+6 com.miquelcms.homeorganizer | Hausinventar - Find my stuff / Miquel Martinez / 4,8
+7 inventree.inventree_app | InvenTree / Oliver Walters / 4,7 / 8,99 €
+8 dev.koalalab.storeandforget | Store & Forget: Inventar / Hyper Koala Studio
+9 com.stockmanagment.next.app | Lager & Inventar Einfach:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+10 com.foton.MobileInventory | Mobile Inventar PRO / FotonApps / 3,4
+11 ch.pala.resources | Resources: Business Tycoon GPS / BITLANTIS / 4,6
+12 com.wah.inventaire | Inventaire facile / Warinium
+## search_DE_Umzug_Inventar.html (results parsed: 29; top 12 shown; fields: package | visible card text)
+1 de.scalan.movingbox | UMZUGSKARTONS & Home‑Inventory / SCALAN Internet solutions / 4,4
+2 com.smartpacks | SmartPacks: Inventar & Umzug / SmartPacks
+3 dev.koalalab.storeandforget | Store & Forget: Inventar / Hyper Koala Studio
+4 com.ppapps.collections | Sammlungen & Inventar / Pavel Poley / 4,5
+5 de.jenssdroid.umzug | Umzugs-Checkliste & Planer / jenssdroid
+6 com.chestersw.homelist | Inventar & Einkäufe : InvenDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+7 com.stockmanagment.next.app | Lager & Inventar Einfach:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+8 ro.bino.inventory | Mobile Inventory: Inventur / Bino Solutions / 4,1
+9 com.miquelcms.homeorganizer | Hausinventar - Find my stuff / Miquel Martinez / 4,8
+10 com.stockmanagment.online.app | Handel & Bestand Online:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,5
+11 com.threedrop.three_drop | Thingiverse Printables | 3Drop / HenryWu / 4,8
+12 com.zoho.inventory | Bestandsverwaltungsapp – Zoho / Zoho Corporation / 4,5
+## search_DE_Vorher_Nachher_Foto.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 photo.editor.photoeditor.photoeditorpro | Bildbearbeitung - Polish / InShot Inc. / 4,8
+2 com.tuanfadbg.trackprogress.beforeafterimage | Fotofortschritt:Vorher-Nachher / FA developer / 3,7
+3 tap.photo.boost.restoration | PhotoBoost KI Foto-Verbesserer / Tap AI / 4,5
+4 com.linecorp.b612.android | B612 AI Photo&Video Editor / SNOW Corporation / 3,9
+5 com.commsource.beautyplus | BeautyPlus-Selfie Photo Editor / PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD. / 4,5
+6 hu.rsc.photo.before.after | Vorher Nachher Foto – Then&Now / Red Staff Corp.
+7 com.cyberlink.photodirector | PhotoDirector: Foto bearbeiten / Cyberlink Corp / 4,0
+8 com.sarafan.sidly | Sidly Before After Photo Video / Sarafan Mobile Limited / 4,1
+9 com.scaleup.photofx | PhotoApp - KI-Foto-Optimierung / ScaleUp / 4,0
+10 com.photomyne | Fotoscanner App von Photomyne / Photomyne Ltd. / 4,1
+11 jp.naver.linecamera.android | LINE Camera: Foto-Editor / SNOW Corporation / 3,7
+12 photocollage.photoeditor.collagemaker | Collage Erstellen-Foto Collage / Photo Editor & Collage Maker / 4,8
+## search_DE_before_after_photo.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.fancygames.beforeafter | Before/After: Vorher Nachher / Fancygames Ltd
+2 com.bodoss.beforeafter | Diff Vorher Nachher Video Coll / Brain Vault / 4,2
+3 com.tuanfadbg.trackprogress.beforeafterimage | Fotofortschritt:Vorher-Nachher / FA developer / 3,7
+4 com.zombler.app | Before and After Photos / Zombler
+5 com.sarafan.sidly | Sidly Before After Photo Video / Sarafan Mobile Limited / 4,1
+6 com.vetrov.beforeafter | Before & After: Photo Compare / Mysterious Apps LLC
+7 com.ssa.beforeafter_android | Vorher Nachher Before After / Before & After / 4,6
+8 com.adobe.lrmobile | Lightroom Foto & Video-Editor / Adobe / 4,3
+9 de.mohrin.beforeafter | BeforeAfter Auto Align / Gordon Mohrin
+10 photocompare.beforeafterapp.beforeafter | Before After Before-After / VSB DEVS
+11 com.nexperlabmedia.progresspics | Vorher-Nachher-Fotos / 주식회사 넥스퍼랩
+12 com.maglevevents.beforeafterapp | Before & After App / Maglev Events
+## search_DE_property_inspection.html (results parsed: 29; top 12 shown; fields: package | visible card text)
+1 com.radweb.pi | Property Inspect / Radweb
+2 nz.co.myrent.myInspections | myInspections / myInspections
+3 com.cleanutilityapps.moveinspection | Rental Property Inspection / Clean Utility Apps
+4 site.propertyinspectionbook.app | Property Inspection Book / Studifsm
+5 com.embedded_factory.property_360 | Property360 – Inspektion / Embedded Factory
+6 com.radweb.ibremote | Live Inspection / Radweb
+7 com.boluga.condition | Property Inspection: Condition / Boluga
+8 com.jrs.homeinspection | Hausinspektion und -wartung / Inspection Maintenance Work Order App
+9 com.homeinspectorpro.mobile | Home Inspector Pro Mobile / Home Inspector Pro
+10 com.tradebeyond.assure.p10 | Inspection Pro / CBX Software Limited
+11 com.myproperty.user | My Property / My Property QR
+12 com.ezhomeinspectionsoftware | EZ Home Inspection / EZ Home Inspection Software
+## search_DE_room_inventory.html (results parsed: 29; top 12 shown; fields: package | visible card text)
+1 com.vibesoftllc.roombyroom | Room by Room: Home Inventory / Vibesoft LLC
+2 com.miquelcms.homeorganizer | Hausinventar - Find my stuff / Miquel Martinez / 4,8
+3 com.sanva.roomkeep | Roomkeep: Room Inventory / 三娃软件开发
+4 com.nexperlabmedia.homeinventory | Hausinventar-Archiv / 주식회사 넥스퍼랩
+5 com.willowcy.stockroom | Stockroom: Inventory Scanner / Willowcy
+6 jp.co.wasabiapps.myinventory | My Inventory – Home Tracker / Wasabi Applications (わさびアプリ) / 2,99 €
+7 kurapro.jp | KuraPro - Inventory Manager / BizNode Inc.
+8 com.foton.MobileInventory | Mobile Inventar PRO / FotonApps / 3,4
+9 com.chestersw.homelist | Inventar & Einkäufe : InvenDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+10 net.twisterrob.inventory | Magic Home Inventory / Róbert Papp (TWiStErRob) / 4,3
+11 chenige.chkchk.wairz | HouseBook - Home Inventory / Cameron Henige / 4,5
+12 com.ilyas.ilyasapps.homeinventory | Home Inventory: Room Tracker / Mobilia Apps
+## search_DE_Übergabeprotokoll.html (results parsed: 29; top 12 shown; fields: package | visible card text)
+1 de.wohnungscheck.app | Übergabe-App: WohnungsCheck / Wohnungscheck / 4,3
+2 de.clickshop.uebergabeklar | Übergabeprotokoll / Clickshop
+3 de.igomobile.uebergabeprotokoll | Übergabe - Übergabeprotokolle / Ilya Gorodnyanskiy
+4 com.krvtd.krv_mobility_handover_start | KFZ Übergabeprotokoll start / KRV Mobility Solutions
+5 com.krvtd.krv_mobility_handover | KFZ Übergabeprotokoll pro / KRV Mobility Solutions / 21,99 €
+6 de.uebergabe.app | Übergabe / Übergabe | Medien für die Pflege / 5,0
+7 eu.kandybstudio.wohnzettel | Übergabeprotokoll: Wohnzettel / Kandyb Studio
+8 de.reivi.maengellog | Übergabeprotokoll Wohnung / ReiVi
+9 com.planifyminds.wohnungsuebergaben | Übergabeprotokoll Übergabeheld / PlanifyMinds
+10 com.raul.wohnungsprotokoll | Wohnungsprotokoll / Raul Speck
+11 com.comdatec.uebergabe | Übergabeprotokoll Mietwohnung / comdatec Apps
+12 at.adstern.uebergabeprotokoll | Übergabeprotokoll & Kaution / AdStern
+## search_FR_annotation_photo_checklist.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.snapmarkup | Annotation instantanée / Photo & Video Editors - Instant Solution / 4,2
+2 com.tasakiapps.photo.marker.annotable.tools | Photo Skitch : Annoter Photos / TasakiApps / 4,1
+3 com.dvg.picmarkup | Photo Markup: Draw & Annotate / DVG Tech Apps
+4 com.winterso.markup.annotable | iMarkup: Marquer sur la photo / Winterso Team / 4,5
+5 com.appculus.android.apps.snag.snaglist.snagid | SnagID - Audit de site / Appculus – Audit, Inspection, Checklists & Utility / 5,99 €
+6 com.lensoft.photonotes | Notes photographiques plus / Lensoft / 4,0
+7 com.vector123.markup.drawonphoto.mosaicphoto.cropphoto | Marquage de photos / vector123
+8 com.snagbricks | SnagBricks - Audit de site / Appculus – Audit, Inspection, Checklists & Utility / 4,6 / 5,99 €
+9 com.picdiary.app | PicDiary : Mon journal photo / Benedikt Kehl-Waas / 4,9
+10 com.organize.data | Picture Notes - Visual Notepad / Nebulae GCV
+11 tw.com.moralist.yiharng.photonotes | Photo Notes / Yiharng Huang
+12 net.mkswap.annotate | Annotate: Annoter capture / Timo Josten / 6,99 €
+## search_FR_checklist_installation_événement.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.tasks.android | Tâches : liste de tâches / Pocket Brilliance Limited / 4,8
+2 com.todoist | Todoist : to do list et agenda / Todoist Inc. / 4,6
+3 com.listing_it | Listing it! - Checklist / Ciske / 4,6
+4 com.checklist.android | Checklist : tâches & routines / Checklist.com / 3,3
+5 com.useguestlist.guestlist | Guestlist: Event Check-In App / Pixable s.r.o.
+6 com.fexo.event_planner | Event Planner App & Organizer / Fexo FZC LLC
+7 app.topevent.android | Planificateur de fête, mariage / Wedding Planner App / 4,4
+8 app.dailychecklist | Daily Checklist - Tâches / Naoki Otsu / 4,0
+9 com.anydo | Any.do - Tâches + Calendrier / Any.do To-do list & Calendar / 4,3
+10 com.settime.business | Planificateur de rendez-vous / We-Construct LLC / 4,5
+11 com.woohoosoftware.simpletravelchecklist | Liste de bagages de voyage / Woohoo Software
+12 com.ticktick.task | TickTick - Liste de Tâches / TickTick Limited / 4,7
+## search_FR_inventaire_déménagement.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 de.scalan.movingbox | MOVINGBOXES & Inventaire / SCALAN Internet solutions
+2 com.miquelcms.homeorganizer | Inventaire de la maison / Miquel Martinez / 4,7
+3 com.chestersw.homelist | Inventaire & Courses: InvenDo / Chester Software (Xaltos Technologies Ltd) / 4,6
+4 com.stockmanagment.next.app | Inventaire Stock Simple:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+5 com.wah.inventaire | Inventaire facile / Warinium
+6 dev.koalalab.storeandforget | Store & Forget : Inventaire / Hyper Koala Studio
+7 fr.inventoryme.app | InventoryMe: Inventaire maison / Hexasoft Studio
+8 com.zoho.inventory | Appli gestion inventaire Zoho / Zoho Corporation / 4,5
+9 com.bhairavasoft.simply | Gestion de Stock & Facturation / bhairavasoft private limited
+10 com.itemtopia.app | Itemtopia Inventaire / Itemtopia Inc. / 3,4
+11 homestock.io | Home Stock: Inventaire maison / HOME TASKER - CLEANING SCHEDULE ORGANIZER LTD
+12 ro.bino.inventory | Inventaire et Gestion de Stock / Bino Solutions / 4,3
+## search_FR_inventaire_photo.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 dev.koalalab.storeandforget | Store & Forget : Inventaire / Hyper Koala Studio
+2 com.stockmanagment.next.app | Inventaire Stock Simple:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+3 com.stockmanagment.online.app | Gestion de stock Online:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,5
+4 com.itemtopia.app | Itemtopia Inventaire / Itemtopia Inc. / 3,4
+5 com.nonzeroapps.android.smartinventory | Gestion de stock et inventaire / NonZeroApps / 4,3
+6 us.mitene | FamilyAlbum: Photos en famille / MIXI, Inc. / 4,8
+7 com.lascade.pico | Pico・Photo Organizer / Lascade
+8 com.weserveai.photoinventory | Photo Inventory, Barcode GPS / WESERVEAI LLC
+9 photocollage.photoeditor.collagemaker | Montage Photo & Collage Photo / Photo Editor & Collage Maker / 4,9
+10 io.ente.photos | Ente Photos / Ente Technologies, Inc. / 4,6
+11 com.fivehundredpx.viewer | 500px-Photo Sharing Community / 500px / 3,9
+12 com.picdiary.app | PicDiary : Mon journal photo / Benedikt Kehl-Waas / 4,9
+## search_FR_inventaire_pièce.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 ro.bino.inventory | Inventaire et Gestion de Stock / Bino Solutions / 4,3
+2 com.miquelcms.homeorganizer | Inventaire de la maison / Miquel Martinez / 4,7
+3 com.wah.inventaire | Inventaire facile / Warinium
+4 com.ppapps.collections | Collections et inventaire / Pavel Poley / 4,8
+5 com.stockmanagment.next.app | Inventaire Stock Simple:StoDo / Chester Software (Xaltos Technologies Ltd) / 4,7
+6 com.gwise.BarcodeScanner | Inventaire - Scanoid / gwise
+7 com.photo.moninventaire | Mon Inventaire IA / ErwannL / 4,3
+8 inventree.inventree_app | InvenTree / Oliver Walters / 8,99 €
+9 com.onmobio.stockcount | Stock Count: Inventaire / Onmobio Flashlight
+10 com.zoho.inventory | Appli gestion inventaire Zoho / Zoho Corporation / 4,5
+11 com.bhairavasoft.simply | Gestion de Stock & Facturation / bhairavasoft private limited
+12 com.epocs.makerinventory | Maker Inventory / EpocsTech
+## search_FR_photo_avant_après.html (results parsed: 13; top 12 shown; fields: package | visible card text)
+1 com.xavier.avantapres | Avant / Après - Photos / Jay Studio Apps
+2 com.bodoss.beforeafter | Diff Avant Apres Comparer Phot / Brain Vault / 3,9
+3 com.tuanfadbg.trackprogress.beforeafterimage | Progression de la photo / FA developer / 4,4
+4 com.sarafan.sidly | Sidly Before After Photo Video / Sarafan Mobile Limited / 4,2
+5 com.adobe.lrmobile | Lightroom : photo & vidéo / Adobe / 4,5
+6 photocollage.photoeditor.collagemaker | Montage Photo & Collage Photo / Photo Editor & Collage Maker / 4,9
+7 com.photoroom.app | Photoroom: Photo & Vidéo IA / Photoroom AI Photo Editor / 4,6
+8 com.rnr.portfolionoads | Photo Avant Après Portfolio / Inveni Apps
+9 photo.editor.photoeditor.photoeditorpro | Retouche Photo: Montage Photos / InShot Inc. / 4,8
+10 com.ssa.beforeafter_android | Avant Après Photo Before After / Before & After / 4,2
+11 hu.rsc.photo.before.after | Photo Avant Après – Then & Now / Red Staff Corp.
+12 com.fancygames.beforeafter | Before/After : Avant Après / Fancygames Ltd
+## search_FR_property_inspection.html (results parsed: 29; top 12 shown; fields: package | visible card text)
+1 com.radweb.pi | Property Inspect / Radweb
+2 nz.co.myrent.myInspections | myInspections / myInspections
+3 com.cleanutilityapps.moveinspection | Rental Property Inspection / Clean Utility Apps
+4 com.embedded_factory.property_360 | Property360, État des lieux / Embedded Factory / 4,8
+5 com.radweb.ibremote | Live Inspection / Radweb
+6 com.boluga.condition | Property Inspection: Condition / Boluga
+7 com.jrs.homeinspection | Maison Inspection Entretien / Inspection Maintenance Work Order App
+8 com.tradebeyond.assure.p10 | Inspection Pro / CBX Software Limited
+9 com.meinspect.app | MeInspect Property Inspection / MeInspect
+10 com.propertysurvey.pro | PropertySurvey Pro: Inspection / ProSurvey Apps Limited
+11 fm.mcs.minv1m000t1 | Mobile Inspection / Spacewell - A Nemetschek company
+12 com.homeinspectorpro.mobile | Home Inspector Pro Mobile / Home Inspector Pro
+## search_FR_état_des_lieux.html (results parsed: 13; top 12 shown; fields: package | visible card text)
+1 com.nockee.app | nockee - État des lieux / nockee SARL / 4,9
+2 com.papernest.edlbypapernest | Etats des lieux - by papernest / papernest / 4,9
+3 com.appliceo.edl | État des lieux, by Applicéo / Appliceo
+4 fr.vitfix.etatdeslieux | État des lieux entrée sortie / vitfix.applis
+5 com.myverif.app | État des lieux - MyVerif / Kodiciel
+6 io.kipdev.etatdeslieux | État des lieux : PDF & photos / Kipdev.io
+7 edouard.immo | Edouard | État des lieux / edouard.immo / 4,8
+8 com.proovgroup.natixis | État des lieux digital / Proov Group / 2,8
+9 com.nockee.wl.lbi | Etalok, Etat des lieux avec IA / nockee SARL
+10 com.quittancefacile.app | Etat des lieux, Bail, Ezymmo / Oliv_Immo / 5,0
+11 com.leo.edl | LEO ETAT DES LIEUX / LEO SOFTWARE
+12 com.comcompany.etatdeslieux | Etat des lieux immo / Com & Company
+## search_US_before_after_photo.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.lancerdog.before_after_maker | Mikurabe | Before After Photo / Shibapp LLC / 4.6
+2 photocollage.photoeditor.collagemaker | Photo Editor - Collage Maker / Photo Editor & Collage Maker / 4.8
+3 com.tuanfadbg.trackprogress.beforeafterimage | Photo Progress: Before - After / FA developer / 4.1
+4 com.fancygames.beforeafter | Before After: Photo & Video / Fancygames Ltd
+5 com.rnr.portfolionoads | Before After Photo Portfolio / Inveni Apps
+6 com.bodoss.beforeafter | Diff before after video photo / Brain Vault / 4.0
+7 com.sarafan.sidly | Sidly Before After Photo Video / Sarafan Mobile Limited / 4.6
+8 com.mitsukoono.before_after.photo_compare | Before After - Photo Compare / monojp
+9 com.adobe.lrmobile | Lightroom Photo Editor & Video / Adobe / 4.5
+10 com.nexperlabmedia.progresspics | Before & After Progress Photos / 주식회사 넥스퍼랩
+11 com.vetrov.beforeafter | Before & After: Photo Compare / Mysterious Apps LLC
+12 com.zombler.app | Before and After Photos / Zombler
+## search_US_event_setup_checklist.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 app.topevent.android | Event Planner: Birthday, Party / Wedding Planner App / 4.1
+2 com.birthdayparty.eventplanner | Event Planner - Wedding, Party / Money Saver & Shopping List & Event Planner / 4.2
+3 com.useguestlist.guestlist | Guestlist: Event Check-In App / Pixable s.r.o. / 3.9
+4 com.vlabs.eventplanner | Event Planner - Guests, Todo / Visionary Labs / 4.0
+5 com.todoist | Todoist: To Do List & Calendar / Todoist Inc. / 4.6
+6 com.tasks.android | Tasks: To Do List & Reminders / Pocket Brilliance Limited / 4.8
+7 todolist.scheduleplanner.dailyplanner.todo.reminders | Todoery: To Do List & Planner / Dairy App & Notes & Audio Editor & Voice Recorder / 4.8
+8 com.drcomdev.event_planner | Event Planner / drComDev / $4.99
+9 com.listing_it | Listing it! - Checklist / Ciske / 4.6
+10 com.kizitonwose.lasttime | TimeJot - Event timeline log / Kizito Nwose / 4.8
+11 com.google.android.calendar | Google Calendar / Google LLC / 4.6
+12 com.trello | Trello: Daily Task Tracker / Atlassian / 3.8
+## search_US_inventory_checklist_photo.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.weserveai.photoinventory | Photo Inventory, Barcode GPS / WESERVEAI LLC
+2 com.ppapps.collections | Collection & Inventory Tracker / Pavel Poley / 4.5
+3 com.ototo.watasiha.photodo | Photo Checklist - Visual To Do / NoMi
+4 com.miquelcms.homeorganizer | Find my stuff: Home inventory / Miquel Martinez / 4.8
+5 com.stasinato.easyinventory | Inventory tracker / Stefano Tasinato
+6 com.trailinventory | Inventory Tracker - TRAIL / Austine Amah
+7 jp.co.wasabiapps.myinventory | My Inventory – Home Tracker / Wasabi Applications (わさびアプリ) / $2.99
+8 com.martinguillon.internshipfirstapp | Simple Checklist / -Martin Guillon / 4.6
+9 com.thumbstonelabs.bodytransformation | Progress Pics: Body Tracker / Thumbstone Labs / 4.2
+10 com.bgpworks.boxhero | BoxHero - Inventory Management / BGPworks, Inc. / 4.2
+11 com.hike.Scanner | Inventory Scan by Hike / Hike POS
+12 com.stockmanagment.next.app | Stock & Inventory Simple:StoDo / Chester Software (Xaltos Technologies Ltd) / 4.6
+## search_US_move_inventory.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 de.scalan.movingbox | MOVINGBOXES & Home Inventory / SCALAN Internet solutions / 4.2
+2 com.app.moverinventory | Mover Inventory / Netensity Corporation / 4.3
+3 com.polokhalo.movemanifest | MoveManifest: Move Inventory / Almanac Apps
+4 com.quickmove.sa.survey | Move Survey Quote Pro / QuickMove Technologies Pvt Ltd
+5 com.primegroupit.moversinventory | Movers Inventory / Prime Group It LLC
+6 ai.restosuite.inc.inventory.sea | RestoSuite Inventory / RestoSuite POS
+7 com.theartofsignal.movingcompanion.pro | Moving Organizer Pro / SmartRF Solutions LLC / 4.5 / $0.99
+8 com.theartofsignal.movingcompanion.lite | Moving Organizer Lite / SmartRF Solutions LLC / 4.3
+9 com.crunchtime.inventory | Crunchtime Inventory / Crunchtime Information Systems, Inc. / 3.8
+10 com.loom.moveloom | MoveLoom: Moving Planner / ORCI TRIALS (PRIVATE) LIMITED
+11 com.movingboxtracker.app | Crated: Moving Box Organizer / Area 43 Labs
+12 com.moveit.customer | Move It: Moving & Delivery / Move It, LLC / 4.7
+## search_US_photo_annotation_checklist.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.winterso.markup.annotable | iMarkup: Text, Draw on photos / Winterso Team / 4.4
+2 com.vector123.markup.drawonphoto.mosaicphoto.cropphoto | Photo Markup Tool / vector123
+3 com.ototo.watasiha.photodo | Photo Checklist - Visual To Do / NoMi
+4 com.dvg.picmarkup | Photo Markup: Draw & Annotate / DVG Tech Apps / 3.1
+5 com.snapmarkup | Snap Markup: Photo Markup tool / Photo & Video Editors - Instant Solution / 4.2
+6 com.tasakiapps.photo.marker.annotable.tools | Photo Skitch: Markup, Annotate / TasakiApps / 4.5
+7 app.ngockhanh.annotium | Annotium - Tech Photo Markup / Annotium Team / 4.0
+8 com.appculus.android.apps.snag.snaglist.snagid | SnagID - Snagging & Inspection / Appculus – Audit, Inspection, Checklists & Utility / 3.7 / $4.99
+9 com.lensoft.photonotes | Photo Notes Plus / Lensoft / 4.4
+10 com.snagbricks | SnagBricks - Site Auditing / Appculus – Audit, Inspection, Checklists & Utility / 4.4 / $4.99
+11 com.auditbricks | AuditBricks: Site Inspection / Appculus – Audit, Inspection, Checklists & Utility / 4.2 / $4.99
+12 net.mkswap.annotate | Annotate: Screenshot Markup / Timo Josten / $6.99
+## search_US_property_inspection.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.radweb.pi | Property Inspect / Radweb / 2.1
+2 nz.co.myrent.myInspections | myInspections / myInspections / 4.4
+3 com.cleanutilityapps.moveinspection | Rental Property Inspection / Clean Utility Apps
+4 com.embedded_factory.property_360 | Property360, Rental Inspection / Embedded Factory / 4.2
+5 com.inspectionsupportnetwork | ISN Home Inspection Software / Inspection Support Network / 3.6
+6 com.zinspector3 | zInspector 3 / zInspector / 4.7
+7 com.boluga.condition | Property Inspection: Condition / Boluga
+8 com.inspectify.homeInspectionApp | Inspectify Home Inspection App / Inspectify, Inc. / 3.5
+9 com.radweb.ibremote | Live Inspection / Radweb / 4.4
+10 com.pvprototype | Inspector by Property Vista / Property Vista Software Inc.
+11 com.jrs.homeinspection | Home Inspection & Maintenance / Inspection Maintenance Work Order App / 3.0
+12 com.homeinspectorpro.mobile | Home Inspector Pro Mobile / Home Inspector Pro / 4.1
+## search_US_room_inventory.html (results parsed: 30; top 12 shown; fields: package | visible card text)
+1 com.miquelcms.homeorganizer | Find my stuff: Home inventory / Miquel Martinez / 4.8
+2 app.roomventory | Roomventory: Home Inventory / Bartik LLC
+3 com.stockroom.stockroomplus | Stockroom Inventory Plus / Stockroom Software LLC
+4 com.vibesoftllc.roombyroom | Room by Room: Home Inventory / Vibesoft LLC
+5 com.nexperlabmedia.homeinventory | Home Inventory: Room by Room / 주식회사 넥스퍼랩
+6 net.twisterrob.inventory | Magic Home Inventory / Róbert Papp (TWiStErRob) / 4.1
+7 homestock.io | Home Stock: Inventory & Pantry / HOME TASKER - CLEANING SCHEDULE ORGANIZER LTD
+8 com.chestersw.homelist | Home Inventory & Food: InvenDo / Chester Software (Xaltos Technologies Ltd) / 4.6
+9 dev.koalalab.storeandforget | Home Inventory: Store & Forget / Hyper Koala Studio / 4.1
+10 com.ilyas.ilyasapps.homeinventory | Home Inventory: Room Tracker / Mobilia Apps
+11 jp.co.wasabiapps.myinventory | My Inventory – Home Tracker / Wasabi Applications (わさびアプリ) / $2.99
+12 chenige.chkchk.wairz | HouseBook - Home Inventory / Cameron Henige / 4.5

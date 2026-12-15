@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+*.keystore
+*.jks
+keystore.properties
+web3d/node_modules/
+web3d/dist/
+app/src/main/assets/web3d/
+review-only/raw/
+evidence/private/
+*.wav
+*.mp3
+*.aac
+!evidence/artlist/README.md
+.kotlin/
+captures/

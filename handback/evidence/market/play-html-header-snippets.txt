@@ -1,0 +1,27 @@
+# Raw HTML header snippets from Google Play detail pages (fetched 2026-12-15 UTC, logged out).
+# Long attribute values (img src/srcset, jsaction, jslog) were removed to save space; text content is unchanged.
+
+## https://play.google.com/store/apps/details?id=com.appculus.android.apps.snag.snaglist.snagid&hl=de&gl=DE
+<h1><span itemprop="name">SnagID - Site-Audit</span></h1></div><div><div><a href="/store/apps/dev?id=5791912286337872648"><span>Appculus – Audit, Inspection, Checklists &amp; Utility</span></a></div></div></div></div></div><div><div tabindex="0" role="region" aria-label="Informationslogos"><img aria-hidden="true" alt="Bild für Symbol" itemprop="image" /><div><div><div><div itemprop="starRating"><div role="img" aria-label="Mit 3,8 von fünf Sternen bewertet"><span aria-hidden="true">3,8</span><i aria-hidden='true'>star</i></div></div></div><div>175 Rezensionen<span aria-label="Bewertungen und Rezensionen sind verifiziert" role="button" tabindex="0"><i aria-hidden='true'>info</i></span></div></div><div><div><img alt="Altersfreigabe" itemprop="image" /></div><div><span itemprop="contentRating"><span>USK ab 0 Jahren</span></span><div role="button" tabindex="0" aria-label="Weitere Informationen zur Altersfreigabe"><i aria-hidden='true'>info</i></div></div></div><div><div>10.000+</div><div>Downloads</div></div></div></div></div></div><c-data id="i7"></c-data>
+
+price markup: <meta itemprop="price" content="5,49 €"></span></span>Für 5,49 € kaufen</span>
+
+## https://play.google.com/store/apps/details?id=de.wohnungscheck.app&hl=de&gl=DE
+<h1><span itemprop="name">Übergabe-App: WohnungsCheck</span></h1></div><div><div><a href="/store/apps/developer?id=Wohnungscheck"><span>Wohnungscheck</span></a></div><div><div><span>In-App-Käufe</span></div></div></div></div></div></div><div><div tabindex="0" role="region" aria-label="Informationslogos"><div><div><div><div itemprop="starRating"><div role="img" aria-label="Mit 4,3 von fünf Sternen bewertet"><span aria-hidden="true">4,3</span><i aria-hidden='true'>star</i></div></div></div><div>6 Rezensionen<span aria-label="Bewertungen und Rezensionen sind verifiziert" role="button" tabindex="0"><i aria-hidden='true'>info</i></span></div></div><div><div><img alt="Altersfreigabe" itemprop="image" /></div><div><span itemprop="contentRating"><span>USK ab 0 Jahren</span></span><div role="button" tabindex="0" aria-label="Weitere Informationen zur Altersfreigabe"><i aria-hidden='true'>info</i></div></div></div><div><div>100+</div><div>Downloads</div></div></div></div></div></div><c-data id="i7"></c-data>
+
+price markup: <meta itemprop="price" content="0"></span></span>Installieren</span>
+
+## https://play.google.com/store/apps/details?id=com.google.android.keep&hl=de&gl=DE
+<h1><span itemprop="name">Google Keep – Notizen &amp; Listen</span></h1></div><div><div><a href="/store/apps/dev?id=5700313618786177705"><span>Google LLC</span></a></div></div></div></div></div><div><div tabindex="0" role="region" aria-label="Informationslogos"><div><div><div><div itemprop="starRating"><div role="img" aria-label="Mit 4,5 von fünf Sternen bewertet"><span aria-hidden="true">4,5</span><i aria-hidden='true'>star</i></div></div></div><div>2,7 Mio. Rezensionen<span aria-label="Bewertungen und Rezensionen sind verifiziert" role="button" tabindex="0"><i aria-hidden='true'>info</i></span></div></div><div><div><img alt="Altersfreigabe" itemprop="image" /></div><div><span itemprop="contentRating"><span>USK ab 0 Jahren</span></span><div role="button" tabindex="0" aria-label="Weitere Informationen zur Altersfreigabe"><i aria-hidden='true'>info</i></div></div></div><div><div>1 Mrd.+</div><div>Downloads</div></div></div></div></div></div><c-data id="i7"></c-data>
+
+price markup: <meta itemprop="price" content="0"></span></span>Installieren</span>
+
+## https://play.google.com/store/apps/details?id=com.radsoftinc.handback&hl=en&gl=US
+<h1><span itemprop="name">Handback</span></h1></div><div><div><a href="/store/apps/developer?id=Rad+Soft"><span>Rad Soft</span></a></div><div><div><span>In-app purchases</span></div></div></div></div></div></div><div><div tabindex="0" role="region" aria-label="Information badges"><div><div><div><img alt="Content rating" itemprop="image" /></div><div><span itemprop="contentRating"><span>Everyone</span></span><div role="button" tabindex="0" aria-label="More info about this content rating"><i aria-hidden='true'>info</i></div></div></div><div><div>10+</div><div>Downloads</div></div></div></div></div></div><c-data id="i7"></c-data>
+
+price markup: <meta itemprop="price" content="0"></span></span>Install</span>
+
+## https://play.google.com/store/apps/details?id=com.khcrbxqkyyof.handbackhqiqkr&hl=en_GB&gl=GB
+<h1><span itemprop="name">Handback</span></h1></div><div><div><a href="/store/apps/developer?id=Caldera+Notch+Consortium"><span>Caldera Notch Consortium</span></a></div></div></div></div></div><div><div tabindex="0" role="region" aria-label="Information badges"><div><div><div><img alt="Content rating" itemprop="image" /></div><div><span itemprop="contentRating"><span>PEGI 3</span></span><div role="button" tabindex="0" aria-label="More info about this content rating"><i aria-hidden='true'>info</i></div></div></div><div><div>0+</div><div>Downloads</div></div></div></div></div></div><c-data id="i7"></c-data>
+
+price markup: <meta itemprop="price" content="0"></span></span>Install</span>
