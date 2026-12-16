@@ -1979,8 +1979,8 @@
    "bytes": 138422
   },
   "phone/02.png": {
-   "sha256": "6c1fded79a5172fdf966309feb2dfa3ca6a2d0605e399a4e3d8641a598ae04f3",
-   "bytes": 668456
+   "sha256": "ad3a2d0035b5c89a1a58ee46d61a9a521cd6908ed407eb037250e6566b62128c",
+   "bytes": 668540
   },
   "phone/03.png": {
    "sha256": "16a03e8cecd0a72e5919e3aa8e51e3de51510f0c0088065296d0b4ec2bf4a183",
@@ -3213,8 +3213,8 @@
    "bytes": 800928
   },
   "phone/06.png": {
-   "sha256": "7e9188fd5ffbb45c7428a4d69f2d2932b0d6705dd4f545fb5b61d7989639520d",
-   "bytes": 183497
+   "sha256": "e38b55bb339802f5be6722f0c21b17bfa1c15f43fd40cde0cb320fa855b8d449",
+   "bytes": 188167
   },
   "tablet/01.png": {
    "sha256": "4751dde8180b7b6b9b1555430035140a9fcce1b2cf6941fa1272361f72cc97c1",
@@ -3229,8 +3229,8 @@
    "bytes": 76062
   },
   "tablet/04.png": {
-   "sha256": "1f97e77777fd8894f530fb3b92839c4b4c81db5c8b95cb1ec560ee2145cc0a5e",
-   "bytes": 168623
+   "sha256": "ac75fc0881b9ef652b9c1cdebe6b08aa03f7e7e71167d16491bd761c856971c3",
+   "bytes": 164843
   }
  },
  "te-IN": {

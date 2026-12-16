@@ -54,7 +54,7 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | 10 | 2026-12-16 | ef77500 | Choice rows fall back to chips when a segment label would split a word; text-layout check on every store capture | PASS (de-DE capture, 0 issues) |
 | 11 | 2026-12-16 | (see git log) | Item rows move a wide action below the name (ka, el, hy split words beside a 148 dp button); RTL width check downgraded to INFO | PASS (8-locale capture, 0 issues) |
 | 12 | 2026-12-16 | (see git log) | Re-captured 86 locales, 86 promo finals, gates, gallery | 13 PASS, 1 FAIL (store_text_layout: ko-KR, ta-IN) |
-| 13 | (this commit) | see git log | Text check no longer counts Hangul breaks between syllables (Android default, like CSS word-break: normal); ta `status_open` shortened to நடைபெறுகிறது; ko-KR and ta-IN re-captured, ta-IN promo re-rendered | see `release/gates.json` |
+| 13 | 2026-12-16 | (see git log) | Text check no longer counts Hangul breaks between syllables (Android default, like CSS word-break: normal); ta `status_open` shortened to நடைபெறுகிறது; ko-KR and ta-IN re-captured, ta-IN promo re-rendered | 14 PASS, 0 FAIL, 15 BLOCKED, 5 UNTESTED; l10n check 0 errors |
 
 ## Where things are
 | What | Path | In Git? |
