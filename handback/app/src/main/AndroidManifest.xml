@@ -24,7 +24,7 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/Theme.Handback"
+        android:theme="@style/Theme.Placeback"
         tools:targetApi="36">
 
         <!-- The WebView only ever shows bundled pages; it must not contact Google services. -->
