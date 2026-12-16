@@ -45,3 +45,4 @@ store/*/feature.png
 !store/de-DE/feature.png
 __pycache__/
 review-only/*.log
+evidence/a11y/*/

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package dev.tmp.handback.ui.screens
 
 import androidx.compose.ui.text.style.TextDirection
@@ -35,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -88,11 +91,13 @@ fun RestoreTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
                     pluralStringResource(R.plurals.missing_count, sum.unitsBlocked + sum.tasksBlocked, sum.unitsBlocked + sum.tasksBlocked),
                     color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleMedium,
                 )
+                val searchLabel = stringResource(R.string.action_search)
                 OutlinedTextField(query, { query = it.take(60) }, placeholder = { Text(stringResource(R.string.search_hint)) },
                     leadingIcon = { Icon(HIcons.Search, null) }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).semantics { contentDescription = ctx.getString(R.string.action_search) })
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).semantics { contentDescription = searchLabel })
                 // Stable filter row: "Show all" is always in the same place.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Wraps to a second line when labels are long (pseudolocale, 200 % font) instead of squeezing the last chip.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(filter == Queries.Filter.OUTSTANDING, { filter = Queries.Filter.OUTSTANDING }, { Text(stringResource(R.string.filter_open)) })
                     FilterChip(filter == Queries.Filter.BLOCKED, { filter = Queries.Filter.BLOCKED }, { Text(stringResource(R.string.filter_missing)) })
                     FilterChip(filter == Queries.Filter.ALL, { filter = Queries.Filter.ALL }, { Text(stringResource(R.string.filter_all)) })

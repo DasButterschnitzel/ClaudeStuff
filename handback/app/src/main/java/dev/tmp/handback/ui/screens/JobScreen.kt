@@ -1,5 +1,6 @@
 package dev.tmp.handback.ui.screens
 
+import dev.tmp.handback.ui.components.NavLabel
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -111,7 +112,7 @@ fun JobScreen(app: AppViewModel, nav: Navigator, route: Route.Job) {
         bottomBar = {
             if (!wide) NavigationBar {
                 tabs.forEach { (t, label, icon) ->
-                    NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = { Icon(icon, null) }, label = { Text(stringResource(label)) })
+                    NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = { Icon(icon, null) }, label = { NavLabel(stringResource(label)) })
                 }
             }
         },

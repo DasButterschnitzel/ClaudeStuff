@@ -3,6 +3,7 @@ package dev.tmp.handback.ui.components
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.ui.res.stringResource
 import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -35,19 +36,21 @@ fun rememberPhotoSource(
 ): PhotoSource {
     val ctx = LocalContext.current
     val graph = LocalGraph.current
+    val cancelled = stringResource(R.string.photo_cancelled)
+    val noCamera = stringResource(R.string.photo_no_camera)
     var pendingPath by rememberSaveable { mutableStateOf<String?>(null) }
 
     val pickOne = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) onMessage(ctx.getString(R.string.photo_cancelled)) else onPicked(listOf(uri)) {}
+        if (uri == null) onMessage(cancelled) else onPicked(listOf(uri)) {}
     }
     val pickMany = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(maxMany.coerceAtLeast(2))) { uris ->
-        if (uris.isEmpty()) onMessage(ctx.getString(R.string.photo_cancelled)) else onPicked(uris) {}
+        if (uris.isEmpty()) onMessage(cancelled) else onPicked(uris) {}
     }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val f = pendingPath?.let(::File)
         pendingPath = null
         if (!ok || f == null || !f.isFile || f.length() == 0L) {
-            f?.delete(); onMessage(ctx.getString(R.string.photo_cancelled))
+            f?.delete(); onMessage(cancelled)
         } else {
             onPicked(listOf(Uri.fromFile(f))) { f.delete() }
         }
@@ -62,9 +65,9 @@ fun rememberPhotoSource(
             val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
             pendingPath = f.path
             try { camera.launch(uri) } catch (e: ActivityNotFoundException) {
-                pendingPath = null; onMessage(ctx.getString(R.string.photo_no_camera))
+                pendingPath = null; onMessage(noCamera)
             } catch (e: SecurityException) {
-                pendingPath = null; onMessage(ctx.getString(R.string.photo_no_camera))
+                pendingPath = null; onMessage(noCamera)
             }
         },
         canTake = canTake,

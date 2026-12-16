@@ -198,7 +198,9 @@ def sync():
             d.mkdir(parents=True, exist_ok=True)
             body = "".join(f'    <string name="{k}">{v}</string>\n' for k, v in EN_OVERRIDES.items())
             (d / "strings.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<!-- Regional override of en-US: spelling only. -->\n'
-                                           f"<resources>\n{body}</resources>\n", encoding="utf-8")
+                                           # Only the overridden strings live here; the rest falls back to values/ by design.
+                                           f'<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">\n{body}</resources>\n',
+                                           encoding="utf-8")
     shared = {"fa-AE": "fa", "fa-AF": "fa", "fa-IR": "fa", "ms-MY": "ms"}
     for code in [l["play"] for l in REG["locales"] if l["play"].startswith("en-") and l["play"] != "en-US"]:
         shared[code] = "en-US"

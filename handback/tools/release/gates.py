@@ -136,6 +136,29 @@ if r:
     gate("artlist_license_review", "rights", "UNTESTED", "evidence/artlist/rights.json",
          "Nobody has read the Artlist license terms against Play listing / YouTube use for this product. No legal clearance is claimed.", risk="MEDIUM")
 
+a11y = sorted((ROOT / "evidence/a11y").glob("*.json"))
+a11y = [p for p in a11y if p.name != "reviewed-exceptions.json"]
+if a11y:
+    exc = json.loads((ROOT / "evidence/a11y/reviewed-exceptions.json").read_text())["exceptions"] \
+        if (ROOT / "evidence/a11y/reviewed-exceptions.json").exists() else []
+    open_err, excused, tapc, textc, cfgs = [], 0, 0, 0, []
+    for p in a11y:
+        d = json.loads(p.read_text()); cfgs.append(d["config"])
+        for scr, arr in d["screens"].items():
+            tapc += arr[0]["tappable"]; textc += arr[0]["textNodes"]
+            for f in arr[1:]:
+                if f["type"] != "ERROR":
+                    continue
+                if any(e["config"] == d["config"] and e["check"] == f["check"] and scr in e["screens"] for e in exc):
+                    excused += 1
+                else:
+                    open_err.append(f"{d['config']}/{scr}: {f['check']} {f['text'][:30]}")
+    gate("accessibility_automated", "accessibility", "PASS" if not open_err else "FAIL",
+         ["evidence/a11y/<config>.json", "evidence/a11y/<config>/*.png", "evidence/a11y/reviewed-exceptions.json"],
+         f"{len(cfgs)} configs ({', '.join(cfgs)}), {tapc} on-screen tappable elements and {textc} text nodes checked on the Compose "
+         f"semantics tree: touch target 48 dp, label, clipping, contrast. {len(open_err)} open errors, {excused} reviewed exceptions. "
+         "Robolectric, not TalkBack on a device." + (f" Open: {open_err[:6]}" if open_err else ""))
+
 # ---------- not possible here: no device ----------
 for gid, what in [("device_install", "Install the test-signed QA APK and the bundle-derived APKs on a phone and a tablet"),
                   ("device_offline", "Airplane-mode run of every flow on a device"),
@@ -151,6 +174,9 @@ gate("linguistic_review", "localization", "BLOCKED", "app/src/main/res/values-*/
      f"All {len(plays)} store locales and {len(app_locales)} app languages are LLM translations. No native-speaker review took place.", risk="HIGH")
 gate("keyword_research", "store", "UNTESTED", "store/<play>/keywords-research.md",
      "Keyword candidates are LLM suggestions; no search-volume data or Play Console experiment.", risk="MEDIUM")
+gate("listing_claims_device_check", "store", "UNTESTED", "store/<play>/full.txt",
+     "Every listing says the app works fully offline and supports large text and screen readers. Offline is backed by the "
+     "manifest/dex audit; TalkBack and 200% font on a device are not tested yet (ATF/Robolectric evidence only).", risk="MEDIUM")
 gate("usability_test", "research", "UNTESTED", "docs/research/usability-protocol.md",
      "Protocol for 10 target buyers written; no session has been run.", risk="MEDIUM")
 gate("promo_music_audition", "store", "UNTESTED", "evidence/artlist/comparison.md",

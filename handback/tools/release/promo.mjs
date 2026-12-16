@@ -29,17 +29,21 @@ function cues(play) {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Layers are rendered with M px of spare canvas above and below; promo_compose.py centres the measured ink in the box.
+const M = 80;
+
 function layerHtml(entry, text, { w, h, size, color }) {
   const { links, stack } = fontLinks(entry.script, entry.play);
   const st = scriptText(entry.script, entry.play);
   return `<!doctype html><html lang="${entry.bcp47}" dir="${entry.dir}"><head><meta charset="utf-8">${links}<style>
   html,body{margin:0;background:transparent}
-  #t{width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;text-align:center;
-     font-family:${stack};font-weight:700;font-size:${size}px;color:${color};${st.css}}
+  #t{width:${w}px;height:${h}px;margin-top:${M}px;padding:0 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;
+     font-family:${stack};font-weight:700;font-size:${size}px;color:${color};${st.css}hyphens:manual}
   </style></head><body><div id="t"><span id="s">${esc(text)}</span></div><script>
   document.fonts.ready.then(() => { const t = document.getElementById('t'), s = document.getElementById('s'); let z = ${size};
-    while ((s.offsetHeight > ${h} || s.offsetWidth > ${w}) && z > 28) { z -= 2; t.style.fontSize = z + 'px'; }
-    document.body.dataset.fit = String(s.offsetHeight <= ${h}); document.body.dataset.ready = '1'; });
+    const extra = () => ${st.lineHeight >= 2 ? 0.6 : 0.15} * z;  // ink above/below the line box (Nastaliq ascenders)
+    while ((s.offsetHeight + extra() > ${h} || s.offsetWidth > ${w} - 64) && z > 28) { z -= 2; t.style.fontSize = z + 'px'; }
+    document.body.dataset.fit = String(s.offsetHeight + extra() <= ${h} && s.offsetWidth <= ${w} - 64); document.body.dataset.ready = '1'; });
   </script></body></html>`;
 }
 
@@ -57,11 +61,11 @@ async function renderLayers(page, play) {
   for (const [name, text, spec] of jobs) {
     const tmp = join(HERE, '.promo-layer.html');
     writeFileSync(tmp, layerHtml(entry, text, spec));
-    await page.setViewportSize({ width: spec.w, height: spec.h });
+    await page.setViewportSize({ width: spec.w, height: spec.h + 2 * M });
     await page.goto(pathToFileURL(tmp).href);
     await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 30000 });
     fits[name] = await page.evaluate(() => document.body.dataset.fit === 'true');
-    await page.screenshot({ path: join(dir, name), omitBackground: true, clip: { x: 0, y: 0, width: spec.w, height: spec.h } });
+    await page.screenshot({ path: join(dir, name), omitBackground: true, clip: { x: 0, y: 0, width: spec.w, height: spec.h + 2 * M } });
   }
   return { dir, rtl: entry.dir === 'rtl', fits };
 }

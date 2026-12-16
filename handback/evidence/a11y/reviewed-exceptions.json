@@ -1,0 +1,7 @@
+{
+ "note": "Findings checked by looking at the screenshot. Each entry names config, screen, check and the text it applies to.",
+ "exceptions": [
+  {"config": "ar-XB-pseudo", "check": "TextClipped", "screens": ["mark", "item-chairs", "item-signs", "compare-wipe"],
+   "reason": "Chips render completely in evidence/a11y/ar-XB-pseudo/*.png. ar-XB wraps every word in invisible RLO/PDF/RLM controls; their advance makes the measured line wider than the chip's text box. The 'Add angle' chip is also partly scrolled out of its horizontal row. Not seen in en-XA, en-US or de-DE at 200 %."}
+ ]
+}

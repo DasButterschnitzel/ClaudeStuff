@@ -43,6 +43,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -145,8 +147,10 @@ fun HandoverTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) { Icon(HIcons.Doc, null); RowGap(8); Text(stringResource(R.string.pdf_checklist), style = MaterialTheme.typography.titleMedium) }
                 Text(stringResource(R.string.pdf_checklist_sub), style = MaterialTheme.typography.bodyMedium)
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.pdf_with_photos), Modifier.weight(1f)); Switch(withPhotos, { withPhotos = it })
+                // The whole row is the switch, so TalkBack reads the label with the state (the bare Switch had no label).
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .toggleable(withPhotos, role = Role.Switch, onValueChange = { withPhotos = it })) {
+                    Text(stringResource(R.string.pdf_with_photos), Modifier.weight(1f)); Switch(withPhotos, onCheckedChange = null)
                 }
                 Actions("pdf", "application/pdf") { graph.exporter.pdf(s, withPhotos) }
             }

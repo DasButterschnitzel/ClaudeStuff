@@ -97,13 +97,32 @@ def base_layers(raw, layers):
         cx, cy = slot_xy("done", i, False)
         td.ellipse((cx - 44, cy - 44, cx + 44, cy + 44), outline=(62, 123, 90, 150), width=3)
     bg.alpha_composite(tray)
-    cues = [Image.open(layers / f"cue{i}.png").convert("RGBA") for i in range(1, 6)]
-    tagline = Image.open(layers / "tagline.png").convert("RGBA")
+    cues = [fit_layer(layers / f"cue{i}.png", CUE_BOX) for i in range(1, 6)]
+    tagline = fit_layer(layers / "tagline.png", TAG_BOX)
     return bg, screens, mask, cues, tagline
 
 
+CUE_BOX, TAG_BOX = (960, 230), (940, 260)
+
+
+def fit_layer(path, box):
+    """The text layer is rendered with spare canvas above and below (promo.mjs); centre its ink in the box and
+    shrink it if the ink (e.g. Nastaliq ascenders) is taller than the box."""
+    im = Image.open(path).convert("RGBA")
+    bb = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    out = Image.new("RGBA", box, (0, 0, 0, 0))
+    if not bb:
+        return out
+    ink = im.crop(bb)
+    k = min(1.0, (box[0] - 16) / ink.width, (box[1] - 12) / ink.height)
+    if k < 1.0:
+        ink = ink.resize((max(1, int(ink.width * k)), max(1, int(ink.height * k))), Image.LANCZOS)
+    out.alpha_composite(ink, ((box[0] - ink.width) // 2, (box[1] - ink.height) // 2))
+    return out
+
+
 def clipped_layers(layers):
-    """A text layer whose ink touches its border was cut by the layer box (e.g. tall Nastaliq ascenders)."""
+    """A layer whose ink touches the border of its oversized canvas was cut while rendering."""
     bad = []
     for name in [f"cue{i}.png" for i in range(1, 6)] + ["tagline.png"]:
         a = Image.open(layers / name).convert("RGBA").getchannel("A")

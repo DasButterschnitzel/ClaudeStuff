@@ -1,5 +1,7 @@
 package dev.tmp.handback.ui.screens
 
+import dev.tmp.handback.ui.components.Choice
+import dev.tmp.handback.ui.components.ChoiceRow
 import android.annotation.SuppressLint
 import android.content.ComponentCallbacks2
 import android.content.Context
@@ -45,9 +47,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,6 +61,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -131,10 +131,12 @@ fun OverviewScreen(app: AppViewModel, nav: Navigator, route: Route.Overview) {
             val open: (Item) -> Unit = { nav.go(Route.Item(s.jobId, it.id)) }
             Column(Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(16.dp)) {
                 if (reason != FlatReason.SETTING && reason != FlatReason.UNAVAILABLE && reason != FlatReason.FAILED) {
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        SegmentedButton(reason == null, { chosenFlat = false }, SegmentedButtonDefaults.itemShape(0, 2), icon = { Icon(HIcons.Cube, null) }) { Text(stringResource(R.string.overview_3d)) }
-                        SegmentedButton(reason == FlatReason.CHOSEN, { chosenFlat = true }, SegmentedButtonDefaults.itemShape(1, 2), icon = { Icon(HIcons.ListView, null) }) { Text(stringResource(R.string.overview_flat)) }
-                    }
+                    ChoiceRow(
+                        listOf(Choice(stringResource(R.string.overview_3d), HIcons.Cube), Choice(stringResource(R.string.overview_flat), HIcons.ListView)),
+                        selected = if (reason == FlatReason.CHOSEN) 1 else 0,
+                        onSelect = { chosenFlat = it == 1 },
+                        fill = true,
+                    )
                     Gap(8)
                 }
                 when (reason) {
@@ -231,7 +233,8 @@ private fun Overview3D(state: JobState, reducedTier: Boolean, attempt: Int, onSe
     val ctx = LocalContext.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val dimens = LocalDimens.current
-    val dark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    // The app's own theme (it can differ from the system setting), not the raw configuration.
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val labels = BridgeProtocol.Labels(stringResource(R.string.overview_done), stringResource(R.string.overview_left), stringResource(R.string.overview_missing))
     val unplaced = stringResource(R.string.unplaced)
     val faultNow by rememberUpdatedState(onFault)

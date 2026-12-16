@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package dev.tmp.handback.ui.screens
 
 import android.text.format.DateUtils
@@ -47,6 +49,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.platform.LocalDensity
 import dev.tmp.handback.ui.components.splitCount
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
@@ -108,6 +113,17 @@ fun HomeScreen(app: AppViewModel, nav: Navigator) {
         }
     }
     val active = jobs.filter { it.kind == JobKind.JOB }
+    val actionsPinned = LocalDensity.current.fontScale < 1.5f && LocalConfiguration.current.screenHeightDp >= 560
+    val actionsBlock: @Composable (Modifier) -> Unit = { m ->
+        Column(m.padding(horizontal = 16.dp, vertical = 12.dp).widthIn(max = 720.dp).fillMaxWidth()) {
+            BigAction(stringResource(R.string.home_remember), stringResource(R.string.home_remember_sub), primary = true) { nav.go(Route.NewJob()) }
+            Gap(10)
+            BigAction(stringResource(R.string.home_put_back), stringResource(R.string.home_put_back_sub), primary = false) {
+                val open = active.filter { it.status != JobStatus.CLOSED_ALL_RETURNED && it.status != JobStatus.CLOSED_WITH_EXCEPTIONS }
+                if (open.size == 1) nav.go(Route.Job(open[0].id, Route.TAB_RESTORE)) else nav.go(Route.PickJob)
+            }
+        }
+    }
     val templates = jobs.filter { it.kind == JobKind.TEMPLATE }
     AppScaffold(
         title = stringResource(R.string.app_name), nav = null, snackbar = snackbar,
@@ -115,20 +131,12 @@ fun HomeScreen(app: AppViewModel, nav: Navigator) {
             IconButton(onClick = { nav.go(Route.Help) }) { Icon(HIcons.Help, stringResource(R.string.home_help)) }
             IconButton(onClick = { nav.go(Route.Settings) }) { Icon(HIcons.Settings, stringResource(R.string.home_settings)) }
         },
-        bottomBar = {
-            Surface(color = MaterialTheme.colorScheme.background) {
-                Column(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp).widthIn(max = 720.dp).fillMaxWidth()) {
-                    BigAction(stringResource(R.string.home_remember), stringResource(R.string.home_remember_sub), primary = true) { nav.go(Route.NewJob()) }
-                    Gap(10)
-                    BigAction(stringResource(R.string.home_put_back), stringResource(R.string.home_put_back_sub), primary = false) {
-                        val open = active.filter { it.status != JobStatus.CLOSED_ALL_RETURNED && it.status != JobStatus.CLOSED_WITH_EXCEPTIONS }
-                        if (open.size == 1) nav.go(Route.Job(open[0].id, Route.TAB_RESTORE)) else nav.go(Route.PickJob)
-                    }
-                }
-            }
-        },
+        // With large text or little height the two big actions would fill the screen as a fixed bar; they then
+        // scroll with the list instead (found at 200 % font by the accessibility captures).
+        bottomBar = { if (actionsPinned) Surface(color = MaterialTheme.colorScheme.background) { actionsBlock(Modifier.navigationBarsPadding()) } },
     ) { pad ->
         LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
+            if (!actionsPinned) item { actionsBlock(Modifier) }
             item { SectionTitle(stringResource(R.string.home_jobs)) }
             if (active.isEmpty()) item {
                 Column(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -202,33 +210,39 @@ fun JobCard(job: JobRow, onClick: () -> Unit) {
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
     ) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        val stacked = LocalDensity.current.fontScale >= 1.5f   // at large text the count column would squeeze the title
+        val count: @Composable () -> Unit = {
+            if (job.kind == JobKind.JOB && job.status != JobStatus.EMPTY) {
+                Column(horizontalAlignment = if (stacked) Alignment.Start else Alignment.End) {
+                    val (number, rest) = splitCount(pluralStringResource(R.plurals.left_count, job.left, job.left), job.left,
+                        LocalConfiguration.current.locales[0])
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(number, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        if (stacked) { RowGap(6); Text(rest, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 4.dp)) }
+                    }
+                    if (!stacked) Text(rest, style = MaterialTheme.typography.bodySmall)
+                    if (job.blocked > 0) Text(pluralStringResource(R.plurals.missing_count, job.blocked, job.blocked), color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        Row(Modifier.padding(12.dp), verticalAlignment = if (stacked) Alignment.Top else Alignment.CenterVertically) {
             JobThumb(job.coverPhotoId)
             RowGap(14)
             Column(Modifier.weight(1f)) {
-                Text(job.title, style = MaterialTheme.typography.titleMedium, maxLines = 2)
+                Text(job.title, style = MaterialTheme.typography.titleMedium, maxLines = if (stacked) 4 else 2, overflow = TextOverflow.Ellipsis)
                 Text(stringResource(AndroidHandoffStrings.statusRes(job.status)), style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (job.example) Badge(stringResource(R.string.badge_example))
                     if (job.kind == JobKind.TEMPLATE) Badge(stringResource(R.string.badge_template))
                     if (job.importedAt != null) Badge(stringResource(R.string.badge_imported))
                 }
                 Text(stringResource(R.string.updated_at, DateUtils.getRelativeTimeSpanString(job.updatedAt).toString()),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (stacked) { Gap(6); count() }
             }
-            if (job.kind == JobKind.JOB && job.status != JobStatus.EMPTY) {
-                RowGap(8)
-                Column(horizontalAlignment = Alignment.End) {
-                    val (number, rest) = splitCount(pluralStringResource(R.plurals.left_count, job.left, job.left), job.left,
-                        LocalConfiguration.current.locales[0])
-                    Text(number, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                    Text(rest,
-                        style = MaterialTheme.typography.bodySmall)
-                    if (job.blocked > 0) Text(pluralStringResource(R.plurals.missing_count, job.blocked, job.blocked), color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall)
-                }
-            }
+            if (!stacked) { RowGap(8); count() }
         }
     }
 }
@@ -260,10 +274,13 @@ fun NewJobScreen(app: AppViewModel, nav: Navigator, route: Route.NewJob) {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     CollectMessages(app.messages, snackbar)
-    val defaultTitle = remember { ctx.getString(R.string.new_job_default, DateUtils.formatDateTime(ctx, System.currentTimeMillis(), DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH)) }
+    val today = remember { DateUtils.formatDateTime(ctx, System.currentTimeMillis(), DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) }
+    val defaultTitle = stringResource(R.string.new_job_default, today)
+    val roomDefault = stringResource(R.string.room_default)
     val template = route.templateId?.let { id -> app.jobs.collectAsStateWithLifecycle().value.firstOrNull { it.id == id } }
-    var title by rememberSaveable { mutableStateOf(template?.let { ctx.getString(R.string.template_new_job, it.title) } ?: defaultTitle) }
-    var room by rememberSaveable { mutableStateOf(ctx.getString(R.string.room_default)) }
+    val templateTitle = template?.let { stringResource(R.string.template_new_job, it.title) }
+    var title by rememberSaveable { mutableStateOf(templateTitle ?: defaultTitle) }
+    var room by rememberSaveable { mutableStateOf(roomDefault) }
     val presets = listOf(R.string.angle_from_stage, R.string.angle_facing_entrance, R.string.angle_from_door, R.string.angle_from_window).map { stringResource(it) }
     var angle by rememberSaveable { mutableStateOf(presets[0]) }
     var busy by rememberSaveable { mutableStateOf(false) }
@@ -272,7 +289,7 @@ fun NewJobScreen(app: AppViewModel, nav: Navigator, route: Route.NewJob) {
         val r = graph.repo.createJob(title.ifBlank { defaultTitle }) { e, s ->
             val c = Chain(s)
             val roomId = UUID.randomUUID().toString()
-            c.step(e.addRoom(c.state, room.ifBlank { ctx.getString(R.string.room_default) }, roomId))
+            c.step(e.addRoom(c.state, room.ifBlank { roomDefault }, roomId))
             if (photo != null) c.step(e.addView(c.state, roomId, null, angle.ifBlank { presets[0] }, photo))
             c.result()
         }

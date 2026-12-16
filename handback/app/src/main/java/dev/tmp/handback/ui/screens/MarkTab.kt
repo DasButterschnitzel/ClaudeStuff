@@ -1,5 +1,7 @@
 package dev.tmp.handback.ui.screens
 
+import dev.tmp.handback.ui.components.Choice
+import dev.tmp.handback.ui.components.ChoiceRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -29,9 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -162,10 +161,11 @@ fun MarkTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
                 )
                 Gap(8)
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                    SingleChoiceSegmentedButtonRow {
-                        SegmentedButton(!area, { area = false }, SegmentedButtonDefaults.itemShape(0, 2), icon = { Icon(HIcons.Point, null) }) { Text(stringResource(R.string.mark_mode_point)) }
-                        SegmentedButton(area, { area = true }, SegmentedButtonDefaults.itemShape(1, 2), icon = { Icon(HIcons.Area, null) }) { Text(stringResource(R.string.mark_mode_area)) }
-                    }
+                    ChoiceRow(
+                        listOf(Choice(stringResource(R.string.mark_mode_point), HIcons.Point), Choice(stringResource(R.string.mark_mode_area), HIcons.Area)),
+                        selected = if (area) 1 else 0,
+                        onSelect = { area = it == 1 },
+                    )
                     RowGap(8)
                     FilterChip(selected = showAll, onClick = { showAll = !showAll }, label = { Text(stringResource(if (showAll) R.string.show_all else R.string.show_open)) })
                 }

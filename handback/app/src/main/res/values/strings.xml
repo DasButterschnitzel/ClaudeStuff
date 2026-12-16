@@ -3,7 +3,7 @@
   Source strings (en-US). Translators: keep placeholders (%1$s, %1$d) and the meaning of "put back" / "missing".
   "Missing" (blocked) means: the user looked and could not return these units; it is never the same as returned.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="app_name" translatable="false">Handback</string>
 
     <!-- Common actions -->

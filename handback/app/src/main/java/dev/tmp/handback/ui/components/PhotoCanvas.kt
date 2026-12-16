@@ -342,7 +342,8 @@ fun DrawScope.drawMarker(p: PinUi, c: Offset, r: Float, marker: Color, done: Col
     if (p.needsRemap) drawCircle(Color.White, ring + 5.dp.toPx(), c, style = Stroke(width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))))
     if (p.selected) drawCircle(Brand.Ink, ring + 4.dp.toPx(), c, style = Stroke(width = 3.dp.toPx()))
     numberPaint.textSize = (if (p.number >= 100) 11 else 14).sp.toPx() * (r / 15.dp.toPx())
-    numberPaint.color = (if (p.state == PinState.OPEN) Brand.Ink else Color.White).toArgb()
+    val fill = when (p.state) { PinState.OPEN -> marker; PinState.DONE -> done; PinState.BLOCKED -> missing }
+    numberPaint.color = onStatus(fill).toArgb()
     val text = if (p.state == PinState.DONE) "✓" else p.number.toString()
     drawContext.canvas.nativeCanvas.drawText(text, c.x, c.y - (numberPaint.ascent() + numberPaint.descent()) / 2, numberPaint)
 }

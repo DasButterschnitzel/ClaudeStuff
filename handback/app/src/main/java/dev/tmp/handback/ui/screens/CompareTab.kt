@@ -1,5 +1,7 @@
 package dev.tmp.handback.ui.screens
 
+import dev.tmp.handback.ui.components.Choice
+import dev.tmp.handback.ui.components.ChoiceRow
 import android.graphics.Matrix
 import android.graphics.Paint
 import androidx.compose.foundation.Canvas
@@ -31,9 +33,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -174,13 +173,17 @@ fun CompareTab(vm: JobViewModel, doc: JobDoc) {
         val blinkSource = remember { MutableInteractionSource() }
         val blinking by blinkSource.collectIsPressedAsState()
         Gap(4)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            CompareMode.entries.forEachIndexed { i, m ->
-                SegmentedButton(effective == m, { mode = m }, SegmentedButtonDefaults.itemShape(i, 3), enabled = overlay is Overlay.Ok || m == CompareMode.SIDE) {
-                    Text(stringResource(when (m) { CompareMode.SIDE -> R.string.compare_mode_side; CompareMode.WIPE -> R.string.compare_mode_wipe; CompareMode.FADE -> R.string.compare_mode_fade }))
-                }
-            }
-        }
+        ChoiceRow(
+            CompareMode.entries.map { m ->
+                Choice(
+                    stringResource(when (m) { CompareMode.SIDE -> R.string.compare_mode_side; CompareMode.WIPE -> R.string.compare_mode_wipe; CompareMode.FADE -> R.string.compare_mode_fade }),
+                    enabled = overlay is Overlay.Ok || m == CompareMode.SIDE,
+                )
+            },
+            selected = CompareMode.entries.indexOf(effective),
+            onSelect = { mode = CompareMode.entries[it] },
+            fill = true,
+        )
         Gap(8)
         when (overlay) {
             is Overlay.No -> Banner(stringResource(overlay.reason), warn = true)

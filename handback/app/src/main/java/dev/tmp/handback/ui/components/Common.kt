@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package dev.tmp.handback.ui.components
 
 import androidx.compose.foundation.BorderStroke
@@ -24,12 +26,14 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,6 +42,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
@@ -45,11 +50,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.tmp.handback.R
 import dev.tmp.handback.domain.model.Item
 import dev.tmp.handback.domain.model.ItemKind
@@ -57,13 +65,19 @@ import dev.tmp.handback.ui.theme.Brand
 import dev.tmp.handback.ui.theme.LocalDimens
 import dev.tmp.handback.ui.theme.LocalStatus
 
+/**
+ * Text colour on a status fill: ink on light fills (the yellow marker, and the lighter done/missing tones of the dark
+ * theme), white on dark fills. Found by the contrast check: white on the dark theme's missing tone was 2.1:1.
+ */
+fun onStatus(fill: Color): Color = if (fill.luminance() > 0.3f) Brand.Ink else Color.White
+
 /** The item number as a small marker, matching the photo markers. */
 @Composable
 fun NumberBadge(item: Item, modifier: Modifier = Modifier) {
     val st = LocalStatus.current
     val state = item.counts.pinState()
     val bg = when (state) { PinState.OPEN -> st.marker; PinState.DONE -> st.done; PinState.BLOCKED -> st.missing }
-    val fg = if (state == PinState.OPEN) Brand.Ink else Color.White
+    val fg = onStatus(bg)
     Box(
         modifier.sizeIn(minWidth = 36.dp, minHeight = 36.dp).background(bg, if (state == PinState.BLOCKED) RoundedCornerShape(6.dp) else CircleShape)
             .padding(horizontal = 6.dp),
@@ -261,3 +275,68 @@ fun RowGap(w: Int = 12) = Spacer(Modifier.width(w.dp))
 
 @Composable
 fun VArrange(content: @Composable () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
+
+/**
+ * Navigation label: one line, never broken inside a word. Long labels at large font scales shrink in steps
+ * (the sp bounds still follow the user's font scale), and the item keeps its full label for TalkBack.
+ */
+@Composable
+fun NavLabel(text: String) {
+    val style = androidx.compose.material3.LocalTextStyle.current
+    androidx.compose.foundation.layout.BoxWithConstraints {
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val max = constraints.maxWidth
+        val fitted = remember(text, style, max) {
+            var size = style.fontSize.value
+            if (constraints.hasBoundedWidth) {
+                while (size > 9f && measurer.measure(text, style.copy(fontSize = size.sp), maxLines = 1, softWrap = false).size.width > max) size -= 0.5f
+            }
+            size
+        }
+        Text(
+            text, style = if (fitted < style.fontSize.value) style.copy(fontSize = fitted.sp, lineHeight = (fitted * 1.3f).sp) else style, maxLines = 1, softWrap = false,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+    }
+}
+
+/** One option of [ChoiceRow]. */
+data class Choice(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector? = null, val enabled: Boolean = true)
+
+/**
+ * Single choice between a few options. A segmented row normally; at large font scales the options become
+ * chips that wrap onto further lines, so no label is ever broken inside a word.
+ */
+@Composable
+fun ChoiceRow(choices: List<Choice>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, fill: Boolean = false) {
+    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+    if (large) {
+        androidx.compose.foundation.layout.FlowRow(
+            modifier.semantics { selectableGroup() },
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            choices.forEachIndexed { i, c ->
+                androidx.compose.material3.FilterChip(
+                    selected = i == selected,
+                    onClick = { onSelect(i) },
+                    enabled = c.enabled,
+                    label = { Text(c.label) },
+                    leadingIcon = c.icon?.let { ic -> { androidx.compose.material3.Icon(ic, null) } },
+                    modifier = Modifier.semantics { role = androidx.compose.ui.semantics.Role.RadioButton },
+                )
+            }
+        }
+    } else {
+        androidx.compose.material3.SingleChoiceSegmentedButtonRow(if (fill) modifier.fillMaxWidth() else modifier) {
+            choices.forEachIndexed { i, c ->
+                SegmentedButton(
+                    selected = i == selected,
+                    onClick = { onSelect(i) },
+                    shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, choices.size),
+                    enabled = c.enabled,
+                    icon = { if (c.icon != null) androidx.compose.material3.Icon(c.icon, null) else androidx.compose.material3.SegmentedButtonDefaults.Icon(i == selected) },
+                ) { Text(c.label) }
+            }
+        }
+    }
+}

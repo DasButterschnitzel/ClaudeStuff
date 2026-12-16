@@ -1,8 +1,13 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package dev.tmp.handback.ui.screens
 
+import dev.tmp.handback.ui.components.Choice
+import dev.tmp.handback.ui.components.ChoiceRow
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,9 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -104,10 +106,11 @@ fun PrivacyEditScreen(nav: Navigator, route: Route.Privacy) {
                 Gap(8)
                 Text(stringResource(R.string.privacy_drag_hint), style = MaterialTheme.typography.bodySmall)
                 Gap(8)
-                SingleChoiceSegmentedButtonRow {
-                    SegmentedButton(!crop, { crop = false }, SegmentedButtonDefaults.itemShape(0, 2), icon = { Icon(HIcons.Mask, null) }) { Text(stringResource(R.string.privacy_mask)) }
-                    SegmentedButton(crop, { crop = true }, SegmentedButtonDefaults.itemShape(1, 2), icon = { Icon(HIcons.Crop, null) }) { Text(stringResource(R.string.privacy_crop)) }
-                }
+                ChoiceRow(
+                    listOf(Choice(stringResource(R.string.privacy_mask), HIcons.Mask), Choice(stringResource(R.string.privacy_crop), HIcons.Crop)),
+                    selected = if (crop) 1 else 0,
+                    onSelect = { crop = it == 1 },
+                )
                 Gap(8)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { vm.run(msg(R.string.action_done, undo = true)) { e, d -> e.setPrivacy(d.state, route.photoId, PrivacyEdit()) } },
@@ -199,7 +202,7 @@ fun CloseScreen(app: AppViewModel, nav: Navigator, route: Route.Close) {
                     }
                 }
                 Gap()
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { nav.go(Route.Job(s.jobId, Route.TAB_COMPARE)) }) { Text(stringResource(R.string.close_final_compare)) }
                     OutlinedButton(onClick = { nav.go(Route.Job(s.jobId, Route.TAB_HANDOVER)) }) { Text(stringResource(R.string.close_preview)) }
                 }

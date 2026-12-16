@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Regional override of en-US: spelling only. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="settings_licenses">Open-source licences</string>
     <string name="licenses_title">Open-source licences</string>
 </resources>

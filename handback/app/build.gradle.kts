@@ -190,6 +190,5 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
-    testImplementation(libs.accessibility.test.framework)
     debugImplementation(libs.compose.ui.test.manifest)
 }
