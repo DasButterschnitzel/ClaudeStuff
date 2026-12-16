@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-16T06:51:58Z",
- "product": "Handback (working title), applicationId dev.tmp.handback (temporary)",
+ "generated_utc": "2026-12-16T08:28:41Z",
+ "product": "Placeback (store name, not legally cleared), applicationId dev.tmp.placeback (temporary); code namespace dev.tmp.handback",
  "release_ready": false,
  "release_ready_reason": "Blocked by signing identity, publisher namespace, device testing, native review, name decision and authorization.",
  "counts": {
-  "PASS": 14,
+  "PASS": 15,
   "FAIL": 0,
-  "BLOCKED": 15,
+  "BLOCKED": 16,
   "UNTESTED": 5
  },
  "gates": [
@@ -15,7 +15,7 @@
    "area": "quality",
    "status": "PASS",
    "evidence": "evidence/verify/tests.json",
-   "note": "38 JVM/Robolectric tests, 0 failures, 0 errors, 0 skipped. Not on a device."
+   "note": "44 JVM/Robolectric tests, 0 failures, 0 errors, 0 skipped. Not on a device."
   },
   {
    "id": "android_lint",
@@ -129,6 +129,14 @@
    "note": "6 configs (ar-XB-pseudo, de-DE-font200, en-US-dark, en-US-font200, en-US-light, en-XA-pseudo), 510 on-screen tappable elements and 673 text nodes checked on the Compose semantics tree: touch target 48 dp, label, words broken across lines, clipping, contrast. 0 errors. 7 RTL texts whose width Robolectric cannot measure (line positions come back in 128 px steps) are left for the device check. Robolectric, not TalkBack on a device."
   },
   {
+   "id": "auto_assist_offline",
+   "area": "quality",
+   "status": "PASS",
+   "evidence": "domain/src/test/.../DetectTest.kt, app/src/test/.../AssistTest.kt",
+   "note": "Detector output recorded once from the shipped EfficientDet-Lite2 model on the example renders; merge, proposals, automatic alignment (objects that stayed put within 1.5 % of the image, the moved chair not), change map and count suggestions (9 of 12 chairs, truth 9) run in the JVM tests, plus the app path without the native detector. Synthetic renders only, not real photos.",
+   "risk": "MEDIUM"
+  },
+  {
    "id": "device_install",
    "area": "device",
    "status": "BLOCKED",
@@ -169,6 +177,13 @@
    "status": "BLOCKED",
    "evidence": "release/status.md#hardware-and-environment-facts",
    "note": "External camera app round trip and Photo Picker on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
+  },
+  {
+   "id": "device_detector",
+   "area": "device",
+   "status": "BLOCKED",
+   "evidence": "release/status.md#hardware-and-environment-facts",
+   "note": "Object detection and automatic before/after suggestions on real phone photos: detector load and speed, proposed counts against a hand count. No device, no KVM, no attached computer in this environment. Static and JVM checks only."
   },
   {
    "id": "linguistic_review",
@@ -228,7 +243,7 @@
     "docs/market/name-check.md",
     "evidence/market/"
    ],
-   "note": "Two Play apps already titled 'Handback' and pending HANDBACK trademark filings. Owner decision and legal advice needed; no clearance claimed.",
+   "note": "Store name changed to 'Placeback' (2026-12-16) because two Play apps are titled 'Handback' and HANDBACK marks are pending. Placeback: no exact-title Play app in DE/US, 0 TMview records (2026-12-15), placeback.app/.de unregistered; trademark registers could not be re-queried on 2026-12-16. Not a clearance: legal advice needed; no clearance claimed.",
    "risk": "HIGH"
   },
   {
@@ -236,7 +251,7 @@
    "area": "release",
    "status": "BLOCKED",
    "evidence": "gradle.properties (handback.applicationId)",
-   "note": "applicationId is the temporary dev.tmp.handback; set the verified publisher namespace before the first upload (permanent after that)."
+   "note": "applicationId is the temporary dev.tmp.placeback; set the verified publisher namespace before the first upload (permanent after that)."
   },
   {
    "id": "upload_signing",

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Handback store package review</title>
+<title>Placeback store package review</title>
 <style>
 :root{--ink:#172B30;--y:#F4C84C;--panel:#FAF5EA;--line:#e3dccb}
 body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:#fff}
@@ -24,12 +24,12 @@ figcaption{font-size:11px;opacity:.75;margin-top:4px}
 .missing{background:#f3efe6;color:#8a7f66;border:1px dashed #cbbf9f;border-radius:8px;padding:30px 10px;text-align:center;font-size:12px}
 .missing.feature{width:480px} .missing.promo{width:160px}
 </style></head><body>
-<header><img src="../store/icon.png" alt="Handback icon"><div><h1>Handback: store package review</h1>
+<header><img src="../store/icon.png" alt="Placeback icon"><div><h1>Placeback: store package review</h1>
 <p>Local review page. Screenshots are Robolectric native-graphics renders of the real Compose UI, not device captures.
 Translations are LLM output that no native speaker has reviewed. Nothing on this page has been uploaded.</p></div></header>
 <main>
-<h2>Release gates <small>2026-12-16T06:51:58Z · {&quot;PASS&quot;: 14, &quot;FAIL&quot;: 0, &quot;BLOCKED&quot;: 15, &quot;UNTESTED&quot;: 5}</small></h2>
-<table><tr class="pass"><td><b>PASS</b></td><td>jvm_tests</td><td>38 JVM/Robolectric tests, 0 failures, 0 errors, 0 skipped. Not on a device.</td><td><code>evidence/verify/tests.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>android_lint</td><td>0 lint errors (warnings are reported, not gated).</td><td><code>app/build/reports/lint-results-debug.xml, app/build/reports/lint-results-release.xml</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>web3d_smoke</td><td>49/49 WebView-page checks in headless Chromium on SwiftShader. Software GL, not a device GPU.</td><td><code>evidence/web3d/smoke-log.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>l10n_mechanical</td><td>86 store locales, 81 app languages: placeholders, plurals, length limits, bidi, scripts. 0 errors, 0 warnings. Mechanical only.</td><td><code>evidence/l10n/check.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>release_audit</td><td>21 static checks on the AAB/APK and repository (permissions, targetSdk, 16 KB ELF and zip alignment, dex scan, assets, signing state, secrets, dependencies).</td><td><code>evidence/release/audit.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>artifact_checksums</td><td>unsigned AAB, test-signed QA APK, debug APK, mapping match their checksums</td><td><code>release/out/SHA256SUMS</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_icon</td><td>512x512 PNG</td><td><code>store/icon.png</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_feature_graphics</td><td>86/86 locales have a 1024x500 feature graphic; text fit and glyph coverage checked</td><td><code>store/&lt;play&gt;/feature.png, evidence/store/feature-render.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_screenshots</td><td>86/86 locales have 6 phone (1080x1920) + 4 tablet screenshots rendered from the real Compose UI via Robolectric native graphics (not device captures)</td><td><code>store/&lt;play&gt;/phone, store/&lt;play&gt;/tablet, store/screenshots-manifest.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_text_layout</td><td>86/86 locales: every store and promo capture checked on the Compose semantics tree for words broken across lines and LTR lines wider than their box (RTL widths are not measurable under Robolectric); 0 issues. Robolectric fonts, not a device.</td><td><code>evidence/store/text-checks.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_promo_video</td><td>86/86 locales: 24 s, 1080x1920, 30 fps, H.264 + AAC, -16 LUFS +/-1, Artlist bed</td><td><code>store/&lt;play&gt;/promo.mp4 (git-ignored: licensed music), evidence/store/promo-final.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>artlist_assets_recorded</td><td>Downloaded through the authenticated Artlist connector under the existing plan (0 credits spent); local masters match the recorded sha256; no preview used in the render. ok music: Lavender - Instrumental version (3e95e250297b); ok sfx: Wood UI - Typing  Tap (13b330c49153)</td><td><code>evidence/artlist/rights.json, evidence/artlist/comparison.md</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>artlist_license_review</td><td>Nobody has read the Artlist license terms against Play listing / YouTube use for this product. No legal clearance is claimed. <i>risk MEDIUM</i></td><td><code>evidence/artlist/rights.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>accessibility_automated</td><td>6 configs (ar-XB-pseudo, de-DE-font200, en-US-dark, en-US-font200, en-US-light, en-XA-pseudo), 510 on-screen tappable elements and 673 text nodes checked on the Compose semantics tree: touch target 48 dp, label, words broken across lines, clipping, contrast. 0 errors. 7 RTL texts whose width Robolectric cannot measure (line positions come back in 128 px steps) are left for the device check. Robolectric, not TalkBack on a device.</td><td><code>evidence/a11y/&lt;config&gt;.json, evidence/a11y/&lt;config&gt;-sheet.jpg</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_install</td><td>Install the test-signed QA APK and the bundle-derived APKs on a phone and a tablet. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_offline</td><td>Airplane-mode run of every flow on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_16kb</td><td>Boot and run on a 16 KB page-size device or emulator image. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_webgl</td><td>3D overview on a real device GPU, fault injection, frame time. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_accessibility</td><td>TalkBack, Switch Access, 200% font and display size on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_camera_intent</td><td>External camera app round trip and Photo Picker on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>linguistic_review</td><td>All 86 store locales and 81 app languages are LLM translations. No native-speaker review took place. <i>risk HIGH</i></td><td><code>app/src/main/res/values-*/strings.xml headers</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>keyword_research</td><td>Keyword candidates are LLM suggestions; no search-volume data or Play Console experiment. <i>risk MEDIUM</i></td><td><code>store/&lt;play&gt;/keywords-research.md</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>listing_claims_device_check</td><td>Every listing says the app works fully offline and supports large text and screen readers. Offline is backed by the manifest/dex audit; TalkBack and 200% font on a device are not tested yet (ATF/Robolectric evidence only). <i>risk MEDIUM</i></td><td><code>store/&lt;play&gt;/full.txt</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>usability_test</td><td>Protocol for 10 target buyers written; no session has been run. <i>risk MEDIUM</i></td><td><code>docs/research/usability-protocol.md</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>promo_music_audition</td><td>Track chosen on metadata (tempo, mood, instrumentation); no human has listened to the final mix. <i>risk LOW</i></td><td><code>evidence/artlist/comparison.md</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>market_check</td><td>Desk research for DE + 2 markets from public Play listings. Not a survey, no audience result.</td><td><code>docs/market/market-check.md, evidence/market/</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>name_clearance</td><td>Two Play apps already titled &#x27;Handback&#x27; and pending HANDBACK trademark filings. Owner decision and legal advice needed; no clearance claimed. <i>risk HIGH</i></td><td><code>docs/market/name-check.md, evidence/market/</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>publisher_namespace</td><td>applicationId is the temporary dev.tmp.handback; set the verified publisher namespace before the first upload (permanent after that).</td><td><code>gradle.properties (handback.applicationId)</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>upload_signing</td><td>No verified upload identity in approved secret storage. The release bundle is unsigned; the QA build uses the debug test key only.</td><td><code>release/out/handback-release-UNSIGNED.aab</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>privacy_policy_hosting</td><td>Draft only. Needs publisher name, contact e-mail and a public URL; hosting not authorized.</td><td><code>store/privacy/index.html</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>play_console_listing</td><td>Category, tags, content-rating answers and data-safety form drafted; entering them needs Play Console access and authorization.</td><td><code>store/listing/play-console-drafts.md</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>closed_testing</td><td>12 testers / 14 days plan; not started (needs upload, signing and authorization).</td><td><code>release/closed-testing.md</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>play_upload</td><td>Not authorized. Nothing was uploaded or submitted.</td><td><code>-</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>youtube_upload</td><td>Not authorized. The promo was not published anywhere.</td><td><code>-</code></td></tr></table>
+<h2>Release gates <small>2026-12-16T08:28:41Z · {&quot;PASS&quot;: 15, &quot;FAIL&quot;: 0, &quot;BLOCKED&quot;: 16, &quot;UNTESTED&quot;: 5}</small></h2>
+<table><tr class="pass"><td><b>PASS</b></td><td>jvm_tests</td><td>44 JVM/Robolectric tests, 0 failures, 0 errors, 0 skipped. Not on a device.</td><td><code>evidence/verify/tests.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>android_lint</td><td>0 lint errors (warnings are reported, not gated).</td><td><code>app/build/reports/lint-results-debug.xml, app/build/reports/lint-results-release.xml</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>web3d_smoke</td><td>49/49 WebView-page checks in headless Chromium on SwiftShader. Software GL, not a device GPU.</td><td><code>evidence/web3d/smoke-log.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>l10n_mechanical</td><td>86 store locales, 81 app languages: placeholders, plurals, length limits, bidi, scripts. 0 errors, 0 warnings. Mechanical only.</td><td><code>evidence/l10n/check.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>release_audit</td><td>21 static checks on the AAB/APK and repository (permissions, targetSdk, 16 KB ELF and zip alignment, dex scan, assets, signing state, secrets, dependencies).</td><td><code>evidence/release/audit.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>artifact_checksums</td><td>unsigned AAB, test-signed QA APK, debug APK, mapping match their checksums</td><td><code>release/out/SHA256SUMS</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_icon</td><td>512x512 PNG</td><td><code>store/icon.png</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_feature_graphics</td><td>86/86 locales have a 1024x500 feature graphic; text fit and glyph coverage checked</td><td><code>store/&lt;play&gt;/feature.png, evidence/store/feature-render.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_screenshots</td><td>86/86 locales have 6 phone (1080x1920) + 4 tablet screenshots rendered from the real Compose UI via Robolectric native graphics (not device captures)</td><td><code>store/&lt;play&gt;/phone, store/&lt;play&gt;/tablet, store/screenshots-manifest.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_text_layout</td><td>86/86 locales: every store and promo capture checked on the Compose semantics tree for words broken across lines and LTR lines wider than their box (RTL widths are not measurable under Robolectric); 0 issues. Robolectric fonts, not a device.</td><td><code>evidence/store/text-checks.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>store_promo_video</td><td>86/86 locales: 24 s, 1080x1920, 30 fps, H.264 + AAC, -16 LUFS +/-1, Artlist bed</td><td><code>store/&lt;play&gt;/promo.mp4 (git-ignored: licensed music), evidence/store/promo-final.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>artlist_assets_recorded</td><td>Downloaded through the authenticated Artlist connector under the existing plan (0 credits spent); local masters match the recorded sha256; no preview used in the render. ok music: Lavender - Instrumental version (3e95e250297b); ok sfx: Wood UI - Typing  Tap (13b330c49153)</td><td><code>evidence/artlist/rights.json, evidence/artlist/comparison.md</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>artlist_license_review</td><td>Nobody has read the Artlist license terms against Play listing / YouTube use for this product. No legal clearance is claimed. <i>risk MEDIUM</i></td><td><code>evidence/artlist/rights.json</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>accessibility_automated</td><td>6 configs (ar-XB-pseudo, de-DE-font200, en-US-dark, en-US-font200, en-US-light, en-XA-pseudo), 510 on-screen tappable elements and 673 text nodes checked on the Compose semantics tree: touch target 48 dp, label, words broken across lines, clipping, contrast. 0 errors. 7 RTL texts whose width Robolectric cannot measure (line positions come back in 128 px steps) are left for the device check. Robolectric, not TalkBack on a device.</td><td><code>evidence/a11y/&lt;config&gt;.json, evidence/a11y/&lt;config&gt;-sheet.jpg</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>auto_assist_offline</td><td>Detector output recorded once from the shipped EfficientDet-Lite2 model on the example renders; merge, proposals, automatic alignment (objects that stayed put within 1.5 % of the image, the moved chair not), change map and count suggestions (9 of 12 chairs, truth 9) run in the JVM tests, plus the app path without the native detector. Synthetic renders only, not real photos. <i>risk MEDIUM</i></td><td><code>domain/src/test/.../DetectTest.kt, app/src/test/.../AssistTest.kt</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_install</td><td>Install the test-signed QA APK and the bundle-derived APKs on a phone and a tablet. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_offline</td><td>Airplane-mode run of every flow on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_16kb</td><td>Boot and run on a 16 KB page-size device or emulator image. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_webgl</td><td>3D overview on a real device GPU, fault injection, frame time. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_accessibility</td><td>TalkBack, Switch Access, 200% font and display size on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_camera_intent</td><td>External camera app round trip and Photo Picker on a device. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>device_detector</td><td>Object detection and automatic before/after suggestions on real phone photos: detector load and speed, proposed counts against a hand count. No device, no KVM, no attached computer in this environment. Static and JVM checks only.</td><td><code>release/status.md#hardware-and-environment-facts</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>linguistic_review</td><td>All 86 store locales and 81 app languages are LLM translations. No native-speaker review took place. <i>risk HIGH</i></td><td><code>app/src/main/res/values-*/strings.xml headers</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>keyword_research</td><td>Keyword candidates are LLM suggestions; no search-volume data or Play Console experiment. <i>risk MEDIUM</i></td><td><code>store/&lt;play&gt;/keywords-research.md</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>listing_claims_device_check</td><td>Every listing says the app works fully offline and supports large text and screen readers. Offline is backed by the manifest/dex audit; TalkBack and 200% font on a device are not tested yet (ATF/Robolectric evidence only). <i>risk MEDIUM</i></td><td><code>store/&lt;play&gt;/full.txt</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>usability_test</td><td>Protocol for 10 target buyers written; no session has been run. <i>risk MEDIUM</i></td><td><code>docs/research/usability-protocol.md</code></td></tr><tr class="untested"><td><b>UNTESTED</b></td><td>promo_music_audition</td><td>Track chosen on metadata (tempo, mood, instrumentation); no human has listened to the final mix. <i>risk LOW</i></td><td><code>evidence/artlist/comparison.md</code></td></tr><tr class="pass"><td><b>PASS</b></td><td>market_check</td><td>Desk research for DE + 2 markets from public Play listings. Not a survey, no audience result.</td><td><code>docs/market/market-check.md, evidence/market/</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>name_clearance</td><td>Store name changed to &#x27;Placeback&#x27; (2026-12-16) because two Play apps are titled &#x27;Handback&#x27; and HANDBACK marks are pending. Placeback: no exact-title Play app in DE/US, 0 TMview records (2026-12-15), placeback.app/.de unregistered; trademark registers could not be re-queried on 2026-12-16. Not a clearance: legal advice needed; no clearance claimed. <i>risk HIGH</i></td><td><code>docs/market/name-check.md, evidence/market/</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>publisher_namespace</td><td>applicationId is the temporary dev.tmp.placeback; set the verified publisher namespace before the first upload (permanent after that).</td><td><code>gradle.properties (handback.applicationId)</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>upload_signing</td><td>No verified upload identity in approved secret storage. The release bundle is unsigned; the QA build uses the debug test key only.</td><td><code>release/out/handback-release-UNSIGNED.aab</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>privacy_policy_hosting</td><td>Draft only. Needs publisher name, contact e-mail and a public URL; hosting not authorized.</td><td><code>store/privacy/index.html</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>play_console_listing</td><td>Category, tags, content-rating answers and data-safety form drafted; entering them needs Play Console access and authorization.</td><td><code>store/listing/play-console-drafts.md</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>closed_testing</td><td>12 testers / 14 days plan; not started (needs upload, signing and authorization).</td><td><code>release/closed-testing.md</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>play_upload</td><td>Not authorized. Nothing was uploaded or submitted.</td><td><code>-</code></td></tr><tr class="blocked"><td><b>BLOCKED</b></td><td>youtube_upload</td><td>Not authorized. The promo was not published anywhere.</td><td><code>-</code></td></tr></table>
 <h2>Accessibility captures <small>automated checks under Robolectric, not TalkBack; findings in evidence/a11y/&lt;config&gt;.json</small></h2>
 <figure><img src="../evidence/a11y/ar-XB-pseudo-sheet.jpg" alt="Accessibility capture contact sheet ar-XB-pseudo" style="max-width:100%;height:auto"><figcaption>ar-XB-pseudo</figcaption></figure><figure><img src="../evidence/a11y/de-DE-font200-sheet.jpg" alt="Accessibility capture contact sheet de-DE-font200" style="max-width:100%;height:auto"><figcaption>de-DE-font200</figcaption></figure><figure><img src="../evidence/a11y/en-US-dark-sheet.jpg" alt="Accessibility capture contact sheet en-US-dark" style="max-width:100%;height:auto"><figcaption>en-US-dark</figcaption></figure><figure><img src="../evidence/a11y/en-US-font200-sheet.jpg" alt="Accessibility capture contact sheet en-US-font200" style="max-width:100%;height:auto"><figcaption>en-US-font200</figcaption></figure><figure><img src="../evidence/a11y/en-US-light-sheet.jpg" alt="Accessibility capture contact sheet en-US-light" style="max-width:100%;height:auto"><figcaption>en-US-light</figcaption></figure><figure><img src="../evidence/a11y/en-XA-pseudo-sheet.jpg" alt="Accessibility capture contact sheet en-XA-pseudo" style="max-width:100%;height:auto"><figcaption>en-XA-pseudo</figcaption></figure>
 <h2>Locales (86)</h2>
@@ -38,7 +38,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="af">
  <h2>af <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="af" dir="ltr">
-  <p class="title">Handback: Sit dinge terug</p><p class="short">Merk waar dinge hoort en kyk wat nog terug moet.</p>
+  <p class="title">Placeback: Sit dinge terug</p><p class="short">Merk waar dinge hoort en kyk wat nog terug moet.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/af/feature.png" alt="feature graphic">
@@ -49,7 +49,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="sq">
  <h2>sq <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="sq" dir="ltr">
-  <p class="title">Handback: Kthe gjërat në vend</p><p class="short">Shëno ku e ka vendin çdo gjë dhe shih çfarë duhet ende të kthehet.</p>
+  <p class="title">Placeback: Kthe gjërat në vend</p><p class="short">Shëno ku e ka vendin çdo gjë dhe shih çfarë duhet ende të kthehet.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/sq/feature.png" alt="feature graphic">
@@ -60,7 +60,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="am">
  <h2>am <small>Ethi · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="am" dir="ltr">
-  <p class="title">Handback: ዕቃዎችን ወደ ቦታቸው ይመልሱ</p><p class="short">ነገሮች የት እንደሚገቡ ምልክት ያድርጉ፤ ገና መመለስ ያለበትን ይመልከቱ።</p>
+  <p class="title">Placeback: ዕቃዎችን ወደ ቦታቸው ይመልሱ</p><p class="short">ነገሮች የት እንደሚገቡ ምልክት ያድርጉ፤ ገና መመለስ ያለበትን ይመልከቱ።</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/am/feature.png" alt="feature graphic">
@@ -71,7 +71,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ar">
  <h2>ar <small>Arab · rtl · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ar" dir="rtl">
-  <p class="title">Handback: أعد الأشياء لمكانها</p><p class="short">حدّد مكان كل شيء، وتحقّق مما بقي لإعادته.</p>
+  <p class="title">Placeback: أعد الأشياء لمكانها</p><p class="short">حدّد مكان كل شيء، وتحقّق مما بقي لإعادته.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ar/feature.png" alt="feature graphic">
@@ -82,7 +82,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="hy-AM">
  <h2>hy-AM <small>Armn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="hy-AM" dir="ltr">
-  <p class="title">Handback: Ամեն ինչ իր տեղը</p><p class="short">Նշեք, թե որտեղ է ամեն ինչի տեղը, և ստուգեք, թե ինչ է դեռ պետք վերադարձնել։</p>
+  <p class="title">Placeback: Ամեն ինչ իր տեղը</p><p class="short">Նշեք, թե որտեղ է ամեն ինչի տեղը, և ստուգեք, թե ինչ է դեռ պետք վերադարձնել։</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/hy-AM/feature.png" alt="feature graphic">
@@ -93,7 +93,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="az-AZ">
  <h2>az-AZ <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="az-AZ" dir="ltr">
-  <p class="title">Handback: Hər şeyi yerinə qoy</p><p class="short">Hər şeyin yerini qeyd edin və nəyin hələ qaytarılmalı olduğunu yoxlayın.</p>
+  <p class="title">Placeback: Hər şeyi yerinə qoy</p><p class="short">Hər şeyin yerini qeyd edin və nəyin hələ qaytarılmalı olduğunu yoxlayın.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/az-AZ/feature.png" alt="feature graphic">
@@ -104,7 +104,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="bn-BD">
  <h2>bn-BD <small>Beng · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="bn-BD" dir="ltr">
-  <p class="title">Handback: জিনিস ফিরিয়ে রাখুন</p><p class="short">কোন জিনিস কোথায় থাকে চিহ্ন দিন, আর দেখুন কী এখনও ফিরিয়ে রাখা বাকি।</p>
+  <p class="title">Placeback: জিনিস ফিরিয়ে রাখুন</p><p class="short">কোন জিনিস কোথায় থাকে চিহ্ন দিন, আর দেখুন কী এখনও ফিরিয়ে রাখা বাকি।</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/bn-BD/feature.png" alt="feature graphic">
@@ -115,7 +115,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="eu-ES">
  <h2>eu-ES <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="eu-ES" dir="ltr">
-  <p class="title">Handback: Gauzak bere lekura</p><p class="short">Markatu gauza bakoitzaren lekua eta ikusi zer itzuli behar den oraindik.</p>
+  <p class="title">Placeback: Gauzak bere lekura</p><p class="short">Markatu gauza bakoitzaren lekua eta ikusi zer itzuli behar den oraindik.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/eu-ES/feature.png" alt="feature graphic">
@@ -126,7 +126,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="be">
  <h2>be <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="be" dir="ltr">
-  <p class="title">Handback: Усё на свае месцы</p><p class="short">Пазначце, дзе што павінна стаяць, і праверце, што яшчэ трэба вярнуць на месца.</p>
+  <p class="title">Placeback: Усё на свае месцы</p><p class="short">Пазначце, дзе што павінна стаяць, і праверце, што яшчэ трэба вярнуць на месца.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/be/feature.png" alt="feature graphic">
@@ -137,7 +137,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="bg">
  <h2>bg <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="bg" dir="ltr">
-  <p class="title">Handback: Всичко по местата</p><p class="short">Отбележете къде е мястото на всяко нещо и вижте какво още трябва да се върне.</p>
+  <p class="title">Placeback: Всичко по местата</p><p class="short">Отбележете къде е мястото на всяко нещо и вижте какво още трябва да се върне.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/bg/feature.png" alt="feature graphic">
@@ -148,7 +148,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="my-MM">
  <h2>my-MM <small>Mymr · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="my-MM" dir="ltr">
-  <p class="title">Handback: နေရာပြန်ထားမယ်</p><p class="short">ပစ္စည်းတို့၏ နေရာကို မှတ်ပြီး ပြန်ထားရန် ကျန်သည်များကို စစ်ပါ။</p>
+  <p class="title">Placeback: နေရာပြန်ထားမယ်</p><p class="short">ပစ္စည်းတို့၏ နေရာကို မှတ်ပြီး ပြန်ထားရန် ကျန်သည်များကို စစ်ပါ။</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/my-MM/feature.png" alt="feature graphic">
@@ -159,7 +159,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ca">
  <h2>ca <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ca" dir="ltr">
-  <p class="title">Handback: tot al seu lloc</p><p class="short">Marca on va cada cosa i comprova què queda per tornar a lloc.</p>
+  <p class="title">Placeback: tot al seu lloc</p><p class="short">Marca on va cada cosa i comprova què queda per tornar a lloc.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ca/feature.png" alt="feature graphic">
@@ -170,7 +170,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="zh-HK">
  <h2>zh-HK <small>Hant · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="zh-Hant-HK" dir="ltr">
-  <p class="title">Handback：物歸原位</p><p class="short">在相片上標出每件物品原本的位置，隨時查看還有哪些要放回原處。</p>
+  <p class="title">Placeback：物歸原位</p><p class="short">在相片上標出每件物品原本的位置，隨時查看還有哪些要放回原處。</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/zh-HK/feature.png" alt="feature graphic">
@@ -181,7 +181,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="zh-CN">
  <h2>zh-CN <small>Hans · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="zh-Hans-CN" dir="ltr">
-  <p class="title">Handback：物归原位</p><p class="short">在照片上标出每样东西原来的位置，随时查看还有哪些需要放回。</p>
+  <p class="title">Placeback：物归原位</p><p class="short">在照片上标出每样东西原来的位置，随时查看还有哪些需要放回。</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/zh-CN/feature.png" alt="feature graphic">
@@ -192,7 +192,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="zh-TW">
  <h2>zh-TW <small>Hant · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="zh-Hant-TW" dir="ltr">
-  <p class="title">Handback：物歸原位</p><p class="short">在照片上標出每樣東西原本的位置，隨時查看還有哪些要放回去。</p>
+  <p class="title">Placeback：物歸原位</p><p class="short">在照片上標出每樣東西原本的位置，隨時查看還有哪些要放回去。</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/zh-TW/feature.png" alt="feature graphic">
@@ -203,7 +203,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="hr">
  <h2>hr <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="hr" dir="ltr">
-  <p class="title">Handback: Vrati na mjesto</p><p class="short">Označite gdje što pripada i provjerite što još treba vratiti na mjesto.</p>
+  <p class="title">Placeback: Vrati na mjesto</p><p class="short">Označite gdje što pripada i provjerite što još treba vratiti na mjesto.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/hr/feature.png" alt="feature graphic">
@@ -214,7 +214,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="cs-CZ">
  <h2>cs-CZ <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="cs-CZ" dir="ltr">
-  <p class="title">Handback: Věci zpět na místo</p><p class="short">Označte, kam co patří, a zkontrolujte, co se ještě musí vrátit na místo.</p>
+  <p class="title">Placeback: Věci zpět na místo</p><p class="short">Označte, kam co patří, a zkontrolujte, co se ještě musí vrátit na místo.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/cs-CZ/feature.png" alt="feature graphic">
@@ -225,7 +225,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="da-DK">
  <h2>da-DK <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="da-DK" dir="ltr">
-  <p class="title">Handback: Alt på sin plads</p><p class="short">Markér, hvor tingene hører til, og se, hvad der stadig skal tilbage.</p>
+  <p class="title">Placeback: Alt på sin plads</p><p class="short">Markér, hvor tingene hører til, og se, hvad der stadig skal tilbage.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/da-DK/feature.png" alt="feature graphic">
@@ -236,7 +236,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="nl-NL">
  <h2>nl-NL <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="nl-NL" dir="ltr">
-  <p class="title">Handback: Alles terugzetten</p><p class="short">Markeer waar alles hoort en zie wat nog terug moet.</p>
+  <p class="title">Placeback: Alles terugzetten</p><p class="short">Markeer waar alles hoort en zie wat nog terug moet.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/nl-NL/feature.png" alt="feature graphic">
@@ -247,7 +247,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-AU">
  <h2>en-AU <small>Latn · ltr · regional override of en-US (spelling only)</small></h2>
  <div class="listing" lang="en-AU" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-AU/feature.png" alt="feature graphic">
@@ -258,7 +258,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-CA">
  <h2>en-CA <small>Latn · ltr · regional override of en-US (spelling only)</small></h2>
  <div class="listing" lang="en-CA" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-CA/feature.png" alt="feature graphic">
@@ -269,7 +269,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-US">
  <h2>en-US <small>Latn · ltr · source (en-US, written in English)</small></h2>
  <div class="listing" lang="en-US" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-US/feature.png" alt="feature graphic">
@@ -280,7 +280,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-GB">
  <h2>en-GB <small>Latn · ltr · regional override of en-US (spelling only)</small></h2>
  <div class="listing" lang="en-GB" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-GB/feature.png" alt="feature graphic">
@@ -291,7 +291,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-IN">
  <h2>en-IN <small>Latn · ltr · regional override of en-US (spelling only)</small></h2>
  <div class="listing" lang="en-IN" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-IN/feature.png" alt="feature graphic">
@@ -302,7 +302,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-SG">
  <h2>en-SG <small>Latn · ltr · regional override of en-US (spelling only)</small></h2>
  <div class="listing" lang="en-SG" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-SG/feature.png" alt="feature graphic">
@@ -313,7 +313,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="en-ZA">
  <h2>en-ZA <small>Latn · ltr · regional override of en-US (spelling only)</small></h2>
  <div class="listing" lang="en-ZA" dir="ltr">
-  <p class="title">Handback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
+  <p class="title">Placeback: Put Things Back</p><p class="short">Mark where things belong and check what still needs to go back.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/en-ZA/feature.png" alt="feature graphic">
@@ -324,7 +324,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="et">
  <h2>et <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="et" dir="ltr">
-  <p class="title">Handback: Asjad oma kohale</p><p class="short">Märgi, kuhu asjad kuuluvad, ja vaata, mis peab veel tagasi minema.</p>
+  <p class="title">Placeback: Asjad oma kohale</p><p class="short">Märgi, kuhu asjad kuuluvad, ja vaata, mis peab veel tagasi minema.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/et/feature.png" alt="feature graphic">
@@ -335,7 +335,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fil">
  <h2>fil <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="fil" dir="ltr">
-  <p class="title">Handback: Ibalik sa Lugar</p><p class="short">Markahan kung saan nakalagay ang mga gamit at tingnan ang ibabalik pa.</p>
+  <p class="title">Placeback: Ibalik sa Lugar</p><p class="short">Markahan kung saan nakalagay ang mga gamit at tingnan ang ibabalik pa.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fil/feature.png" alt="feature graphic">
@@ -346,7 +346,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fi-FI">
  <h2>fi-FI <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="fi-FI" dir="ltr">
-  <p class="title">Handback: Tavarat paikoilleen</p><p class="short">Merkitse, mihin tavarat kuuluvat, ja katso, mitä on vielä palautettava.</p>
+  <p class="title">Placeback: Tavarat paikoilleen</p><p class="short">Merkitse, mihin tavarat kuuluvat, ja katso, mitä on vielä palautettava.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fi-FI/feature.png" alt="feature graphic">
@@ -357,7 +357,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fr-CA">
  <h2>fr-CA <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="fr-CA" dir="ltr">
-  <p class="title">Handback : tout replacer</p><p class="short">Indiquez où va chaque chose et vérifiez ce qu’il reste à replacer.</p>
+  <p class="title">Placeback : tout replacer</p><p class="short">Indiquez où va chaque chose et vérifiez ce qu’il reste à replacer.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fr-CA/feature.png" alt="feature graphic">
@@ -368,7 +368,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fr-FR">
  <h2>fr-FR <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="fr-FR" dir="ltr">
-  <p class="title">Handback : remettre en place</p><p class="short">Indiquez où va chaque chose et voyez ce qu’il reste à remettre en place.</p>
+  <p class="title">Placeback : remettre en place</p><p class="short">Indiquez où va chaque chose et voyez ce qu’il reste à remettre en place.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fr-FR/feature.png" alt="feature graphic">
@@ -379,7 +379,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="gl-ES">
  <h2>gl-ES <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="gl-ES" dir="ltr">
-  <p class="title">Handback: todo no seu sitio</p><p class="short">Marca onde vai cada cousa e comproba o que queda por recolocar.</p>
+  <p class="title">Placeback: todo no seu sitio</p><p class="short">Marca onde vai cada cousa e comproba o que queda por recolocar.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/gl-ES/feature.png" alt="feature graphic">
@@ -390,7 +390,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ka-GE">
  <h2>ka-GE <small>Geor · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ka-GE" dir="ltr">
-  <p class="title">Handback: ყველაფერი ადგილზე</p><p class="short">მონიშნეთ, სად არის ნივთების ადგილი, და შეამოწმეთ, რა უნდა დაბრუნდეს.</p>
+  <p class="title">Placeback: ყველაფერი ადგილზე</p><p class="short">მონიშნეთ, სად არის ნივთების ადგილი, და შეამოწმეთ, რა უნდა დაბრუნდეს.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ka-GE/feature.png" alt="feature graphic">
@@ -401,7 +401,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="de-DE">
  <h2>de-DE <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="de-DE" dir="ltr">
-  <p class="title">Handback: Alles zurückräumen</p><p class="short">Markiere auf Fotos, was wohin gehört und was noch fehlt.</p>
+  <p class="title">Placeback: Alles zurückräumen</p><p class="short">Markiere auf Fotos, was wohin gehört und was noch fehlt.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/de-DE/feature.png" alt="feature graphic">
@@ -412,7 +412,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="el-GR">
  <h2>el-GR <small>Grek · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="el-GR" dir="ltr">
-  <p class="title">Handback: Όλα στη θέση τους</p><p class="short">Σημειώστε πού ανήκει το καθετί και δείτε τι πρέπει ακόμη να επιστρέψει.</p>
+  <p class="title">Placeback: Όλα στη θέση τους</p><p class="short">Σημειώστε πού ανήκει το καθετί και δείτε τι πρέπει ακόμη να επιστρέψει.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/el-GR/feature.png" alt="feature graphic">
@@ -423,7 +423,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="gu">
  <h2>gu <small>Gujr · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="gu" dir="ltr">
-  <p class="title">Handback: વસ્તુઓ પાછી મૂકો</p><p class="short">કઈ વસ્તુ ક્યાં રહે છે તેનું નિશાન કરો અને જુઓ કે હજી શું પાછું મૂકવાનું છે.</p>
+  <p class="title">Placeback: વસ્તુઓ પાછી મૂકો</p><p class="short">કઈ વસ્તુ ક્યાં રહે છે તેનું નિશાન કરો અને જુઓ કે હજી શું પાછું મૂકવાનું છે.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/gu/feature.png" alt="feature graphic">
@@ -434,7 +434,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="iw-IL">
  <h2>iw-IL <small>Hebr · rtl · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="he-IL" dir="rtl">
-  <p class="title">Handback: מחזירים הכול למקום</p><p class="short">מסמנים איפה המקום של כל דבר ובודקים מה עוד צריך להחזיר.</p>
+  <p class="title">Placeback: מחזירים הכול למקום</p><p class="short">מסמנים איפה המקום של כל דבר ובודקים מה עוד צריך להחזיר.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/iw-IL/feature.png" alt="feature graphic">
@@ -445,7 +445,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="hi-IN">
  <h2>hi-IN <small>Deva · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="hi-IN" dir="ltr">
-  <p class="title">Handback: सामान वापस रखें</p><p class="short">निशान लगाएँ कि हर चीज़ कहाँ की है और देखें कि क्या वापस रखना बाकी है।</p>
+  <p class="title">Placeback: सामान वापस रखें</p><p class="short">निशान लगाएँ कि हर चीज़ कहाँ की है और देखें कि क्या वापस रखना बाकी है।</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/hi-IN/feature.png" alt="feature graphic">
@@ -456,7 +456,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="hu-HU">
  <h2>hu-HU <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="hu-HU" dir="ltr">
-  <p class="title">Handback: Mindent a helyére</p><p class="short">Jelöld meg, mi hová tartozik, és lásd, mit kell még visszatenni.</p>
+  <p class="title">Placeback: Mindent a helyére</p><p class="short">Jelöld meg, mi hová tartozik, és lásd, mit kell még visszatenni.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/hu-HU/feature.png" alt="feature graphic">
@@ -467,7 +467,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="is-IS">
  <h2>is-IS <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="is-IS" dir="ltr">
-  <p class="title">Handback: Allt á sinn stað</p><p class="short">Merktu hvar hlutirnir eiga heima og sjáðu hvað á eftir að fara á sinn stað.</p>
+  <p class="title">Placeback: Allt á sinn stað</p><p class="short">Merktu hvar hlutirnir eiga heima og sjáðu hvað á eftir að fara á sinn stað.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/is-IS/feature.png" alt="feature graphic">
@@ -478,7 +478,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="id">
  <h2>id <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="id" dir="ltr">
-  <p class="title">Handback: Kembali ke Tempatnya</p><p class="short">Tandai tempat setiap barang dan cek apa yang masih perlu dikembalikan.</p>
+  <p class="title">Placeback: Kembali ke Tempat</p><p class="short">Tandai tempat setiap barang dan cek apa yang masih perlu dikembalikan.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/id/feature.png" alt="feature graphic">
@@ -489,7 +489,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="it-IT">
  <h2>it-IT <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="it-IT" dir="ltr">
-  <p class="title">Handback: rimetti a posto</p><p class="short">Segna dove va ogni cosa e controlla cosa resta da rimettere a posto.</p>
+  <p class="title">Placeback: rimetti a posto</p><p class="short">Segna dove va ogni cosa e controlla cosa resta da rimettere a posto.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/it-IT/feature.png" alt="feature graphic">
@@ -500,7 +500,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ja-JP">
  <h2>ja-JP <small>Jpan · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ja-JP" dir="ltr">
-  <p class="title">Handback：元の場所に戻す</p><p class="short">物の置き場所を写真にマークして、まだ戻していないものを確認できます。</p>
+  <p class="title">Placeback：元の場所に戻す</p><p class="short">物の置き場所を写真にマークして、まだ戻していないものを確認できます。</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ja-JP/feature.png" alt="feature graphic">
@@ -511,7 +511,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="kn-IN">
  <h2>kn-IN <small>Knda · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="kn-IN" dir="ltr">
-  <p class="title">Handback: ವಸ್ತುಗಳನ್ನು ಮರಳಿ ಇಡಿ</p><p class="short">ವಸ್ತುಗಳ ಜಾಗ ಗುರುತಿಸಿ, ಇನ್ನೂ ಏನು ಮರಳಿ ಇಡಬೇಕು ಎಂದು ನೋಡಿ.</p>
+  <p class="title">Placeback: ಮರಳಿ ಇಡಿ</p><p class="short">ವಸ್ತುಗಳ ಜಾಗ ಗುರುತಿಸಿ, ಇನ್ನೂ ಏನು ಮರಳಿ ಇಡಬೇಕು ಎಂದು ನೋಡಿ.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/kn-IN/feature.png" alt="feature graphic">
@@ -522,7 +522,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="kk">
  <h2>kk <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="kk" dir="ltr">
-  <p class="title">Handback: Бәрін орнына қою</p><p class="short">Заттардың орнын белгілеп, әлі нені қайтару керегін тексеріңіз.</p>
+  <p class="title">Placeback: Бәрін орнына қою</p><p class="short">Заттардың орнын белгілеп, әлі нені қайтару керегін тексеріңіз.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/kk/feature.png" alt="feature graphic">
@@ -533,7 +533,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="km-KH">
  <h2>km-KH <small>Khmr · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="km-KH" dir="ltr">
-  <p class="title">Handback: ដាក់របស់វិញ</p><p class="short">សម្គាល់កន្លែងរបស់របស់ ហើយពិនិត្យអ្វីដែលនៅត្រូវដាក់វិញ។</p>
+  <p class="title">Placeback: ដាក់របស់វិញ</p><p class="short">សម្គាល់កន្លែងរបស់របស់ ហើយពិនិត្យអ្វីដែលនៅត្រូវដាក់វិញ។</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/km-KH/feature.png" alt="feature graphic">
@@ -544,7 +544,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ko-KR">
  <h2>ko-KR <small>Kore · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ko-KR" dir="ltr">
-  <p class="title">Handback: 제자리에 돌려놓기</p><p class="short">물건이 있던 자리를 사진에 표시하고, 아직 돌려놓아야 할 것을 확인하세요.</p>
+  <p class="title">Placeback: 제자리에 돌려놓기</p><p class="short">물건이 있던 자리를 사진에 표시하고, 아직 돌려놓아야 할 것을 확인하세요.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ko-KR/feature.png" alt="feature graphic">
@@ -555,7 +555,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ky-KG">
  <h2>ky-KG <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ky-KG" dir="ltr">
-  <p class="title">Handback: Баарын ордуна коюу</p><p class="short">Буюмдардын ордун белгилеп, дагы эмнени кайтаруу керектигин текшериңиз.</p>
+  <p class="title">Placeback: Баарын ордуна коюу</p><p class="short">Буюмдардын ордун белгилеп, дагы эмнени кайтаруу керектигин текшериңиз.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ky-KG/feature.png" alt="feature graphic">
@@ -566,7 +566,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="lo-LA">
  <h2>lo-LA <small>Laoo · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="lo-LA" dir="ltr">
-  <p class="title">Handback: ເກັບເຄື່ອງຄືນບ່ອນ</p><p class="short">ໝາຍວ່າເຄື່ອງຢູ່ບ່ອນໃດ ແລ້ວເບິ່ງວ່າຍັງເຫຼືອຫຍັງທີ່ຕ້ອງເກັບຄືນ</p>
+  <p class="title">Placeback: ເກັບເຄື່ອງຄືນບ່ອນ</p><p class="short">ໝາຍວ່າເຄື່ອງຢູ່ບ່ອນໃດ ແລ້ວເບິ່ງວ່າຍັງເຫຼືອຫຍັງທີ່ຕ້ອງເກັບຄືນ</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/lo-LA/feature.png" alt="feature graphic">
@@ -577,7 +577,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="lv">
  <h2>lv <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="lv" dir="ltr">
-  <p class="title">Handback: Viss savās vietās</p><p class="short">Atzīmējiet, kur kam jāatrodas, un pārbaudiet, kas vēl jānovieto atpakaļ.</p>
+  <p class="title">Placeback: Viss savās vietās</p><p class="short">Atzīmējiet, kur kam jāatrodas, un pārbaudiet, kas vēl jānovieto atpakaļ.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/lv/feature.png" alt="feature graphic">
@@ -588,7 +588,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="lt">
  <h2>lt <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="lt" dir="ltr">
-  <p class="title">Handback: Daiktai į vietas</p><p class="short">Pažymėkite, kur turi būti daiktai, ir patikrinkite, ką dar reikia grąžinti.</p>
+  <p class="title">Placeback: Daiktai į vietas</p><p class="short">Pažymėkite, kur turi būti daiktai, ir patikrinkite, ką dar reikia grąžinti.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/lt/feature.png" alt="feature graphic">
@@ -599,7 +599,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="mk-MK">
  <h2>mk-MK <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="mk-MK" dir="ltr">
-  <p class="title">Handback: Врати на место</p><p class="short">Означете каде што припаѓа и проверете што уште треба да се врати на место.</p>
+  <p class="title">Placeback: Врати на место</p><p class="short">Означете каде што припаѓа и проверете што уште треба да се врати на место.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/mk-MK/feature.png" alt="feature graphic">
@@ -610,7 +610,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ms-MY">
  <h2>ms-MY <small>Latn · ltr · app strings shared with ms; store copy shared with ms</small></h2>
  <div class="listing" lang="ms-MY" dir="ltr">
-  <p class="title">Handback: Letak Semula Barang</p><p class="short">Tandakan tempat setiap barang dan semak apa yang masih perlu diletak semula.</p>
+  <p class="title">Placeback: Letak Semula Barang</p><p class="short">Tandakan tempat setiap barang dan semak apa yang masih perlu diletak semula.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ms-MY/feature.png" alt="feature graphic">
@@ -621,7 +621,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ms">
  <h2>ms <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ms" dir="ltr">
-  <p class="title">Handback: Letak Semula Barang</p><p class="short">Tandakan tempat setiap barang dan semak apa yang masih perlu diletak semula.</p>
+  <p class="title">Placeback: Letak Semula Barang</p><p class="short">Tandakan tempat setiap barang dan semak apa yang masih perlu diletak semula.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ms/feature.png" alt="feature graphic">
@@ -632,7 +632,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ml-IN">
  <h2>ml-IN <small>Mlym · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ml-IN" dir="ltr">
-  <p class="title">Handback: തിരികെ വയ്ക്കൂ</p><p class="short">സാധനങ്ങളുടെ സ്ഥാനം അടയാളപ്പെടുത്തൂ, ഇനി എന്ത് തിരികെ വയ്ക്കണമെന്ന് നോക്കൂ.</p>
+  <p class="title">Placeback: തിരികെ വയ്ക്കൂ</p><p class="short">സാധനങ്ങളുടെ സ്ഥാനം അടയാളപ്പെടുത്തൂ, ഇനി എന്ത് തിരികെ വയ്ക്കണമെന്ന് നോക്കൂ.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ml-IN/feature.png" alt="feature graphic">
@@ -643,7 +643,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="mr-IN">
  <h2>mr-IN <small>Deva · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="mr-IN" dir="ltr">
-  <p class="title">Handback: वस्तू जागेवर ठेवा</p><p class="short">कोणती वस्तू कुठे असते त्याची खूण करा आणि अजून काय परत ठेवायचे ते पाहा.</p>
+  <p class="title">Placeback: वस्तू जागेवर ठेवा</p><p class="short">कोणती वस्तू कुठे असते त्याची खूण करा आणि अजून काय परत ठेवायचे ते पाहा.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/mr-IN/feature.png" alt="feature graphic">
@@ -654,7 +654,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="mn-MN">
  <h2>mn-MN <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="mn-MN" dir="ltr">
-  <p class="title">Handback: Бүгдийг байранд нь</p><p class="short">Юм бүрийн байрыг тэмдэглээд, юуг буцаах шаардлагатайг шалгана уу.</p>
+  <p class="title">Placeback: Бүгдийг байранд нь</p><p class="short">Юм бүрийн байрыг тэмдэглээд, юуг буцаах шаардлагатайг шалгана уу.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/mn-MN/feature.png" alt="feature graphic">
@@ -665,7 +665,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ne-NP">
  <h2>ne-NP <small>Deva · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ne-NP" dir="ltr">
-  <p class="title">Handback: सामान फिर्ता राख्ने</p><p class="short">कुन सामान कहाँ रहन्छ, चिन्ह लगाउनुहोस् र के फिर्ता राख्न बाँकी छ, हेर्नुहोस्।</p>
+  <p class="title">Placeback: सामान फिर्ता राख्ने</p><p class="short">कुन सामान कहाँ रहन्छ, चिन्ह लगाउनुहोस् र के फिर्ता राख्न बाँकी छ, हेर्नुहोस्।</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ne-NP/feature.png" alt="feature graphic">
@@ -676,7 +676,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="no-NO">
  <h2>no-NO <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="nb-NO" dir="ltr">
-  <p class="title">Handback: Alt på sin plass</p><p class="short">Marker hvor tingene hører hjemme, og se hva som fortsatt skal tilbake.</p>
+  <p class="title">Placeback: Alt på sin plass</p><p class="short">Marker hvor tingene hører hjemme, og se hva som fortsatt skal tilbake.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/no-NO/feature.png" alt="feature graphic">
@@ -687,7 +687,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fa">
  <h2>fa <small>Arab · rtl · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="fa" dir="rtl">
-  <p class="title">Handback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
+  <p class="title">Placeback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fa/feature.png" alt="feature graphic">
@@ -698,7 +698,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fa-AE">
  <h2>fa-AE <small>Arab · rtl · app strings and store copy shared with fa; no regional review</small></h2>
  <div class="listing" lang="fa-AE" dir="rtl">
-  <p class="title">Handback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
+  <p class="title">Placeback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fa-AE/feature.png" alt="feature graphic">
@@ -709,7 +709,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fa-AF">
  <h2>fa-AF <small>Arab · rtl · app strings and store copy shared with fa; no regional review</small></h2>
  <div class="listing" lang="fa-AF" dir="rtl">
-  <p class="title">Handback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
+  <p class="title">Placeback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fa-AF/feature.png" alt="feature graphic">
@@ -720,7 +720,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="fa-IR">
  <h2>fa-IR <small>Arab · rtl · app strings and store copy shared with fa; no regional review</small></h2>
  <div class="listing" lang="fa-IR" dir="rtl">
-  <p class="title">Handback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
+  <p class="title">Placeback: هر چیز سر جای خودش</p><p class="short">جای هر چیز را مشخص کنید و ببینید چه چیزی هنوز باید برگردد.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/fa-IR/feature.png" alt="feature graphic">
@@ -731,7 +731,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="pl-PL">
  <h2>pl-PL <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="pl-PL" dir="ltr">
-  <p class="title">Handback: Odłóż na miejsce</p><p class="short">Zaznacz, gdzie co stoi, i sprawdź, co jeszcze trzeba odłożyć na miejsce.</p>
+  <p class="title">Placeback: Odłóż na miejsce</p><p class="short">Zaznacz, gdzie co stoi, i sprawdź, co jeszcze trzeba odłożyć na miejsce.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/pl-PL/feature.png" alt="feature graphic">
@@ -742,7 +742,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="pt-BR">
  <h2>pt-BR <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="pt-BR" dir="ltr">
-  <p class="title">Handback: tudo no seu lugar</p><p class="short">Marque onde fica cada coisa e veja o que ainda precisa voltar ao lugar.</p>
+  <p class="title">Placeback: tudo no seu lugar</p><p class="short">Marque onde fica cada coisa e veja o que ainda precisa voltar ao lugar.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/pt-BR/feature.png" alt="feature graphic">
@@ -753,7 +753,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="pt-PT">
  <h2>pt-PT <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="pt-PT" dir="ltr">
-  <p class="title">Handback: tudo no seu sítio</p><p class="short">Marque onde fica cada coisa e veja o que ainda está por repor.</p>
+  <p class="title">Placeback: tudo no seu sítio</p><p class="short">Marque onde fica cada coisa e veja o que ainda está por repor.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/pt-PT/feature.png" alt="feature graphic">
@@ -764,7 +764,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="pa">
  <h2>pa <small>Guru · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="pa-Guru" dir="ltr">
-  <p class="title">Handback: ਚੀਜ਼ਾਂ ਵਾਪਸ ਰੱਖੋ</p><p class="short">ਨਿਸ਼ਾਨ ਲਗਾਓ ਕਿ ਹਰ ਚੀਜ਼ ਕਿੱਥੇ ਦੀ ਹੈ ਅਤੇ ਦੇਖੋ ਕਿ ਕੀ ਵਾਪਸ ਰੱਖਣਾ ਬਾਕੀ ਹੈ।</p>
+  <p class="title">Placeback: ਚੀਜ਼ਾਂ ਵਾਪਸ ਰੱਖੋ</p><p class="short">ਨਿਸ਼ਾਨ ਲਗਾਓ ਕਿ ਹਰ ਚੀਜ਼ ਕਿੱਥੇ ਦੀ ਹੈ ਅਤੇ ਦੇਖੋ ਕਿ ਕੀ ਵਾਪਸ ਰੱਖਣਾ ਬਾਕੀ ਹੈ।</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/pa/feature.png" alt="feature graphic">
@@ -775,7 +775,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ro">
  <h2>ro <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ro" dir="ltr">
-  <p class="title">Handback: Totul înapoi la loc</p><p class="short">Marcați unde stă fiecare lucru și vedeți ce mai trebuie pus la loc.</p>
+  <p class="title">Placeback: Totul înapoi la loc</p><p class="short">Marcați unde stă fiecare lucru și vedeți ce mai trebuie pus la loc.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ro/feature.png" alt="feature graphic">
@@ -786,7 +786,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="rm">
  <h2>rm <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="rm" dir="ltr">
-  <p class="title">Handback: Metter enavos</p><p class="short">Marca nua che las chaussas tutgan e guarda tge che sto anc turnar enavos.</p>
+  <p class="title">Placeback: Metter enavos</p><p class="short">Marca nua che las chaussas tutgan e guarda tge che sto anc turnar enavos.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/rm/feature.png" alt="feature graphic">
@@ -797,7 +797,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ru-RU">
  <h2>ru-RU <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ru-RU" dir="ltr">
-  <p class="title">Handback: Всё на свои места</p><p class="short">Отметьте, где что стоит, и проверьте, что ещё нужно вернуть на место.</p>
+  <p class="title">Placeback: Всё на свои места</p><p class="short">Отметьте, где что стоит, и проверьте, что ещё нужно вернуть на место.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ru-RU/feature.png" alt="feature graphic">
@@ -808,7 +808,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="sr">
  <h2>sr <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="sr-Cyrl" dir="ltr">
-  <p class="title">Handback: Врати на место</p><p class="short">Означите где шта припада и проверите шта још треба вратити на место.</p>
+  <p class="title">Placeback: Врати на место</p><p class="short">Означите где шта припада и проверите шта још треба вратити на место.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/sr/feature.png" alt="feature graphic">
@@ -819,7 +819,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="si-LK">
  <h2>si-LK <small>Sinh · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="si-LK" dir="ltr">
-  <p class="title">Handback: බඩු ආපසු තබන්න</p><p class="short">බඩු තිබිය යුතු තැන් සලකුණු කර, තවම ආපසු තැබිය යුතු දේ බලන්න.</p>
+  <p class="title">Placeback: බඩු ආපසු තබන්න</p><p class="short">බඩු තිබිය යුතු තැන් සලකුණු කර, තවම ආපසු තැබිය යුතු දේ බලන්න.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/si-LK/feature.png" alt="feature graphic">
@@ -830,7 +830,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="sk">
  <h2>sk <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="sk" dir="ltr">
-  <p class="title">Handback: Veci späť na miesto</p><p class="short">Označte, kam čo patrí, a skontrolujte, čo sa ešte musí vrátiť na miesto.</p>
+  <p class="title">Placeback: Veci späť na miesto</p><p class="short">Označte, kam čo patrí, a skontrolujte, čo sa ešte musí vrátiť na miesto.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/sk/feature.png" alt="feature graphic">
@@ -841,7 +841,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="sl">
  <h2>sl <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="sl" dir="ltr">
-  <p class="title">Handback: Vse nazaj na mesto</p><p class="short">Označite, kam kaj spada, in preverite, kaj je še treba vrniti na mesto.</p>
+  <p class="title">Placeback: Vse nazaj na mesto</p><p class="short">Označite, kam kaj spada, in preverite, kaj je še treba vrniti na mesto.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/sl/feature.png" alt="feature graphic">
@@ -852,7 +852,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="es-419">
  <h2>es-419 <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="es-419" dir="ltr">
-  <p class="title">Handback: todo a su lugar</p><p class="short">Marca dónde va cada cosa y revisa lo que queda por recolocar.</p>
+  <p class="title">Placeback: todo a su lugar</p><p class="short">Marca dónde va cada cosa y revisa lo que queda por recolocar.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/es-419/feature.png" alt="feature graphic">
@@ -863,7 +863,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="es-ES">
  <h2>es-ES <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="es-ES" dir="ltr">
-  <p class="title">Handback: todo a su sitio</p><p class="short">Marca dónde va cada cosa y comprueba lo que queda por recolocar.</p>
+  <p class="title">Placeback: todo a su sitio</p><p class="short">Marca dónde va cada cosa y comprueba lo que queda por recolocar.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/es-ES/feature.png" alt="feature graphic">
@@ -874,7 +874,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="es-US">
  <h2>es-US <small>Latn · ltr · app strings from es-419 (Android parent locale es-419); store copy adapted from es-419</small></h2>
  <div class="listing" lang="es-US" dir="ltr">
-  <p class="title">Handback: todo a su lugar</p><p class="short">Marca dónde va cada cosa y revisa lo que queda por recolocar.</p>
+  <p class="title">Placeback: todo a su lugar</p><p class="short">Marca dónde va cada cosa y revisa lo que queda por recolocar.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/es-US/feature.png" alt="feature graphic">
@@ -885,7 +885,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="sw">
  <h2>sw <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="sw" dir="ltr">
-  <p class="title">Handback: Rudisha vitu</p><p class="short">Weka alama mahali vitu vinapostahili kukaa na uone vinavyohitaji kurudishwa.</p>
+  <p class="title">Placeback: Rudisha vitu</p><p class="short">Weka alama mahali vitu vinapostahili kukaa na uone vinavyohitaji kurudishwa.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/sw/feature.png" alt="feature graphic">
@@ -896,7 +896,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="sv-SE">
  <h2>sv-SE <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="sv-SE" dir="ltr">
-  <p class="title">Handback: Allt på sin plats</p><p class="short">Markera var sakerna hör hemma och se vad som fortfarande ska tillbaka.</p>
+  <p class="title">Placeback: Allt på sin plats</p><p class="short">Markera var sakerna hör hemma och se vad som fortfarande ska tillbaka.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/sv-SE/feature.png" alt="feature graphic">
@@ -907,7 +907,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ta-IN">
  <h2>ta-IN <small>Taml · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ta-IN" dir="ltr">
-  <p class="title">Handback: திரும்ப வைக்க</p><p class="short">பொருட்கள் எங்கே இருக்கும் எனக் குறித்து, மீதமுள்ளதைத் திரும்ப வையுங்கள்.</p>
+  <p class="title">Placeback: திரும்ப வைக்க</p><p class="short">பொருட்கள் எங்கே இருக்கும் எனக் குறித்து, மீதமுள்ளதைத் திரும்ப வையுங்கள்.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ta-IN/feature.png" alt="feature graphic">
@@ -918,7 +918,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="te-IN">
  <h2>te-IN <small>Telu · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="te-IN" dir="ltr">
-  <p class="title">Handback: తిరిగి పెట్టండి</p><p class="short">ఏ వస్తువు ఎక్కడ ఉండాలో గుర్తు పెట్టి, ఇంకా ఏవి తిరిగి పెట్టాలో చూడండి.</p>
+  <p class="title">Placeback: తిరిగి పెట్టండి</p><p class="short">ఏ వస్తువు ఎక్కడ ఉండాలో గుర్తు పెట్టి, ఇంకా ఏవి తిరిగి పెట్టాలో చూడండి.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/te-IN/feature.png" alt="feature graphic">
@@ -929,7 +929,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="th">
  <h2>th <small>Thai · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="th" dir="ltr">
-  <p class="title">Handback: เก็บของเข้าที่</p><p class="short">ปักหมุดว่าของอยู่ตรงไหน แล้วดูว่ายังเหลืออะไรต้องเก็บเข้าที่</p>
+  <p class="title">Placeback: เก็บของเข้าที่</p><p class="short">ปักหมุดว่าของอยู่ตรงไหน แล้วดูว่ายังเหลืออะไรต้องเก็บเข้าที่</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/th/feature.png" alt="feature graphic">
@@ -940,7 +940,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="tr-TR">
  <h2>tr-TR <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="tr-TR" dir="ltr">
-  <p class="title">Handback: Her Şey Yerli Yerine</p><p class="short">Eşyaların yerini işaretleyin, neyin hâlâ yerine dönmesi gerektiğini görün.</p>
+  <p class="title">Placeback: Her Şey Yerine</p><p class="short">Eşyaların yerini işaretleyin, neyin hâlâ yerine dönmesi gerektiğini görün.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/tr-TR/feature.png" alt="feature graphic">
@@ -951,7 +951,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="uk">
  <h2>uk <small>Cyrl · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="uk" dir="ltr">
-  <p class="title">Handback: Усе на свої місця</p><p class="short">Позначте, де що має стояти, і перевірте, що ще треба повернути на місце.</p>
+  <p class="title">Placeback: Усе на свої місця</p><p class="short">Позначте, де що має стояти, і перевірте, що ще треба повернути на місце.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/uk/feature.png" alt="feature graphic">
@@ -962,7 +962,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="ur">
  <h2>ur <small>Arab · rtl · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="ur" dir="rtl">
-  <p class="title">Handback: چیزیں واپس رکھیں</p><p class="short">نشان لگائیں کہ چیزیں کہاں جاتی ہیں اور دیکھیں کہ کیا ابھی واپس جانا باقی ہے۔</p>
+  <p class="title">Placeback: چیزیں واپس رکھیں</p><p class="short">نشان لگائیں کہ چیزیں کہاں جاتی ہیں اور دیکھیں کہ کیا ابھی واپس جانا باقی ہے۔</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/ur/feature.png" alt="feature graphic">
@@ -973,7 +973,7 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <section id="vi">
  <h2>vi <small>Latn · ltr · LLM translation, not reviewed by a native speaker</small></h2>
  <div class="listing" lang="vi" dir="ltr">
-  <p class="title">Handback: Trả đồ về chỗ cũ</p><p class="short">Đánh dấu chỗ của từng món đồ và xem những gì còn phải trả về.</p>
+  <p class="title">Placeback: Trả đồ về chỗ cũ</p><p class="short">Đánh dấu chỗ của từng món đồ và xem những gì còn phải trả về.</p>
  </div>
  <div class="media">
   <img class="feature" loading="lazy" src="../store/vi/feature.png" alt="feature graphic">

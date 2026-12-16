@@ -2,12 +2,20 @@
   "kind": "JVM unit + Robolectric (not on-device)",
   "suites": [
     {
+      "suite": "dev.tmp.handback.AssistTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 5.294
+    },
+    {
       "suite": "dev.tmp.handback.CountTextTest",
       "tests": 4,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.192
+      "time_s": 0.021
     },
     {
       "suite": "dev.tmp.handback.NavLabelTest",
@@ -15,7 +23,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 9.365
+      "time_s": 5.081
     },
     {
       "suite": "dev.tmp.handback.VerticalSliceTest",
@@ -23,7 +31,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 2.157
+      "time_s": 1.834
     },
     {
       "suite": "dev.tmp.handback.domain.ArchiveTest",
@@ -31,7 +39,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.425
+      "time_s": 0.149
     },
     {
       "suite": "dev.tmp.handback.domain.BridgeAndPropertyTest",
@@ -39,7 +47,15 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.302
+      "time_s": 0.181
+    },
+    {
+      "suite": "dev.tmp.handback.domain.DetectTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 4.616
     },
     {
       "suite": "dev.tmp.handback.domain.GeometryTest",
@@ -47,7 +63,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.067
+      "time_s": 0.021
     },
     {
       "suite": "dev.tmp.handback.domain.JobHAcceptanceTest",
@@ -55,7 +71,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.024
+      "time_s": 0.013
     },
     {
       "suite": "dev.tmp.handback.domain.PrivacyExportTest",
@@ -63,11 +79,11 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 1.227
+      "time_s": 0.592
     }
   ],
   "total": {
-    "tests": 38,
+    "tests": 44,
     "failures": 0,
     "errors": 0,
     "skipped": 0

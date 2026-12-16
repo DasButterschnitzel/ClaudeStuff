@@ -62,7 +62,7 @@
       "check": "16KB ELF LOAD alignment (aab, 64-bit ABIs)",
       "status": "PASS",
       "evidence": {
-        "libraries": 8,
+        "libraries": 12,
         "misaligned": {}
       }
     },
@@ -70,7 +70,7 @@
       "check": "16KB ELF LOAD alignment (qa-apk, 64-bit ABIs)",
       "status": "PASS",
       "evidence": {
-        "libraries": 8,
+        "libraries": 12,
         "misaligned": {}
       }
     },
@@ -80,14 +80,18 @@
       "evidence": {
         "zipalign_exit": 0,
         "so_entries": [
-          " 1785856 lib/arm64-v8a/libandroidx.graphics.path.so (OK)",
-          " 1802240 lib/arm64-v8a/libdatastore_shared_counter.so (OK)",
-          " 1818624 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)",
-          " 1835008 lib/armeabi-v7a/libdatastore_shared_counter.so (OK)",
-          " 1851392 lib/x86/libandroidx.graphics.path.so (OK)",
-          " 1867776 lib/x86/libdatastore_shared_counter.so (OK)",
-          " 1884160 lib/x86_64/libandroidx.graphics.path.so (OK)",
-          " 1900544 lib/x86_64/libdatastore_shared_counter.so (OK)"
+          " 1818624 lib/arm64-v8a/libandroidx.graphics.path.so (OK)",
+          " 1835008 lib/arm64-v8a/libdatastore_shared_counter.so (OK)",
+          " 1851392 lib/arm64-v8a/libtensorflowlite_jni.so (OK)",
+          " 6340608 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)",
+          " 6356992 lib/armeabi-v7a/libdatastore_shared_counter.so (OK)",
+          " 6373376 lib/armeabi-v7a/libtensorflowlite_jni.so (OK)",
+          " 9027584 lib/x86/libandroidx.graphics.path.so (OK)",
+          " 9043968 lib/x86/libdatastore_shared_counter.so (OK)",
+          " 9060352 lib/x86/libtensorflowlite_jni.so (OK)",
+          "15663104 lib/x86_64/libandroidx.graphics.path.so (OK)",
+          "15679488 lib/x86_64/libdatastore_shared_counter.so (OK)",
+          "15695872 lib/x86_64/libtensorflowlite_jni.so (OK)"
         ]
       }
     },
@@ -104,6 +108,8 @@
           "assets/example/hall-stage.jpg",
           "assets/example/objects.json",
           "assets/licenses.txt",
+          "assets/models/coco_labels.txt",
+          "assets/models/efficientdet_lite2.tflite",
           "assets/web3d/index.html",
           "assets/web3d/overview.css",
           "assets/web3d/overview.js"
@@ -123,6 +129,8 @@
           "assets/example/hall-stage.jpg",
           "assets/example/objects.json",
           "assets/licenses.txt",
+          "assets/models/coco_labels.txt",
+          "assets/models/efficientdet_lite2.tflite",
           "assets/web3d/index.html",
           "assets/web3d/overview.css",
           "assets/web3d/overview.js"
@@ -179,10 +187,10 @@
       }
     },
     {
-      "check": "Runtime dependency inventory: AndroidX, Kotlin, Okio (via DataStore) and annotation libraries only",
+      "check": "Runtime dependency inventory: AndroidX, Kotlin, Okio (via DataStore), LiteRT (on-device detector) and annotation libraries only",
       "status": "PASS",
       "evidence": {
-        "count": 139,
+        "count": 141,
         "groups": [
           "androidx.activity",
           "androidx.annotation",
@@ -227,6 +235,7 @@
           "androidx.viewpager",
           "androidx.webkit",
           "androidx.window",
+          "com.google.ai.edge.litert",
           "com.google.guava",
           "com.squareup.okio",
           "org.jetbrains",
@@ -243,20 +252,20 @@
       "status": "PASS",
       "evidence": {
         "handback-debug.apk": {
-          "bytes": 17989251,
-          "sha256": "4b5e007ae715792f73cab98a8dd117c9df7e85ce06534f638833ca4a3bbed21b"
+          "bytes": 45923287,
+          "sha256": "56cdf5a81fe6ea055079b24f4994ad8a575b56f3067fa678232e7bd665da2075"
         },
         "handback-from-bundle-TEST-SIGNED.apks": {
-          "bytes": 13162866,
-          "sha256": "d18137b247a3312314f11e2c2c8cb0e4eb07092743eeb1a5e253e484f53eef0e"
+          "bytes": 48811003,
+          "sha256": "a8dc2ef179b7942045beb3dcbaa0194d5b6cf4aee24d7ccfe75936a421d1f1bb"
         },
         "handback-qa-TEST-SIGNED.apk": {
-          "bytes": 5574869,
-          "sha256": "d6446b23a4292543a5d083758b8af0c0a6cde88656c56f91895dd41893f2d0a1"
+          "bytes": 33402766,
+          "sha256": "6bf9cf0bdde7c49057b1ef3772884d1316ffc2056971f3036fb6309c9c3b72be"
         },
         "handback-release-UNSIGNED.aab": {
-          "bytes": 7489372,
-          "sha256": "44a109458dfd2e012236c7478423a5e6014f2e8e90019a76cefae7eec92eaa18"
+          "bytes": 21415042,
+          "sha256": "9504b33cda3a4f221431be297e83038eb3c614a69a212d15d0f3b90cf51019b3"
         }
       }
     }

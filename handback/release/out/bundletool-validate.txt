@@ -8,6 +8,8 @@ Feature modules:
 		File: assets/example/hall-stage.jpg
 		File: assets/example/objects.json
 		File: assets/licenses.txt
+		File: assets/models/coco_labels.txt
+		File: assets/models/efficientdet_lite2.tflite
 		File: assets/web3d/index.html
 		File: assets/web3d/overview.css
 		File: assets/web3d/overview.js
@@ -104,8 +106,8 @@ Feature modules:
 		File: root/kotlin/kotlin.kotlin_builtins
 		File: root/kotlin/ranges/ranges.kotlin_builtins
 		File: root/kotlin/reflect/reflect.kotlin_builtins
-		File: root/META-INF/services/e7.s
-		File: root/META-INF/services/f7.a
+		File: root/META-INF/services/f7.s
+		File: root/META-INF/services/g7.a
 		File: res/anim-v21/fragment_fast_out_extra_slow_in.xml
 		File: res/anim/abc_grow_fade_in_from_bottom.xml
 		File: res/anim/abc_popup_enter.xml
@@ -425,9 +427,13 @@ Feature modules:
 		File: root/META-INF/version-control-info.textproto
 		File: lib/arm64-v8a/libandroidx.graphics.path.so
 		File: lib/arm64-v8a/libdatastore_shared_counter.so
+		File: lib/arm64-v8a/libtensorflowlite_jni.so
 		File: lib/armeabi-v7a/libandroidx.graphics.path.so
 		File: lib/armeabi-v7a/libdatastore_shared_counter.so
+		File: lib/armeabi-v7a/libtensorflowlite_jni.so
 		File: lib/x86/libandroidx.graphics.path.so
 		File: lib/x86/libdatastore_shared_counter.so
+		File: lib/x86/libtensorflowlite_jni.so
 		File: lib/x86_64/libandroidx.graphics.path.so
 		File: lib/x86_64/libdatastore_shared_counter.so
+		File: lib/x86_64/libtensorflowlite_jni.so

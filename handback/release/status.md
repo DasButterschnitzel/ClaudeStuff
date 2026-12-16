@@ -56,7 +56,7 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | 12 | 2026-12-16 | (see git log) | Re-captured 86 locales, 86 promo finals, gates, gallery | 13 PASS, 1 FAIL (store_text_layout: ko-KR, ta-IN) |
 | 13 | 2026-12-16 | (see git log) | Text check no longer counts Hangul breaks between syllables (Android default, like CSS word-break: normal); ta `status_open` shortened to நடைபெறுகிறது; ko-KR and ta-IN re-captured, ta-IN promo re-rendered | 14 PASS, 0 FAIL, 15 BLOCKED, 5 UNTESTED; l10n check 0 errors |
 | 14 | 2026-12-16 | (see git log) | Store/app name changed to Placeback (applicationId dev.tmp.placeback, temporary); name research round 2 in docs/market/name-check.md | PASS (verify, build, audit) |
-| 15 | (this commit) | see git log | Automatic detection and comparison: on-device EfficientDet-Lite2 via LiteRT, proposals after a reference photo, automatic alignment and count suggestions after an after photo | see `release/gates.json` |
+| 15 | 2026-12-16 | (see git log) | Automatic detection and comparison: on-device EfficientDet-Lite2 via LiteRT, proposals after a reference photo, automatic alignment and count suggestions after an after photo | 15 PASS, 0 FAIL (44 JVM tests, lint, audit incl. 16 KB for LiteRT); web3d 4b flaked once under load, 49/49 on rerun |
 
 ## Where things are
 | What | Path | In Git? |
