@@ -55,6 +55,8 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | 11 | 2026-12-16 | (see git log) | Item rows move a wide action below the name (ka, el, hy split words beside a 148 dp button); RTL width check downgraded to INFO | PASS (8-locale capture, 0 issues) |
 | 12 | 2026-12-16 | (see git log) | Re-captured 86 locales, 86 promo finals, gates, gallery | 13 PASS, 1 FAIL (store_text_layout: ko-KR, ta-IN) |
 | 13 | 2026-12-16 | (see git log) | Text check no longer counts Hangul breaks between syllables (Android default, like CSS word-break: normal); ta `status_open` shortened to நடைபெறுகிறது; ko-KR and ta-IN re-captured, ta-IN promo re-rendered | 14 PASS, 0 FAIL, 15 BLOCKED, 5 UNTESTED; l10n check 0 errors |
+| 14 | 2026-12-16 | (see git log) | Store/app name changed to Placeback (applicationId dev.tmp.placeback, temporary); name research round 2 in docs/market/name-check.md | PASS (verify, build, audit) |
+| 15 | (this commit) | see git log | Automatic detection and comparison: on-device EfficientDet-Lite2 via LiteRT, proposals after a reference photo, automatic alignment and count suggestions after an after photo | see `release/gates.json` |
 
 ## Where things are
 | What | Path | In Git? |
@@ -77,6 +79,9 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 - Under Robolectric the position of RTL lines comes back in 128 px steps (line bounds and character boxes alike), while the pixels show the text whole. RTL text widths are therefore not checked here (INFO `RtlWidthUnverified`); words broken across lines are still checked for RTL because that uses character offsets. Check Arabic, Hebrew, Persian and Urdu chips on a device.
 - web3d smoke test 4b ("chairs still animating right after rev 2") depends on timing: it failed once while screenshot post-processing and promo renders ran in parallel, and passes on an idle machine. Run `verify` without parallel load.
 - Korean wraps between Hangul syllables (Android default). Native reviewers may prefer word-level wrapping (`LineBreak.WordBreak.Phrase`, API 33+); not checked on a device.
+- Automatic detection was tested on the synthetic example hall only (recorded model output + JVM tests). On real photos: chairs in rows hide each other, so proposals under-count (10 of 12 in the example) and the user must check the number; the after-photo estimate scales by the reference detection rate and rounds down. The change map also flags parallax (lamps, edges) when the camera moved. Detector speed on a phone is unmeasured (7 inferences of a 448 px model per photo).
+- The 37 new assist strings in 73 languages were translated by an LLM subagent; like every translation they need native review.
+- The owner installed the earlier QA build on a phone on 2026-12-16 and reported that it "works fairly well"; this is an owner report, not a recorded device test.
 - The Malayalam tab label `tab_mark` was shortened from the verb to the noun so it fits; like every translation it needs native review.
 - The accessibility checks are automated (Compose semantics + pixels under Robolectric); they are not a TalkBack or Switch Access test.
 - The store copy (captions, alt text) writes counts with Latin digits in every language; the app uses the locale's digits. Native reviewers should decide per language.

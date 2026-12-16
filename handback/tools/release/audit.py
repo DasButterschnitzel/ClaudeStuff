@@ -26,7 +26,7 @@ DANGEROUS_PREFIXES = ("android.permission.CAMERA", "android.permission.RECORD_AU
                       "android.permission.ACCESS_MEDIA_LOCATION", "android.permission.READ_CONTACTS", "android.permission.POST_NOTIFICATIONS",
                       "android.permission.READ_PHONE_STATE", "android.permission.BODY_SENSORS", "android.permission.ACTIVITY_RECOGNITION",
                       "android.permission.NEARBY_WIFI_DEVICES", "android.permission.BLUETOOTH_CONNECT", "android.permission.BLUETOOTH_SCAN")
-ALLOWED_ASSET = re.compile(r"^assets/(licenses\.txt|web3d/(index\.html|overview\.js|overview\.css)|example/[a-z0-9\-]+\.(jpg|json)|dexopt/baseline\.prof[m]?)$")
+ALLOWED_ASSET = re.compile(r"^assets/(licenses\.txt|web3d/(index\.html|overview\.js|overview\.css)|example/[a-z0-9\-]+\.(jpg|json)|models/(efficientdet_lite2\.tflite|coco_labels\.txt)|dexopt/baseline\.prof[m]?)$")
 MEDIA_EXT = re.compile(r"\.(wav|mp3|aac|m4a|flac|ogg|opus|mp4|mov|webm|psd|aep|blend)$", re.I)
 
 
@@ -171,8 +171,8 @@ def deps(results):
     inv.write_text("\n".join(f"{g}:{v}" for g, v in coords) + "\n")
     groups = sorted({g.split(":")[0] for g, _ in coords})
     # Okio arrives with DataStore (file I/O only, Apache-2.0). Anything else needs a license review first.
-    unexpected = [g for g in groups if not g.startswith(("androidx.", "org.jetbrains", "com.google.guava", "org.jspecify", "com.google.errorprone", "com.squareup.okio"))]
-    results.append(check("Runtime dependency inventory: AndroidX, Kotlin, Okio (via DataStore) and annotation libraries only", not unexpected,
+    unexpected = [g for g in groups if not g.startswith(("androidx.", "org.jetbrains", "com.google.guava", "org.jspecify", "com.google.errorprone", "com.squareup.okio", "com.google.ai.edge.litert"))]
+    results.append(check("Runtime dependency inventory: AndroidX, Kotlin, Okio (via DataStore), LiteRT (on-device detector) and annotation libraries only", not unexpected,
                          {"count": len(coords), "groups": groups, "unexpected": unexpected, "file": str(inv.relative_to(ROOT))}))
 
 

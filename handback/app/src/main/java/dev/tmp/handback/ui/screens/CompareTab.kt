@@ -133,10 +133,14 @@ fun CompareTab(vm: JobViewModel, doc: JobDoc) {
     var wipe by rememberSaveable { mutableFloatStateOf(0.5f) }
     var fade by rememberSaveable { mutableFloatStateOf(0.5f) }
     var aligning by rememberSaveable { mutableStateOf(false) }
+    var suggestFor by rememberSaveable { mutableStateOf<String?>(null) }
     val source = rememberPhotoSource(maxMany = 1, onMessage = { m -> vm.say(UiMessage { m }) }) { uris, cleanup ->
         scope.launch {
             val v = viewId
-            vm.importPhoto(uris.first())?.let { p -> if (v != null) vm.runAwait(msg(R.string.action_done, undo = true)) { e, d -> e.addAfterPhoto(d.state, v, p) } }
+            vm.importPhoto(uris.first())?.let { p ->
+                // Line the photos up and suggest counts straight away.
+                if (v != null && vm.runAwait(msg(R.string.action_done, undo = true)) { e, d -> e.addAfterPhoto(d.state, v, p) } == null) suggestFor = p.photoId
+            }
             cleanup()
         }
     }
@@ -232,12 +236,19 @@ fun CompareTab(vm: JobViewModel, doc: JobDoc) {
             Button(onClick = {}, interactionSource = blinkSource, modifier = Modifier.heightIn(min = dimens.touch)) { Text(stringResource(R.string.compare_blink)) }
             FilledTonalButton(onClick = { aligning = true }, enabled = !s.isClosed, modifier = Modifier.heightIn(min = dimens.touch)) { Text(stringResource(R.string.compare_align)) }
         }
+        Gap(8)
+        Button(onClick = { suggestFor = after.photo.photoId }, enabled = !s.isClosed, modifier = Modifier.fillMaxWidth().heightIn(min = dimens.bigButton),
+            colors = ButtonDefaults.buttonColors(containerColor = Brand.Marker, contentColor = Brand.Ink)) {
+            Icon(HIcons.Auto, null); RowGap(8); Text(stringResource(R.string.compare_suggest))
+        }
         TextButton(onClick = { vm.run(msg(R.string.deleted, undo = true)) { e, d -> e.removeAfterPhoto(d.state, after.photo.photoId) } }, enabled = !s.isClosed) {
             Text(stringResource(R.string.compare_remove_after))
         }
         Text(stringResource(R.string.compare_disclaimer), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Gap(24)
     }
+    val sv = viewId
+    suggestFor?.let { pid -> if (sv != null) SuggestSheet(vm, s, sv, pid, onDismiss = { suggestFor = null }) else suggestFor = null }
 }
 
 fun aspectOf(p: PhotoRef) = (p.width.toFloat() / p.height).coerceIn(0.5f, 2f)

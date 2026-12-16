@@ -456,4 +456,53 @@
     <string name="error_generic">Something went wrong. Nothing was changed.</string>
     <string name="error_closed">This job is closed. Reopen it to make changes.</string>
     <string name="error_not_enough">Only %1$d available.</string>
+    <string name="detect_action">Find items</string>
+    <string name="detect_title">Items found on the photo</string>
+    <string name="detect_running">Looking for items…</string>
+    <string name="detect_hint">Suggestions from the app. Check the numbers: things hidden behind others are often missed.</string>
+    <string name="detect_none">No known items found. Tap the photo to mark things yourself.</string>
+    <string name="detect_unavailable">Automatic detection isn’t available on this device. Tap the photo to mark things yourself.</string>
+    <string name="suggest_title">Suggestions from the after photo</string>
+    <string name="suggest_running">Comparing the photos…</string>
+    <string name="suggest_aligned">Photos lined up automatically. Green: items seen. Yellow: spots that look different.</string>
+    <string name="suggest_not_aligned">Couldn’t line up the photos automatically. Take the after photo from the same spot as the reference.</string>
+    <string name="suggest_seen">about %1$d of %2$d back</string>
+    <string name="suggest_fewer">only about %1$d of %2$d visible, %3$d marked as back</string>
+    <string name="suggest_unchanged">looks unchanged</string>
+    <string name="suggest_changed">looks different</string>
+    <string name="suggest_nothing">No suggestions for this photo.</string>
+    <string name="suggest_disclaimer">These are estimates from the photos. Counts only change when you tap Apply.</string>
+    <string name="compare_suggest">Suggestions</string>
+    <string name="det_chair">Chairs</string>
+    <string name="det_bench">Benches</string>
+    <string name="det_couch">Sofas</string>
+    <string name="det_dining_table">Tables</string>
+    <string name="det_bed">Beds</string>
+    <string name="det_potted_plant">Plants</string>
+    <string name="det_tv">TVs</string>
+    <string name="det_laptop">Laptops</string>
+    <string name="det_keyboard">Keyboards</string>
+    <string name="det_clock">Clocks</string>
+    <string name="det_vase">Vases</string>
+    <string name="det_book">Books</string>
+    <string name="det_bottle">Bottles</string>
+    <string name="det_wine_glass">Glasses</string>
+    <string name="det_cup">Cups</string>
+    <string name="det_bowl">Bowls</string>
+    <string name="det_microwave">Microwaves</string>
+    <string name="det_suitcase">Suitcases</string>
+    <string name="det_backpack">Backpacks</string>
+    <string name="det_umbrella">Umbrellas</string>
+    <plurals name="detect_add">
+        <item quantity="one">Add %d item</item>
+        <item quantity="other">Add %d items</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d spot looks different</item>
+        <item quantity="other">%d spots look different</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Apply %d</item>
+        <item quantity="other">Apply %d</item>
+    </plurals>
 </resources>

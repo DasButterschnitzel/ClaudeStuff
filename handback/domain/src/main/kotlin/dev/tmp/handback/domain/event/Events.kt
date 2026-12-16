@@ -75,6 +75,8 @@ data class ItemAdded(
     val destRoomId: String?, val destZoneId: String?, val destNote: String,
     val anchor: AnchorSpec? = null,
     override val compensates: String? = null,
+    /** Detector class when the item came from object detection. */
+    val detect: String? = null,
 ) : Event()
 
 /** Field edit with both old and new value so it can be compensated exactly. */

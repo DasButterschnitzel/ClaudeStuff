@@ -2,6 +2,7 @@ package dev.tmp.handback
 
 import android.content.Context
 import dev.tmp.handback.data.ArchiveImporter
+import dev.tmp.handback.data.Assist
 import dev.tmp.handback.data.Db
 import dev.tmp.handback.data.JobRepository
 import dev.tmp.handback.data.PhotoStore
@@ -17,4 +18,5 @@ class AppGraph(context: Context, dbName: String? = Db.NAME) {
     val settings = SettingsRepository(app)
     val exporter = Exporter(app, photos)
     val importer = ArchiveImporter(app, photos, repo)
+    val assist = Assist(app, photos)
 }

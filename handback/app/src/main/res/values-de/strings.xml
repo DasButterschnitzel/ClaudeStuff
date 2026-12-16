@@ -429,4 +429,53 @@
     <string name="error_generic">Etwas ist schiefgelaufen. Nichts wurde geändert.</string>
     <string name="error_closed">Dieser Auftrag ist abgeschlossen. Öffne ihn wieder, um etwas zu ändern.</string>
     <string name="error_not_enough">Nur %1$d verfügbar.</string>
+    <string name="detect_action">Gegenstände erkennen</string>
+    <string name="detect_title">Erkannte Gegenstände</string>
+    <string name="detect_running">Suche Gegenstände …</string>
+    <string name="detect_hint">Vorschläge der App. Bitte Anzahl prüfen: Verdeckte Dinge werden oft nicht mitgezählt.</string>
+    <string name="detect_none">Keine bekannten Gegenstände gefunden. Tippe aufs Foto, um selbst zu markieren.</string>
+    <string name="detect_unavailable">Die automatische Erkennung ist auf diesem Gerät nicht verfügbar. Tippe aufs Foto, um selbst zu markieren.</string>
+    <string name="suggest_title">Vorschläge aus dem Nachher-Foto</string>
+    <string name="suggest_running">Vergleiche die Fotos …</string>
+    <string name="suggest_aligned">Fotos automatisch übereinandergelegt. Grün: erkannte Gegenstände. Gelb: Stellen, die anders aussehen.</string>
+    <string name="suggest_not_aligned">Die Fotos ließen sich nicht automatisch übereinanderlegen. Fotografiere vom selben Standpunkt wie beim Referenzfoto.</string>
+    <string name="suggest_seen">etwa %1$d von %2$d wieder da</string>
+    <string name="suggest_fewer">nur etwa %1$d von %2$d zu sehen, %3$d als zurück markiert</string>
+    <string name="suggest_unchanged">sieht unverändert aus</string>
+    <string name="suggest_changed">sieht verändert aus</string>
+    <string name="suggest_nothing">Keine Vorschläge für dieses Foto.</string>
+    <string name="suggest_disclaimer">Das sind Schätzungen aus den Fotos. Zahlen ändern sich erst, wenn du auf Übernehmen tippst.</string>
+    <string name="compare_suggest">Vorschläge</string>
+    <string name="det_chair">Stühle</string>
+    <string name="det_bench">Bänke</string>
+    <string name="det_couch">Sofas</string>
+    <string name="det_dining_table">Tische</string>
+    <string name="det_bed">Betten</string>
+    <string name="det_potted_plant">Pflanzen</string>
+    <string name="det_tv">Fernseher</string>
+    <string name="det_laptop">Laptops</string>
+    <string name="det_keyboard">Tastaturen</string>
+    <string name="det_clock">Uhren</string>
+    <string name="det_vase">Vasen</string>
+    <string name="det_book">Bücher</string>
+    <string name="det_bottle">Flaschen</string>
+    <string name="det_wine_glass">Gläser</string>
+    <string name="det_cup">Tassen</string>
+    <string name="det_bowl">Schüsseln</string>
+    <string name="det_microwave">Mikrowellen</string>
+    <string name="det_suitcase">Koffer</string>
+    <string name="det_backpack">Rucksäcke</string>
+    <string name="det_umbrella">Schirme</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d Gegenstand anlegen</item>
+        <item quantity="other">%d Gegenstände anlegen</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d Stelle sieht anders aus</item>
+        <item quantity="other">%d Stellen sehen anders aus</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d übernehmen</item>
+        <item quantity="other">%d übernehmen</item>
+    </plurals>
 </resources>

@@ -85,6 +85,8 @@ data class Item(
     val notes: List<Note> = emptyList(),
     val hostReview: Boolean = false,
     val removed: Boolean = false,
+    /** Detector class ("chair") when the item was proposed by object detection; used to suggest counts later. */
+    val detect: String? = null,
 )
 
 /**

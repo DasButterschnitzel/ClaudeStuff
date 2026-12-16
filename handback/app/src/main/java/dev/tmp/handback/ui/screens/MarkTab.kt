@@ -123,6 +123,7 @@ fun MarkTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
     var removeView by rememberSaveable { mutableStateOf(false) }
     var pinMenu by rememberSaveable { mutableStateOf<String?>(null) }
     var moving by rememberSaveable { mutableStateOf<String?>(null) }
+    var detectFor by rememberSaveable { mutableStateOf<String?>(null) }
     val zoom = rememberZoom(viewId)
     val closed = s.isClosed
 
@@ -168,6 +169,9 @@ fun MarkTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
                     )
                     RowGap(8)
                     FilterChip(selected = showAll, onClick = { showAll = !showAll }, label = { Text(stringResource(if (showAll) R.string.show_all else R.string.show_open)) })
+                    RowGap(8)
+                    AssistChip(onClick = { detectFor = view.id }, enabled = !closed, label = { Text(stringResource(R.string.detect_action)) },
+                        leadingIcon = { Icon(HIcons.Auto, null) })
                 }
             }
         }
@@ -246,7 +250,11 @@ fun MarkTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
                     photos.forEachIndexed { i, p ->
                         val lbl = if (i == 0) label else "$label ${i + 1}"
                         val newId = java.util.UUID.randomUUID().toString()
-                        if (vm.runAwait { e, d -> e.addView(d.state, rid, null, lbl, p, newId) } == null && i == 0) viewId = newId
+                        if (vm.runAwait { e, d -> e.addView(d.state, rid, null, lbl, p, newId) } == null && i == 0) {
+                            viewId = newId
+                            // Offer the detector's proposals right away; on devices without it nothing pops up.
+                            if (vm.graph.assist.available()) detectFor = newId
+                        }
                     }
                 }
                 angleSheet = null
@@ -275,6 +283,7 @@ fun MarkTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
         ItemEditorSheet(vm, s, roomId, pending.copy(viewId = view.id), onDismiss = { pendingX = null })
     }
     if (noPhotoEditor) ItemEditorSheet(vm, s, roomId, null, onDismiss = { noPhotoEditor = false })
+    detectFor?.let { vid -> DetectSheet(vm, s, vid, onDismiss = { detectFor = null }) }
 }
 
 @Composable

@@ -163,7 +163,7 @@ object Snapshot {
     }
 
     private fun itemAdded(eid: String, t: Long, it: Item, number: Int, qty: Int, room: String?, zone: String?) =
-        ItemAdded(eid, t, it.id, number, it.label, it.kind, qty, room, zone, it.destNote)
+        ItemAdded(eid, t, it.id, number, it.label, it.kind, qty, room, zone, it.destNote, detect = it.detect)
 
     /** Photo ids referenced by a snapshot event list (what an archive must carry). */
     fun referencedPhotos(events: List<Event>): Set<String> {

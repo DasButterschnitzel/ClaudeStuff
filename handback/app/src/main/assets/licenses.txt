@@ -1,4 +1,4 @@
-Handback uses the following open-source software. Thank you to everyone who builds it.
+Placeback uses the following open-source software. Thank you to everyone who builds it.
 
 Apache License 2.0
 - AndroidX libraries (Activity, AppCompat, Compose UI, Foundation, Material 3, Core, DataStore, ExifInterface, Lifecycle, WebKit, Window) - The Android Open Source Project
@@ -6,6 +6,8 @@ Apache License 2.0
 - Okio 3.17.0 (file I/O used by DataStore) - Square, Inc.
 - Guava ListenableFuture 1.0 - The Guava Authors
 - JSpecify annotations 1.0.0 - The JSpecify Authors
+- LiteRT (TensorFlow Lite runtime) 1.4.2 - Google LLC and The TensorFlow Authors
+- EfficientDet-Lite2 object detection model (COCO labels), from the TensorFlow Lite model collection - The TensorFlow Authors
 
 MIT License
 - three.js 0.187.0 - three.js authors (used only inside the optional 3D overview)

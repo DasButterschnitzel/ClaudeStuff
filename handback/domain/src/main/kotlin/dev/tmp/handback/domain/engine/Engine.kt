@@ -148,6 +148,31 @@ class Engine(private val ids: IdGen = RandomIds, private val clock: Clock = Syst
 
     data class Pin(val viewId: String, val x: Double, val y: Double, val region: NRect? = null)
 
+    /** Accepted suggestions: raises each item's returned count to the given value in one event, so one undo reverts all. */
+    fun applySuggestions(s: JobState, returnedTo: Map<String, Int>): Outcome {
+        val entries = returnedTo.mapNotNull { (itemId, target) ->
+            val it = s.items[itemId] ?: return Outcome.Err(DomainError.NotFound("item", itemId))
+            val add = minOf(target, it.counts.required - it.counts.blocked) - it.counts.returned
+            if (add > 0) CountEntry(itemId, CountOp.RETURN, add) else null
+        }
+        if (entries.isEmpty()) return Outcome.Ok(CommandResult(s, emptyList()))
+        return run(s, CountChanged(id(), clock.now(), entries))
+    }
+
+    /** One accepted detection proposal: name, count and where on the angle. */
+    data class DetectedSpec(val label: String, val detect: String, val qty: Int, val x: Double, val y: Double, val region: NRect?)
+
+    /** Adds every accepted proposal as its own numbered item, applied together; undo removes them one at a time. */
+    fun addDetected(s: JobState, viewId: String, specs: List<DetectedSpec>): Outcome {
+        val v = s.views[viewId] ?: return Outcome.Err(DomainError.NotFound("view", viewId))
+        var n = s.nextNumber
+        val events = specs.map { sp ->
+            ItemAdded(id(), clock.now(), id(), n++, sp.label, ItemKind.PHYSICAL, sp.qty, v.roomId, null, "",
+                AnchorSpec(id(), viewId, v.current.revision, sp.x, sp.y, sp.region), detect = sp.detect)
+        }
+        return run(s, events)
+    }
+
     /** Reuses an existing item on another angle instead of creating a duplicate. */
     fun pinExisting(s: JobState, itemId: String, pin: Pin): Outcome {
         val v = s.views[pin.viewId] ?: return Outcome.Err(DomainError.NotFound("view", pin.viewId))

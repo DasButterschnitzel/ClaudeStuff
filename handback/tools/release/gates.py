@@ -163,13 +163,20 @@ if a11y:
          f"{rtl_info} RTL texts whose width Robolectric cannot measure (line positions come back in 128 px steps) are left "
          "for the device check. Robolectric, not TalkBack on a device." + (f" Open: {open_err[:6]}" if open_err else ""))
 
+# ---------- automatic detection and comparison (JVM, synthetic example hall) ----------
+gate("auto_assist_offline", "quality", "PASS" if t else "UNTESTED", "domain/src/test/.../DetectTest.kt, app/src/test/.../AssistTest.kt",
+     "Detector output recorded once from the shipped EfficientDet-Lite2 model on the example renders; merge, proposals, automatic alignment "
+     "(objects that stayed put within 1.5 % of the image, the moved chair not), change map and count suggestions (9 of 12 chairs, truth 9) "
+     "run in the JVM tests, plus the app path without the native detector. Synthetic renders only, not real photos.", risk="MEDIUM")
+
 # ---------- not possible here: no device ----------
 for gid, what in [("device_install", "Install the test-signed QA APK and the bundle-derived APKs on a phone and a tablet"),
                   ("device_offline", "Airplane-mode run of every flow on a device"),
                   ("device_16kb", "Boot and run on a 16 KB page-size device or emulator image"),
                   ("device_webgl", "3D overview on a real device GPU, fault injection, frame time"),
                   ("device_accessibility", "TalkBack, Switch Access, 200% font and display size on a device"),
-                  ("device_camera_intent", "External camera app round trip and Photo Picker on a device")]:
+                  ("device_camera_intent", "External camera app round trip and Photo Picker on a device"),
+                  ("device_detector", "Object detection and automatic before/after suggestions on real phone photos: detector load and speed, proposed counts against a hand count")]:
     gate(gid, "device", "BLOCKED", "release/status.md#hardware-and-environment-facts",
          f"{what}. No device, no KVM, no attached computer in this environment. Static and JVM checks only.")
 

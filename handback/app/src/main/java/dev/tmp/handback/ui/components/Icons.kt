@@ -54,6 +54,8 @@ object HIcons {
     val RotateLeft = stroke("rotate_left", "M5 12a7 7 0 1 0 2.1-5", "M5 4v4.5h4.5")
     val ZoomIn = stroke("zoom_in", "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z", "M15.5 15.5L20 20", "M10.5 8v5", "M8 10.5h5")
     val ZoomOut = stroke("zoom_out", "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z", "M15.5 15.5L20 20", "M8 10.5h5")
+    /** Magic wand: automatic detection and suggestions. */
+    val Auto = stroke("auto", "M4 20L14 10", "M16 3v3", "M16 9v3", "M12.5 7.5h3", "M16.5 7.5h3", "M19 3.5l-1.2 1.2", "M19 11.5l-1.2-1.2")
     val Area = stroke("area", "M4 9V4h5", "M15 4h5v5", "M20 15v5h-5", "M9 20H4v-5")
     val Point = stroke("point", "M12 4a6 6 0 0 1 6 6c0 4.5-6 10-6 10S6 14.5 6 10a6 6 0 0 1 6-6z", "M12 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3z")
     val Link = stroke("link", "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1")

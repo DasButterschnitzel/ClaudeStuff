@@ -60,6 +60,8 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+        // The detector model is memory-mapped straight from the APK.
+        noCompress += "tflite"
     }
 
     buildTypes {
@@ -180,6 +182,7 @@ dependencies {
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.exifinterface)
+    implementation(libs.litert)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 

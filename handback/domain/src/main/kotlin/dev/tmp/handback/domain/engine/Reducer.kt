@@ -233,7 +233,7 @@ object Reducer {
             if (e.required < 1) fail(DomainError.InvalidQuantity(e.required))
             checkDest(s, e.destRoomId, e.destZoneId)
             if (s.items.values.any { it.number == e.number } || s.groups.values.any { it.number == e.number }) fail(DomainError.Conflict)
-            val it = Item(e.itemId, e.number, name(e.label), e.kind, Counts(e.required), e.destRoomId, e.destZoneId, e.destNote.trim())
+            val it = Item(e.itemId, e.number, name(e.label), e.kind, Counts(e.required), e.destRoomId, e.destZoneId, e.destNote.trim(), detect = e.detect)
             val withItem = s.copy(items = s.items + (e.itemId to it))
             val a = e.anchor
             if (a == null) withItem else placeAnchor(withItem, a.anchorId, it.id, a.viewId, a.revision, a.x, a.y, a.region)
