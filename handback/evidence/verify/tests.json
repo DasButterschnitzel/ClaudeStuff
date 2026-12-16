@@ -7,7 +7,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.061
+      "time_s": 0.192
     },
     {
       "suite": "dev.tmp.handback.NavLabelTest",
@@ -15,7 +15,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 7.38
+      "time_s": 9.365
     },
     {
       "suite": "dev.tmp.handback.VerticalSliceTest",
@@ -23,7 +23,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 1.931
+      "time_s": 2.157
     },
     {
       "suite": "dev.tmp.handback.domain.ArchiveTest",
@@ -31,7 +31,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.314
+      "time_s": 0.425
     },
     {
       "suite": "dev.tmp.handback.domain.BridgeAndPropertyTest",
@@ -39,7 +39,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.295
+      "time_s": 0.302
     },
     {
       "suite": "dev.tmp.handback.domain.GeometryTest",
@@ -47,7 +47,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.065
+      "time_s": 0.067
     },
     {
       "suite": "dev.tmp.handback.domain.JobHAcceptanceTest",
@@ -55,7 +55,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.021
+      "time_s": 0.024
     },
     {
       "suite": "dev.tmp.handback.domain.PrivacyExportTest",
@@ -63,7 +63,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "time_s": 0.862
+      "time_s": 1.227
     }
   ],
   "total": {
