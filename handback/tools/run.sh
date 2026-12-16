@@ -109,6 +109,12 @@ audit() {
   python3 tools/release/audit.py all --out "$EVID/release/audit.json"
 }
 
+a11y() {
+  log "accessibility captures: 6 configs (light, dark, 200 % font en/de, en-XA, ar-XB); automated checks, not TalkBack"
+  "${GRADLE[@]}" :app:testDebugUnitTest --tests 'dev.tmp.handback.A11yCaptureTest' -Phandback.captureA11y=true
+  python3 tools/release/a11y_sheets.py
+}
+
 gates() { python3 tools/release/gates.py; local rc=$?; python3 tools/release/gallery.py; return $rc; }
 
 cmd="${1:-help}"; shift || true
@@ -123,6 +129,7 @@ case "$cmd" in
   render-review) render_review "$@" ;;
   render-final-with-existing-rights) render_final_with_existing_rights "$@" ;;
   audit) audit ;;
+  a11y) a11y ;;
   gates) gates ;;
-  *) sed -n '2,3p' "$0"; echo "commands: web3d verify build offline-install-test capture-one-locale <code> capture-all-locales store-art render-review [code] render-final-with-existing-rights [code|all] audit gates (also writes release/gallery.html)" ;;
+  *) sed -n '2,3p' "$0"; echo "commands: web3d verify build offline-install-test capture-one-locale <code> capture-all-locales store-art render-review [code] render-final-with-existing-rights [code|all] audit a11y gates (also writes release/gallery.html)" ;;
 esac

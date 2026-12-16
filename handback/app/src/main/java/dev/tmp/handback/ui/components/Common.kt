@@ -277,8 +277,9 @@ fun RowGap(w: Int = 12) = Spacer(Modifier.width(w.dp))
 fun VArrange(content: @Composable () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
 
 /**
- * Navigation label: one line, never broken inside a word. Long labels at large font scales shrink in steps
- * (the sp bounds still follow the user's font scale), and the item keeps its full label for TalkBack.
+ * Navigation label. Tries, at each size from the theme size down to 9 sp: one line; then two lines broken only
+ * between words (any break is fine in scripts written without spaces). Only a label that fits neither way at the
+ * minimum size ends in an ellipsis. The sp sizes follow the user's font scale, and TalkBack reads the full text.
  */
 @Composable
 fun NavLabel(text: String) {
@@ -286,17 +287,53 @@ fun NavLabel(text: String) {
     androidx.compose.foundation.layout.BoxWithConstraints {
         val measurer = androidx.compose.ui.text.rememberTextMeasurer()
         val max = constraints.maxWidth
-        val fitted = remember(text, style, max) {
-            var size = style.fontSize.value
-            if (constraints.hasBoundedWidth) {
-                while (size > 9f && measurer.measure(text, style.copy(fontSize = size.sp), maxLines = 1, softWrap = false).size.width > max) size -= 0.5f
+        val bounded = constraints.hasBoundedWidth
+        val fit = remember(text, style, max) {
+            fitLabel(text, style, bounded, max.toFloat()) { st, lines ->
+                measurer.measure(text, st, maxLines = lines, softWrap = lines > 1, constraints = androidx.compose.ui.unit.Constraints(maxWidth = max))
             }
-            size
         }
         Text(
-            text, style = if (fitted < style.fontSize.value) style.copy(fontSize = fitted.sp, lineHeight = (fitted * 1.3f).sp) else style, maxLines = 1, softWrap = false,
+            text, style = fit.style, maxLines = fit.lines, softWrap = fit.lines > 1,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
+    }
+}
+
+/** Result of [fitLabel]: the style to draw with and how many lines it may take. */
+data class LabelFit(val style: androidx.compose.ui.text.TextStyle, val lines: Int, val fits: Boolean)
+
+private val NO_SPACE_SCRIPTS = setOf(
+    Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA, Character.UnicodeScript.THAI,
+    Character.UnicodeScript.LAO, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR, Character.UnicodeScript.TIBETAN,
+)
+
+/** True when every line of [r] except the last ends at a space, a hyphen or a slash (or the script needs no spaces). */
+fun breaksBetweenWords(text: String, r: androidx.compose.ui.text.TextLayoutResult): Boolean {
+    if (text.any { it.isLetter() && Character.UnicodeScript.of(it.code) in NO_SPACE_SCRIPTS }) return true
+    return (0 until r.lineCount - 1).all { i ->
+        val end = r.getLineEnd(i)
+        end > 0 && (text[end - 1].isWhitespace() || text[end - 1] == '-' || text[end - 1] == '/' || (end < text.length && text[end].isWhitespace()))
+    }
+}
+
+/** True when no line of [r] is wider than [maxPx] and no text was cut by maxLines. */
+fun linesFit(r: androidx.compose.ui.text.TextLayoutResult, maxPx: Float): Boolean =
+    !r.didOverflowHeight && (0 until r.lineCount).all { r.getLineRight(it) - r.getLineLeft(it) <= maxPx + 0.5f }
+
+fun fitLabel(
+    text: String, base: androidx.compose.ui.text.TextStyle, bounded: Boolean, maxPx: Float, minSp: Float = 9f,
+    measure: (androidx.compose.ui.text.TextStyle, Int) -> androidx.compose.ui.text.TextLayoutResult,
+): LabelFit {
+    if (!bounded) return LabelFit(base, 1, true)
+    var size = base.fontSize.value
+    while (true) {
+        val st = if (size < base.fontSize.value) base.copy(fontSize = size.sp, lineHeight = (size * 1.3f).sp) else base
+        if (linesFit(measure(st, 1), maxPx)) return LabelFit(st, 1, true)
+        val two = measure(st, 2)
+        if (linesFit(two, maxPx) && breaksBetweenWords(text, two)) return LabelFit(st, 2, true)
+        if (size - 0.5f < minSp) return LabelFit(st, 2, false)
+        size -= 0.5f
     }
 }
 

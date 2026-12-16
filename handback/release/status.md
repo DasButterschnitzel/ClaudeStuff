@@ -47,7 +47,9 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | 3 | 08:11 | f1498eb / 37d3f3c | Compose app, storage, exports, 3D host; web3d bundle + Chromium smoke tests | PASS (JVM + headless Chromium) |
 | 4 | 22:05 | 2ddbf7a | Store capture test, task runner, release audit, store art, Artlist evidence | PASS (audit all PASS) |
 | 5 | 22:24 | 85af817 | 81 app languages / 86 store locales (LLM), synthetic room, promo pipeline, release drafts | PASS (l10n check 0 errors) |
-| 6 | (this commit) | see git log | Gates, gallery, accessibility captures, all-locale screenshots, feature graphics, promos | see `release/gates.json` |
+| 6 | 23:50 | df94c94 | Locale digits, reopen button, per-script text in store art, gates, gallery, accessibility captures | PASS (gates: 0 FAIL) |
+| 7 | 2026-12-16 | 2a9551b | Lint clean (LocalContext reads, en overrides), accessibility fixes (badge contrast, switch label, wrapping chips/choices, one-line nav labels, Home at 200 %), word-break check | PASS (lint 0 errors; a11y 0 ERROR outside the reviewed ar-XB exceptions) |
+| 8 | (this commit) | see git log | Re-captured 86 locales with the fixed UI, feature graphics, promo finals, gates, gallery | see `release/gates.json` |
 
 ## Where things are
 | What | Path | In Git? |
@@ -60,12 +62,14 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | Promo video (licensed Artlist music) | `store/<play>/promo.mp4` | **no** (licensed audio; local only) |
 | Artlist masters | `/root/artlist-masters/` (outside the repo) | **no** |
 | Raw captures | `evidence/raw/<play>/` | no (regenerable) |
-| Accessibility evidence | `evidence/a11y/` | yes |
+| Accessibility evidence | `evidence/a11y/<config>.json` + `<config>-sheet.jpg` (contact sheets) | yes; full-size PNGs local only |
 | Play Console drafts, privacy page draft | `store/listing/`, `store/privacy/` | yes |
 | Worksheets | `release/paid-worksheet.md`, `release/cost-worksheet.md`, `release/closed-testing.md` | yes |
 
 ## Known open items (found by review, not yet verifiable here)
 - Digits in plurals under Robolectric: in bn the `left_count` / `missing_count` plurals render with Latin digits while other strings use Bengali digits. The JVM formats bn with Bengali digits and the framework uses the same configuration locale for both paths, so this is most likely a Robolectric artifact. Check on a device (bn, mr, ne, my, ar, fa).
+- At 200 % font in German the four bottom-navigation labels shrink to the minimum size and still end in "…" (reported as INFO). TalkBack reads the full label. A device test should confirm this is acceptable or the labels need shorter wording.
+- The accessibility checks are automated (Compose semantics + pixels under Robolectric); they are not a TalkBack or Switch Access test.
 - The store copy (captions, alt text) writes counts with Latin digits in every language; the app uses the locale's digits. Native reviewers should decide per language.
 
 ## Owner actions before any release
@@ -80,4 +84,6 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 ## Next command
 ```
 cd handback && ./tools/run.sh verify && ./tools/run.sh build && ./tools/run.sh audit && ./tools/run.sh gates
+# store assets after UI changes:
+./tools/run.sh capture-all-locales && ./tools/run.sh store-art all && ./tools/run.sh render-final-with-existing-rights all
 ```

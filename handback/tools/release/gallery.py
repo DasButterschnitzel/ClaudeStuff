@@ -60,6 +60,10 @@ for loc in reg:
     nav.append(f'<a href="#{e(play)}">{e(play)}</a>')
 
 counts = gates["counts"] if gates else {}
+a11y = "".join(
+    f'<figure><img src="{rel(p)}" alt="Accessibility capture contact sheet {e(p.stem[:-6])}" style="max-width:100%;height:auto"><figcaption>{e(p.stem[:-6])}</figcaption></figure>'
+    for p in sorted((ROOT / "evidence/a11y").glob("*-sheet.jpg"))
+) or '<p class="missing">no accessibility captures yet: ./gradlew :app:testDebugUnitTest -Phandback.captureA11y=true</p>'
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Handback store package review</title>
@@ -92,6 +96,8 @@ Translations are LLM output that no native speaker has reviewed. Nothing on this
 <main>
 <h2>Release gates <small>{e(gates["generated_utc"] if gates else "release/gates.json missing: run ./tools/run.sh gates")} · {e(json.dumps(counts))}</small></h2>
 <table>{"".join(rows)}</table>
+<h2>Accessibility captures <small>automated checks under Robolectric, not TalkBack; findings in evidence/a11y/&lt;config&gt;.json</small></h2>
+{a11y}
 <h2>Locales ({len(reg)})</h2>
 <nav>{"".join(nav)}</nav>
 {"".join(sections)}
