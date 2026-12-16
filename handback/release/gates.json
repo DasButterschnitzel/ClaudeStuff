@@ -1,28 +1,31 @@
 {
- "generated_utc": "2026-12-15T22:25:47Z",
+ "generated_utc": "2026-12-16T05:06:45Z",
  "product": "Handback (working title), applicationId dev.tmp.handback (temporary)",
  "release_ready": false,
  "release_ready_reason": "Blocked by signing identity, publisher namespace, device testing, native review, name decision and authorization.",
  "counts": {
-  "PASS": 7,
-  "FAIL": 3,
+  "PASS": 13,
+  "FAIL": 1,
   "BLOCKED": 15,
-  "UNTESTED": 6
+  "UNTESTED": 5
  },
  "gates": [
   {
    "id": "jvm_tests",
    "area": "quality",
-   "status": "UNTESTED",
+   "status": "PASS",
    "evidence": "evidence/verify/tests.json",
-   "note": "run ./tools/run.sh verify"
+   "note": "38 JVM/Robolectric tests, 0 failures, 0 errors, 0 skipped. Not on a device."
   },
   {
    "id": "android_lint",
    "area": "quality",
-   "status": "UNTESTED",
-   "evidence": "app/build/reports/lint-results-*.xml",
-   "note": "run ./tools/run.sh verify"
+   "status": "PASS",
+   "evidence": [
+    "app/build/reports/lint-results-debug.xml",
+    "app/build/reports/lint-results-release.xml"
+   ],
+   "note": "0 lint errors (warnings are reported, not gated)."
   },
   {
    "id": "web3d_smoke",
@@ -62,33 +65,40 @@
   {
    "id": "store_feature_graphics",
    "area": "store",
-   "status": "FAIL",
+   "status": "PASS",
    "evidence": [
     "store/<play>/feature.png",
     "evidence/store/feature-render.json"
    ],
-   "note": "6/86 locales have a 1024x500 feature graphic; text fit and glyph coverage checked; missing ['af', 'sq', 'ar', 'hy-AM', 'az-AZ', 'bn-BD', 'eu-ES', 'be']..."
+   "note": "86/86 locales have a 1024x500 feature graphic; text fit and glyph coverage checked"
   },
   {
    "id": "store_screenshots",
    "area": "store",
-   "status": "FAIL",
+   "status": "PASS",
    "evidence": [
     "store/<play>/phone",
     "store/<play>/tablet",
     "store/screenshots-manifest.json"
    ],
-   "note": "0/86 locales have 6 phone (1080x1920) + 4 tablet screenshots rendered from the real Compose UI via Robolectric native graphics (not device captures); incomplete: ['af', 'sq', 'am', 'ar', 'hy-AM', 'az-AZ', 'bn-BD', 'eu-ES', 'be', 'bg']..."
+   "note": "86/86 locales have 6 phone (1080x1920) + 4 tablet screenshots rendered from the real Compose UI via Robolectric native graphics (not device captures)"
+  },
+  {
+   "id": "store_text_layout",
+   "area": "store",
+   "status": "FAIL",
+   "evidence": "evidence/store/text-checks.json",
+   "note": "8/86 locales: every store and promo capture checked on the Compose semantics tree for words broken across lines and LTR lines wider than their box (RTL widths are not measurable under Robolectric); 0 issues; not checked: ['af', 'sq', 'am', 'az-AZ', 'bn-BD', 'eu-ES', 'be', 'bg']. Robolectric fonts, not a device."
   },
   {
    "id": "store_promo_video",
    "area": "store",
-   "status": "FAIL",
+   "status": "PASS",
    "evidence": [
     "store/<play>/promo.mp4 (git-ignored: licensed music)",
     "evidence/store/promo-final.json"
    ],
-   "note": "1/86 locales: 24 s, 1080x1920, 30 fps, H.264 + AAC, -16 LUFS +/-1, Artlist bed; missing or out of spec: ['af', 'sq', 'am', 'ar', 'hy-AM', 'az-AZ', 'bn-BD', 'eu-ES', 'be', 'bg']..."
+   "note": "86/86 locales: 24 s, 1080x1920, 30 fps, H.264 + AAC, -16 LUFS +/-1, Artlist bed"
   },
   {
    "id": "artlist_assets_recorded",
@@ -107,6 +117,16 @@
    "evidence": "evidence/artlist/rights.json",
    "note": "Nobody has read the Artlist license terms against Play listing / YouTube use for this product. No legal clearance is claimed.",
    "risk": "MEDIUM"
+  },
+  {
+   "id": "accessibility_automated",
+   "area": "accessibility",
+   "status": "PASS",
+   "evidence": [
+    "evidence/a11y/<config>.json",
+    "evidence/a11y/<config>-sheet.jpg"
+   ],
+   "note": "6 configs (ar-XB-pseudo, de-DE-font200, en-US-dark, en-US-font200, en-US-light, en-XA-pseudo), 510 on-screen tappable elements and 673 text nodes checked on the Compose semantics tree: touch target 48 dp, label, words broken across lines, clipping, contrast. 0 errors. 7 RTL texts whose width Robolectric cannot measure (line positions come back in 128 px steps) are left for the device check. Robolectric, not TalkBack on a device."
   },
   {
    "id": "device_install",
@@ -164,6 +184,14 @@
    "status": "UNTESTED",
    "evidence": "store/<play>/keywords-research.md",
    "note": "Keyword candidates are LLM suggestions; no search-volume data or Play Console experiment.",
+   "risk": "MEDIUM"
+  },
+  {
+   "id": "listing_claims_device_check",
+   "area": "store",
+   "status": "UNTESTED",
+   "evidence": "store/<play>/full.txt",
+   "note": "Every listing says the app works fully offline and supports large text and screen readers. Offline is backed by the manifest/dex audit; TalkBack and 200% font on a device are not tested yet (ATF/Robolectric evidence only).",
    "risk": "MEDIUM"
   },
   {

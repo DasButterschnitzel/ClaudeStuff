@@ -1,6 +1,6 @@
 {
   "tool": "web3d/test/smoke.mjs",
-  "date": "2026-12-15T08:12:18.329Z",
+  "date": "2026-12-16T05:08:45.561Z",
   "environment": {
     "chromium": "158.0.8127.88",
     "node": "v22.23.5",
@@ -39,14 +39,14 @@
     "passed": 49,
     "failed": 0,
     "total": 49,
-    "wallMs": 28777
+    "wallMs": 33030
   },
   "timings": {
-    "readyAfterNavigationMs": 153,
-    "readyPageTimeMs": 94.2,
-    "firstRenderedFrameMs": 139.7,
-    "slideAnimationWallMs": 199,
-    "stressFirstRenderedFrameMs": 142.8
+    "readyAfterNavigationMs": 185,
+    "readyPageTimeMs": 128.7,
+    "firstRenderedFrameMs": 190.4,
+    "slideAnimationWallMs": 251,
+    "stressFirstRenderedFrameMs": 255.2
   },
   "frameBudgetOnFunctionalPage": {
     "observed": {
@@ -495,7 +495,7 @@
         "tier": "reduced",
         "dark": false,
         "lost": false,
-        "frames": 10,
+        "frames": 8,
         "disposed": false,
         "gpu": {
           "geometries": 8,
@@ -537,7 +537,7 @@
       "pass": true,
       "detail": {
         "bytes": 42667,
-        "firstFrameMs": 142.8,
+        "firstFrameMs": 255.2,
         "tierAfter": "full",
         "gpu": {
           "geometries": 9,

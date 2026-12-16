@@ -3,7 +3,10 @@ App Bundle information
 Feature modules:
 	Feature module: base
 		File: assets/example/hall-entrance.jpg
+		File: assets/example/hall-stage-after.jpg
+		File: assets/example/hall-stage-dusk.jpg
 		File: assets/example/hall-stage.jpg
+		File: assets/example/objects.json
 		File: assets/licenses.txt
 		File: assets/web3d/index.html
 		File: assets/web3d/overview.css
@@ -101,7 +104,7 @@ Feature modules:
 		File: root/kotlin/kotlin.kotlin_builtins
 		File: root/kotlin/ranges/ranges.kotlin_builtins
 		File: root/kotlin/reflect/reflect.kotlin_builtins
-		File: root/META-INF/services/e7.t
+		File: root/META-INF/services/e7.s
 		File: root/META-INF/services/f7.a
 		File: res/anim-v21/fragment_fast_out_extra_slow_in.xml
 		File: res/anim/abc_grow_fade_in_from_bottom.xml

@@ -99,7 +99,10 @@
           "assets/dexopt/baseline.prof",
           "assets/dexopt/baseline.profm",
           "assets/example/hall-entrance.jpg",
+          "assets/example/hall-stage-after.jpg",
+          "assets/example/hall-stage-dusk.jpg",
           "assets/example/hall-stage.jpg",
+          "assets/example/objects.json",
           "assets/licenses.txt",
           "assets/web3d/index.html",
           "assets/web3d/overview.css",
@@ -115,7 +118,10 @@
       "evidence": {
         "assets": [
           "assets/example/hall-entrance.jpg",
+          "assets/example/hall-stage-after.jpg",
+          "assets/example/hall-stage-dusk.jpg",
           "assets/example/hall-stage.jpg",
+          "assets/example/objects.json",
           "assets/licenses.txt",
           "assets/web3d/index.html",
           "assets/web3d/overview.css",
@@ -237,20 +243,20 @@
       "status": "PASS",
       "evidence": {
         "handback-debug.apk": {
-          "bytes": 17357476,
-          "sha256": "2916a03e33705f33d422ad4408478ec6c05851989fef4d4c28c50a9067274bad"
+          "bytes": 18613970,
+          "sha256": "daca520e9e13de153f82bad8a475e49e5ffaa22200f4f2ee1bd8d428b92c4caa"
         },
         "handback-from-bundle-TEST-SIGNED.apks": {
-          "bytes": 9775005,
-          "sha256": "cd66eb441e2d911cc8eb04c0f2fe9cd4816ecb99a221d51e2ad06bb31510ac63"
+          "bytes": 13162865,
+          "sha256": "4a2ea313d72048f7ce7ab7c0af30c8a4bb3efdb4ac80c5d6a174d7bebce2bb10"
         },
         "handback-qa-TEST-SIGNED.apk": {
-          "bytes": 3892983,
-          "sha256": "9819f47eadbb286fe06ced90cf0ff835900dd99f22d4e2344f6da7a2bc87bdb2"
+          "bytes": 5574733,
+          "sha256": "170e256dab0fadb5eb82dbaf30efbf1eecdbd9587908a79169fa707c344e2a7d"
         },
         "handback-release-UNSIGNED.aab": {
-          "bytes": 6440963,
-          "sha256": "45457a970ebd78a70b6ef3670c22e263dbde29bec9a2a36d1787e3f08c0dcc00"
+          "bytes": 7490857,
+          "sha256": "034c4f08379da0abfedf6f3345dea7936aa89abf225c77188c8bb320c6c45f8c"
         }
       }
     }
