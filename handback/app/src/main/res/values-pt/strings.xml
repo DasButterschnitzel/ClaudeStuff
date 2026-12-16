@@ -391,7 +391,7 @@
     <string name="help_close_body">Encerre quando tudo estiver no lugar, ou encerre com exceções depois de revisar o que está faltando. Salve o local como modelo para a próxima vez: contagens e notas começam do zero.</string>
 
     <string name="privacy_page_title">Privacidade</string>
-    <string name="privacy_page_body">O Handback funciona totalmente neste celular. Ele não tem permissão de acesso à internet, conta, anúncios, análises nem rastreamento.\n\nAs fotos que você escolhe ou tira são copiadas para o armazenamento privado do app. Dados de local e da câmera são removidos quando uma foto é salva. Sua foto original nunca é alterada.\n\nNada sai do celular a menos que você mesmo compartilhe ou salve um arquivo. Antes de compartilhar, você pode ocultar partes das fotos e ver exatamente o que será compartilhado. Notas privadas nunca são incluídas em arquivos compartilhados.\n\nOs dados do app ficam fora do backup na nuvem e da transferência entre dispositivos. “Excluir permanentemente” e “Excluir todos os dados” removem os dados deste celular. Cópias que você já compartilhou ou salvou em outro lugar estão fora do app e não são afetadas.</string>
+    <string name="privacy_page_body">O Placeback funciona totalmente neste celular. Ele não tem permissão de acesso à internet, conta, anúncios, análises nem rastreamento.\n\nAs fotos que você escolhe ou tira são copiadas para o armazenamento privado do app. Dados de local e da câmera são removidos quando uma foto é salva. Sua foto original nunca é alterada.\n\nNada sai do celular a menos que você mesmo compartilhe ou salve um arquivo. Antes de compartilhar, você pode ocultar partes das fotos e ver exatamente o que será compartilhado. Notas privadas nunca são incluídas em arquivos compartilhados.\n\nOs dados do app ficam fora do backup na nuvem e da transferência entre dispositivos. “Excluir permanentemente” e “Excluir todos os dados” removem os dados deste celular. Cópias que você já compartilhou ou salvou em outro lugar estão fora do app e não são afetadas.</string>
 
     <string name="licenses_title">Licenças de código aberto</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Faltando ou não possível</string>
     <string name="doc_host_review">Para o proprietário conferir</string>
-    <string name="doc_footer">Feito com o Handback. As quantidades foram inseridas à mão; as fotos servem só como orientação.</string>
+    <string name="doc_footer">Feito com o Placeback. As quantidades foram inseridas à mão; as fotos servem só como orientação.</string>
     <string name="doc_page">Página %1$d de %2$d</string>
     <string name="doc_reason_none">nenhum motivo informado</string>
 

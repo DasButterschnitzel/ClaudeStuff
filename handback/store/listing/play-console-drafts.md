@@ -5,7 +5,7 @@ Status: **DRAFT**. Nothing here has been entered in Play Console, submitted or a
 ## App details
 | Field | Draft value | Source |
 |---|---|---|
-| App name (default, en-US) | `store/en-US/title.txt` | Working title. The name check rates "Handback" as HIGH conflict risk (`docs/market/name-check.md`): **owner decision required before listing** |
+| App name (default, en-US) | `store/en-US/title.txt` | Working title. The name check rates "Placeback" as HIGH conflict risk (`docs/market/name-check.md`): **owner decision required before listing** |
 | App or game | App | |
 | Free or paid | **Paid**: €2.99 in Germany, one-time purchase. Once published as paid, an app can never become free and then paid again | brief |
 | Category | **Productivity** (alternative: Tools) | The core loop is a checklist and hand-over, not a utility |
@@ -17,7 +17,7 @@ Status: **DRAFT**. Nothing here has been entered in Play Console, submitted or a
 ## Content rating (IARC questionnaire): expected answers
 Category: "Utility, Productivity, Communication, or Other".
 - Violence, fear, sexuality, profanity, drugs, gambling: **No** to all.
-- User interaction / users can communicate or share content with others: **No**. The app has no network access. Exporting a PDF/text/archive goes through the Android share sheet to apps the user picks; Handback has no in-app sharing, chat or accounts.
+- User interaction / users can communicate or share content with others: **No**. The app has no network access. Exporting a PDF/text/archive goes through the Android share sheet to apps the user picks; Placeback has no in-app sharing, chat or accounts.
 - Shares location: **No**. GPS EXIF is stripped from every exported photo copy; the app requests no location permission.
 - Digital purchases: **No** (paid up front, no IAP).
 - Expected result (not obtained): PEGI 3 / USK 0 / ESRB Everyone. The actual rating is issued by IARC on submission.

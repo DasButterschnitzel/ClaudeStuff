@@ -1,4 +1,4 @@
-¿Te han prestado un salón, un aula o un piso de vacaciones para el día? Handback te ayuda a dejarlo exactamente como lo encontraste.
+¿Te han prestado un salón, un aula o un piso de vacaciones para el día? Placeback te ayuda a dejarlo exactamente como lo encontraste.
 
 Antes de mover nada, haz una foto de la habitación. Toca las sillas, los carteles y la mesa, e indica cuántos hay y dónde vuelven. Añade un segundo ángulo y enlaza las mismas sillas en lugar de contarlas dos veces.
 
@@ -16,7 +16,7 @@ QUÉ PUEDES HACER
 • Guardar un lugar como plantilla para la próxima vez, con recuentos desde cero
 
 PRIVACIDAD DESDE EL DISEÑO
-Handback funciona sin conexión. No tiene permiso de acceso a Internet, ni cuenta, ni anuncios, ni analíticas, ni seguimiento. Las fotos se quedan en el almacenamiento privado de la aplicación y nada sale de tu móvil a menos que lo compartas tú.
+Placeback funciona sin conexión. No tiene permiso de acceso a Internet, ni cuenta, ni anuncios, ni analíticas, ni seguimiento. Las fotos se quedan en el almacenamiento privado de la aplicación y nada sale de tu móvil a menos que lo compartas tú.
 
 UNA SOLA COMPRA
 Pagas una vez. Sin suscripción, sin compras en la aplicación, sin créditos.

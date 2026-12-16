@@ -383,7 +383,7 @@
     <string name="help_close_body">Afslut, når alt er tilbage, eller afslut med undtagelser, når du har gennemgået det, der mangler. Gem stedet som skabelon til næste gang: optællinger og noter starter forfra.</string>
 
     <string name="privacy_page_title">Privatliv</string>
-    <string name="privacy_page_body">Handback fungerer udelukkende på denne telefon. Appen har ingen internettilladelse, ingen konto, ingen reklamer, ingen analyse og ingen sporing.\n\nBilleder, du vælger eller tager, kopieres til appens private lager. Placerings- og kameraoplysninger fjernes, når et billede gemmes. Dit originale billede ændres aldrig.\n\nIntet forlader telefonen, medmindre du selv deler eller gemmer en fil. Før du deler, kan du dække dele af billeder til og se præcis, hvad der bliver delt. Private noter kommer aldrig med i delte filer.\n\nAppens data er udelukket fra sikkerhedskopiering i skyen og overførsel mellem enheder. »Slet permanent« og »Slet alle data« fjerner dataene fra denne telefon. Kopier, du allerede har delt eller gemt andre steder, ligger uden for appen og påvirkes ikke.</string>
+    <string name="privacy_page_body">Placeback fungerer udelukkende på denne telefon. Appen har ingen internettilladelse, ingen konto, ingen reklamer, ingen analyse og ingen sporing.\n\nBilleder, du vælger eller tager, kopieres til appens private lager. Placerings- og kameraoplysninger fjernes, når et billede gemmes. Dit originale billede ændres aldrig.\n\nIntet forlader telefonen, medmindre du selv deler eller gemmer en fil. Før du deler, kan du dække dele af billeder til og se præcis, hvad der bliver delt. Private noter kommer aldrig med i delte filer.\n\nAppens data er udelukket fra sikkerhedskopiering i skyen og overførsel mellem enheder. »Slet permanent« og »Slet alle data« fjerner dataene fra denne telefon. Kopier, du allerede har delt eller gemt andre steder, ligger uden for appen og påvirkes ikke.</string>
 
     <string name="licenses_title">Open source-licenser</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Note: %1$s</string>
     <string name="doc_exceptions">Mangler eller ikke muligt</string>
     <string name="doc_host_review">Til kontrol hos udlejeren</string>
-    <string name="doc_footer">Lavet med Handback. Antallene er indtastet manuelt; billederne er kun til orientering.</string>
+    <string name="doc_footer">Lavet med Placeback. Antallene er indtastet manuelt; billederne er kun til orientering.</string>
     <string name="doc_page">Side %1$d af %2$d</string>
     <string name="doc_reason_none">ingen begrundelse angivet</string>
 

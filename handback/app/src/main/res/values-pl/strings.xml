@@ -397,7 +397,7 @@
     <string name="help_close_body">Zamknij, gdy wszystko jest na miejscu, albo zamknij z wyjątkami po przejrzeniu tego, czego brakuje. Zapisz miejsce jako szablon na następny raz: liczniki i notatki zaczynają się od nowa.</string>
 
     <string name="privacy_page_title">Prywatność</string>
-    <string name="privacy_page_body">Handback działa w całości na tym telefonie. Nie ma uprawnienia do internetu, konta, reklam, analityki ani śledzenia.\n\nZdjęcia, które wybierasz lub robisz, są kopiowane do prywatnej pamięci aplikacji. Lokalizacja i dane aparatu są usuwane przy zapisywaniu zdjęcia. Twoje oryginalne zdjęcie nigdy nie jest zmieniane.\n\nNic nie opuszcza telefonu, chyba że samodzielnie udostępnisz lub zapiszesz plik. Przed udostępnieniem możesz zaczernić części zdjęć i zobaczyć dokładnie, co zostanie udostępnione. Prywatne notatki nigdy nie trafiają do udostępnianych plików.\n\nDane aplikacji są wyłączone z kopii zapasowej w chmurze i z przenoszenia na inne urządzenie. „Usuń na stałe” i „Usuń wszystkie dane” usuwają dane z tego telefonu. Kopie, które już udostępniono lub zapisano gdzie indziej, są poza aplikacją i nie są objęte usunięciem.</string>
+    <string name="privacy_page_body">Placeback działa w całości na tym telefonie. Nie ma uprawnienia do internetu, konta, reklam, analityki ani śledzenia.\n\nZdjęcia, które wybierasz lub robisz, są kopiowane do prywatnej pamięci aplikacji. Lokalizacja i dane aparatu są usuwane przy zapisywaniu zdjęcia. Twoje oryginalne zdjęcie nigdy nie jest zmieniane.\n\nNic nie opuszcza telefonu, chyba że samodzielnie udostępnisz lub zapiszesz plik. Przed udostępnieniem możesz zaczernić części zdjęć i zobaczyć dokładnie, co zostanie udostępnione. Prywatne notatki nigdy nie trafiają do udostępnianych plików.\n\nDane aplikacji są wyłączone z kopii zapasowej w chmurze i z przenoszenia na inne urządzenie. „Usuń na stałe” i „Usuń wszystkie dane” usuwają dane z tego telefonu. Kopie, które już udostępniono lub zapisano gdzie indziej, są poza aplikacją i nie są objęte usunięciem.</string>
 
     <string name="licenses_title">Licencje open source</string>
 
@@ -429,7 +429,7 @@
     <string name="doc_note">Notatka: %1$s</string>
     <string name="doc_exceptions">Brakujące lub niemożliwe</string>
     <string name="doc_host_review">Do sprawdzenia przez gospodarza</string>
-    <string name="doc_footer">Utworzono w Handback. Liczby wprowadzono ręcznie; zdjęcia służą tylko do orientacji.</string>
+    <string name="doc_footer">Utworzono w Placeback. Liczby wprowadzono ręcznie; zdjęcia służą tylko do orientacji.</string>
     <string name="doc_page">Strona %1$d z %2$d</string>
     <string name="doc_reason_none">nie podano powodu</string>
 

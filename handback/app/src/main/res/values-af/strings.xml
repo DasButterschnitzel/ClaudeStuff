@@ -385,7 +385,7 @@
     <string name="help_close_body">Sluit af wanneer alles terug is, of sluit af met uitsonderings nadat jy nagegaan het wat vermis is. Stoor die lokaal as ’n sjabloon vir volgende keer: tellings en notas begin van voor af.</string>
 
     <string name="privacy_page_title">Privaatheid</string>
-    <string name="privacy_page_body">Handback werk heeltemal op hierdie foon. Dit het geen internettoestemming, geen rekening, geen advertensies, geen analise en geen nasporing nie.\n\nFoto’s wat jy kies of neem, word na die app se privaat berging gekopieer. Ligging- en kamerabesonderhede word verwyder wanneer ’n foto gestoor word. Jou oorspronklike foto word nooit verander nie.\n\nNiks verlaat die foon tensy jy self ’n lêer deel of stoor nie. Voordat jy deel, kan jy dele van foto’s uitswart en presies sien wat gedeel sal word. Privaat notas word nooit by gedeelde lêers ingesluit nie.\n\nDie app se data word uitgesluit van wolkrugsteun en toesteloordrag. “Vee permanent uit” en “Vee alle data uit” verwyder die data van hierdie foon. Kopieë wat jy reeds gedeel of elders gestoor het, is buite die app en word nie geraak nie.</string>
+    <string name="privacy_page_body">Placeback werk heeltemal op hierdie foon. Dit het geen internettoestemming, geen rekening, geen advertensies, geen analise en geen nasporing nie.\n\nFoto’s wat jy kies of neem, word na die app se privaat berging gekopieer. Ligging- en kamerabesonderhede word verwyder wanneer ’n foto gestoor word. Jou oorspronklike foto word nooit verander nie.\n\nNiks verlaat die foon tensy jy self ’n lêer deel of stoor nie. Voordat jy deel, kan jy dele van foto’s uitswart en presies sien wat gedeel sal word. Privaat notas word nooit by gedeelde lêers ingesluit nie.\n\nDie app se data word uitgesluit van wolkrugsteun en toesteloordrag. “Vee permanent uit” en “Vee alle data uit” verwyder die data van hierdie foon. Kopieë wat jy reeds gedeel of elders gestoor het, is buite die app en word nie geraak nie.</string>
 
     <string name="licenses_title">Oopbronlisensies</string>
 
@@ -417,7 +417,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Vermis of nie moontlik nie</string>
     <string name="doc_host_review">Vir die gasheer om na te gaan</string>
-    <string name="doc_footer">Gemaak met Handback. Tellings is met die hand ingevoer; foto’s is slegs vir oriëntering.</string>
+    <string name="doc_footer">Gemaak met Placeback. Tellings is met die hand ingevoer; foto’s is slegs vir oriëntering.</string>
     <string name="doc_page">Bladsy %1$d van %2$d</string>
     <string name="doc_reason_none">geen rede gegee nie</string>
 

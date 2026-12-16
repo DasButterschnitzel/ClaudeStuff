@@ -16,4 +16,4 @@ Vorher und nachher, ausgerichtet. Bereit zur Übergabe.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Alles zurück an seinen Platz.
+Placeback. Alles zurück an seinen Platz.

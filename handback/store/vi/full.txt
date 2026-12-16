@@ -1,4 +1,4 @@
-Bạn mượn một hội trường, một phòng học hay một căn hộ nghỉ dưỡng trong một ngày? Handback giúp bạn trả lại nơi đó đúng như lúc bạn nhận.
+Bạn mượn một hội trường, một phòng học hay một căn hộ nghỉ dưỡng trong một ngày? Placeback giúp bạn trả lại nơi đó đúng như lúc bạn nhận.
 
 Trước khi di chuyển bất cứ thứ gì, hãy chụp ảnh căn phòng. Chạm vào ghế, biển, bàn và ghi số lượng cùng nơi cần trả về. Thêm góc chụp thứ hai và liên kết cùng những chiếc ghế đó thay vì đếm hai lần.
 
@@ -16,7 +16,7 @@ BẠN CÓ THỂ LÀM GÌ
 • Lưu địa điểm làm mẫu cho lần sau, với số đếm bắt đầu lại từ đầu
 
 RIÊNG TƯ NGAY TỪ THIẾT KẾ
-Handback hoạt động ngoại tuyến. Ứng dụng không có quyền truy cập internet, không tài khoản, không quảng cáo, không phân tích và không theo dõi. Ảnh nằm trong bộ nhớ riêng của ứng dụng và không có gì rời khỏi điện thoại trừ khi bạn tự chia sẻ.
+Placeback hoạt động ngoại tuyến. Ứng dụng không có quyền truy cập internet, không tài khoản, không quảng cáo, không phân tích và không theo dõi. Ảnh nằm trong bộ nhớ riêng của ứng dụng và không có gì rời khỏi điện thoại trừ khi bạn tự chia sẻ.
 
 MUA MỘT LẦN
 Trả tiền một lần. Không gói thuê bao, không mua hàng trong ứng dụng, không tín dụng.

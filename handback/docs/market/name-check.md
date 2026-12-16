@@ -115,3 +115,26 @@ Titles that were checked and **dropped** because an app with the same or a near-
 - **Put back**: "Put It Back" (`app.putitback.repairlog`, paid) and "Put Back: Lazy Reminder". The query "PutBack" without a space was apparently auto-corrected by Play to "Outback".
 
 These options are only quick-screened, the same way as "Handback". They need the same full clearance before use.
+
+## 7. Second round and decision (2026-12-16)
+
+**Decision: the store and app name is now "Placeback"** (applicationId `dev.tmp.placeback`, still temporary; the Kotlin code namespace stays `dev.tmp.handback`). This is a working decision to get away from the known "Handback" conflicts, **not legal clearance**.
+
+Play searches (`hl=de&gl=DE`, `hl=en&gl=US`, all HTTP 200) and RDAP lookups, run with `evidence/market/names-2026-12-16/screen.py`:
+
+| Candidate | Play: app with that title (DE/US) | RDAP .com / .app / .de | Verdict |
+|---|---|---|---|
+| **Placeback** | none | 200 / **404** / **404** | **chosen**: says what the app does (put things back in place), works as a coined word in every locale |
+| Roomback | none | 200 / 200 / 404 | possible; less clear meaning |
+| Putright | none | 200 / 404 / 404 | possible; "put right" is an English idiom, weaker outside English |
+| Roomundo | none | 200 / 404 / 404 | possible; reads like "undo" |
+| Sameplace, Backplace | none | 200 / 200 / 200 (Sameplace), 200 / 200 / 404 | generic |
+| Lendback, Leftasfound | none | mostly free | describe lending / condition, not restoring |
+| Reroom | "ReRoom AI - Interior Design" | all registered | dropped |
+| Setright | "Set Right Automotives" | 200 / 200 / 404 | dropped (weak) |
+| Tidyback | "Tidyback: Photo Cleaner" | — | dropped |
+| Spotback | "Spotback: GPS Location Saver" | — | dropped |
+
+Trademark registers on 2026-12-16: the TMview search API answered "Request Rejected" and the EUIPO eSearch endpoint returned an HTML page instead of JSON, so **no register was re-queried today**. The only register evidence for Placeback is the TMview "contains" search of 2026-12-15 (0 records, Section 6). DPMA, UKIPO, WIPO and USPTO were not searched. placeback.com is registered by someone else.
+
+Before release: a professional clearance search for "Placeback" (EU, DE, US; classes 9 and 42), and a decision whether to register placeback.app / placeback.de.

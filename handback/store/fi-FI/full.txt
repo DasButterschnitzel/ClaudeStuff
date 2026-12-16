@@ -1,4 +1,4 @@
-Lainasitko salin, luokkahuoneen tai lomahuoneiston päiväksi? Handback auttaa sinua jättämään paikan täsmälleen sellaiseksi kuin se oli.
+Lainasitko salin, luokkahuoneen tai lomahuoneiston päiväksi? Placeback auttaa sinua jättämään paikan täsmälleen sellaiseksi kuin se oli.
 
 Ennen kuin siirrät mitään, ota huoneesta kuva. Napauta tuoleja, kylttejä ja pöytää ja kerro, montako niitä on ja mihin ne palautetaan. Lisää toinen kuvakulma ja yhdistä samat tuolit sen sijaan, että laskisit ne kahdesti.
 
@@ -16,7 +16,7 @@ MITÄ VOIT TEHDÄ
 • Tallentaa paikan pohjaksi seuraavaa kertaa varten, uusin laskennoin
 
 YKSITYINEN ALUSTA ALKAEN
-Handback toimii ilman verkkoyhteyttä. Sillä ei ole internet-käyttöoikeutta, tiliä, mainoksia, analytiikkaa eikä seurantaa. Kuvat pysyvät sovelluksen yksityisessä tallennustilassa, eikä mitään lähde puhelimesta, ellet itse jaa sitä.
+Placeback toimii ilman verkkoyhteyttä. Sillä ei ole internet-käyttöoikeutta, tiliä, mainoksia, analytiikkaa eikä seurantaa. Kuvat pysyvät sovelluksen yksityisessä tallennustilassa, eikä mitään lähde puhelimesta, ellet itse jaa sitä.
 
 YKSI OSTOS
 Maksa kerran. Ei tilausta, ei sovelluksen sisäisiä ostoja, ei krediittejä.

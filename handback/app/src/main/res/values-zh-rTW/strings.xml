@@ -377,7 +377,7 @@
     <string name="help_close_body">所有東西都放回後就能結案；也可以在檢查過缺少的物品後，以有例外的狀態結案。將場地儲存為範本，下次就能再用：計數和備註會重新開始。</string>
 
     <string name="privacy_page_title">隱私權</string>
-    <string name="privacy_page_body">Handback 完全在這支手機上運作。它沒有網際網路權限，不需要帳號，沒有廣告、沒有分析，也沒有追蹤。\n\n你選擇或拍攝的照片會複製到應用程式的私人儲存空間。儲存照片時會移除位置和相機資訊。你的原始照片絕不會遭到變更。\n\n除非你自己分享或儲存檔案，否則任何內容都不會離開這支手機。分享前，你可以塗黑照片的部分區域，並確切預覽將要分享的內容。私人備註絕不會包含在分享的檔案中。\n\n應用程式的資料不會納入雲端備份和裝置轉移。「永久刪除」和「刪除所有資料」會從這支手機移除資料。你已經分享或儲存在其他地方的副本位於應用程式之外，不受影響。</string>
+    <string name="privacy_page_body">Placeback 完全在這支手機上運作。它沒有網際網路權限，不需要帳號，沒有廣告、沒有分析，也沒有追蹤。\n\n你選擇或拍攝的照片會複製到應用程式的私人儲存空間。儲存照片時會移除位置和相機資訊。你的原始照片絕不會遭到變更。\n\n除非你自己分享或儲存檔案，否則任何內容都不會離開這支手機。分享前，你可以塗黑照片的部分區域，並確切預覽將要分享的內容。私人備註絕不會包含在分享的檔案中。\n\n應用程式的資料不會納入雲端備份和裝置轉移。「永久刪除」和「刪除所有資料」會從這支手機移除資料。你已經分享或儲存在其他地方的副本位於應用程式之外，不受影響。</string>
 
     <string name="licenses_title">開放原始碼授權</string>
 
@@ -409,7 +409,7 @@
     <string name="doc_note">備註：%1$s</string>
     <string name="doc_exceptions">缺少或無法完成</string>
     <string name="doc_host_review">請場地方確認</string>
-    <string name="doc_footer">以 Handback 製作。數量皆為手動輸入；照片僅供辨識位置。</string>
+    <string name="doc_footer">以 Placeback 製作。數量皆為手動輸入；照片僅供辨識位置。</string>
     <string name="doc_page">第 %1$d 頁，共 %2$d 頁</string>
     <string name="doc_reason_none">未說明原因</string>
 

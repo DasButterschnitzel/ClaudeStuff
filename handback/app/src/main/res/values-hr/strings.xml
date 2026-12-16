@@ -391,7 +391,7 @@
     <string name="help_close_body">Zatvorite kad je sve vraćeno ili zatvorite s iznimkama nakon što pregledate što nedostaje. Spremite lokaciju kao predložak za sljedeći put: brojevi i bilješke kreću ispočetka.</string>
 
     <string name="privacy_page_title">Privatnost</string>
-    <string name="privacy_page_body">Handback radi u potpunosti na ovom telefonu. Nema dopuštenje za internet, račun, oglase, analitiku ni praćenje.\n\nFotografije koje odaberete ili snimite kopiraju se u privatnu pohranu aplikacije. Podaci o lokaciji i fotoaparatu uklanjaju se pri spremanju fotografije. Vaša izvorna fotografija nikad se ne mijenja.\n\nNišta ne napušta telefon osim ako sami ne podijelite ili spremite datoteku. Prije dijeljenja možete zacrniti dijelove fotografija i pregledati točno ono što će se dijeliti. Privatne bilješke nikad nisu uključene u dijeljene datoteke.\n\nPodaci aplikacije izuzeti su iz sigurnosnog kopiranja u oblak i prijenosa na drugi uređaj. „Trajno izbriši“ i „Izbriši sve podatke“ uklanjaju podatke s ovog telefona. Kopije koje ste već podijelili ili spremili drugdje izvan su aplikacije i nisu obuhvaćene.</string>
+    <string name="privacy_page_body">Placeback radi u potpunosti na ovom telefonu. Nema dopuštenje za internet, račun, oglase, analitiku ni praćenje.\n\nFotografije koje odaberete ili snimite kopiraju se u privatnu pohranu aplikacije. Podaci o lokaciji i fotoaparatu uklanjaju se pri spremanju fotografije. Vaša izvorna fotografija nikad se ne mijenja.\n\nNišta ne napušta telefon osim ako sami ne podijelite ili spremite datoteku. Prije dijeljenja možete zacrniti dijelove fotografija i pregledati točno ono što će se dijeliti. Privatne bilješke nikad nisu uključene u dijeljene datoteke.\n\nPodaci aplikacije izuzeti su iz sigurnosnog kopiranja u oblak i prijenosa na drugi uređaj. „Trajno izbriši“ i „Izbriši sve podatke“ uklanjaju podatke s ovog telefona. Kopije koje ste već podijelili ili spremili drugdje izvan su aplikacije i nisu obuhvaćene.</string>
 
     <string name="licenses_title">Licence otvorenog koda</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Bilješka: %1$s</string>
     <string name="doc_exceptions">Nedostaje ili nije moguće</string>
     <string name="doc_host_review">Za provjeru domaćina</string>
-    <string name="doc_footer">Izrađeno aplikacijom Handback. Brojevi su uneseni ručno; fotografije služe samo za orijentaciju.</string>
+    <string name="doc_footer">Izrađeno aplikacijom Placeback. Brojevi su uneseni ručno; fotografije služe samo za orijentaciju.</string>
     <string name="doc_page">Stranica %1$d od %2$d</string>
     <string name="doc_reason_none">razlog nije naveden</string>
 

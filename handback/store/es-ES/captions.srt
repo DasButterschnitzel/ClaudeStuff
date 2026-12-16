@@ -16,4 +16,4 @@ Antes y después, alineados. Listo para entregar.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Todo de vuelta a su sitio.
+Placeback. Todo de vuelta a su sitio.

@@ -1,4 +1,4 @@
-Pożyczasz na jeden dzień salę, klasę albo mieszkanie wakacyjne? Handback pomoże ci zostawić je dokładnie w takim stanie, w jakim było na początku.
+Pożyczasz na jeden dzień salę, klasę albo mieszkanie wakacyjne? Placeback pomoże ci zostawić je dokładnie w takim stanie, w jakim było na początku.
 
 Zanim cokolwiek przestawisz, zrób zdjęcie pomieszczenia. Dotknij krzeseł, tabliczek i stołu, wpisz, ile ich jest i gdzie mają wrócić. Dodaj drugie ujęcie i połącz te same krzesła, zamiast liczyć je dwa razy.
 
@@ -16,7 +16,7 @@ CO MOŻESZ ZROBIĆ
 • Zapisuj miejsce jako szablon na następny raz, z liczeniem od zera
 
 PRYWATNOŚĆ OD PODSTAW
-Handback działa offline. Nie ma uprawnień do internetu, konta, reklam, analityki ani śledzenia. Zdjęcia zostają w prywatnej pamięci aplikacji i nic nie opuszcza telefonu, chyba że samodzielnie to udostępnisz.
+Placeback działa offline. Nie ma uprawnień do internetu, konta, reklam, analityki ani śledzenia. Zdjęcia zostają w prywatnej pamięci aplikacji i nic nie opuszcza telefonu, chyba że samodzielnie to udostępnisz.
 
 JEDEN ZAKUP
 Płacisz raz. Bez subskrypcji, bez zakupów w aplikacji, bez kredytów.

@@ -1,4 +1,4 @@
-Saal, Klassenzimmer oder Ferienwohnung nur geliehen? Handback hilft dir, den Raum genau so zu hinterlassen, wie du ihn vorgefunden hast.
+Saal, Klassenzimmer oder Ferienwohnung nur geliehen? Placeback hilft dir, den Raum genau so zu hinterlassen, wie du ihn vorgefunden hast.
 
 Bevor du etwas umstellst, fotografierst du den Raum. Tippe die Stühle, Schilder und den Tisch an und gib an, wie viele es sind und wohin sie zurückgehören. Füge eine zweite Ansicht hinzu und verknüpfe dieselben Stühle, statt sie doppelt zu zählen.
 
@@ -16,7 +16,7 @@ DAS KANNST DU TUN
 • Einen Ort als Vorlage für das nächste Mal speichern, mit frischen Zählständen
 
 PRIVAT VON ANFANG AN
-Handback funktioniert offline. Die App hat keine Internetberechtigung, kein Konto, keine Werbung, keine Analyse und kein Tracking. Fotos bleiben im privaten Speicher der App, und nichts verlässt dein Telefon, solange du es nicht selbst teilst.
+Placeback funktioniert offline. Die App hat keine Internetberechtigung, kein Konto, keine Werbung, keine Analyse und kein Tracking. Fotos bleiben im privaten Speicher der App, und nichts verlässt dein Telefon, solange du es nicht selbst teilst.
 
 EINMAL KAUFEN
 Einmal bezahlen. Kein Abo, keine In-App-Käufe, keine Credits.

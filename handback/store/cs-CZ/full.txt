@@ -1,4 +1,4 @@
-Půjčili jste si na den sál, třídu nebo prázdninový byt? Handback vám pomůže předat prostor přesně v takovém stavu, v jakém jste ho našli.
+Půjčili jste si na den sál, třídu nebo prázdninový byt? Placeback vám pomůže předat prostor přesně v takovém stavu, v jakém jste ho našli.
 
 Než cokoli přesunete, vyfoťte místnost. Klepněte na židle, cedule a stůl a zadejte, kolik jich je a kam patří zpět. Přidejte druhý záběr a propojte tytéž židle, místo abyste je počítali dvakrát.
 
@@ -16,7 +16,7 @@ CO MŮŽETE DĚLAT
 • Uložte místo jako šablonu na příště, s počty od nuly
 
 SOUKROMÍ OD ZÁKLADU
-Handback funguje offline. Nemá oprávnění k přístupu na internet, nepotřebuje účet, nemá reklamy, analytiku ani sledování. Fotky zůstávají v soukromém úložišti aplikace a nic neopustí váš telefon, pokud to sami nesdílíte.
+Placeback funguje offline. Nemá oprávnění k přístupu na internet, nepotřebuje účet, nemá reklamy, analytiku ani sledování. Fotky zůstávají v soukromém úložišti aplikace a nic neopustí váš telefon, pokud to sami nesdílíte.
 
 JEDEN NÁKUP
 Zaplatíte jednou. Žádné předplatné, žádné nákupy v aplikaci, žádné kredity.

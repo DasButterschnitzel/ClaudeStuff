@@ -391,7 +391,7 @@
     <string name="help_close_body">Cierra cuando todo esté en su sitio, o cierra con excepciones después de revisar lo que falta. Guarda el lugar como plantilla para la próxima vez: los recuentos y las notas empiezan de cero.</string>
 
     <string name="privacy_page_title">Privacidad</string>
-    <string name="privacy_page_body">Handback funciona por completo en este móvil. No tiene permiso de acceso a internet, ni cuenta, ni anuncios, ni analíticas, ni seguimiento.\n\nLas fotos que eliges o haces se copian en el almacenamiento privado de la aplicación. Los datos de ubicación y de la cámara se eliminan al guardar una foto. Tu foto original nunca se modifica.\n\nNada sale del móvil a menos que tú compartas o guardes un archivo. Antes de compartir, puedes tapar partes de las fotos y ver exactamente lo que se va a compartir. Las notas privadas nunca se incluyen en los archivos compartidos.\n\nLos datos de la aplicación quedan excluidos de la copia de seguridad en la nube y de la transferencia entre dispositivos. «Eliminar definitivamente» y «Eliminar todos los datos» borran los datos de este móvil. Las copias que ya hayas compartido o guardado en otro sitio están fuera de la aplicación y no se ven afectadas.</string>
+    <string name="privacy_page_body">Placeback funciona por completo en este móvil. No tiene permiso de acceso a internet, ni cuenta, ni anuncios, ni analíticas, ni seguimiento.\n\nLas fotos que eliges o haces se copian en el almacenamiento privado de la aplicación. Los datos de ubicación y de la cámara se eliminan al guardar una foto. Tu foto original nunca se modifica.\n\nNada sale del móvil a menos que tú compartas o guardes un archivo. Antes de compartir, puedes tapar partes de las fotos y ver exactamente lo que se va a compartir. Las notas privadas nunca se incluyen en los archivos compartidos.\n\nLos datos de la aplicación quedan excluidos de la copia de seguridad en la nube y de la transferencia entre dispositivos. «Eliminar definitivamente» y «Eliminar todos los datos» borran los datos de este móvil. Las copias que ya hayas compartido o guardado en otro sitio están fuera de la aplicación y no se ven afectadas.</string>
 
     <string name="licenses_title">Licencias de código abierto</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Faltantes o no posibles</string>
     <string name="doc_host_review">Para que lo revise el propietario</string>
-    <string name="doc_footer">Hecho con Handback. Las cantidades se introdujeron a mano; las fotos solo sirven de orientación.</string>
+    <string name="doc_footer">Hecho con Placeback. Las cantidades se introdujeron a mano; las fotos solo sirven de orientación.</string>
     <string name="doc_page">Página %1$d de %2$d</string>
     <string name="doc_reason_none">sin motivo indicado</string>
 

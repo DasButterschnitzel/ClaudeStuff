@@ -1,4 +1,4 @@
-Bir günlüyə zal, sinif otağı və ya istirahət evi götürmüsünüz? Handback onu tapdığınız kimi qaytarmağa kömək edir.
+Bir günlüyə zal, sinif otağı və ya istirahət evi götürmüsünüz? Placeback onu tapdığınız kimi qaytarmağa kömək edir.
 
 Nəyisə tərpətməzdən əvvəl otağın fotosunu çəkin. Stullara, lövhələrə, masaya toxunun və neçə ədəd olduğunu və hara qayıtdığını qeyd edin. İkinci rakurs əlavə edin və eyni stulları əlaqələndirin ki, onları iki dəfə saymayasınız.
 
@@ -16,7 +16,7 @@ NƏ EDƏ BİLƏRSİNİZ
 • Məkanı növbəti dəfə üçün sıfırlanmış saylarla şablon kimi saxlayın
 
 MƏXFİLİK
-Handback oflayn işləyir. Onun internet icazəsi, hesabı, reklamı, analitikası və izləməsi yoxdur. Fotolar tətbiqin şəxsi yaddaşında qalır və siz özünüz paylaşmayana qədər telefonunuzdan heç nə çıxmır.
+Placeback oflayn işləyir. Onun internet icazəsi, hesabı, reklamı, analitikası və izləməsi yoxdur. Fotolar tətbiqin şəxsi yaddaşında qalır və siz özünüz paylaşmayana qədər telefonunuzdan heç nə çıxmır.
 
 BİRDƏFƏLİK ALIŞ
 Bir dəfə ödəyin. Abunə, tətbiqdaxili alış və kredit yoxdur.

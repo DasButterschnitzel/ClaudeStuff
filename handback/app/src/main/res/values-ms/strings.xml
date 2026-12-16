@@ -377,7 +377,7 @@
     <string name="help_close_body">Tutup apabila semuanya sudah kembali, atau tutup dengan pengecualian selepas menyemak barang yang tidak dijumpai. Simpan tempat sebagai templat untuk lain kali: kiraan dan nota bermula semula.</string>
 
     <string name="privacy_page_title">Privasi</string>
-    <string name="privacy_page_body">Handback berfungsi sepenuhnya pada telefon ini. Ia tiada kebenaran Internet, tiada akaun, tiada iklan, tiada analitis dan tiada penjejakan.\n\nFoto yang anda pilih atau ambil disalin ke dalam storan peribadi apl. Butiran lokasi dan kamera dibuang apabila foto disimpan. Foto asal anda tidak pernah diubah.\n\nTiada apa-apa yang keluar dari telefon melainkan anda sendiri yang berkongsi atau menyimpan fail. Sebelum berkongsi, anda boleh menghitamkan sebahagian foto dan pratonton apa yang akan dikongsi dengan tepat. Nota peribadi tidak pernah disertakan dalam fail yang dikongsi.\n\nData apl dikecualikan daripada sandaran awan dan pemindahan peranti. “Padam secara kekal” dan “Padam semua data” membuang data daripada telefon ini. Salinan yang sudah anda kongsi atau simpan di tempat lain berada di luar apl dan tidak terjejas.</string>
+    <string name="privacy_page_body">Placeback berfungsi sepenuhnya pada telefon ini. Ia tiada kebenaran Internet, tiada akaun, tiada iklan, tiada analitis dan tiada penjejakan.\n\nFoto yang anda pilih atau ambil disalin ke dalam storan peribadi apl. Butiran lokasi dan kamera dibuang apabila foto disimpan. Foto asal anda tidak pernah diubah.\n\nTiada apa-apa yang keluar dari telefon melainkan anda sendiri yang berkongsi atau menyimpan fail. Sebelum berkongsi, anda boleh menghitamkan sebahagian foto dan pratonton apa yang akan dikongsi dengan tepat. Nota peribadi tidak pernah disertakan dalam fail yang dikongsi.\n\nData apl dikecualikan daripada sandaran awan dan pemindahan peranti. “Padam secara kekal” dan “Padam semua data” membuang data daripada telefon ini. Salinan yang sudah anda kongsi atau simpan di tempat lain berada di luar apl dan tidak terjejas.</string>
 
     <string name="licenses_title">Lesen sumber terbuka</string>
 
@@ -409,7 +409,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Tidak dijumpai atau tidak dapat dilakukan</string>
     <string name="doc_host_review">Untuk disemak oleh pemilik tempat</string>
-    <string name="doc_footer">Dibuat dengan Handback. Bilangan dimasukkan secara manual; foto hanya untuk panduan arah.</string>
+    <string name="doc_footer">Dibuat dengan Placeback. Bilangan dimasukkan secara manual; foto hanya untuk panduan arah.</string>
     <string name="doc_page">Halaman %1$d daripada %2$d</string>
     <string name="doc_reason_none">tiada sebab diberikan</string>
 

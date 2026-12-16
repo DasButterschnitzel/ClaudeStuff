@@ -1,4 +1,4 @@
-Vous avez emprunté une salle, une salle de classe ou un chalet pour la journée? Handback vous aide à le laisser exactement comme vous l’avez trouvé.
+Vous avez emprunté une salle, une salle de classe ou un chalet pour la journée? Placeback vous aide à le laisser exactement comme vous l’avez trouvé.
 
 Avant de déplacer quoi que ce soit, prenez la pièce en photo. Touchez les chaises, les affiches, la table, puis indiquez combien il y en a et où elles doivent retourner. Ajoutez un deuxième angle et liez les mêmes chaises au lieu de les compter deux fois.
 
@@ -16,7 +16,7 @@ CE QUE VOUS POUVEZ FAIRE
 • Enregistrer un lieu comme modèle pour la prochaine fois, avec des compteurs remis à zéro
 
 CONFIDENTIALITÉ DÈS LA CONCEPTION
-Handback fonctionne hors ligne. L’application n’a pas d’autorisation d’accès à Internet, pas de compte, pas de publicité, pas de statistiques d’utilisation et pas de suivi. Les photos restent dans le stockage privé de l’application et rien ne quitte votre téléphone, sauf si vous le partagez vous-même.
+Placeback fonctionne hors ligne. L’application n’a pas d’autorisation d’accès à Internet, pas de compte, pas de publicité, pas de statistiques d’utilisation et pas de suivi. Les photos restent dans le stockage privé de l’application et rien ne quitte votre téléphone, sauf si vous le partagez vous-même.
 
 UN SEUL ACHAT
 Vous payez une seule fois. Pas d’abonnement, pas d’achats intégrés, pas de crédits.

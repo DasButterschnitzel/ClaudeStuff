@@ -377,7 +377,7 @@
     <string name="help_close_body">Tutup saat semuanya sudah kembali, atau tutup dengan pengecualian setelah meninjau yang tidak ditemukan. Simpan tempat sebagai template untuk lain kali: hitungan dan catatan dimulai dari awal.</string>
 
     <string name="privacy_page_title">Privasi</string>
-    <string name="privacy_page_body">Handback bekerja sepenuhnya di ponsel ini. Aplikasi ini tidak punya izin internet, akun, iklan, analitik, maupun pelacakan.\n\nFoto yang Anda pilih atau ambil disalin ke penyimpanan pribadi aplikasi. Data lokasi dan kamera dihapus saat foto disimpan. Foto asli Anda tidak pernah diubah.\n\nTidak ada yang keluar dari ponsel kecuali Anda sendiri yang membagikan atau menyimpan file. Sebelum membagikan, Anda bisa menghitamkan bagian foto dan melihat pratinjau persis apa yang akan dibagikan. Catatan pribadi tidak pernah disertakan dalam file yang dibagikan.\n\nData aplikasi dikecualikan dari cadangan cloud dan transfer perangkat. “Hapus permanen” dan “Hapus semua data” menghapus data dari ponsel ini. Salinan yang sudah Anda bagikan atau simpan di tempat lain berada di luar aplikasi dan tidak terpengaruh.</string>
+    <string name="privacy_page_body">Placeback bekerja sepenuhnya di ponsel ini. Aplikasi ini tidak punya izin internet, akun, iklan, analitik, maupun pelacakan.\n\nFoto yang Anda pilih atau ambil disalin ke penyimpanan pribadi aplikasi. Data lokasi dan kamera dihapus saat foto disimpan. Foto asli Anda tidak pernah diubah.\n\nTidak ada yang keluar dari ponsel kecuali Anda sendiri yang membagikan atau menyimpan file. Sebelum membagikan, Anda bisa menghitamkan bagian foto dan melihat pratinjau persis apa yang akan dibagikan. Catatan pribadi tidak pernah disertakan dalam file yang dibagikan.\n\nData aplikasi dikecualikan dari cadangan cloud dan transfer perangkat. “Hapus permanen” dan “Hapus semua data” menghapus data dari ponsel ini. Salinan yang sudah Anda bagikan atau simpan di tempat lain berada di luar aplikasi dan tidak terpengaruh.</string>
 
     <string name="licenses_title">Lisensi open source</string>
 
@@ -409,7 +409,7 @@
     <string name="doc_note">Catatan: %1$s</string>
     <string name="doc_exceptions">Tidak ditemukan atau tidak bisa</string>
     <string name="doc_host_review">Untuk diperiksa pemilik tempat</string>
-    <string name="doc_footer">Dibuat dengan Handback. Jumlah dimasukkan secara manual; foto hanya untuk orientasi.</string>
+    <string name="doc_footer">Dibuat dengan Placeback. Jumlah dimasukkan secara manual; foto hanya untuk orientasi.</string>
     <string name="doc_page">Halaman %1$d dari %2$d</string>
     <string name="doc_reason_none">tidak ada alasan</string>
 

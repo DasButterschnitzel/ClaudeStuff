@@ -377,7 +377,7 @@
     <string name="help_close_body">所有物品都放回后即可结束；也可以在查看缺失物品后带例外结束。把场地保存为模板，下次再用：计数和备注会重新开始。</string>
 
     <string name="privacy_page_title">隐私</string>
-    <string name="privacy_page_body">Handback 完全在这部手机上运行。它没有联网权限，无需账号，没有广告、没有分析，也没有跟踪。\n\n你选择或拍摄的照片会被复制到应用的私有存储中。保存照片时会移除位置和相机信息。你的原始照片绝不会被更改。\n\n除非你自己分享或保存文件，否则任何内容都不会离开这部手机。分享前，你可以涂黑照片的部分区域，并准确预览将要分享的内容。私密备注绝不会包含在分享的文件中。\n\n应用的数据不参与云备份和设备迁移。“永久删除”和“删除所有数据”会从这部手机上移除数据。你已经分享或保存到别处的副本在应用之外，不受影响。</string>
+    <string name="privacy_page_body">Placeback 完全在这部手机上运行。它没有联网权限，无需账号，没有广告、没有分析，也没有跟踪。\n\n你选择或拍摄的照片会被复制到应用的私有存储中。保存照片时会移除位置和相机信息。你的原始照片绝不会被更改。\n\n除非你自己分享或保存文件，否则任何内容都不会离开这部手机。分享前，你可以涂黑照片的部分区域，并准确预览将要分享的内容。私密备注绝不会包含在分享的文件中。\n\n应用的数据不参与云备份和设备迁移。“永久删除”和“删除所有数据”会从这部手机上移除数据。你已经分享或保存到别处的副本在应用之外，不受影响。</string>
 
     <string name="licenses_title">开源许可</string>
 
@@ -409,7 +409,7 @@
     <string name="doc_note">备注：%1$s</string>
     <string name="doc_exceptions">缺失或无法完成</string>
     <string name="doc_host_review">请场地方检查</string>
-    <string name="doc_footer">由 Handback 制作。数量均为手动输入；照片仅用于辨认位置。</string>
+    <string name="doc_footer">由 Placeback 制作。数量均为手动输入；照片仅用于辨认位置。</string>
     <string name="doc_page">第 %1$d 页，共 %2$d 页</string>
     <string name="doc_reason_none">未说明原因</string>
 

@@ -16,4 +16,4 @@ Para dhe pas, të rreshtuara. Gati për dorëzim.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Kthe gjërat në vend.
+Placeback. Kthe gjërat në vend.

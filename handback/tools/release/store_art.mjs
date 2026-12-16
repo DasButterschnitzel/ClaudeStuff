@@ -61,7 +61,7 @@ function featureHtml(entry, tagline) {
   .bar{width:84px;height:10px;border-radius:5px;background:#F4C84C;margin-top:30px}
   .art{flex:none;width:440px;height:420px}
 </style></head><body><div class="wrap">
-  <div class="text"><div class="brand">${ICON_SVG.replace('width="432" height="432"', '')}<b>Handback</b></div>
+  <div class="text"><div class="brand">${ICON_SVG.replace('width="432" height="432"', '')}<b>Placeback</b></div>
   <div class="tag" id="tag">${esc(tagline)}</div><div class="bar"></div></div>
   <div class="art">${TABLE}</div></div>
 <script>

@@ -16,4 +16,4 @@ Sebelum dan selepas, sudah sejajar. Sedia untuk diserahkan.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Letak semula barang.
+Placeback. Letak semula barang.

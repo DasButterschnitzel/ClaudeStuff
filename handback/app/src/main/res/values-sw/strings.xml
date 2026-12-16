@@ -385,7 +385,7 @@
     <string name="help_close_body">Funga wakati kila kitu kimerudishwa, au funga na vighairi baada ya kukagua kinachokosekana. Hifadhi ukumbi kama kiolezo kwa wakati ujao: hesabu na madokezo yanaanza upya.</string>
 
     <string name="privacy_page_title">Faragha</string>
-    <string name="privacy_page_body">Handback inafanya kazi kwenye simu hii pekee. Haina ruhusa ya intaneti, akaunti, matangazo, takwimu wala ufuatiliaji.\n\nPicha unazochagua au kupiga zinanakiliwa kwenye hifadhi binafsi ya programu. Maelezo ya mahali na ya kamera huondolewa picha inapohifadhiwa. Picha yako asili haibadilishwi kamwe.\n\nHakuna kinachotoka kwenye simu isipokuwa ukishiriki au kuhifadhi faili mwenyewe. Kabla ya kushiriki unaweza kufunika sehemu za picha na kuhakiki hasa kitakachoshirikiwa. Madokezo binafsi hayajumuishwi kamwe kwenye faili zinazoshirikiwa.\n\nData ya programu haijumuishwi kwenye nakala rudufu ya wingu wala uhamishaji wa kifaa. “Futa kabisa” na “Futa data yote” huondoa data kwenye simu hii. Nakala ambazo tayari umeshiriki au kuhifadhi mahali pengine ziko nje ya programu na haziathiriwi.</string>
+    <string name="privacy_page_body">Placeback inafanya kazi kwenye simu hii pekee. Haina ruhusa ya intaneti, akaunti, matangazo, takwimu wala ufuatiliaji.\n\nPicha unazochagua au kupiga zinanakiliwa kwenye hifadhi binafsi ya programu. Maelezo ya mahali na ya kamera huondolewa picha inapohifadhiwa. Picha yako asili haibadilishwi kamwe.\n\nHakuna kinachotoka kwenye simu isipokuwa ukishiriki au kuhifadhi faili mwenyewe. Kabla ya kushiriki unaweza kufunika sehemu za picha na kuhakiki hasa kitakachoshirikiwa. Madokezo binafsi hayajumuishwi kamwe kwenye faili zinazoshirikiwa.\n\nData ya programu haijumuishwi kwenye nakala rudufu ya wingu wala uhamishaji wa kifaa. “Futa kabisa” na “Futa data yote” huondoa data kwenye simu hii. Nakala ambazo tayari umeshiriki au kuhifadhi mahali pengine ziko nje ya programu na haziathiriwi.</string>
 
     <string name="licenses_title">Leseni za programu huria</string>
 
@@ -417,7 +417,7 @@
     <string name="doc_note">Dokezo: %1$s</string>
     <string name="doc_exceptions">Vinavyokosekana au visivyowezekana</string>
     <string name="doc_host_review">Kwa mwenyeji kukagua</string>
-    <string name="doc_footer">Imetengenezwa kwa Handback. Hesabu ziliingizwa kwa mkono; picha ni za kuelekeza tu.</string>
+    <string name="doc_footer">Imetengenezwa kwa Placeback. Hesabu ziliingizwa kwa mkono; picha ni za kuelekeza tu.</string>
     <string name="doc_page">Ukurasa %1$d kati ya %2$d</string>
     <string name="doc_reason_none">hakuna sababu iliyotolewa</string>
 

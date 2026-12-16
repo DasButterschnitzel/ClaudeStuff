@@ -366,7 +366,7 @@
     <string name="help_close_title">Kapatın ve yeniden kullanın</string>
     <string name="help_close_body">Her şey yerine konduğunda kapatın ya da eksikleri gözden geçirdikten sonra istisnalarla kapatın. Mekânı bir sonraki sefer için şablon olarak kaydedin: Sayımlar ve notlar sıfırdan başlar.</string>
     <string name="privacy_page_title">Gizlilik</string>
-    <string name="privacy_page_body">Handback tamamen bu telefonda çalışır. İnternet izni, hesabı, reklamı, analizi ve izlemesi yoktur.\n\nSeçtiğiniz veya çektiğiniz fotoğraflar uygulamanın özel depolama alanına kopyalanır. Fotoğraf kaydedilirken konum ve kamera bilgileri kaldırılır. Orijinal fotoğrafınız asla değiştirilmez.\n\nSiz bir dosyayı kendiniz paylaşmadıkça veya kaydetmedikçe hiçbir şey telefondan çıkmaz. Paylaşmadan önce fotoğrafların bazı kısımlarını karartabilir ve tam olarak neyin paylaşılacağını önizleyebilirsiniz. Özel notlar paylaşılan dosyalara asla eklenmez.\n\nUygulamanın verileri bulut yedeklemesinin ve cihaz aktarımının dışında tutulur. “Kalıcı olarak sil” ve “Tüm verileri sil” verileri bu telefondan kaldırır. Daha önce paylaştığınız veya başka yere kaydettiğiniz kopyalar uygulamanın dışındadır ve etkilenmez.</string>
+    <string name="privacy_page_body">Placeback tamamen bu telefonda çalışır. İnternet izni, hesabı, reklamı, analizi ve izlemesi yoktur.\n\nSeçtiğiniz veya çektiğiniz fotoğraflar uygulamanın özel depolama alanına kopyalanır. Fotoğraf kaydedilirken konum ve kamera bilgileri kaldırılır. Orijinal fotoğrafınız asla değiştirilmez.\n\nSiz bir dosyayı kendiniz paylaşmadıkça veya kaydetmedikçe hiçbir şey telefondan çıkmaz. Paylaşmadan önce fotoğrafların bazı kısımlarını karartabilir ve tam olarak neyin paylaşılacağını önizleyebilirsiniz. Özel notlar paylaşılan dosyalara asla eklenmez.\n\nUygulamanın verileri bulut yedeklemesinin ve cihaz aktarımının dışında tutulur. “Kalıcı olarak sil” ve “Tüm verileri sil” verileri bu telefondan kaldırır. Daha önce paylaştığınız veya başka yere kaydettiğiniz kopyalar uygulamanın dışındadır ve etkilenmez.</string>
     <string name="licenses_title">Açık kaynak lisansları</string>
     <string name="example_title">Örnek: Mahalle salonu</string>
     <string name="example_room">Salon</string>
@@ -395,7 +395,7 @@
     <string name="doc_note">Not: %1$s</string>
     <string name="doc_exceptions">Eksik veya mümkün değil</string>
     <string name="doc_host_review">Mekân sahibinin kontrol etmesi için</string>
-    <string name="doc_footer">Handback ile hazırlandı. Sayılar elle girildi; fotoğraflar yalnızca yön bulmak içindir.</string>
+    <string name="doc_footer">Placeback ile hazırlandı. Sayılar elle girildi; fotoğraflar yalnızca yön bulmak içindir.</string>
     <string name="doc_page">Sayfa %1$d / %2$d</string>
     <string name="doc_reason_none">neden belirtilmedi</string>
     <string name="cd_marker">#%1$d %2$s, %3$s</string>

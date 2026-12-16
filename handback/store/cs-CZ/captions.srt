@@ -16,4 +16,4 @@ Před a po, srovnané. Připraveno k předání.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Věci zpět na místo.
+Placeback. Věci zpět na místo.

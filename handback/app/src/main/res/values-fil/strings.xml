@@ -383,7 +383,7 @@
     <string name="help_close_body">Isara kapag naibalik na ang lahat, o isara nang may mga eksepsiyon matapos suriin ang mga nawawala. I-save ang lugar bilang template para sa susunod: magsisimula ulit sa simula ang mga bilang at tala.</string>
 
     <string name="privacy_page_title">Privacy</string>
-    <string name="privacy_page_body">Gumagana ang Handback nang buo sa teleponong ito. Wala itong pahintulot sa internet, walang account, walang ad, walang analytics at walang tracking.\n\nKinokopya sa pribadong storage ng app ang mga larawang pinili o kinuha mo. Inaalis ang mga detalye ng lokasyon at camera kapag na-save ang larawan. Hindi kailanman binabago ang orihinal mong larawan.\n\nWalang lumalabas sa telepono maliban kung ikaw mismo ang magbahagi o mag-save ng file. Bago magbahagi, puwede mong takpan ang ilang bahagi ng mga larawan at i-preview kung ano mismo ang ibabahagi. Hindi kailanman isinasama ang mga pribadong tala sa mga ibinahaging file.\n\nHindi kasama ang data ng app sa cloud backup at paglilipat ng device. Inaalis ng “Permanenteng i-delete” at “I-delete ang lahat ng data” ang data sa teleponong ito. Nasa labas ng app ang mga kopyang naibahagi o na-save mo na sa ibang lugar, at hindi apektado ang mga ito.</string>
+    <string name="privacy_page_body">Gumagana ang Placeback nang buo sa teleponong ito. Wala itong pahintulot sa internet, walang account, walang ad, walang analytics at walang tracking.\n\nKinokopya sa pribadong storage ng app ang mga larawang pinili o kinuha mo. Inaalis ang mga detalye ng lokasyon at camera kapag na-save ang larawan. Hindi kailanman binabago ang orihinal mong larawan.\n\nWalang lumalabas sa telepono maliban kung ikaw mismo ang magbahagi o mag-save ng file. Bago magbahagi, puwede mong takpan ang ilang bahagi ng mga larawan at i-preview kung ano mismo ang ibabahagi. Hindi kailanman isinasama ang mga pribadong tala sa mga ibinahaging file.\n\nHindi kasama ang data ng app sa cloud backup at paglilipat ng device. Inaalis ng “Permanenteng i-delete” at “I-delete ang lahat ng data” ang data sa teleponong ito. Nasa labas ng app ang mga kopyang naibahagi o na-save mo na sa ibang lugar, at hindi apektado ang mga ito.</string>
 
     <string name="licenses_title">Mga open-source na lisensya</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Tala: %1$s</string>
     <string name="doc_exceptions">Nawawala o hindi magagawa</string>
     <string name="doc_host_review">Para suriin ng may-ari ng lugar</string>
-    <string name="doc_footer">Ginawa gamit ang Handback. Mano-manong inilagay ang mga bilang; pang-oryentasyon lang ang mga larawan.</string>
+    <string name="doc_footer">Ginawa gamit ang Placeback. Mano-manong inilagay ang mga bilang; pang-oryentasyon lang ang mga larawan.</string>
     <string name="doc_page">Pahina %1$d ng %2$d</string>
     <string name="doc_reason_none">walang ibinigay na dahilan</string>
 

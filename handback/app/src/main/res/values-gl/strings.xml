@@ -385,7 +385,7 @@
     <string name="help_close_body">Pecha cando todo estea no seu sitio, ou pecha con excepcións despois de revisar o que falta. Garda o lugar como modelo para a próxima vez: as contas e as notas comezan de cero.</string>
 
     <string name="privacy_page_title">Privacidade</string>
-    <string name="privacy_page_body">Handback funciona por completo neste teléfono. Non ten permiso de acceso a internet, nin conta, nin anuncios, nin analíticas, nin seguimento.\n\nAs fotos que escolles ou fas cópianse no almacenamento privado da aplicación. Os datos de localización e da cámara elimínanse ao gardar unha foto. A túa foto orixinal nunca se modifica.\n\nNada sae do teléfono a non ser que ti compartas ou gardes un ficheiro. Antes de compartir, podes tapar partes das fotos e ver exactamente o que se vai compartir. As notas privadas nunca se inclúen nos ficheiros compartidos.\n\nOs datos da aplicación quedan excluídos da copia de seguranza na nube e da transferencia entre dispositivos. «Eliminar definitivamente» e «Eliminar todos os datos» borran os datos deste teléfono. As copias que xa compartiches ou gardaches noutro lugar están fóra da aplicación e non se ven afectadas.</string>
+    <string name="privacy_page_body">Placeback funciona por completo neste teléfono. Non ten permiso de acceso a internet, nin conta, nin anuncios, nin analíticas, nin seguimento.\n\nAs fotos que escolles ou fas cópianse no almacenamento privado da aplicación. Os datos de localización e da cámara elimínanse ao gardar unha foto. A túa foto orixinal nunca se modifica.\n\nNada sae do teléfono a non ser que ti compartas ou gardes un ficheiro. Antes de compartir, podes tapar partes das fotos e ver exactamente o que se vai compartir. As notas privadas nunca se inclúen nos ficheiros compartidos.\n\nOs datos da aplicación quedan excluídos da copia de seguranza na nube e da transferencia entre dispositivos. «Eliminar definitivamente» e «Eliminar todos os datos» borran os datos deste teléfono. As copias que xa compartiches ou gardaches noutro lugar están fóra da aplicación e non se ven afectadas.</string>
 
     <string name="licenses_title">Licenzas de código aberto</string>
 
@@ -417,7 +417,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Faltan ou non posibles</string>
     <string name="doc_host_review">Para que o revise o propietario</string>
-    <string name="doc_footer">Feito con Handback. As cantidades introducíronse a man; as fotos só serven de orientación.</string>
+    <string name="doc_footer">Feito con Placeback. As cantidades introducíronse a man; as fotos só serven de orientación.</string>
     <string name="doc_page">Páxina %1$d de %2$d</string>
     <string name="doc_reason_none">sen motivo indicado</string>
 

@@ -383,7 +383,7 @@
     <string name="help_close_body">Avsluta när allt är tillbaka, eller avsluta med undantag när du har gått igenom det som saknas. Spara platsen som mall till nästa gång: räkningar och anteckningar börjar om från början.</string>
 
     <string name="privacy_page_title">Integritet</string>
-    <string name="privacy_page_body">Handback fungerar helt och hållet på den här telefonen. Appen har ingen internetbehörighet, inget konto, inga annonser, ingen analys och ingen spårning.\n\nFoton som du väljer eller tar kopieras till appens privata lagring. Plats- och kamerauppgifter tas bort när ett foto sparas. Ditt originalfoto ändras aldrig.\n\nInget lämnar telefonen om du inte själv delar eller sparar en fil. Innan du delar kan du täcka över delar av foton och förhandsgranska exakt vad som kommer att delas. Privata anteckningar tas aldrig med i delade filer.\n\nAppens data undantas från säkerhetskopiering i molnet och överföring mellan enheter. ”Radera permanent” och ”Radera all data” tar bort data från den här telefonen. Kopior som du redan har delat eller sparat någon annanstans finns utanför appen och påverkas inte.</string>
+    <string name="privacy_page_body">Placeback fungerar helt och hållet på den här telefonen. Appen har ingen internetbehörighet, inget konto, inga annonser, ingen analys och ingen spårning.\n\nFoton som du väljer eller tar kopieras till appens privata lagring. Plats- och kamerauppgifter tas bort när ett foto sparas. Ditt originalfoto ändras aldrig.\n\nInget lämnar telefonen om du inte själv delar eller sparar en fil. Innan du delar kan du täcka över delar av foton och förhandsgranska exakt vad som kommer att delas. Privata anteckningar tas aldrig med i delade filer.\n\nAppens data undantas från säkerhetskopiering i molnet och överföring mellan enheter. ”Radera permanent” och ”Radera all data” tar bort data från den här telefonen. Kopior som du redan har delat eller sparat någon annanstans finns utanför appen och påverkas inte.</string>
 
     <string name="licenses_title">Licenser för öppen källkod</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Anteckning: %1$s</string>
     <string name="doc_exceptions">Saknas eller inte möjligt</string>
     <string name="doc_host_review">För värden att kontrollera</string>
-    <string name="doc_footer">Skapad med Handback. Antalen har angetts för hand; fotona är bara till för orientering.</string>
+    <string name="doc_footer">Skapad med Placeback. Antalen har angetts för hand; fotona är bara till för orientering.</string>
     <string name="doc_page">Sida %1$d av %2$d</string>
     <string name="doc_reason_none">ingen orsak angiven</string>
 

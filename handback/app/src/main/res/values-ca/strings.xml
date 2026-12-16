@@ -391,7 +391,7 @@
     <string name="help_close_body">Tanca quan tot sigui a lloc, o tanca amb excepcions després de revisar el que falta. Desa el lloc com a plantilla per a la propera vegada: els recomptes i les notes comencen de zero.</string>
 
     <string name="privacy_page_title">Privadesa</string>
-    <string name="privacy_page_body">Handback funciona completament en aquest telèfon. No té permís d’accés a internet, ni compte, ni anuncis, ni analítiques, ni seguiment.\n\nLes fotos que tries o fas es copien a l’emmagatzematge privat de l’aplicació. Les dades d’ubicació i de la càmera se suprimeixen quan es desa una foto. La foto original no es modifica mai.\n\nNo surt res del telèfon tret que tu mateix comparteixis o desis un fitxer. Abans de compartir, pots tapar parts de les fotos i veure exactament què es compartirà. Les notes privades no s’inclouen mai als fitxers compartits.\n\nLes dades de l’aplicació queden excloses de la còpia de seguretat al núvol i de la transferència entre dispositius. «Suprimeix definitivament» i «Suprimeix totes les dades» eliminen les dades d’aquest telèfon. Les còpies que ja has compartit o desat en un altre lloc són fora de l’aplicació i no es veuen afectades.</string>
+    <string name="privacy_page_body">Placeback funciona completament en aquest telèfon. No té permís d’accés a internet, ni compte, ni anuncis, ni analítiques, ni seguiment.\n\nLes fotos que tries o fas es copien a l’emmagatzematge privat de l’aplicació. Les dades d’ubicació i de la càmera se suprimeixen quan es desa una foto. La foto original no es modifica mai.\n\nNo surt res del telèfon tret que tu mateix comparteixis o desis un fitxer. Abans de compartir, pots tapar parts de les fotos i veure exactament què es compartirà. Les notes privades no s’inclouen mai als fitxers compartits.\n\nLes dades de l’aplicació queden excloses de la còpia de seguretat al núvol i de la transferència entre dispositius. «Suprimeix definitivament» i «Suprimeix totes les dades» eliminen les dades d’aquest telèfon. Les còpies que ja has compartit o desat en un altre lloc són fora de l’aplicació i no es veuen afectades.</string>
 
     <string name="licenses_title">Llicències de codi obert</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Mancants o no possibles</string>
     <string name="doc_host_review">Perquè ho revisi el propietari</string>
-    <string name="doc_footer">Fet amb Handback. Les quantitats s’han introduït a mà; les fotos només serveixen d’orientació.</string>
+    <string name="doc_footer">Fet amb Placeback. Les quantitats s’han introduït a mà; les fotos només serveixen d’orientació.</string>
     <string name="doc_page">Pàgina %1$d de %2$d</string>
     <string name="doc_reason_none">no s’ha indicat cap motiu</string>
 

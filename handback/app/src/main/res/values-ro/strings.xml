@@ -391,7 +391,7 @@
     <string name="help_close_body">Închideți când totul este la loc sau închideți cu excepții după ce verificați ce lipsește. Salvați locația ca șablon pentru data viitoare: numărătorile și notele încep de la zero.</string>
 
     <string name="privacy_page_title">Confidențialitate</string>
-    <string name="privacy_page_body">Handback funcționează în întregime pe acest telefon. Nu are permisiune de internet, cont, reclame, analize sau urmărire.\n\nFotografiile pe care le alegeți sau le faceți sunt copiate în spațiul de stocare privat al aplicației. Datele despre locație și cameră sunt eliminate la salvarea fotografiei. Fotografia originală nu este modificată niciodată.\n\nNimic nu iese de pe telefon decât dacă distribuiți sau salvați dvs. un fișier. Înainte de distribuire puteți acoperi părți din fotografii și puteți previzualiza exact ce va fi distribuit. Notele private nu sunt incluse niciodată în fișierele distribuite.\n\nDatele aplicației sunt excluse din backupul în cloud și din transferul între dispozitive. „Ștergeți definitiv” și „Ștergeți toate datele” elimină datele de pe acest telefon. Copiile pe care le-ați distribuit sau salvat deja în altă parte sunt în afara aplicației și nu sunt afectate.</string>
+    <string name="privacy_page_body">Placeback funcționează în întregime pe acest telefon. Nu are permisiune de internet, cont, reclame, analize sau urmărire.\n\nFotografiile pe care le alegeți sau le faceți sunt copiate în spațiul de stocare privat al aplicației. Datele despre locație și cameră sunt eliminate la salvarea fotografiei. Fotografia originală nu este modificată niciodată.\n\nNimic nu iese de pe telefon decât dacă distribuiți sau salvați dvs. un fișier. Înainte de distribuire puteți acoperi părți din fotografii și puteți previzualiza exact ce va fi distribuit. Notele private nu sunt incluse niciodată în fișierele distribuite.\n\nDatele aplicației sunt excluse din backupul în cloud și din transferul între dispozitive. „Ștergeți definitiv” și „Ștergeți toate datele” elimină datele de pe acest telefon. Copiile pe care le-ați distribuit sau salvat deja în altă parte sunt în afara aplicației și nu sunt afectate.</string>
 
     <string name="licenses_title">Licențe open source</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Notă: %1$s</string>
     <string name="doc_exceptions">Lipsă sau imposibil</string>
     <string name="doc_host_review">De verificat de gazdă</string>
-    <string name="doc_footer">Creat cu Handback. Numerele au fost introduse manual; fotografiile servesc doar pentru orientare.</string>
+    <string name="doc_footer">Creat cu Placeback. Numerele au fost introduse manual; fotografiile servesc doar pentru orientare.</string>
     <string name="doc_page">Pagina %1$d din %2$d</string>
     <string name="doc_reason_none">niciun motiv indicat</string>
 

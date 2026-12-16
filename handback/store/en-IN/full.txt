@@ -1,4 +1,4 @@
-Borrowed a hall, a classroom or a holiday flat for the day? Handback helps you leave it exactly as you found it.
+Borrowed a hall, a classroom or a holiday flat for the day? Placeback helps you leave it exactly as you found it.
 
 Before you move anything, take a photo of the room. Tap the chairs, the signs, the table and say how many there are and where they go back. Add a second angle and link the same chairs instead of counting them twice.
 
@@ -16,7 +16,7 @@ WHAT YOU CAN DO
 • Save a venue as a template for next time, with fresh counts
 
 PRIVATE BY DESIGN
-Handback works offline. It has no internet permission, no account, no ads, no analytics and no tracking. Photos stay in the app's private storage and nothing leaves your phone unless you share it yourself.
+Placeback works offline. It has no internet permission, no account, no ads, no analytics and no tracking. Photos stay in the app's private storage and nothing leaves your phone unless you share it yourself.
 
 ONE PURCHASE
 Pay once. No subscription, no in-app purchases, no credits.

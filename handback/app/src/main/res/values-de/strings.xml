@@ -385,7 +385,7 @@
     <string name="help_close_body">Schließe ab, wenn alles zurück ist, oder mit Ausnahmen, nachdem du die fehlenden Gegenstände geprüft hast. Speichere den Ort als Vorlage für das nächste Mal: Zählstände und Notizen beginnen neu.</string>
 
     <string name="privacy_page_title">Datenschutz</string>
-    <string name="privacy_page_body">Handback funktioniert vollständig auf diesem Telefon. Die App hat keine Internetberechtigung, kein Konto, keine Werbung, keine Analyse und kein Tracking.\n\nFotos, die du auswählst oder aufnimmst, werden in den privaten Speicher der App kopiert. Standort- und Kameradaten werden beim Speichern entfernt. Dein Originalfoto wird nie verändert.\n\nNichts verlässt das Telefon, solange du nicht selbst eine Datei teilst oder speicherst. Vor dem Teilen kannst du Teile von Fotos schwärzen und genau ansehen, was geteilt wird. Private Notizen sind nie in geteilten Dateien enthalten.\n\nDie Daten der App sind von Cloud-Sicherung und Geräteübertragung ausgenommen. „Endgültig löschen“ und „Alle Daten löschen“ entfernen die Daten von diesem Telefon. Kopien, die du schon geteilt oder woanders gespeichert hast, liegen außerhalb der App und sind nicht betroffen.</string>
+    <string name="privacy_page_body">Placeback funktioniert vollständig auf diesem Telefon. Die App hat keine Internetberechtigung, kein Konto, keine Werbung, keine Analyse und kein Tracking.\n\nFotos, die du auswählst oder aufnimmst, werden in den privaten Speicher der App kopiert. Standort- und Kameradaten werden beim Speichern entfernt. Dein Originalfoto wird nie verändert.\n\nNichts verlässt das Telefon, solange du nicht selbst eine Datei teilst oder speicherst. Vor dem Teilen kannst du Teile von Fotos schwärzen und genau ansehen, was geteilt wird. Private Notizen sind nie in geteilten Dateien enthalten.\n\nDie Daten der App sind von Cloud-Sicherung und Geräteübertragung ausgenommen. „Endgültig löschen“ und „Alle Daten löschen“ entfernen die Daten von diesem Telefon. Kopien, die du schon geteilt oder woanders gespeichert hast, liegen außerhalb der App und sind nicht betroffen.</string>
 
     <string name="licenses_title">Open-Source-Lizenzen</string>
 
@@ -417,7 +417,7 @@
     <string name="doc_note">Notiz: %1$s</string>
     <string name="doc_exceptions">Fehlt oder nicht möglich</string>
     <string name="doc_host_review">Für den Vermieter zu prüfen</string>
-    <string name="doc_footer">Erstellt mit Handback. Die Anzahlen wurden von Hand eingegeben; Fotos dienen nur der Orientierung.</string>
+    <string name="doc_footer">Erstellt mit Placeback. Die Anzahlen wurden von Hand eingegeben; Fotos dienen nur der Orientierung.</string>
     <string name="doc_page">Seite %1$d von %2$d</string>
     <string name="doc_reason_none">kein Grund angegeben</string>
 

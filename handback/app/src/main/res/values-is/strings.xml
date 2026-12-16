@@ -383,7 +383,7 @@
     <string name="help_close_body">Lokaðu þegar allt er komið til baka, eða lokaðu með undantekningum eftir að hafa farið yfir það sem vantar. Vistaðu staðinn sem sniðmát fyrir næsta skipti: talningar og athugasemdir byrja upp á nýtt.</string>
 
     <string name="privacy_page_title">Persónuvernd</string>
-    <string name="privacy_page_body">Handback virkar alfarið í þessum síma. Forritið hefur engar netheimildir, engan aðgang, engar auglýsingar, enga greiningu og enga rakningu.\n\nMyndir sem þú velur eða tekur eru afritaðar í einkageymslu forritsins. Staðsetningar- og myndavélarupplýsingar eru fjarlægðar þegar mynd er vistuð. Upprunalegu myndinni þinni er aldrei breytt.\n\nEkkert fer úr símanum nema þú deilir eða vistir skrá. Áður en þú deilir geturðu hulið hluta mynda og forskoðað nákvæmlega hvað verður deilt. Einkaathugasemdir eru aldrei hafðar með í deildum skrám.\n\nGögn forritsins eru undanskilin öryggisafritun í skýinu og flutningi milli tækja. „Eyða varanlega“ og „Eyða öllum gögnum“ fjarlægja gögnin úr þessum síma. Afrit sem þú hefur þegar deilt eða vistað annars staðar eru utan forritsins og verða ekki fyrir áhrifum.</string>
+    <string name="privacy_page_body">Placeback virkar alfarið í þessum síma. Forritið hefur engar netheimildir, engan aðgang, engar auglýsingar, enga greiningu og enga rakningu.\n\nMyndir sem þú velur eða tekur eru afritaðar í einkageymslu forritsins. Staðsetningar- og myndavélarupplýsingar eru fjarlægðar þegar mynd er vistuð. Upprunalegu myndinni þinni er aldrei breytt.\n\nEkkert fer úr símanum nema þú deilir eða vistir skrá. Áður en þú deilir geturðu hulið hluta mynda og forskoðað nákvæmlega hvað verður deilt. Einkaathugasemdir eru aldrei hafðar með í deildum skrám.\n\nGögn forritsins eru undanskilin öryggisafritun í skýinu og flutningi milli tækja. „Eyða varanlega“ og „Eyða öllum gögnum“ fjarlægja gögnin úr þessum síma. Afrit sem þú hefur þegar deilt eða vistað annars staðar eru utan forritsins og verða ekki fyrir áhrifum.</string>
 
     <string name="licenses_title">Leyfi fyrir opinn hugbúnað</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Athugasemd: %1$s</string>
     <string name="doc_exceptions">Vantar eða ekki hægt</string>
     <string name="doc_host_review">Fyrir leigusala að athuga</string>
-    <string name="doc_footer">Gert með Handback. Fjöldi var sleginn inn handvirkt; myndir eru aðeins til viðmiðunar.</string>
+    <string name="doc_footer">Gert með Placeback. Fjöldi var sleginn inn handvirkt; myndir eru aðeins til viðmiðunar.</string>
     <string name="doc_page">Síða %1$d af %2$d</string>
     <string name="doc_reason_none">engin ástæða gefin</string>
 

@@ -140,7 +140,7 @@ def end_card(tagline):
     ImageDraw.Draw(m).rounded_rectangle((0, 0, 299, 299), radius=70, fill=255)
     im.paste(icon, ((W - 300) // 2, 560), m)
     d = ImageDraw.Draw(im)
-    d.text((W // 2, 990), "Handback", font=ImageFont.truetype(FONT, 104), fill=CREAM, anchor="mm")
+    d.text((W // 2, 990), "Placeback", font=ImageFont.truetype(FONT, 104), fill=CREAM, anchor="mm")
     im.alpha_composite(tagline, ((W - tagline.width) // 2, 1080))
     d.rounded_rectangle((W // 2 - 60, 1380, W // 2 + 60, 1394), radius=7, fill=YELLOW)
     return im

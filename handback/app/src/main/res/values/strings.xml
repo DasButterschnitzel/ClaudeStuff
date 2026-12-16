@@ -4,7 +4,7 @@
   "Missing" (blocked) means: the user looked and could not return these units; it is never the same as returned.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
-    <string name="app_name" translatable="false">Handback</string>
+    <string name="app_name" translatable="false">Placeback</string>
 
     <!-- Common actions -->
     <string name="action_save">Save</string>
@@ -408,7 +408,7 @@
 
     <!-- Privacy (in-app) -->
     <string name="privacy_page_title">Privacy</string>
-    <string name="privacy_page_body">Handback works entirely on this phone. It has no internet permission, no account, no ads, no analytics and no tracking.\n\nPhotos you choose or take are copied into the app’s private storage. Location and camera details are removed when a photo is saved. Your original photo is never changed.\n\nNothing leaves the phone unless you share or save a file yourself. Before sharing you can black out parts of photos and preview exactly what will be shared. Private notes are never included in shared files.\n\nThe app’s data is excluded from cloud backup and device transfer. “Delete permanently” and “Delete all data” remove the data from this phone. Copies you already shared or saved elsewhere are outside the app and aren’t affected.</string>
+    <string name="privacy_page_body">Placeback works entirely on this phone. It has no internet permission, no account, no ads, no analytics and no tracking.\n\nPhotos you choose or take are copied into the app’s private storage. Location and camera details are removed when a photo is saved. Your original photo is never changed.\n\nNothing leaves the phone unless you share or save a file yourself. Before sharing you can black out parts of photos and preview exactly what will be shared. Private notes are never included in shared files.\n\nThe app’s data is excluded from cloud backup and device transfer. “Delete permanently” and “Delete all data” remove the data from this phone. Copies you already shared or saved elsewhere are outside the app and aren’t affected.</string>
 
     <!-- Licenses -->
     <string name="licenses_title">Open-source licenses</string>
@@ -443,7 +443,7 @@
     <string name="doc_note">Note: %1$s</string>
     <string name="doc_exceptions">Missing or not possible</string>
     <string name="doc_host_review">For the host to check</string>
-    <string name="doc_footer">Made with Handback. Counts were entered by hand; photos are for orientation only.</string>
+    <string name="doc_footer">Made with Placeback. Counts were entered by hand; photos are for orientation only.</string>
     <string name="doc_page">Page %1$d of %2$d</string>
     <string name="doc_reason_none">no reason given</string>
 

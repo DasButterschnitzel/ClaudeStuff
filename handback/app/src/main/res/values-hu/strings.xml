@@ -385,7 +385,7 @@
     <string name="help_close_body">Zárd le, amikor minden visszakerült, vagy zárd le kivételekkel, miután átnézted, mi hiányzik. Mentsd el a helyszínt sablonként a következő alkalomra: a számlálások és jegyzetek elölről indulnak.</string>
 
     <string name="privacy_page_title">Adatvédelem</string>
-    <string name="privacy_page_body">A Handback teljes egészében ezen a telefonon működik. Nincs internet-hozzáférési engedélye, nincs fiók, nincsenek hirdetések, nincs analitika és nincs követés.\n\nA kiválasztott vagy elkészített fotók az alkalmazás privát tárhelyére másolódnak. A fotó mentésekor a hely- és kameraadatok törlődnek. Az eredeti fotód sosem változik.\n\nSemmi sem hagyja el a telefont, hacsak te magad nem osztasz meg vagy mentesz el egy fájlt. Megosztás előtt kitakarhatod a fotók egyes részeit, és pontosan megnézheted, mi kerül megosztásra. A privát jegyzetek sosem kerülnek a megosztott fájlokba.\n\nAz alkalmazás adatai ki vannak zárva a felhőalapú biztonsági mentésből és az eszközök közötti átvitelből. A „Végleges törlés” és a „Minden adat törlése” eltávolítja az adatokat erről a telefonról. A már megosztott vagy máshová mentett másolatok az alkalmazáson kívül vannak, ezeket nem érinti.</string>
+    <string name="privacy_page_body">A Placeback teljes egészében ezen a telefonon működik. Nincs internet-hozzáférési engedélye, nincs fiók, nincsenek hirdetések, nincs analitika és nincs követés.\n\nA kiválasztott vagy elkészített fotók az alkalmazás privát tárhelyére másolódnak. A fotó mentésekor a hely- és kameraadatok törlődnek. Az eredeti fotód sosem változik.\n\nSemmi sem hagyja el a telefont, hacsak te magad nem osztasz meg vagy mentesz el egy fájlt. Megosztás előtt kitakarhatod a fotók egyes részeit, és pontosan megnézheted, mi kerül megosztásra. A privát jegyzetek sosem kerülnek a megosztott fájlokba.\n\nAz alkalmazás adatai ki vannak zárva a felhőalapú biztonsági mentésből és az eszközök közötti átvitelből. A „Végleges törlés” és a „Minden adat törlése” eltávolítja az adatokat erről a telefonról. A már megosztott vagy máshová mentett másolatok az alkalmazáson kívül vannak, ezeket nem érinti.</string>
 
     <string name="licenses_title">Nyílt forráskódú licencek</string>
 
@@ -417,7 +417,7 @@
     <string name="doc_note">Jegyzet: %1$s</string>
     <string name="doc_exceptions">Hiányzó vagy nem lehetséges</string>
     <string name="doc_host_review">A házigazda ellenőrizze</string>
-    <string name="doc_footer">Készült a Handback alkalmazással. A darabszámokat kézzel adták meg; a fotók csak tájékozódásra szolgálnak.</string>
+    <string name="doc_footer">Készült a Placeback alkalmazással. A darabszámokat kézzel adták meg; a fotók csak tájékozódásra szolgálnak.</string>
     <string name="doc_page">%1$d. oldal / %2$d</string>
     <string name="doc_reason_none">nincs megadva indok</string>
 

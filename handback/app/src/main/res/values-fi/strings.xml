@@ -383,7 +383,7 @@
     <string name="help_close_body">Sulje, kun kaikki on palautettu, tai sulje poikkeuksin, kun olet käynyt puuttuvat läpi. Tallenna paikka pohjaksi seuraavaa kertaa varten: laskennat ja muistiinpanot alkavat alusta.</string>
 
     <string name="privacy_page_title">Tietosuoja</string>
-    <string name="privacy_page_body">Handback toimii kokonaan tässä puhelimessa. Sillä ei ole internet-käyttöoikeutta, tiliä, mainoksia, analytiikkaa eikä seurantaa.\n\nValitsemasi tai ottamasi kuvat kopioidaan sovelluksen yksityiseen tallennustilaan. Sijainti- ja kameratiedot poistetaan, kun kuva tallennetaan. Alkuperäistä kuvaasi ei koskaan muuteta.\n\nMitään ei lähde puhelimesta, ellet itse jaa tai tallenna tiedostoa. Ennen jakamista voit peittää osia kuvista ja esikatsella tarkalleen, mitä jaetaan. Yksityisiä muistiinpanoja ei koskaan liitetä jaettuihin tiedostoihin.\n\nSovelluksen tiedot on jätetty pois pilvivarmuuskopioinnista ja laitteiden välisestä siirrosta. ”Poista pysyvästi” ja ”Poista kaikki tiedot” poistavat tiedot tästä puhelimesta. Kopiot, jotka olet jo jakanut tai tallentanut muualle, ovat sovelluksen ulkopuolella, eikä poistaminen vaikuta niihin.</string>
+    <string name="privacy_page_body">Placeback toimii kokonaan tässä puhelimessa. Sillä ei ole internet-käyttöoikeutta, tiliä, mainoksia, analytiikkaa eikä seurantaa.\n\nValitsemasi tai ottamasi kuvat kopioidaan sovelluksen yksityiseen tallennustilaan. Sijainti- ja kameratiedot poistetaan, kun kuva tallennetaan. Alkuperäistä kuvaasi ei koskaan muuteta.\n\nMitään ei lähde puhelimesta, ellet itse jaa tai tallenna tiedostoa. Ennen jakamista voit peittää osia kuvista ja esikatsella tarkalleen, mitä jaetaan. Yksityisiä muistiinpanoja ei koskaan liitetä jaettuihin tiedostoihin.\n\nSovelluksen tiedot on jätetty pois pilvivarmuuskopioinnista ja laitteiden välisestä siirrosta. ”Poista pysyvästi” ja ”Poista kaikki tiedot” poistavat tiedot tästä puhelimesta. Kopiot, jotka olet jo jakanut tai tallentanut muualle, ovat sovelluksen ulkopuolella, eikä poistaminen vaikuta niihin.</string>
 
     <string name="licenses_title">Avoimen lähdekoodin lisenssit</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Muistiinpano: %1$s</string>
     <string name="doc_exceptions">Puuttuu tai ei mahdollinen</string>
     <string name="doc_host_review">Vuokranantajan tarkistettavaksi</string>
-    <string name="doc_footer">Tehty sovelluksella Handback. Määrät on syötetty käsin; kuvat ovat vain suuntaa antavia.</string>
+    <string name="doc_footer">Tehty sovelluksella Placeback. Määrät on syötetty käsin; kuvat ovat vain suuntaa antavia.</string>
     <string name="doc_page">Sivu %1$d / %2$d</string>
     <string name="doc_reason_none">syytä ei annettu</string>
 

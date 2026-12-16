@@ -11,6 +11,6 @@ wurde mit einem Keyword-Werkzeug oder mit Käufern geprüft.
 | Raum für Raum / raumweise | „RAUMWEISE CHECKLISTEN“ | Beschreibung | Passt zur Gliederung der Liste. |
 | Helfer wissen, wohin alles gehört | MovingBox-Beschreibung | Beschreibung (eigene Worte) | Passt zur Übergabe an Helfer. |
 | offline nutzbar | Wohnungscheck-Beschreibung | Beschreibung | Zutreffend: keine Internetberechtigung. |
-| Übergabeprotokoll | mehrere Suchkarten | nicht verwendet | Weckt die Erwartung eines rechtlichen Protokolls; Handback ist keins. |
+| Übergabeprotokoll | mehrere Suchkarten | nicht verwendet | Weckt die Erwartung eines rechtlichen Protokolls; Placeback ist keins. |
 
 Bewusst nicht verwendet: „Beweis“, „automatisch“, „Schaden“, Superlative und Namen von Mitbewerbern.

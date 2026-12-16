@@ -1,4 +1,4 @@
-Kölcsönkaptál egy napra egy termet, egy osztálytermet vagy egy üdülőlakást? A Handback segít, hogy pontosan úgy hagyd ott, ahogy találtad.
+Kölcsönkaptál egy napra egy termet, egy osztálytermet vagy egy üdülőlakást? A Placeback segít, hogy pontosan úgy hagyd ott, ahogy találtad.
 
 Mielőtt bármit elmozdítanál, fotózd le a helyiséget. Koppints a székekre, a táblákra és az asztalra, és add meg, hány darab van, és hová kerülnek vissza. Adj hozzá egy második nézőpontot, és kapcsold össze ugyanazokat a székeket ahelyett, hogy kétszer számolnád őket.
 
@@ -16,7 +16,7 @@ AMIT TEHETSZ
 • Helyszín mentése sablonként a következő alkalomra, friss számlálással
 
 ADATVÉDELEM AZ ALAPOKTÓL
-A Handback offline működik. Nincs internet-hozzáférési engedélye, nincs fiók, nincsenek hirdetések, nincs analitika és nincs követés. A fotók az alkalmazás privát tárhelyén maradnak, és semmi sem hagyja el a telefonodat, hacsak te magad nem osztod meg.
+A Placeback offline működik. Nincs internet-hozzáférési engedélye, nincs fiók, nincsenek hirdetések, nincs analitika és nincs követés. A fotók az alkalmazás privát tárhelyén maradnak, és semmi sem hagyja el a telefonodat, hacsak te magad nem osztod meg.
 
 EGYSZERI VÁSÁRLÁS
 Egyszer fizetsz. Nincs előfizetés, nincsenek alkalmazáson belüli vásárlások, nincsenek kreditek.

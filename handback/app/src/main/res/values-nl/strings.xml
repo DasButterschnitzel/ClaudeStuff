@@ -383,7 +383,7 @@
     <string name="help_close_body">Sluit af als alles terug is, of sluit af met uitzonderingen nadat je hebt bekeken wat ontbreekt. Sla de locatie op als sjabloon voor de volgende keer: tellingen en notities beginnen opnieuw.</string>
 
     <string name="privacy_page_title">Privacy</string>
-    <string name="privacy_page_body">Handback werkt volledig op deze telefoon. De app heeft geen internettoestemming, geen account, geen advertenties, geen analyse en geen tracking.\n\nFoto’s die je kiest of maakt, worden gekopieerd naar de privéopslag van de app. Locatie- en cameragegevens worden verwijderd wanneer een foto wordt opgeslagen. Je originele foto wordt nooit gewijzigd.\n\nEr verlaat niets de telefoon, tenzij je zelf een bestand deelt of opslaat. Voordat je deelt, kun je delen van foto’s afdekken en precies bekijken wat er gedeeld wordt. Privénotities worden nooit in gedeelde bestanden opgenomen.\n\nDe gegevens van de app zijn uitgesloten van cloudback-up en apparaatoverdracht. “Definitief verwijderen” en “Alle gegevens verwijderen” wissen de gegevens van deze telefoon. Kopieën die je al hebt gedeeld of elders hebt opgeslagen, staan buiten de app en blijven ongewijzigd.</string>
+    <string name="privacy_page_body">Placeback werkt volledig op deze telefoon. De app heeft geen internettoestemming, geen account, geen advertenties, geen analyse en geen tracking.\n\nFoto’s die je kiest of maakt, worden gekopieerd naar de privéopslag van de app. Locatie- en cameragegevens worden verwijderd wanneer een foto wordt opgeslagen. Je originele foto wordt nooit gewijzigd.\n\nEr verlaat niets de telefoon, tenzij je zelf een bestand deelt of opslaat. Voordat je deelt, kun je delen van foto’s afdekken en precies bekijken wat er gedeeld wordt. Privénotities worden nooit in gedeelde bestanden opgenomen.\n\nDe gegevens van de app zijn uitgesloten van cloudback-up en apparaatoverdracht. “Definitief verwijderen” en “Alle gegevens verwijderen” wissen de gegevens van deze telefoon. Kopieën die je al hebt gedeeld of elders hebt opgeslagen, staan buiten de app en blijven ongewijzigd.</string>
 
     <string name="licenses_title">Opensourcelicenties</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Notitie: %1$s</string>
     <string name="doc_exceptions">Ontbrekend of niet mogelijk</string>
     <string name="doc_host_review">Door de verhuurder te controleren</string>
-    <string name="doc_footer">Gemaakt met Handback. Aantallen zijn met de hand ingevoerd; foto’s dienen alleen ter oriëntatie.</string>
+    <string name="doc_footer">Gemaakt met Placeback. Aantallen zijn met de hand ingevoerd; foto’s dienen alleen ter oriëntatie.</string>
     <string name="doc_page">Pagina %1$d van %2$d</string>
     <string name="doc_reason_none">geen reden opgegeven</string>
 

@@ -11,7 +11,7 @@ validated with a keyword tool or with buyers.
 | before and after photo | "Before & After: Photo Compare" | full | Compare is a secondary feature; avoid implying automatic checking. |
 | room by room | "Room by Room: Home Inventory" | full | Matches the restore list grouping. |
 | visual checklist / photo checklist | photodo listing | full | Accurate; the hand-over PDF is a checklist. |
-| check-in and check-out | condition report listing | not used | Implies legal inspection reports; Handback is not one. |
+| check-in and check-out | condition report listing | not used | Implies legal inspection reports; Placeback is not one. |
 | punch list / snag list | snag list listing | not used | Construction intent, different buyer. |
 
 Rejected on purpose: "proof", "inspection report", "damage", "automatic", superlatives and competitor names.

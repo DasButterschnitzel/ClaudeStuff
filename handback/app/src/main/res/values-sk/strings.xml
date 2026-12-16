@@ -397,7 +397,7 @@
     <string name="help_close_body">Uzavrite, keď je všetko späť, alebo uzavrite s výnimkami po kontrole toho, čo chýba. Uložte miesto ako šablónu na budúce: počty a poznámky začnú odznova.</string>
 
     <string name="privacy_page_title">Ochrana súkromia</string>
-    <string name="privacy_page_body">Handback funguje celý v tomto telefóne. Nemá povolenie na internet, účet, reklamy, analytiku ani sledovanie.\n\nFotky, ktoré vyberiete alebo urobíte, sa skopírujú do súkromného úložiska aplikácie. Poloha a údaje o fotoaparáte sa pri uložení fotky odstránia. Vaša pôvodná fotka sa nikdy nemení.\n\nNič neopustí telefón, pokiaľ súbor sami nezdieľate alebo neuložíte. Pred zdieľaním môžete časti fotiek začierniť a zobraziť si presne to, čo sa bude zdieľať. Súkromné poznámky nie sú v zdieľaných súboroch nikdy zahrnuté.\n\nÚdaje aplikácie sú vylúčené zo zálohovania do cloudu a z prenosu do iného zariadenia. „Natrvalo odstrániť“ a „Odstrániť všetky údaje“ odstránia údaje z tohto telefónu. Kópie, ktoré ste už zdieľali alebo uložili inde, sú mimo aplikácie a to ich neovplyvní.</string>
+    <string name="privacy_page_body">Placeback funguje celý v tomto telefóne. Nemá povolenie na internet, účet, reklamy, analytiku ani sledovanie.\n\nFotky, ktoré vyberiete alebo urobíte, sa skopírujú do súkromného úložiska aplikácie. Poloha a údaje o fotoaparáte sa pri uložení fotky odstránia. Vaša pôvodná fotka sa nikdy nemení.\n\nNič neopustí telefón, pokiaľ súbor sami nezdieľate alebo neuložíte. Pred zdieľaním môžete časti fotiek začierniť a zobraziť si presne to, čo sa bude zdieľať. Súkromné poznámky nie sú v zdieľaných súboroch nikdy zahrnuté.\n\nÚdaje aplikácie sú vylúčené zo zálohovania do cloudu a z prenosu do iného zariadenia. „Natrvalo odstrániť“ a „Odstrániť všetky údaje“ odstránia údaje z tohto telefónu. Kópie, ktoré ste už zdieľali alebo uložili inde, sú mimo aplikácie a to ich neovplyvní.</string>
 
     <string name="licenses_title">Licencie open source</string>
 
@@ -429,7 +429,7 @@
     <string name="doc_note">Poznámka: %1$s</string>
     <string name="doc_exceptions">Chýba alebo sa nedá</string>
     <string name="doc_host_review">Na kontrolu prenajímateľom</string>
-    <string name="doc_footer">Vytvorené v aplikácii Handback. Počty boli zadané ručne; fotky slúžia iba na orientáciu.</string>
+    <string name="doc_footer">Vytvorené v aplikácii Placeback. Počty boli zadané ručne; fotky slúžia iba na orientáciu.</string>
     <string name="doc_page">Strana %1$d z %2$d</string>
     <string name="doc_reason_none">dôvod neuvedený</string>
 

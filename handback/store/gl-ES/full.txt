@@ -1,4 +1,4 @@
-Prestáronche un salón, unha aula ou un piso de vacacións para un día? Handback axúdache a deixalo exactamente como o atopaches.
+Prestáronche un salón, unha aula ou un piso de vacacións para un día? Placeback axúdache a deixalo exactamente como o atopaches.
 
 Antes de mover nada, fai unha foto da habitación. Toca as cadeiras, os letreiros e a mesa, e indica cantos hai e onde volven. Engade un segundo ángulo e liga as mesmas cadeiras en vez de contalas dúas veces.
 
@@ -16,7 +16,7 @@ QUE PODES FACER
 • Gardar un lugar como modelo para a próxima vez, cos recontos a cero
 
 PRIVACIDADE DESDE O DESEÑO
-Handback funciona sen conexión. Non ten permiso de acceso a internet, nin conta, nin anuncios, nin analíticas, nin seguimento. As fotos quedan no almacenamento privado da aplicación e nada sae do teu teléfono a non ser que o compartas ti.
+Placeback funciona sen conexión. Non ten permiso de acceso a internet, nin conta, nin anuncios, nin analíticas, nin seguimento. As fotos quedan no almacenamento privado da aplicación e nada sae do teu teléfono a non ser que o compartas ti.
 
 UNHA SOA COMPRA
 Pagas unha vez. Sen subscrición, sen compras na aplicación, sen créditos.

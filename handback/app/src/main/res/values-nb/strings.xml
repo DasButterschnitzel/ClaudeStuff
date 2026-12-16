@@ -383,7 +383,7 @@
     <string name="help_close_body">Avslutt når alt er tilbake, eller avslutt med unntak etter at du har gått gjennom det som mangler. Lagre stedet som mal til neste gang: tellinger og notater starter på nytt.</string>
 
     <string name="privacy_page_title">Personvern</string>
-    <string name="privacy_page_body">Handback fungerer helt og holdent på denne telefonen. Appen har ingen internettillatelse, ingen konto, ingen reklame, ingen analyse og ingen sporing.\n\nBilder du velger eller tar, kopieres til appens private lagringsområde. Posisjons- og kameradata fjernes når et bilde lagres. Originalbildet ditt endres aldri.\n\nIngenting forlater telefonen med mindre du selv deler eller lagrer en fil. Før du deler, kan du dekke til deler av bilder og forhåndsvise nøyaktig hva som blir delt. Private notater blir aldri med i delte filer.\n\nAppens data er unntatt fra sikkerhetskopiering i skyen og overføring mellom enheter. «Slett permanent» og «Slett alle data» fjerner dataene fra denne telefonen. Kopier du allerede har delt eller lagret andre steder, er utenfor appen og påvirkes ikke.</string>
+    <string name="privacy_page_body">Placeback fungerer helt og holdent på denne telefonen. Appen har ingen internettillatelse, ingen konto, ingen reklame, ingen analyse og ingen sporing.\n\nBilder du velger eller tar, kopieres til appens private lagringsområde. Posisjons- og kameradata fjernes når et bilde lagres. Originalbildet ditt endres aldri.\n\nIngenting forlater telefonen med mindre du selv deler eller lagrer en fil. Før du deler, kan du dekke til deler av bilder og forhåndsvise nøyaktig hva som blir delt. Private notater blir aldri med i delte filer.\n\nAppens data er unntatt fra sikkerhetskopiering i skyen og overføring mellom enheter. «Slett permanent» og «Slett alle data» fjerner dataene fra denne telefonen. Kopier du allerede har delt eller lagret andre steder, er utenfor appen og påvirkes ikke.</string>
 
     <string name="licenses_title">Lisenser for åpen kildekode</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Notat: %1$s</string>
     <string name="doc_exceptions">Mangler eller ikke mulig</string>
     <string name="doc_host_review">Til kontroll for utleieren</string>
-    <string name="doc_footer">Laget med Handback. Antallene er lagt inn for hånd; bildene er bare til orientering.</string>
+    <string name="doc_footer">Laget med Placeback. Antallene er lagt inn for hånd; bildene er bare til orientering.</string>
     <string name="doc_page">Side %1$d av %2$d</string>
     <string name="doc_reason_none">ingen begrunnelse oppgitt</string>
 

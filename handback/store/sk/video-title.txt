@@ -1,1 +1,1 @@
-Handback: vráťte požičanú miestnosť do stavu, v akom ste ju našli
+Placeback: vráťte požičanú miestnosť do stavu, v akom ste ju našli

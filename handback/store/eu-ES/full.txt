@@ -1,4 +1,4 @@
-Egun baterako areto bat, ikasgela bat edo oporretako etxebizitza bat mailegatu duzu? Handback-ek aurkitu zenuen bezala uzten laguntzen dizu.
+Egun baterako areto bat, ikasgela bat edo oporretako etxebizitza bat mailegatu duzu? Placeback-ek aurkitu zenuen bezala uzten laguntzen dizu.
 
 Ezer mugitu aurretik, atera gelaren argazki bat. Sakatu aulkiak, seinaleak eta mahaia, eta esan zenbat dauden eta nora itzultzen diren. Gehitu bigarren ikuspegi bat eta lotu aulki berak, bi aldiz zenbatu beharrean.
 
@@ -16,7 +16,7 @@ ZER EGIN DEZAKEZU
 • Gorde leku bat txantiloi gisa hurrengorako, zenbaketa berriekin
 
 PRIBATUA DISEINUZ
-Handback konexiorik gabe dabil. Ez du Interneterako baimenik, konturik, iragarkirik, analitikarik ezta jarraipenik ere. Argazkiak aplikazioaren biltegi pribatuan geratzen dira, eta ez da ezer irteten zure telefonotik zuk zeuk partekatzen ez baduzu.
+Placeback konexiorik gabe dabil. Ez du Interneterako baimenik, konturik, iragarkirik, analitikarik ezta jarraipenik ere. Argazkiak aplikazioaren biltegi pribatuan geratzen dira, eta ez da ezer irteten zure telefonotik zuk zeuk partekatzen ez baduzu.
 
 EROSKETA BAKARRA
 Ordaindu behin. Harpidetzarik, aplikazio barneko erosketarik eta krediturik gabe.

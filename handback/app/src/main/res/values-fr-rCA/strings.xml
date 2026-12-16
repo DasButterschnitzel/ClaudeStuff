@@ -391,7 +391,7 @@
     <string name="help_close_body">Clôturez quand tout est en place, ou clôturez avec exceptions après avoir vérifié ce qui manque. Enregistrez le lieu comme modèle pour la prochaine fois : les comptes et les notes repartent à zéro.</string>
 
     <string name="privacy_page_title">Confidentialité</string>
-    <string name="privacy_page_body">Handback fonctionne entièrement sur ce téléphone. L’application n’a pas d’autorisation d’accès à Internet, pas de compte, pas de publicité, pas de statistiques d’utilisation et pas de suivi.\n\nLes photos que vous choisissez ou prenez sont copiées dans l’espace de stockage privé de l’application. Les données de localisation et de l’appareil photo sont supprimées lors de l’enregistrement d’une photo. Votre photo d’origine n’est jamais modifiée.\n\nRien ne quitte le téléphone, sauf si vous partagez ou enregistrez vous-même un fichier. Avant de partager, vous pouvez masquer des parties des photos et voir exactement ce qui sera partagé. Les notes privées ne sont jamais incluses dans les fichiers partagés.\n\nLes données de l’application sont exclues de la sauvegarde dans le nuage et du transfert entre appareils. « Supprimer définitivement » et « Supprimer toutes les données » effacent les données de ce téléphone. Les copies déjà partagées ou enregistrées ailleurs se trouvent hors de l’application et ne sont pas touchées.</string>
+    <string name="privacy_page_body">Placeback fonctionne entièrement sur ce téléphone. L’application n’a pas d’autorisation d’accès à Internet, pas de compte, pas de publicité, pas de statistiques d’utilisation et pas de suivi.\n\nLes photos que vous choisissez ou prenez sont copiées dans l’espace de stockage privé de l’application. Les données de localisation et de l’appareil photo sont supprimées lors de l’enregistrement d’une photo. Votre photo d’origine n’est jamais modifiée.\n\nRien ne quitte le téléphone, sauf si vous partagez ou enregistrez vous-même un fichier. Avant de partager, vous pouvez masquer des parties des photos et voir exactement ce qui sera partagé. Les notes privées ne sont jamais incluses dans les fichiers partagés.\n\nLes données de l’application sont exclues de la sauvegarde dans le nuage et du transfert entre appareils. « Supprimer définitivement » et « Supprimer toutes les données » effacent les données de ce téléphone. Les copies déjà partagées ou enregistrées ailleurs se trouvent hors de l’application et ne sont pas touchées.</string>
 
     <string name="licenses_title">Licences de code source ouvert</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Note : %1$s</string>
     <string name="doc_exceptions">Manquant ou impossible</string>
     <string name="doc_host_review">À vérifier par le propriétaire</string>
-    <string name="doc_footer">Créé avec Handback. Les quantités ont été entrées à la main; les photos servent uniquement de repère.</string>
+    <string name="doc_footer">Créé avec Placeback. Les quantités ont été entrées à la main; les photos servent uniquement de repère.</string>
     <string name="doc_page">Page %1$d sur %2$d</string>
     <string name="doc_reason_none">aucune raison indiquée</string>
 

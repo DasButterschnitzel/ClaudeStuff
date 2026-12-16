@@ -32,7 +32,7 @@ object PdfWriter {
         val kids = (0 until n).joinToString(" ") { "${4 + it * 3} 0 R" }
         obj(1) { w.ascii("<< /Type /Catalog /Pages 2 0 R /Lang ${pdfText(lang)} >>") }
         obj(2) { w.ascii("<< /Type /Pages /Kids [$kids] /Count $n >>") }
-        obj(3) { w.ascii("<< /Title ${pdfText(title)} /Producer (Handback) >>") }
+        obj(3) { w.ascii("<< /Title ${pdfText(title)} /Producer (Placeback) >>") }
         for (i in 0 until n) {
             val p = page(i)
             val pageNo = 4 + i * 3

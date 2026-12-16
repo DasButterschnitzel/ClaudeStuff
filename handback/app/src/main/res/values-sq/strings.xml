@@ -366,7 +366,7 @@
     <string name="help_close_title">Mbyll dhe ripërdor</string>
     <string name="help_close_body">Mbylle kur gjithçka është kthyer, ose mbylle me përjashtime pasi të shqyrtosh çfarë mungon. Ruaje vendin si shabllon për herën tjetër: numërimet dhe shënimet nisin nga e para.</string>
     <string name="privacy_page_title">Privatësia</string>
-    <string name="privacy_page_body">Handback punon tërësisht në këtë telefon. Nuk ka leje interneti, llogari, reklama, analitikë apo gjurmim.\n\nFotot që zgjedh ose bën kopjohen në hapësirën private të aplikacionit. Të dhënat e vendndodhjes dhe të kamerës hiqen kur ruhet një foto. Fotoja jote origjinale nuk ndryshon kurrë.\n\nAsgjë nuk del nga telefoni, përveç nëse ndan ose ruan vetë një skedar. Para se të ndash, mund të mbulosh pjesë të fotove dhe të shohësh saktësisht çfarë do të ndahet. Shënimet private nuk përfshihen kurrë në skedarët e ndarë.\n\nTë dhënat e aplikacionit përjashtohen nga kopjet rezervë në re dhe nga transferimi te pajisje të tjera. «Fshi përgjithmonë» dhe «Fshi të gjitha të dhënat» i heqin të dhënat nga ky telefon. Kopjet që ke ndarë ose ruajtur diku tjetër janë jashtë aplikacionit dhe nuk preken.</string>
+    <string name="privacy_page_body">Placeback punon tërësisht në këtë telefon. Nuk ka leje interneti, llogari, reklama, analitikë apo gjurmim.\n\nFotot që zgjedh ose bën kopjohen në hapësirën private të aplikacionit. Të dhënat e vendndodhjes dhe të kamerës hiqen kur ruhet një foto. Fotoja jote origjinale nuk ndryshon kurrë.\n\nAsgjë nuk del nga telefoni, përveç nëse ndan ose ruan vetë një skedar. Para se të ndash, mund të mbulosh pjesë të fotove dhe të shohësh saktësisht çfarë do të ndahet. Shënimet private nuk përfshihen kurrë në skedarët e ndarë.\n\nTë dhënat e aplikacionit përjashtohen nga kopjet rezervë në re dhe nga transferimi te pajisje të tjera. «Fshi përgjithmonë» dhe «Fshi të gjitha të dhënat» i heqin të dhënat nga ky telefon. Kopjet që ke ndarë ose ruajtur diku tjetër janë jashtë aplikacionit dhe nuk preken.</string>
     <string name="licenses_title">Licencat me burim të hapur</string>
     <string name="example_title">Shembull: salla e komunitetit</string>
     <string name="example_room">Salla</string>
@@ -395,7 +395,7 @@
     <string name="doc_note">Shënim: %1$s</string>
     <string name="doc_exceptions">Mungojnë ose janë të pamundura</string>
     <string name="doc_host_review">Për t’u kontrolluar nga mikpritësi</string>
-    <string name="doc_footer">Bërë me Handback. Numrat u futën me dorë; fotot shërbejnë vetëm për orientim.</string>
+    <string name="doc_footer">Bërë me Placeback. Numrat u futën me dorë; fotot shërbejnë vetëm për orientim.</string>
     <string name="doc_page">Faqja %1$d nga %2$d</string>
     <string name="doc_reason_none">nuk u dha arsye</string>
     <string name="cd_marker">#%1$d %2$s, %3$s</string>

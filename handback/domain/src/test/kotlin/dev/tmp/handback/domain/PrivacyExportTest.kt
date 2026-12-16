@@ -89,7 +89,7 @@ class PrivacyExportTest {
         assertEquals(Raster.PATCH and 0xFFFFFF, embedded.getRGB(cx, cy) and 0xFFFFFF)
         if (pdfinfo != null) {
             val info = run(pdfinfo, pdf.path)
-            assertTrue(info.contains("Producer:") && info.contains("Handback"))
+            assertTrue(info.contains("Producer:") && info.contains("Placeback"))
             assertFalse(info.contains("CreationDate") || info.contains("Author"))
         }
     }

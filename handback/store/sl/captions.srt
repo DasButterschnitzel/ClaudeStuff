@@ -16,4 +16,4 @@ Pred in po, poravnano. Pripravljeno za predajo.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Vse nazaj na mesto.
+Placeback. Vse nazaj na mesto.

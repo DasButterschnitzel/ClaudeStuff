@@ -385,7 +385,7 @@
     <string name="help_close_body">Ti pos terminar cur che tut è enavos, u terminar cun excepziuns suenter avair controllà tge che manca. Memorisescha il lieu sco model per la proxima giada: dumbers e notizias cumenzan da nov.</string>
 
     <string name="privacy_page_title">Protecziun da datas</string>
-    <string name="privacy_page_body">Handback funcziuna cumplettamain sin quest telefon. L’app n’ha nagina permissiun d’internet, nagin conto, naginas reclamas, naginas analisas e nagin fastizar.\n\nFotos che ti tschernas u fas vegnan copiadas en la memoria privata da l’app. Datas da lieu e da camera vegnan allontanadas cur ch’ina foto vegn memorisada. Tia foto originala na vegn mai midada.\n\nNagut na banduna il telefon, nun che ti partas u memorisas sez ina datoteca. Avant che parter pos ti cuvrir parts da fotos e guardar exact tge che vegn partì. Notizias privatas na vegnan mai includidas en datotecas partidas.\n\nLas datas da l’app èn exclusas da la copia da segirezza en il cloud e dal transferiment sin auters apparats. «Stizzar definitivamain» e «Stizzar tut las datas» stizzan las datas da quest telefon. Copias che ti has gia partì u memorisà en in auter lieu èn ordaifer l’app e na vegnan betg tangadas.</string>
+    <string name="privacy_page_body">Placeback funcziuna cumplettamain sin quest telefon. L’app n’ha nagina permissiun d’internet, nagin conto, naginas reclamas, naginas analisas e nagin fastizar.\n\nFotos che ti tschernas u fas vegnan copiadas en la memoria privata da l’app. Datas da lieu e da camera vegnan allontanadas cur ch’ina foto vegn memorisada. Tia foto originala na vegn mai midada.\n\nNagut na banduna il telefon, nun che ti partas u memorisas sez ina datoteca. Avant che parter pos ti cuvrir parts da fotos e guardar exact tge che vegn partì. Notizias privatas na vegnan mai includidas en datotecas partidas.\n\nLas datas da l’app èn exclusas da la copia da segirezza en il cloud e dal transferiment sin auters apparats. «Stizzar definitivamain» e «Stizzar tut las datas» stizzan las datas da quest telefon. Copias che ti has gia partì u memorisà en in auter lieu èn ordaifer l’app e na vegnan betg tangadas.</string>
 
     <string name="licenses_title">Licenzas open source</string>
 
@@ -417,7 +417,7 @@
     <string name="doc_note">Notizia: %1$s</string>
     <string name="doc_exceptions">Mancant u betg pussaivel</string>
     <string name="doc_host_review">Da controllar da l’ospitant</string>
-    <string name="doc_footer">Fatg cun Handback. Ils dumbers èn vegnids endatads a maun; las fotos servan mo per l’orientaziun.</string>
+    <string name="doc_footer">Fatg cun Placeback. Ils dumbers èn vegnids endatads a maun; las fotos servan mo per l’orientaziun.</string>
     <string name="doc_page">Pagina %1$d da %2$d</string>
     <string name="doc_reason_none">nagina motivaziun indicada</string>
 

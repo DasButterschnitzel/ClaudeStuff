@@ -1,1 +1,1 @@
-Handback: add vissza a kölcsönkapott helyiséget úgy, ahogy találtad
+Placeback: add vissza a kölcsönkapott helyiséget úgy, ahogy találtad

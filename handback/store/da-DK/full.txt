@@ -1,4 +1,4 @@
-Har du lånt en sal, et klasseværelse eller en feriebolig for en dag? Handback hjælper dig med at efterlade det præcis, som du fandt det.
+Har du lånt en sal, et klasseværelse eller en feriebolig for en dag? Placeback hjælper dig med at efterlade det præcis, som du fandt det.
 
 Før du flytter noget, tager du et billede af rummet. Tryk på stolene, skiltene og bordet, og angiv, hvor mange der er, og hvor de skal tilbage. Tilføj en anden vinkel, og forbind de samme stole i stedet for at tælle dem to gange.
 
@@ -16,7 +16,7 @@ DET KAN DU
 • Gemme et sted som skabelon til næste gang med nye optællinger
 
 PRIVAT FRA STARTEN
-Handback fungerer offline. Appen har ingen internettilladelse, ingen konto, ingen reklamer, ingen analyse og ingen sporing. Billederne bliver i appens private lager, og intet forlader din telefon, medmindre du selv deler det.
+Placeback fungerer offline. Appen har ingen internettilladelse, ingen konto, ingen reklamer, ingen analyse og ingen sporing. Billederne bliver i appens private lager, og intet forlader din telefon, medmindre du selv deler det.
 
 ÉT KØB
 Betal én gang. Intet abonnement, ingen køb i appen, ingen kreditter.

@@ -384,7 +384,7 @@
     <string name="help_close_body">Hər şey yerində olanda bağlayın və ya tapılmayanlara baxdıqdan sonra istisnalarla bağlayın. Məkanı növbəti dəfə üçün şablon kimi saxlayın: saylar və qeydlər yenidən başlayır.</string>
 
     <string name="privacy_page_title">Məxfilik</string>
-    <string name="privacy_page_body">Handback tamamilə bu telefonda işləyir. Onun internet icazəsi, hesabı, reklamı, analitikası və izləməsi yoxdur.\n\nSeçdiyiniz və ya çəkdiyiniz fotolar tətbiqin şəxsi yaddaşına kopyalanır. Foto saxlanılarkən məkan və kamera məlumatları silinir. Orijinal fotonuz heç vaxt dəyişmir.\n\nSiz özünüz faylı paylaşmayana və ya saxlamayana qədər telefondan heç nə çıxmır. Paylaşmazdan əvvəl fotoların hissələrini örtə və məhz nəyin paylaşılacağına baxa bilərsiniz. Şəxsi qeydlər heç vaxt paylaşılan fayllara daxil edilmir.\n\nTətbiq məlumatları bulud ehtiyat nüsxəsindən və cihazdan cihaza köçürmədən çıxarılıb. «Həmişəlik sil» və «Bütün məlumatları sil» məlumatları bu telefondan silir. Artıq paylaşdığınız və ya başqa yerdə saxladığınız surətlər tətbiqdən kənardadır və onlara təsir edilmir.</string>
+    <string name="privacy_page_body">Placeback tamamilə bu telefonda işləyir. Onun internet icazəsi, hesabı, reklamı, analitikası və izləməsi yoxdur.\n\nSeçdiyiniz və ya çəkdiyiniz fotolar tətbiqin şəxsi yaddaşına kopyalanır. Foto saxlanılarkən məkan və kamera məlumatları silinir. Orijinal fotonuz heç vaxt dəyişmir.\n\nSiz özünüz faylı paylaşmayana və ya saxlamayana qədər telefondan heç nə çıxmır. Paylaşmazdan əvvəl fotoların hissələrini örtə və məhz nəyin paylaşılacağına baxa bilərsiniz. Şəxsi qeydlər heç vaxt paylaşılan fayllara daxil edilmir.\n\nTətbiq məlumatları bulud ehtiyat nüsxəsindən və cihazdan cihaza köçürmədən çıxarılıb. «Həmişəlik sil» və «Bütün məlumatları sil» məlumatları bu telefondan silir. Artıq paylaşdığınız və ya başqa yerdə saxladığınız surətlər tətbiqdən kənardadır və onlara təsir edilmir.</string>
 
     <string name="licenses_title">Açıq mənbə lisenziyaları</string>
 
@@ -416,7 +416,7 @@
     <string name="doc_note">Qeyd: %1$s</string>
     <string name="doc_exceptions">Tapılmayan və ya mümkün olmayan</string>
     <string name="doc_host_review">Sahibinin yoxlaması üçün</string>
-    <string name="doc_footer">Handback ilə yaradılıb. Saylar əl ilə daxil edilib, fotolar yalnız istiqamət üçündür.</string>
+    <string name="doc_footer">Placeback ilə yaradılıb. Saylar əl ilə daxil edilib, fotolar yalnız istiqamət üçündür.</string>
     <string name="doc_page">Səhifə %1$d / %2$d</string>
     <string name="doc_reason_none">səbəb göstərilməyib</string>
 

@@ -366,7 +366,7 @@
     <string name="help_close_title">Itxi eta berrerabili</string>
     <string name="help_close_body">Itxi dena itzulita dagoenean, edo itxi salbuespenekin aurkitu gabekoak berrikusi ondoren. Gorde lekua txantiloi gisa hurrengorako: zenbaketak eta oharrak hutsetik hasten dira.</string>
     <string name="privacy_page_title">Pribatutasuna</string>
-    <string name="privacy_page_body">Handback telefono honetan bakarrik dabil. Ez du Interneterako baimenik, konturik, iragarkirik, analitikarik ezta jarraipenik ere.\n\nAukeratzen edo ateratzen dituzun argazkiak aplikazioaren biltegi pribatuan kopiatzen dira. Argazki bat gordetzean, kokapen- eta kamera-datuak kentzen dira. Jatorrizko argazkia ez da inoiz aldatzen.\n\nEz da ezer irteten telefonotik, zuk zeuk fitxategi bat partekatzen edo gordetzen ez baduzu. Partekatu aurretik, argazkien zatiak estal ditzakezu eta zehazki zer partekatuko den aurreikusi. Ohar pribatuak ez dira inoiz sartzen partekatutako fitxategietan.\n\nAplikazioaren datuak hodeiko babeskopietatik eta gailuen arteko transferentziatik kanpo daude. «Ezabatu betiko» eta «Ezabatu datu guztiak» aukerek telefono honetatik kentzen dituzte datuak. Lehendik partekatu edo beste nonbait gorde dituzun kopiak aplikaziotik kanpo daude, eta ez zaie eragiten.</string>
+    <string name="privacy_page_body">Placeback telefono honetan bakarrik dabil. Ez du Interneterako baimenik, konturik, iragarkirik, analitikarik ezta jarraipenik ere.\n\nAukeratzen edo ateratzen dituzun argazkiak aplikazioaren biltegi pribatuan kopiatzen dira. Argazki bat gordetzean, kokapen- eta kamera-datuak kentzen dira. Jatorrizko argazkia ez da inoiz aldatzen.\n\nEz da ezer irteten telefonotik, zuk zeuk fitxategi bat partekatzen edo gordetzen ez baduzu. Partekatu aurretik, argazkien zatiak estal ditzakezu eta zehazki zer partekatuko den aurreikusi. Ohar pribatuak ez dira inoiz sartzen partekatutako fitxategietan.\n\nAplikazioaren datuak hodeiko babeskopietatik eta gailuen arteko transferentziatik kanpo daude. «Ezabatu betiko» eta «Ezabatu datu guztiak» aukerek telefono honetatik kentzen dituzte datuak. Lehendik partekatu edo beste nonbait gorde dituzun kopiak aplikaziotik kanpo daude, eta ez zaie eragiten.</string>
     <string name="licenses_title">Kode irekiko lizentziak</string>
     <string name="example_title">Adibidea: auzoko aretoa</string>
     <string name="example_room">Aretoa</string>
@@ -395,7 +395,7 @@
     <string name="doc_note">Oharra: %1$s</string>
     <string name="doc_exceptions">Aurkitu gabe edo ezinezko</string>
     <string name="doc_host_review">Arduradunak egiaztatzeko</string>
-    <string name="doc_footer">Handback-ekin egina. Kopuruak eskuz sartu dira; argazkiak orientatzeko soilik dira.</string>
+    <string name="doc_footer">Placeback-ekin egina. Kopuruak eskuz sartu dira; argazkiak orientatzeko soilik dira.</string>
     <string name="doc_page">%1$d. orria / %2$d</string>
     <string name="doc_reason_none">ez da arrazoirik eman</string>
     <string name="cd_marker">#%1$d %2$s, %3$s</string>

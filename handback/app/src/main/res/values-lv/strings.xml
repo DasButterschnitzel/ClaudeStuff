@@ -389,7 +389,7 @@
     <string name="help_close_body">Slēdziet, kad viss ir atgriezts, vai slēdziet ar izņēmumiem pēc trūkstošā pārskatīšanas. Saglabājiet vietu kā veidni nākamajai reizei: skaiti un piezīmes sākas no jauna.</string>
 
     <string name="privacy_page_title">Privātums</string>
-    <string name="privacy_page_body">Handback darbojas tikai šajā tālrunī. Lietotnei nav interneta atļaujas, konta, reklāmu, analītikas un izsekošanas.\n\nFotoattēli, ko izvēlaties vai uzņemat, tiek kopēti lietotnes privātajā krātuvē. Atrašanās vietas un kameras dati tiek noņemti, kad fotoattēls tiek saglabāts. Jūsu oriģinālais fotoattēls nekad netiek mainīts.\n\nNekas neatstāj tālruni, ja vien jūs paši nekopīgojat vai nesaglabājat failu. Pirms kopīgošanas varat aizklāt fotoattēlu daļas un priekšskatīt, kas tieši tiks kopīgots. Privātās piezīmes nekad netiek iekļautas kopīgotajos failos.\n\nLietotnes dati netiek iekļauti mākoņa dublējumā un pārsūtīšanā uz citu ierīci. „Dzēst neatgriezeniski” un „Dzēst visus datus” noņem datus no šī tālruņa. Jau kopīgotās vai citur saglabātās kopijas atrodas ārpus lietotnes un netiek ietekmētas.</string>
+    <string name="privacy_page_body">Placeback darbojas tikai šajā tālrunī. Lietotnei nav interneta atļaujas, konta, reklāmu, analītikas un izsekošanas.\n\nFotoattēli, ko izvēlaties vai uzņemat, tiek kopēti lietotnes privātajā krātuvē. Atrašanās vietas un kameras dati tiek noņemti, kad fotoattēls tiek saglabāts. Jūsu oriģinālais fotoattēls nekad netiek mainīts.\n\nNekas neatstāj tālruni, ja vien jūs paši nekopīgojat vai nesaglabājat failu. Pirms kopīgošanas varat aizklāt fotoattēlu daļas un priekšskatīt, kas tieši tiks kopīgots. Privātās piezīmes nekad netiek iekļautas kopīgotajos failos.\n\nLietotnes dati netiek iekļauti mākoņa dublējumā un pārsūtīšanā uz citu ierīci. „Dzēst neatgriezeniski” un „Dzēst visus datus” noņem datus no šī tālruņa. Jau kopīgotās vai citur saglabātās kopijas atrodas ārpus lietotnes un netiek ietekmētas.</string>
 
     <string name="licenses_title">Atvērtā pirmkoda licences</string>
 
@@ -421,7 +421,7 @@
     <string name="doc_note">Piezīme: %1$s</string>
     <string name="doc_exceptions">Trūkst vai nav iespējams</string>
     <string name="doc_host_review">Izīrētājam jāpārbauda</string>
-    <string name="doc_footer">Izveidots ar Handback. Skaiti ievadīti manuāli; fotoattēli ir tikai orientācijai.</string>
+    <string name="doc_footer">Izveidots ar Placeback. Skaiti ievadīti manuāli; fotoattēli ir tikai orientācijai.</string>
     <string name="doc_page">%1$d. lapa no %2$d</string>
     <string name="doc_reason_none">iemesls nav norādīts</string>
 

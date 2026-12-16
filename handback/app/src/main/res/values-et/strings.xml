@@ -383,7 +383,7 @@
     <string name="help_close_body">Sulge, kui kõik on tagasi, või sulge eranditega pärast puuduva ülevaatamist. Salvesta koht järgmiseks korraks mallina: loendused ja märkused algavad otsast.</string>
 
     <string name="privacy_page_title">Privaatsus</string>
-    <string name="privacy_page_body">Handback töötab täielikult selles telefonis. Rakendusel pole internetiluba, kontot, reklaame, analüütikat ega jälgimist.\n\nFotod, mille valid või teed, kopeeritakse rakenduse privaatsesse salvestusruumi. Asukoha- ja kaameraandmed eemaldatakse foto salvestamisel. Sinu algset fotot ei muudeta kunagi.\n\nMidagi ei lahku telefonist, kui sa ise faili ei jaga ega salvesta. Enne jagamist saad fotode osad kinni katta ja täpselt eelvaadata, mida jagatakse. Privaatseid märkusi ei lisata kunagi jagatud failidesse.\n\nRakenduse andmed on pilvevarundusest ja seadmete vahelisest ülekandest välja jäetud. „Kustuta jäädavalt“ ja „Kustuta kõik andmed“ eemaldavad andmed sellest telefonist. Koopiad, mida oled juba jaganud või mujale salvestanud, on rakendusest väljaspool ja neid see ei mõjuta.</string>
+    <string name="privacy_page_body">Placeback töötab täielikult selles telefonis. Rakendusel pole internetiluba, kontot, reklaame, analüütikat ega jälgimist.\n\nFotod, mille valid või teed, kopeeritakse rakenduse privaatsesse salvestusruumi. Asukoha- ja kaameraandmed eemaldatakse foto salvestamisel. Sinu algset fotot ei muudeta kunagi.\n\nMidagi ei lahku telefonist, kui sa ise faili ei jaga ega salvesta. Enne jagamist saad fotode osad kinni katta ja täpselt eelvaadata, mida jagatakse. Privaatseid märkusi ei lisata kunagi jagatud failidesse.\n\nRakenduse andmed on pilvevarundusest ja seadmete vahelisest ülekandest välja jäetud. „Kustuta jäädavalt“ ja „Kustuta kõik andmed“ eemaldavad andmed sellest telefonist. Koopiad, mida oled juba jaganud või mujale salvestanud, on rakendusest väljaspool ja neid see ei mõjuta.</string>
 
     <string name="licenses_title">Avatud lähtekoodiga litsentsid</string>
 
@@ -415,7 +415,7 @@
     <string name="doc_note">Märkus: %1$s</string>
     <string name="doc_exceptions">Puudu või pole võimalik</string>
     <string name="doc_host_review">Üürileandjale kontrollimiseks</string>
-    <string name="doc_footer">Tehtud rakendusega Handback. Arvud sisestati käsitsi; fotod on ainult orienteerumiseks.</string>
+    <string name="doc_footer">Tehtud rakendusega Placeback. Arvud sisestati käsitsi; fotod on ainult orienteerumiseks.</string>
     <string name="doc_page">Lehekülg %1$d / %2$d</string>
     <string name="doc_reason_none">põhjust pole antud</string>
 

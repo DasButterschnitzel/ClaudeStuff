@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Handback" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Placeback" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/panel</item>
         <item name="colorPrimary">@color/ink</item>
         <item name="colorAccent">@color/marker</item>

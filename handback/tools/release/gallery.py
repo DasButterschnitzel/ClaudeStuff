@@ -66,7 +66,7 @@ a11y = "".join(
 ) or '<p class="missing">no accessibility captures yet: ./gradlew :app:testDebugUnitTest -Phandback.captureA11y=true</p>'
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Handback store package review</title>
+<title>Placeback store package review</title>
 <style>
 :root{{--ink:#172B30;--y:#F4C84C;--panel:#FAF5EA;--line:#e3dccb}}
 body{{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:#fff}}
@@ -90,7 +90,7 @@ figcaption{{font-size:11px;opacity:.75;margin-top:4px}}
 .missing{{background:#f3efe6;color:#8a7f66;border:1px dashed #cbbf9f;border-radius:8px;padding:30px 10px;text-align:center;font-size:12px}}
 .missing.feature{{width:480px}} .missing.promo{{width:160px}}
 </style></head><body>
-<header><img src="../store/icon.png" alt="Handback icon"><div><h1>Handback: store package review</h1>
+<header><img src="../store/icon.png" alt="Placeback icon"><div><h1>Placeback: store package review</h1>
 <p>Local review page. Screenshots are Robolectric native-graphics renders of the real Compose UI, not device captures.
 Translations are LLM output that no native speaker has reviewed. Nothing on this page has been uploaded.</p></div></header>
 <main>

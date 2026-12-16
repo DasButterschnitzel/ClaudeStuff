@@ -397,7 +397,7 @@
     <string name="help_close_body">Zaključite, ko je vse vrnjeno, ali zaključite z izjemami, ko pregledate, kaj manjka. Lokacijo shranite kot predlogo za naslednjič: štetje in opombe se začnejo znova.</string>
 
     <string name="privacy_page_title">Zasebnost</string>
-    <string name="privacy_page_body">Handback deluje v celoti v tem telefonu. Nima dovoljenja za internet, računa, oglasov, analitike ali sledenja.\n\nFotografije, ki jih izberete ali posnamete, se kopirajo v zasebno shrambo aplikacije. Podatki o lokaciji in fotoaparatu se ob shranjevanju fotografije odstranijo. Vaša izvirna fotografija se nikoli ne spremeni.\n\nNič ne zapusti telefona, razen če datoteko sami delite ali shranite. Pred deljenjem lahko zakrijete dele fotografij in si ogledate točno to, kar bo deljeno. Zasebne opombe nikoli niso vključene v deljene datoteke.\n\nPodatki aplikacije so izključeni iz varnostnega kopiranja v oblak in prenosa v drugo napravo. »Trajno izbriši« in »Izbriši vse podatke« odstranita podatke iz tega telefona. Kopije, ki ste jih že delili ali shranili drugje, so zunaj aplikacije in jih to ne zadeva.</string>
+    <string name="privacy_page_body">Placeback deluje v celoti v tem telefonu. Nima dovoljenja za internet, računa, oglasov, analitike ali sledenja.\n\nFotografije, ki jih izberete ali posnamete, se kopirajo v zasebno shrambo aplikacije. Podatki o lokaciji in fotoaparatu se ob shranjevanju fotografije odstranijo. Vaša izvirna fotografija se nikoli ne spremeni.\n\nNič ne zapusti telefona, razen če datoteko sami delite ali shranite. Pred deljenjem lahko zakrijete dele fotografij in si ogledate točno to, kar bo deljeno. Zasebne opombe nikoli niso vključene v deljene datoteke.\n\nPodatki aplikacije so izključeni iz varnostnega kopiranja v oblak in prenosa v drugo napravo. »Trajno izbriši« in »Izbriši vse podatke« odstranita podatke iz tega telefona. Kopije, ki ste jih že delili ali shranili drugje, so zunaj aplikacije in jih to ne zadeva.</string>
 
     <string name="licenses_title">Licence odprte kode</string>
 
@@ -429,7 +429,7 @@
     <string name="doc_note">Opomba: %1$s</string>
     <string name="doc_exceptions">Manjka ali ni mogoče</string>
     <string name="doc_host_review">Za preverjanje gostitelja</string>
-    <string name="doc_footer">Ustvarjeno z aplikacijo Handback. Števila so bila vnesena ročno; fotografije so samo za orientacijo.</string>
+    <string name="doc_footer">Ustvarjeno z aplikacijo Placeback. Števila so bila vnesena ročno; fotografije so samo za orientacijo.</string>
     <string name="doc_page">Stran %1$d od %2$d</string>
     <string name="doc_reason_none">razlog ni naveden</string>
 

@@ -1,4 +1,4 @@
-Hai preso in prestito una sala, un’aula o una casa vacanze per un giorno? Handback ti aiuta a lasciarla esattamente come l’hai trovata.
+Hai preso in prestito una sala, un’aula o una casa vacanze per un giorno? Placeback ti aiuta a lasciarla esattamente come l’hai trovata.
 
 Prima di spostare qualsiasi cosa, scatta una foto della stanza. Tocca le sedie, i cartelli, il tavolo e indica quanti sono e dove vanno rimessi. Aggiungi una seconda inquadratura e collega le stesse sedie invece di contarle due volte.
 
@@ -16,7 +16,7 @@ COSA PUOI FARE
 • Salvare un luogo come modello per la prossima volta, con i conteggi azzerati
 
 PRIVACY FIN DALLA PROGETTAZIONE
-Handback funziona offline. Non ha l’autorizzazione di accesso a Internet, nessun account, nessuna pubblicità, nessuna statistica di utilizzo e nessun tracciamento. Le foto restano nella memoria privata dell’app e nulla lascia il tuo telefono, a meno che non sia tu a condividerlo.
+Placeback funziona offline. Non ha l’autorizzazione di accesso a Internet, nessun account, nessuna pubblicità, nessuna statistica di utilizzo e nessun tracciamento. Le foto restano nella memoria privata dell’app e nulla lascia il tuo telefono, a meno che non sia tu a condividerlo.
 
 UN SOLO ACQUISTO
 Paghi una volta. Nessun abbonamento, nessun acquisto in-app, nessun credito.

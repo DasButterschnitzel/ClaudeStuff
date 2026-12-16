@@ -391,7 +391,7 @@
     <string name="help_close_body">Encerre quando estiver tudo no sítio, ou encerre com exceções depois de rever o que está em falta. Guarde o local como modelo para a próxima vez: as contagens e as notas começam do zero.</string>
 
     <string name="privacy_page_title">Privacidade</string>
-    <string name="privacy_page_body">O Handback funciona totalmente neste telemóvel. Não tem permissão de acesso à Internet, conta, publicidade, análises nem rastreio.\n\nAs fotos que escolhe ou tira são copiadas para o armazenamento privado da aplicação. Os dados de localização e da câmara são removidos quando uma foto é guardada. A sua foto original nunca é alterada.\n\nNada sai do telemóvel, a não ser que seja o utilizador a partilhar ou guardar um ficheiro. Antes de partilhar, pode tapar partes das fotos e pré-visualizar exatamente o que vai ser partilhado. As notas privadas nunca são incluídas nos ficheiros partilhados.\n\nOs dados da aplicação estão excluídos da cópia de segurança na nuvem e da transferência entre dispositivos. «Eliminar definitivamente» e «Eliminar todos os dados» removem os dados deste telemóvel. As cópias que já partilhou ou guardou noutro sítio estão fora da aplicação e não são afetadas.</string>
+    <string name="privacy_page_body">O Placeback funciona totalmente neste telemóvel. Não tem permissão de acesso à Internet, conta, publicidade, análises nem rastreio.\n\nAs fotos que escolhe ou tira são copiadas para o armazenamento privado da aplicação. Os dados de localização e da câmara são removidos quando uma foto é guardada. A sua foto original nunca é alterada.\n\nNada sai do telemóvel, a não ser que seja o utilizador a partilhar ou guardar um ficheiro. Antes de partilhar, pode tapar partes das fotos e pré-visualizar exatamente o que vai ser partilhado. As notas privadas nunca são incluídas nos ficheiros partilhados.\n\nOs dados da aplicação estão excluídos da cópia de segurança na nuvem e da transferência entre dispositivos. «Eliminar definitivamente» e «Eliminar todos os dados» removem os dados deste telemóvel. As cópias que já partilhou ou guardou noutro sítio estão fora da aplicação e não são afetadas.</string>
 
     <string name="licenses_title">Licenças de código aberto</string>
 
@@ -423,7 +423,7 @@
     <string name="doc_note">Nota: %1$s</string>
     <string name="doc_exceptions">Em falta ou não possível</string>
     <string name="doc_host_review">Para o proprietário verificar</string>
-    <string name="doc_footer">Feito com o Handback. As quantidades foram introduzidas à mão; as fotos servem apenas de orientação.</string>
+    <string name="doc_footer">Feito com o Placeback. As quantidades foram introduzidas à mão; as fotos servem apenas de orientação.</string>
     <string name="doc_page">Página %1$d de %2$d</string>
     <string name="doc_reason_none">nenhum motivo indicado</string>
 

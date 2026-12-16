@@ -16,4 +16,4 @@ Przed i po, wyrównane. Gotowe do przekazania.
 
 5
 00:00:22,000 --> 00:00:24,000
-Handback. Odłóż rzeczy na miejsce.
+Placeback. Odłóż rzeczy na miejsce.

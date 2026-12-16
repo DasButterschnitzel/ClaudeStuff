@@ -188,12 +188,12 @@ gate("promo_music_audition", "store", "UNTESTED", "evidence/artlist/comparison.m
 gate("market_check", "research", "PASS", ["docs/market/market-check.md", "evidence/market/"],
      "Desk research for DE + 2 markets from public Play listings. Not a survey, no audience result.")
 gate("name_clearance", "legal", "BLOCKED", ["docs/market/name-check.md", "evidence/market/"],
-     "Two Play apps already titled 'Handback' and pending HANDBACK trademark filings. Owner decision and legal advice needed; no clearance claimed.",
+     "Store name changed to 'Placeback' (2026-12-16) because two Play apps are titled 'Handback' and HANDBACK marks are pending. Placeback: no exact-title Play app in DE/US, 0 TMview records (2026-12-15), placeback.app/.de unregistered; trademark registers could not be re-queried on 2026-12-16. Not a clearance: legal advice needed; no clearance claimed.",
      risk="HIGH")
 
 # ---------- needs identity or authorization ----------
 gate("publisher_namespace", "release", "BLOCKED", "gradle.properties (handback.applicationId)",
-     "applicationId is the temporary dev.tmp.handback; set the verified publisher namespace before the first upload (permanent after that).")
+     "applicationId is the temporary dev.tmp.placeback; set the verified publisher namespace before the first upload (permanent after that).")
 gate("upload_signing", "release", "BLOCKED", "release/out/handback-release-UNSIGNED.aab",
      "No verified upload identity in approved secret storage. The release bundle is unsigned; the QA build uses the debug test key only.")
 gate("privacy_policy_hosting", "store", "BLOCKED", "store/privacy/index.html",
@@ -207,7 +207,7 @@ gate("youtube_upload", "store", "BLOCKED", "-", "Not authorized. The promo was n
 
 counts = {k: sum(1 for g in gates if g["status"] == k) for k in ("PASS", "FAIL", "BLOCKED", "UNTESTED")}
 out = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-       "product": "Handback (working title), applicationId dev.tmp.handback (temporary)",
+       "product": "Placeback (store name, not legally cleared), applicationId dev.tmp.placeback (temporary); code namespace dev.tmp.handback",
        "release_ready": False,
        "release_ready_reason": "Blocked by signing identity, publisher namespace, device testing, native review, name decision and authorization.",
        "counts": counts, "gates": gates}

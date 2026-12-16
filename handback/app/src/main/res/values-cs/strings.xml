@@ -397,7 +397,7 @@
     <string name="help_close_body">Uzavřete, až bude vše zpět, nebo uzavřete s výjimkami poté, co projdete, co chybí. Uložte místo jako šablonu na příště: počty a poznámky začnou znovu od nuly.</string>
 
     <string name="privacy_page_title">Ochrana soukromí</string>
-    <string name="privacy_page_body">Handback funguje celý v tomto telefonu. Nemá oprávnění k internetu, účet, reklamy, analytiku ani sledování.\n\nFotky, které vyberete nebo pořídíte, se zkopírují do soukromého úložiště aplikace. Poloha a údaje o fotoaparátu se při uložení fotky odstraní. Vaše původní fotka se nikdy nemění.\n\nNic neopustí telefon, pokud soubor sami nesdílíte nebo neuložíte. Před sdílením můžete části fotek začernit a zobrazit si přesně to, co bude sdíleno. Soukromé poznámky nejsou ve sdílených souborech nikdy zahrnuty.\n\nData aplikace jsou vyloučena ze zálohy do cloudu a z přenosu do jiného zařízení. „Trvale smazat“ a „Smazat všechna data“ odstraní data z tohoto telefonu. Kopie, které jste už sdíleli nebo uložili jinde, jsou mimo aplikaci a to je neovlivní.</string>
+    <string name="privacy_page_body">Placeback funguje celý v tomto telefonu. Nemá oprávnění k internetu, účet, reklamy, analytiku ani sledování.\n\nFotky, které vyberete nebo pořídíte, se zkopírují do soukromého úložiště aplikace. Poloha a údaje o fotoaparátu se při uložení fotky odstraní. Vaše původní fotka se nikdy nemění.\n\nNic neopustí telefon, pokud soubor sami nesdílíte nebo neuložíte. Před sdílením můžete části fotek začernit a zobrazit si přesně to, co bude sdíleno. Soukromé poznámky nejsou ve sdílených souborech nikdy zahrnuty.\n\nData aplikace jsou vyloučena ze zálohy do cloudu a z přenosu do jiného zařízení. „Trvale smazat“ a „Smazat všechna data“ odstraní data z tohoto telefonu. Kopie, které jste už sdíleli nebo uložili jinde, jsou mimo aplikaci a to je neovlivní.</string>
 
     <string name="licenses_title">Licence open source</string>
 
@@ -429,7 +429,7 @@
     <string name="doc_note">Poznámka: %1$s</string>
     <string name="doc_exceptions">Chybí nebo nelze</string>
     <string name="doc_host_review">Ke kontrole pronajímatelem</string>
-    <string name="doc_footer">Vytvořeno v aplikaci Handback. Počty byly zadány ručně; fotky slouží jen pro orientaci.</string>
+    <string name="doc_footer">Vytvořeno v aplikaci Placeback. Počty byly zadány ručně; fotky slouží jen pro orientaci.</string>
     <string name="doc_page">Strana %1$d z %2$d</string>
     <string name="doc_reason_none">důvod neuveden</string>
 

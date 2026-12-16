@@ -360,7 +360,7 @@
     <string name="help_close_title">Đóng và dùng lại</string>
     <string name="help_close_body">Đóng khi mọi thứ đã về chỗ, hoặc đóng kèm ngoại lệ sau khi xem lại những gì bị thiếu. Lưu địa điểm làm mẫu cho lần sau: số đếm và ghi chú sẽ bắt đầu lại từ đầu.</string>
     <string name="privacy_page_title">Quyền riêng tư</string>
-    <string name="privacy_page_body">Handback hoạt động hoàn toàn trên điện thoại này. Ứng dụng không có quyền truy cập internet, không tài khoản, không quảng cáo, không phân tích và không theo dõi.\n\nẢnh bạn chọn hoặc chụp được sao chép vào bộ nhớ riêng của ứng dụng. Thông tin vị trí và máy ảnh được xóa khi lưu ảnh. Ảnh gốc của bạn không bao giờ bị thay đổi.\n\nKhông có gì rời khỏi điện thoại trừ khi bạn tự chia sẻ hoặc lưu một tệp. Trước khi chia sẻ, bạn có thể che đen một phần ảnh và xem trước chính xác những gì sẽ được chia sẻ. Ghi chú riêng tư không bao giờ có trong tệp chia sẻ.\n\nDữ liệu của ứng dụng không được đưa vào bản sao lưu đám mây hay khi chuyển sang thiết bị khác. “Xóa vĩnh viễn” và “Xóa mọi dữ liệu” sẽ xóa dữ liệu khỏi điện thoại này. Các bản bạn đã chia sẻ hoặc lưu ở nơi khác nằm ngoài ứng dụng và không bị ảnh hưởng.</string>
+    <string name="privacy_page_body">Placeback hoạt động hoàn toàn trên điện thoại này. Ứng dụng không có quyền truy cập internet, không tài khoản, không quảng cáo, không phân tích và không theo dõi.\n\nẢnh bạn chọn hoặc chụp được sao chép vào bộ nhớ riêng của ứng dụng. Thông tin vị trí và máy ảnh được xóa khi lưu ảnh. Ảnh gốc của bạn không bao giờ bị thay đổi.\n\nKhông có gì rời khỏi điện thoại trừ khi bạn tự chia sẻ hoặc lưu một tệp. Trước khi chia sẻ, bạn có thể che đen một phần ảnh và xem trước chính xác những gì sẽ được chia sẻ. Ghi chú riêng tư không bao giờ có trong tệp chia sẻ.\n\nDữ liệu của ứng dụng không được đưa vào bản sao lưu đám mây hay khi chuyển sang thiết bị khác. “Xóa vĩnh viễn” và “Xóa mọi dữ liệu” sẽ xóa dữ liệu khỏi điện thoại này. Các bản bạn đã chia sẻ hoặc lưu ở nơi khác nằm ngoài ứng dụng và không bị ảnh hưởng.</string>
     <string name="licenses_title">Giấy phép nguồn mở</string>
     <string name="example_title">Mẫu thử: hội trường cộng đồng</string>
     <string name="example_room">Hội trường</string>
@@ -389,7 +389,7 @@
     <string name="doc_note">Ghi chú: %1$s</string>
     <string name="doc_exceptions">Bị thiếu hoặc không thể làm</string>
     <string name="doc_host_review">Để bên cho mượn kiểm tra</string>
-    <string name="doc_footer">Tạo bằng Handback. Số lượng được nhập bằng tay; ảnh chỉ để tham khảo vị trí.</string>
+    <string name="doc_footer">Tạo bằng Placeback. Số lượng được nhập bằng tay; ảnh chỉ để tham khảo vị trí.</string>
     <string name="doc_page">Trang %1$d/%2$d</string>
     <string name="doc_reason_none">không ghi lý do</string>
     <string name="cd_marker">#%1$d %2$s, %3$s</string>

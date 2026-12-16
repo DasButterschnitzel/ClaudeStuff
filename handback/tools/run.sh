@@ -68,7 +68,7 @@ offline_install_test() {
     log "device found: install QA build, cut network, launch, open the example, close"
     adb install -r "$OUT/handback-qa-TEST-SIGNED.apk"
     adb shell svc wifi disable; adb shell svc data disable
-    adb shell am start -W -n dev.tmp.handback.qa/dev.tmp.handback.MainActivity | tee "$EVID/release/device-launch.txt"
+    adb shell am start -W -n "$(sed -n "s/^handback.applicationId=//p" gradle.properties).qa/dev.tmp.handback.MainActivity" | tee "$EVID/release/device-launch.txt"
     adb shell svc wifi enable; adb shell svc data enable
   else
     echo '{"gate":"offline_install_device","status":"BLOCKED","reason":"no adb device and no KVM for an emulator in this environment"}' > "$EVID/release/offline-device.json"

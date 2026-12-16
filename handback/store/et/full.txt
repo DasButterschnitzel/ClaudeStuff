@@ -1,4 +1,4 @@
-Laenasid päevaks saali, klassiruumi või puhkusekorteri? Handback aitab sul jätta selle täpselt selliseks, nagu see oli.
+Laenasid päevaks saali, klassiruumi või puhkusekorteri? Placeback aitab sul jätta selle täpselt selliseks, nagu see oli.
 
 Enne kui midagi liigutad, tee ruumist foto. Puuduta toole, silte ja lauda ning ütle, mitu neid on ja kuhu need tagasi lähevad. Lisa teine vaatenurk ja seo samad toolid, selle asemel et neid kaks korda loendada.
 
@@ -16,7 +16,7 @@ MIDA SAAD TEHA
 • Salvestada koht järgmiseks korraks mallina, värskete loendustega
 
 PRIVAATNE ALGUSEST PEALE
-Handback töötab võrguühenduseta. Rakendusel pole internetiluba, kontot, reklaame, analüütikat ega jälgimist. Fotod jäävad rakenduse privaatsesse salvestusruumi ja midagi ei lahku su telefonist, kui sa seda ise ei jaga.
+Placeback töötab võrguühenduseta. Rakendusel pole internetiluba, kontot, reklaame, analüütikat ega jälgimist. Fotod jäävad rakenduse privaatsesse salvestusruumi ja midagi ei lahku su telefonist, kui sa seda ise ei jaga.
 
 ÜKS OST
 Maksad ühe korra. Tellimust pole, rakendusesiseseid oste pole, krediite pole.
