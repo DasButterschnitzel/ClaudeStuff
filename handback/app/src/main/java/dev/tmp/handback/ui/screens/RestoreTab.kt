@@ -166,8 +166,8 @@ fun QuickCount(vm: JobViewModel, item: Item, closed: Boolean) {
     val cd = stringResource(R.string.plus_one_cd, item.label)
     if (item.kind == ItemKind.TASK) {
         Button(onClick = { vm.run(msg(R.string.returned_snack, item.number, item.label, undo = true)) { e, d -> e.returnOne(d.state, item.id) } },
-            // Capped width: long labels (am, bn, ...) wrap inside the button instead of squeezing the item name.
-            enabled = !closed, modifier = Modifier.sizeIn(minHeight = dimens.touch, maxWidth = 148.dp),
+            // ItemLine moves a wide button below the name instead of squeezing it.
+            enabled = !closed, modifier = Modifier.sizeIn(minHeight = dimens.touch),
             colors = ButtonDefaults.buttonColors(containerColor = Brand.Marker, contentColor = Brand.Ink)) {
             Text(stringResource(R.string.task_done), textAlign = TextAlign.Center)
         }

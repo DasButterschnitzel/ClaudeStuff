@@ -280,26 +280,51 @@ fun MarkTab(vm: JobViewModel, doc: JobDoc, nav: Navigator) {
 @Composable
 fun ItemLine(s: JobState, item: Item, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
     val ctx = LocalContext.current
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = onClick).padding(vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        NumberBadge(item)
-        RowGap(12)
-        Column(Modifier.weight(1f)) {
-            Text(item.label, style = MaterialTheme.typography.titleMedium)
-            val counts = if (item.kind == ItemKind.TASK) stringResource(
-                when { item.counts.returned > 0 -> R.string.counts_task_done; item.counts.blocked > 0 -> R.string.counts_task_blocked; else -> R.string.counts_task_open }
-            ) else stringResource(R.string.counts_back, item.counts.returned, item.counts.required) +
-                if (item.counts.blocked > 0) " · " + pluralStringResource(R.plurals.missing_count, item.counts.blocked, item.counts.blocked) else ""
-            Text(counts, style = MaterialTheme.typography.bodyMedium,
-                color = if (item.counts.blocked > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-            val where = listOfNotNull(placeName(s, item, ctx).takeIf { item.kind == ItemKind.PHYSICAL }, item.destNote.takeIf { it.isNotBlank() }).joinToString(" · ")
-            if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (item.sourceNote.isNotBlank()) Text(stringResource(R.string.now_at, item.sourceNote), style = MaterialTheme.typography.bodySmall)
-            if (item.boxNote.isNotBlank()) Text(stringResource(R.string.in_box, item.boxNote), style = MaterialTheme.typography.bodySmall)
+    val main: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            NumberBadge(item)
+            RowGap(12)
+            Column {
+                Text(item.label, style = MaterialTheme.typography.titleMedium)
+                val counts = if (item.kind == ItemKind.TASK) stringResource(
+                    when { item.counts.returned > 0 -> R.string.counts_task_done; item.counts.blocked > 0 -> R.string.counts_task_blocked; else -> R.string.counts_task_open }
+                ) else stringResource(R.string.counts_back, item.counts.returned, item.counts.required) +
+                    if (item.counts.blocked > 0) " · " + pluralStringResource(R.plurals.missing_count, item.counts.blocked, item.counts.blocked) else ""
+                Text(counts, style = MaterialTheme.typography.bodyMedium,
+                    color = if (item.counts.blocked > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                val where = listOfNotNull(placeName(s, item, ctx).takeIf { item.kind == ItemKind.PHYSICAL }, item.destNote.takeIf { it.isNotBlank() }).joinToString(" · ")
+                if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (item.sourceNote.isNotBlank()) Text(stringResource(R.string.now_at, item.sourceNote), style = MaterialTheme.typography.bodySmall)
+                if (item.boxNote.isNotBlank()) Text(stringResource(R.string.in_box, item.boxNote), style = MaterialTheme.typography.bodySmall)
+            }
         }
-        trailing?.invoke()
+    }
+    val gap = with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.roundToPx() }
+    // The action sits beside the text while it needs at most 40 % of the row; a wider one (a long "Mark done" in
+    // de, ka, el, hy, ...) goes below the text, end-aligned, so the name keeps the full width and no word is split.
+    androidx.compose.ui.layout.Layout(
+        content = { main(); if (trailing != null) Box { trailing() } },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = onClick).padding(vertical = 6.dp),
+    ) { ms, c ->
+        val w = c.maxWidth
+        val loose = c.copy(minWidth = 0, minHeight = 0)
+        if (ms.size < 2) {
+            val m = ms[0].measure(loose)
+            val h = maxOf(m.height, c.minHeight)
+            return@Layout layout(w, h) { m.placeRelative(0, (h - m.height) / 2) }
+        }
+        val beside = ms[1].maxIntrinsicWidth(c.maxHeight) <= w * 0.4f
+        if (beside) {
+            val t = ms[1].measure(loose.copy(maxWidth = (w * 0.4f).toInt()))
+            val m = ms[0].measure(loose.copy(maxWidth = (w - t.width - gap).coerceAtLeast(0)))
+            val h = maxOf(m.height, t.height, c.minHeight)
+            layout(w, h) { m.placeRelative(0, (h - m.height) / 2); t.placeRelative(w - t.width, (h - t.height) / 2) }
+        } else {
+            val m = ms[0].measure(loose)
+            val t = ms[1].measure(loose)
+            val h = maxOf(m.height + gap + t.height, c.minHeight)
+            layout(w, h) { m.placeRelative(0, 0); t.placeRelative(w - t.width, m.height + gap) }
+        }
     }
 }
 

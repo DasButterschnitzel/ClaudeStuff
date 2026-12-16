@@ -116,7 +116,7 @@ tc_missing = [p for p in plays if p not in tc or tc[p]["unchecked"] or tc[p]["ca
 tc_bad = {p: sum(len(v) for v in tc[p]["issues"].values()) for p in plays if p in tc and tc[p]["issues"]}
 gate("store_text_layout", "store", "PASS" if not tc_missing and not tc_bad else "FAIL", "evidence/store/text-checks.json",
      f"{len(plays) - len(tc_missing)}/{len(plays)} locales: every store and promo capture checked on the Compose semantics tree for words "
-     "broken across lines and lines wider than their box; " + (f"issues in {len(tc_bad)} locale(s): {dict(list(tc_bad.items())[:8])}" if tc_bad else "0 issues")
+     "broken across lines and LTR lines wider than their box (RTL widths are not measurable under Robolectric); " + (f"issues in {len(tc_bad)} locale(s): {dict(list(tc_bad.items())[:8])}" if tc_bad else "0 issues")
      + (f"; not checked: {tc_missing[:8]}" if tc_missing else "") + ". Robolectric fonts, not a device.")
 
 pf = {r["play"]: r for r in (load("evidence/store/promo-final.json") or [])}
@@ -145,27 +145,23 @@ if r:
          "Nobody has read the Artlist license terms against Play listing / YouTube use for this product. No legal clearance is claimed.", risk="MEDIUM")
 
 a11y = sorted((ROOT / "evidence/a11y").glob("*.json"))
-a11y = [p for p in a11y if p.name != "reviewed-exceptions.json"]
 if a11y:
-    exc = json.loads((ROOT / "evidence/a11y/reviewed-exceptions.json").read_text())["exceptions"] \
-        if (ROOT / "evidence/a11y/reviewed-exceptions.json").exists() else []
-    open_err, excused, tapc, textc, cfgs = [], 0, 0, 0, []
+    open_err, rtl_info, tapc, textc, cfgs = [], 0, 0, 0, []
     for p in a11y:
         d = json.loads(p.read_text()); cfgs.append(d["config"])
         for scr, arr in d["screens"].items():
             tapc += arr[0]["tappable"]; textc += arr[0]["textNodes"]
             for f in arr[1:]:
-                if f["type"] != "ERROR":
-                    continue
-                if any(e["config"] == d["config"] and e["check"] == f["check"] and scr in e["screens"] for e in exc):
-                    excused += 1
-                else:
+                if f["type"] == "ERROR":
                     open_err.append(f"{d['config']}/{scr}: {f['check']} {f['text'][:30]}")
+                elif f["check"] == "RtlWidthUnverified":
+                    rtl_info += 1
     gate("accessibility_automated", "accessibility", "PASS" if not open_err else "FAIL",
-         ["evidence/a11y/<config>.json", "evidence/a11y/<config>/*.png", "evidence/a11y/reviewed-exceptions.json"],
+         ["evidence/a11y/<config>.json", "evidence/a11y/<config>-sheet.jpg"],
          f"{len(cfgs)} configs ({', '.join(cfgs)}), {tapc} on-screen tappable elements and {textc} text nodes checked on the Compose "
-         f"semantics tree: touch target 48 dp, label, clipping, contrast. {len(open_err)} open errors, {excused} reviewed exceptions. "
-         "Robolectric, not TalkBack on a device." + (f" Open: {open_err[:6]}" if open_err else ""))
+         f"semantics tree: touch target 48 dp, label, words broken across lines, clipping, contrast. {len(open_err)} errors. "
+         f"{rtl_info} RTL texts whose width Robolectric cannot measure (line positions come back in 128 px steps) are left "
+         "for the device check. Robolectric, not TalkBack on a device." + (f" Open: {open_err[:6]}" if open_err else ""))
 
 # ---------- not possible here: no device ----------
 for gid, what in [("device_install", "Install the test-signed QA APK and the bundle-derived APKs on a phone and a tablet"),

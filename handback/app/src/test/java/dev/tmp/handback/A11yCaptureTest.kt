@@ -140,13 +140,15 @@ class A11yCaptureTest(private val name: String, private val qualifiers: String, 
                     texts++
                     // didOverflowWidth compares the paragraph laid out at the max constraint with the node's own width,
                     // so it is true for most short texts; compare the real line widths instead.
-                    val lineTooWide = (0 until r.lineCount).any { r.getLineRight(it) - r.getLineLeft(it) > r.size.width + 1f }
+                    val lineTooWide = CaptureSupport.lineTooWide(r)
                     if (lineTooWide || r.didOverflowHeight) {
                         val ell = r.lineCount > 0 && r.isLineEllipsized(r.lineCount - 1)
                         finding(if (ell) "INFO" else "ERROR", if (ell) "TextEllipsized" else "TextClipped",
                             if (ell) "text shortened with an ellipsis" else "text cut off (line wider than its box or lines below it)", n)
                     } else if (r.lineCount > 0 && r.isLineEllipsized(r.lineCount - 1)) {
                         finding("INFO", "TextEllipsized", "text shortened with an ellipsis", n)
+                    } else if (CaptureSupport.rtlWidthUnverified(r)) {
+                        finding("INFO", "RtlWidthUnverified", "RTL line metrics are unreliable under Robolectric; check this text on a device", n)
                     }
                     // A line that ends between two letters of the same word (no hyphenation is enabled in the app).
                     // Only for scripts that separate words with spaces; CJK, Thai, Lao, Khmer, Myanmar break anywhere.

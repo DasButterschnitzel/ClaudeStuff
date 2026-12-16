@@ -30,6 +30,32 @@ object CaptureSupport {
     /** A letter, or a combining mark / vowel sign that belongs to the letter before it. */
     private fun wordChar(c: Char) = c.isLetter() || Character.getType(c).let { it == Character.NON_SPACING_MARK.toInt() || it == Character.COMBINING_SPACING_MARK.toInt() } || c == '\u200D' || c == '\u200C'
 
+    /**
+     * Width of a line from its characters' boxes. getLineLeft/getLineRight are not reliable for RTL lines under
+     * Robolectric (they come back as multiples of 128 px), the per-character boxes are.
+     */
+    fun lineExtent(r: androidx.compose.ui.text.TextLayoutResult, line: Int): Float {
+        val start = r.getLineStart(line); val end = r.getLineEnd(line, visibleEnd = true)
+        var lo = Float.MAX_VALUE; var hi = -Float.MAX_VALUE
+        for (i in start until end) { val b = r.getBoundingBox(i); if (b.width > 0f) { lo = minOf(lo, b.left); hi = maxOf(hi, b.right) } }
+        return if (hi > lo) hi - lo else 0f
+    }
+
+    private fun rtl(r: androidx.compose.ui.text.TextLayoutResult, line: Int) =
+        r.getParagraphDirection(r.getLineStart(line)) == androidx.compose.ui.text.style.ResolvedTextDirection.Rtl
+
+    /**
+     * True when an LTR line of [r] is wider than its box. RTL lines are left out: under Robolectric their positions
+     * come back as multiples of 128 px (line bounds and character boxes alike) while the pixels show the text whole,
+     * so their width cannot be checked here. See [rtlWidthUnverified].
+     */
+    fun lineTooWide(r: androidx.compose.ui.text.TextLayoutResult): Boolean =
+        (0 until r.lineCount).any { !rtl(r, it) && lineExtent(r, it) > r.size.width + 1f }
+
+    /** RTL lines whose reported width exceeds the box: not checkable under Robolectric, to be checked on a device. */
+    fun rtlWidthUnverified(r: androidx.compose.ui.text.TextLayoutResult): Boolean =
+        (0 until r.lineCount).any { rtl(r, it) && lineExtent(r, it) > r.size.width + 1f }
+
     /** Line breaks inside a word, for scripts that separate words with spaces (no hyphenation is enabled in the app). */
     fun brokenWords(r: androidx.compose.ui.text.TextLayoutResult): List<String> {
         val raw = r.layoutInput.text.text
@@ -55,10 +81,13 @@ object CaptureSupport {
                 val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
                 c[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(results)
                 results.firstOrNull()?.let { r ->
-                    brokenWords(r).forEach { out += "WordBroken: $it" }
+                    val b = n.boundsInWindow
+                    val at = "@${b.left.toInt()},${b.top.toInt()},${b.right.toInt()},${b.bottom.toInt()}"
+                    brokenWords(r).forEach { out += "WordBroken: $it $at" }
                     val ell = r.lineCount > 0 && r.isLineEllipsized(r.lineCount - 1)
-                    if (!ell && (0 until r.lineCount).any { r.getLineRight(it) - r.getLineLeft(it) > r.size.width + 1f })
-                        out += "TextClipped: ${r.layoutInput.text.text.take(40)}"
+                    val widest = (0 until r.lineCount).maxOfOrNull { lineExtent(r, it) } ?: 0f
+                    if (!ell && lineTooWide(r))
+                        out += "TextClipped: ${r.layoutInput.text.text.take(40)} line=${"%.1f".format(java.util.Locale.ROOT, widest)} box=${r.size.width} $at"
                 }
             }
             n.children.forEach { visit(it) }
