@@ -435,4 +435,56 @@
     <string name="error_generic">Alguna cosa no ha anat bé. No s’ha canviat res.</string>
     <string name="error_closed">Aquest projecte està tancat. Torna’l a obrir per fer-hi canvis.</string>
     <string name="error_not_enough">Disponibles: només %1$d.</string>
+    <string name="detect_action">Troba elements</string>
+    <string name="detect_title">Elements trobats a la foto</string>
+    <string name="detect_running">S\'estan cercant elements…</string>
+    <string name="detect_hint">Suggeriments de l\'aplicació. Comprova els números: les coses amagades darrere d\'altres sovint no es detecten.</string>
+    <string name="detect_none">No s\'ha trobat cap element conegut. Toca la foto per marcar les coses tu mateix.</string>
+    <string name="detect_unavailable">La detecció automàtica no està disponible en aquest dispositiu. Toca la foto per marcar les coses tu mateix.</string>
+    <string name="suggest_title">Suggeriments de la foto de després</string>
+    <string name="suggest_running">S\'estan comparant les fotos…</string>
+    <string name="suggest_aligned">Les fotos s\'han alineat automàticament. Verd: elements vistos. Groc: llocs que semblen diferents.</string>
+    <string name="suggest_not_aligned">No s\'han pogut alinear les fotos automàticament. Fes la foto de després des del mateix lloc que la de referència.</string>
+    <string name="suggest_seen">uns %1$d de %2$d tornats al seu lloc</string>
+    <string name="suggest_fewer">només uns %1$d de %2$d visibles, %3$d marcats com a tornats</string>
+    <string name="suggest_unchanged">sembla sense canvis</string>
+    <string name="suggest_changed">sembla diferent</string>
+    <string name="suggest_nothing">No hi ha suggeriments per a aquesta foto.</string>
+    <string name="suggest_disclaimer">Són estimacions a partir de les fotos. Els recomptes només canvien quan toques Aplica.</string>
+    <string name="compare_suggest">Suggeriments</string>
+    <string name="det_chair">Cadires</string>
+    <string name="det_bench">Bancs</string>
+    <string name="det_couch">Sofàs</string>
+    <string name="det_dining_table">Taules</string>
+    <string name="det_bed">Llits</string>
+    <string name="det_potted_plant">Plantes</string>
+    <string name="det_tv">Televisors</string>
+    <string name="det_laptop">Portàtils</string>
+    <string name="det_keyboard">Teclats</string>
+    <string name="det_clock">Rellotges</string>
+    <string name="det_vase">Gerros</string>
+    <string name="det_book">Llibres</string>
+    <string name="det_bottle">Ampolles</string>
+    <string name="det_wine_glass">Copes</string>
+    <string name="det_cup">Tasses</string>
+    <string name="det_bowl">Bols</string>
+    <string name="det_microwave">Microones</string>
+    <string name="det_suitcase">Maletes</string>
+    <string name="det_backpack">Motxilles</string>
+    <string name="det_umbrella">Paraigües</string>
+    <plurals name="detect_add">
+        <item quantity="one">Afegeix %d element</item>
+        <item quantity="many">Afegeix %d elements</item>
+        <item quantity="other">Afegeix %d elements</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d lloc sembla diferent</item>
+        <item quantity="many">%d llocs semblen diferents</item>
+        <item quantity="other">%d llocs semblen diferents</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Aplica %d</item>
+        <item quantity="many">Aplica %d</item>
+        <item quantity="other">Aplica %d</item>
+    </plurals>
 </resources>

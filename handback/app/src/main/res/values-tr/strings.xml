@@ -406,4 +406,53 @@
     <string name="error_generic">Bir sorun oluştu. Hiçbir şey değişmedi.</string>
     <string name="error_closed">Bu iş kapatıldı. Değişiklik yapmak için yeniden açın.</string>
     <string name="error_not_enough">Yalnızca %1$d tane var.</string>
+    <string name="detect_action">Öğeleri bul</string>
+    <string name="detect_title">Fotoğrafta bulunan öğeler</string>
+    <string name="detect_running">Öğeler aranıyor…</string>
+    <string name="detect_hint">Uygulamadan öneriler. Sayıları kontrol edin: başka şeylerin arkasında kalan öğeler çoğu zaman gözden kaçar.</string>
+    <string name="detect_none">Bilinen öğe bulunamadı. Kendiniz işaretlemek için fotoğrafa dokunun.</string>
+    <string name="detect_unavailable">Otomatik algılama bu cihazda kullanılamıyor. Kendiniz işaretlemek için fotoğrafa dokunun.</string>
+    <string name="suggest_title">Sonraki fotoğraftan öneriler</string>
+    <string name="suggest_running">Fotoğraflar karşılaştırılıyor…</string>
+    <string name="suggest_aligned">Fotoğraflar otomatik hizalandı. Yeşil: görülen öğeler. Sarı: farklı görünen yerler.</string>
+    <string name="suggest_not_aligned">Fotoğraflar otomatik hizalanamadı. Sonraki fotoğrafı referans fotoğrafla aynı yerden çekin.</string>
+    <string name="suggest_seen">%2$d öğeden yaklaşık %1$d tanesi yerine döndü</string>
+    <string name="suggest_fewer">%2$d öğeden yalnızca yaklaşık %1$d tanesi görünüyor, %3$d tanesi yerine döndü olarak işaretlendi</string>
+    <string name="suggest_unchanged">değişmemiş görünüyor</string>
+    <string name="suggest_changed">farklı görünüyor</string>
+    <string name="suggest_nothing">Bu fotoğraf için öneri yok.</string>
+    <string name="suggest_disclaimer">Bunlar fotoğraflara dayalı tahminlerdir. Sayılar yalnızca Uygula\'ya dokunduğunuzda değişir.</string>
+    <string name="compare_suggest">Öneriler</string>
+    <string name="det_chair">Sandalyeler</string>
+    <string name="det_bench">Banklar</string>
+    <string name="det_couch">Koltuklar</string>
+    <string name="det_dining_table">Masalar</string>
+    <string name="det_bed">Yataklar</string>
+    <string name="det_potted_plant">Bitkiler</string>
+    <string name="det_tv">Televizyonlar</string>
+    <string name="det_laptop">Dizüstü bilgisayarlar</string>
+    <string name="det_keyboard">Klavyeler</string>
+    <string name="det_clock">Saatler</string>
+    <string name="det_vase">Vazolar</string>
+    <string name="det_book">Kitaplar</string>
+    <string name="det_bottle">Şişeler</string>
+    <string name="det_wine_glass">Bardaklar</string>
+    <string name="det_cup">Fincanlar</string>
+    <string name="det_bowl">Kaseler</string>
+    <string name="det_microwave">Mikrodalga fırınlar</string>
+    <string name="det_suitcase">Bavullar</string>
+    <string name="det_backpack">Sırt çantaları</string>
+    <string name="det_umbrella">Şemsiyeler</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d öğe ekle</item>
+        <item quantity="other">%d öğe ekle</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d yer farklı görünüyor</item>
+        <item quantity="other">%d yer farklı görünüyor</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d uygula</item>
+        <item quantity="other">%d uygula</item>
+    </plurals>
 </resources>

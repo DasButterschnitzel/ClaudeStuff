@@ -451,4 +451,53 @@
     <string name="error_generic">ஏதோ தவறு நடந்தது. எதுவும் மாற்றப்படவில்லை.</string>
     <string name="error_closed">இந்த வேலை மூடப்பட்டுள்ளது. மாற்றங்கள் செய்ய அதை மீண்டும் திறக்கவும்.</string>
     <string name="error_not_enough">%1$d மட்டுமே உள்ளன.</string>
+    <string name="detect_action">உருப்படிகளைக் கண்டறி</string>
+    <string name="detect_title">படத்தில் கண்டறிந்த உருப்படிகள்</string>
+    <string name="detect_running">உருப்படிகளைத் தேடுகிறது…</string>
+    <string name="detect_hint">ஆப்ஸின் பரிந்துரைகள். எண்ணிக்கையைச் சரிபார்க்கவும்: மற்றவற்றின் பின்னால் மறைந்திருப்பவை பெரும்பாலும் தவறவிடப்படும்.</string>
+    <string name="detect_none">அறியப்பட்ட உருப்படிகள் எதுவும் கிடைக்கவில்லை. நீங்களே குறிக்க படத்தைத் தட்டவும்.</string>
+    <string name="detect_unavailable">இந்தச் சாதனத்தில் தானியங்கு கண்டறிதல் இல்லை. நீங்களே குறிக்க படத்தைத் தட்டவும்.</string>
+    <string name="suggest_title">பிந்தைய படத்திலிருந்து பரிந்துரைகள்</string>
+    <string name="suggest_running">படங்களை ஒப்பிடுகிறது…</string>
+    <string name="suggest_aligned">படங்கள் தானாகவே சீரமைக்கப்பட்டன. பச்சை: பார்த்த உருப்படிகள். மஞ்சள்: வித்தியாசமாகத் தெரியும் இடங்கள்.</string>
+    <string name="suggest_not_aligned">படங்களைத் தானாகச் சீரமைக்க முடியவில்லை. குறிப்புப் படம் எடுத்த அதே இடத்திலிருந்து பிந்தைய படத்தை எடுக்கவும்.</string>
+    <string name="suggest_seen">%2$d இல் சுமார் %1$d திரும்பியுள்ளன</string>
+    <string name="suggest_fewer">%2$d இல் சுமார் %1$d மட்டுமே தெரிகின்றன, %3$d திரும்பியதாகக் குறிக்கப்பட்டுள்ளன</string>
+    <string name="suggest_unchanged">மாற்றமில்லை போலத் தெரிகிறது</string>
+    <string name="suggest_changed">வித்தியாசமாகத் தெரிகிறது</string>
+    <string name="suggest_nothing">இந்தப் படத்திற்குப் பரிந்துரைகள் இல்லை.</string>
+    <string name="suggest_disclaimer">இவை படங்களின் அடிப்படையிலான மதிப்பீடுகள். பயன்படுத்து என்பதைத் தட்டும்போது மட்டுமே எண்ணிக்கை மாறும்.</string>
+    <string name="compare_suggest">பரிந்துரைகள்</string>
+    <string name="det_chair">நாற்காலிகள்</string>
+    <string name="det_bench">பெஞ்சுகள்</string>
+    <string name="det_couch">சோபாக்கள்</string>
+    <string name="det_dining_table">மேசைகள்</string>
+    <string name="det_bed">படுக்கைகள்</string>
+    <string name="det_potted_plant">செடிகள்</string>
+    <string name="det_tv">டிவிகள்</string>
+    <string name="det_laptop">லேப்டாப்கள்</string>
+    <string name="det_keyboard">கீபோர்டுகள்</string>
+    <string name="det_clock">கடிகாரங்கள்</string>
+    <string name="det_vase">பூஜாடிகள்</string>
+    <string name="det_book">புத்தகங்கள்</string>
+    <string name="det_bottle">பாட்டில்கள்</string>
+    <string name="det_wine_glass">கண்ணாடிக் குவளைகள்</string>
+    <string name="det_cup">கோப்பைகள்</string>
+    <string name="det_bowl">கிண்ணங்கள்</string>
+    <string name="det_microwave">மைக்ரோவேவ்கள்</string>
+    <string name="det_suitcase">சூட்கேஸ்கள்</string>
+    <string name="det_backpack">முதுகுப்பைகள்</string>
+    <string name="det_umbrella">குடைகள்</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d உருப்படியைச் சேர்</item>
+        <item quantity="other">%d உருப்படிகளைச் சேர்</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d இடம் வித்தியாசமாகத் தெரிகிறது</item>
+        <item quantity="other">%d இடங்கள் வித்தியாசமாகத் தெரிகின்றன</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d பயன்படுத்து</item>
+        <item quantity="other">%d பயன்படுத்து</item>
+    </plurals>
 </resources>

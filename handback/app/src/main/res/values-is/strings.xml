@@ -427,4 +427,53 @@
     <string name="error_generic">Eitthvað fór úrskeiðis. Engu var breytt.</string>
     <string name="error_closed">Þessu verkefni er lokað. Opnaðu það aftur til að gera breytingar.</string>
     <string name="error_not_enough">Aðeins %1$d tiltæk.</string>
+    <string name="detect_action">Finna hluti</string>
+    <string name="detect_title">Hlutir sem fundust á myndinni</string>
+    <string name="detect_running">Leita að hlutum…</string>
+    <string name="detect_hint">Tillögur frá forritinu. Athugaðu tölurnar: hlutir sem eru faldir á bak við aðra gleymast oft.</string>
+    <string name="detect_none">Engir þekktir hlutir fundust. Ýttu á myndina til að merkja hlutina handvirkt.</string>
+    <string name="detect_unavailable">Sjálfvirk greining er ekki í boði á þessu tæki. Ýttu á myndina til að merkja hlutina handvirkt.</string>
+    <string name="suggest_title">Tillögur frá eftirmyndinni</string>
+    <string name="suggest_running">Ber saman myndir…</string>
+    <string name="suggest_aligned">Myndirnar voru samstilltar sjálfkrafa. Grænt: hlutir sem sáust. Gult: staðir sem líta öðruvísi út.</string>
+    <string name="suggest_not_aligned">Ekki tókst að samstilla myndirnar sjálfkrafa. Taktu eftirmyndina á sama stað og viðmiðunarmyndina.</string>
+    <string name="suggest_seen">um %1$d af %2$d komnir aftur</string>
+    <string name="suggest_fewer">aðeins um %1$d af %2$d sjáanlegir, %3$d merktir sem komnir aftur</string>
+    <string name="suggest_unchanged">lítur eins út</string>
+    <string name="suggest_changed">lítur öðruvísi út</string>
+    <string name="suggest_nothing">Engar tillögur fyrir þessa mynd.</string>
+    <string name="suggest_disclaimer">Þetta eru áætlanir út frá myndunum. Tölurnar breytast aðeins þegar þú ýtir á Nota.</string>
+    <string name="compare_suggest">Tillögur</string>
+    <string name="det_chair">Stólar</string>
+    <string name="det_bench">Bekkir</string>
+    <string name="det_couch">Sófar</string>
+    <string name="det_dining_table">Borð</string>
+    <string name="det_bed">Rúm</string>
+    <string name="det_potted_plant">Plöntur</string>
+    <string name="det_tv">Sjónvörp</string>
+    <string name="det_laptop">Fartölvur</string>
+    <string name="det_keyboard">Lyklaborð</string>
+    <string name="det_clock">Klukkur</string>
+    <string name="det_vase">Vasar</string>
+    <string name="det_book">Bækur</string>
+    <string name="det_bottle">Flöskur</string>
+    <string name="det_wine_glass">Glös</string>
+    <string name="det_cup">Bollar</string>
+    <string name="det_bowl">Skálar</string>
+    <string name="det_microwave">Örbylgjuofnar</string>
+    <string name="det_suitcase">Ferðatöskur</string>
+    <string name="det_backpack">Bakpokar</string>
+    <string name="det_umbrella">Regnhlífar</string>
+    <plurals name="detect_add">
+        <item quantity="one">Bæta við %d hlut</item>
+        <item quantity="other">Bæta við %d hlutum</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d staður lítur öðruvísi út</item>
+        <item quantity="other">%d staðir líta öðruvísi út</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Nota %d</item>
+        <item quantity="other">Nota %d</item>
+    </plurals>
 </resources>

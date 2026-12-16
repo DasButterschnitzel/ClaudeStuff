@@ -4,116 +4,116 @@
  "warnings": [],
  "app": {
   "af": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "sq": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "am": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "ar": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "hy-AM": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "az-AZ": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "bn-BD": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "eu-ES": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "be": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "bg": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "my-MM": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ca": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "zh-HK": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "zh-CN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "zh-TW": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "hr": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "cs-CZ": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "da-DK": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "nl-NL": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
@@ -154,362 +154,362 @@
    "identical_to_en": 0
   },
   "et": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "fil": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "fi-FI": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "fr-CA": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "fr-FR": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "gl-ES": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ka-GE": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "de-DE": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "el-GR": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "gu": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "iw-IL": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "hi-IN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "hu-HU": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "is-IS": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "id": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "it-IT": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ja-JP": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "kn-IN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "kk": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "km-KH": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ko-KR": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ky-KG": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "lo-LA": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "lv": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "lt": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "mk-MK": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ms-MY": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ms": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ml-IN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "mr-IN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "mn-MN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ne-NP": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "no-NO": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "fa": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "fa-AE": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "fa-AF": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "fa-IR": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "pl-PL": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "pt-BR": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "pt-PT": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "pa": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ro": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "rm": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ru-RU": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "sr": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "si-LK": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "sk": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "sl": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "es-419": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "es-ES": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "es-US": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "sw": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "sv-SE": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ta-IN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "te-IN": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "th": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "tr-TR": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "uk": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   },
   "ur": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 2
   },
   "vi": {
-   "strings": 381,
-   "plurals": 6,
+   "strings": 418,
+   "plurals": 9,
    "complete": true,
    "identical_to_en": 4
   }

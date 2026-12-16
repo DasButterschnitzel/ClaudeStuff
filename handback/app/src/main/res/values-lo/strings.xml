@@ -400,4 +400,50 @@
     <string name="error_generic">ເກີດຂໍ້ຜິດພາດ ບໍ່ມີຫຍັງປ່ຽນແປງ</string>
     <string name="error_closed">ວຽກນີ້ປິດແລ້ວ ເປີດຄືນເພື່ອປ່ຽນແປງ</string>
     <string name="error_not_enough">ມີພຽງ %1$d</string>
+    <string name="detect_action">ຊອກຫາລາຍການ</string>
+    <string name="detect_title">ລາຍການທີ່ພົບໃນຮູບ</string>
+    <string name="detect_running">ກຳລັງຊອກຫາລາຍການ…</string>
+    <string name="detect_hint">ຄຳແນະນຳຈາກແອັບ. ກະລຸນາກວດເບິ່ງຈຳນວນ: ສິ່ງທີ່ຖືກບັງຢູ່ຫຼັງສິ່ງອື່ນມັກຖືກຂ້າມໄປ.</string>
+    <string name="detect_none">ບໍ່ພົບລາຍການທີ່ຮູ້ຈັກ. ແຕະຮູບເພື່ອໝາຍເອງ.</string>
+    <string name="detect_unavailable">ອຸປະກອນນີ້ບໍ່ຮອງຮັບການກວດຫາອັດຕະໂນມັດ. ແຕະຮູບເພື່ອໝາຍເອງ.</string>
+    <string name="suggest_title">ຄຳແນະນຳຈາກຮູບຫຼັງ</string>
+    <string name="suggest_running">ກຳລັງປຽບທຽບຮູບ…</string>
+    <string name="suggest_aligned">ຈັດຮູບໃຫ້ຕົງກັນໂດຍອັດຕະໂນມັດແລ້ວ. ສີຂຽວ: ລາຍການທີ່ເຫັນ. ສີເຫຼືອງ: ຈຸດທີ່ເບິ່ງຄືແຕກຕ່າງ.</string>
+    <string name="suggest_not_aligned">ບໍ່ສາມາດຈັດຮູບໃຫ້ຕົງກັນໂດຍອັດຕະໂນມັດ. ຖ່າຍຮູບຫຼັງຈາກຈຸດດຽວກັນກັບຮູບອ້າງອີງ.</string>
+    <string name="suggest_seen">ປະມານ %1$d ຈາກ %2$d ກັບຄືນແລ້ວ</string>
+    <string name="suggest_fewer">ເຫັນພຽງປະມານ %1$d ຈາກ %2$d, ໝາຍວ່າກັບຄືນແລ້ວ %3$d</string>
+    <string name="suggest_unchanged">ເບິ່ງຄືບໍ່ປ່ຽນແປງ</string>
+    <string name="suggest_changed">ເບິ່ງຄືແຕກຕ່າງ</string>
+    <string name="suggest_nothing">ບໍ່ມີຄຳແນະນຳສຳລັບຮູບນີ້.</string>
+    <string name="suggest_disclaimer">ນີ້ແມ່ນການຄາດຄະເນຈາກຮູບ. ຈຳນວນຈະປ່ຽນກໍຕໍ່ເມື່ອທ່ານແຕະ ນຳໃຊ້ ເທົ່ານັ້ນ.</string>
+    <string name="compare_suggest">ຄຳແນະນຳ</string>
+    <string name="det_chair">ຕັ່ງ</string>
+    <string name="det_bench">ຕັ່ງຍາວ</string>
+    <string name="det_couch">ໂຊຟາ</string>
+    <string name="det_dining_table">ໂຕະ</string>
+    <string name="det_bed">ຕຽງ</string>
+    <string name="det_potted_plant">ຕົ້ນໄມ້</string>
+    <string name="det_tv">ໂທລະທັດ</string>
+    <string name="det_laptop">ແລັບທັອບ</string>
+    <string name="det_keyboard">ແປ້ນພິມ</string>
+    <string name="det_clock">ໂມງ</string>
+    <string name="det_vase">ແຈກັນ</string>
+    <string name="det_book">ປຶ້ມ</string>
+    <string name="det_bottle">ຕຸກ</string>
+    <string name="det_wine_glass">ແກ້ວ</string>
+    <string name="det_cup">ຈອກ</string>
+    <string name="det_bowl">ຖ້ວຍ</string>
+    <string name="det_microwave">ໄມໂຄຣເວບ</string>
+    <string name="det_suitcase">ກະເປົ໋າເດີນທາງ</string>
+    <string name="det_backpack">ເປ້ສະພາຍຫຼັງ</string>
+    <string name="det_umbrella">ຄັນຮົ່ມ</string>
+    <plurals name="detect_add">
+        <item quantity="other">ເພີ່ມ %d ລາຍການ</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d ຈຸດເບິ່ງຄືແຕກຕ່າງ</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">ນຳໃຊ້ %d</item>
+    </plurals>
 </resources>

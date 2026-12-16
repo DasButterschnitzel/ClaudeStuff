@@ -427,4 +427,53 @@
     <string name="error_generic">Noget gik galt. Intet blev ændret.</string>
     <string name="error_closed">Opgaven er afsluttet. Genåbn den for at foretage ændringer.</string>
     <string name="error_not_enough">Kun %1$d tilgængelige.</string>
+    <string name="detect_action">Find ting</string>
+    <string name="detect_title">Ting fundet på billedet</string>
+    <string name="detect_running">Leder efter ting…</string>
+    <string name="detect_hint">Forslag fra appen. Tjek tallene: ting gemt bag andre bliver ofte overset.</string>
+    <string name="detect_none">Ingen kendte ting fundet. Tryk på billedet for selv at markere ting.</string>
+    <string name="detect_unavailable">Automatisk registrering er ikke tilgængelig på denne enhed. Tryk på billedet for selv at markere ting.</string>
+    <string name="suggest_title">Forslag fra efterbilledet</string>
+    <string name="suggest_running">Sammenligner billederne…</string>
+    <string name="suggest_aligned">Billederne blev justeret automatisk. Grøn: sete ting. Gul: steder, der ser anderledes ud.</string>
+    <string name="suggest_not_aligned">Billederne kunne ikke justeres automatisk. Tag efterbilledet fra samme sted som referencebilledet.</string>
+    <string name="suggest_seen">omkring %1$d af %2$d er tilbage</string>
+    <string name="suggest_fewer">kun omkring %1$d af %2$d synlige, %3$d markeret som tilbage</string>
+    <string name="suggest_unchanged">ser uændret ud</string>
+    <string name="suggest_changed">ser anderledes ud</string>
+    <string name="suggest_nothing">Ingen forslag til dette billede.</string>
+    <string name="suggest_disclaimer">Det er skøn ud fra billederne. Antal ændres kun, når du trykker på Anvend.</string>
+    <string name="compare_suggest">Forslag</string>
+    <string name="det_chair">Stole</string>
+    <string name="det_bench">Bænke</string>
+    <string name="det_couch">Sofaer</string>
+    <string name="det_dining_table">Borde</string>
+    <string name="det_bed">Senge</string>
+    <string name="det_potted_plant">Planter</string>
+    <string name="det_tv">Tv</string>
+    <string name="det_laptop">Bærbare</string>
+    <string name="det_keyboard">Tastaturer</string>
+    <string name="det_clock">Ure</string>
+    <string name="det_vase">Vaser</string>
+    <string name="det_book">Bøger</string>
+    <string name="det_bottle">Flasker</string>
+    <string name="det_wine_glass">Glas</string>
+    <string name="det_cup">Kopper</string>
+    <string name="det_bowl">Skåle</string>
+    <string name="det_microwave">Mikrobølgeovne</string>
+    <string name="det_suitcase">Kufferter</string>
+    <string name="det_backpack">Rygsække</string>
+    <string name="det_umbrella">Paraplyer</string>
+    <plurals name="detect_add">
+        <item quantity="one">Tilføj %d ting</item>
+        <item quantity="other">Tilføj %d ting</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d sted ser anderledes ud</item>
+        <item quantity="other">%d steder ser anderledes ud</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Anvend %d</item>
+        <item quantity="other">Anvend %d</item>
+    </plurals>
 </resources>

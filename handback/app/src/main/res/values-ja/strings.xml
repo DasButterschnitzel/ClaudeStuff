@@ -421,4 +421,50 @@
     <string name="error_generic">問題が発生しました。何も変更されていません。</string>
     <string name="error_closed">この作業は完了しています。変更するには再開してください。</string>
     <string name="error_not_enough">利用できるのは %1$d 個だけです。</string>
+    <string name="detect_action">アイテムを検出</string>
+    <string name="detect_title">写真で見つかったアイテム</string>
+    <string name="detect_running">アイテムを探しています…</string>
+    <string name="detect_hint">アプリからの提案です。数を確認してください。ほかの物の陰にある物は見逃されがちです。</string>
+    <string name="detect_none">既知のアイテムは見つかりませんでした。写真をタップして自分で印を付けてください。</string>
+    <string name="detect_unavailable">この端末では自動検出を利用できません。写真をタップして自分で印を付けてください。</string>
+    <string name="suggest_title">「あと」の写真からの提案</string>
+    <string name="suggest_running">写真を比較しています…</string>
+    <string name="suggest_aligned">写真を自動で位置合わせしました。緑：見つかったアイテム。黄：違って見える場所。</string>
+    <string name="suggest_not_aligned">写真を自動で位置合わせできませんでした。基準の写真と同じ場所から「あと」の写真を撮ってください。</string>
+    <string name="suggest_seen">%2$d 個中約 %1$d 個が元に戻っています</string>
+    <string name="suggest_fewer">%2$d 個中、見えるのは約 %1$d 個のみ。%3$d 個を「戻った」としてマーク済み</string>
+    <string name="suggest_unchanged">変わっていないようです</string>
+    <string name="suggest_changed">違って見えます</string>
+    <string name="suggest_nothing">この写真に提案はありません。</string>
+    <string name="suggest_disclaimer">写真からの推定値です。数は「適用」をタップしたときだけ変わります。</string>
+    <string name="compare_suggest">提案</string>
+    <string name="det_chair">椅子</string>
+    <string name="det_bench">ベンチ</string>
+    <string name="det_couch">ソファ</string>
+    <string name="det_dining_table">テーブル</string>
+    <string name="det_bed">ベッド</string>
+    <string name="det_potted_plant">植物</string>
+    <string name="det_tv">テレビ</string>
+    <string name="det_laptop">ノートPC</string>
+    <string name="det_keyboard">キーボード</string>
+    <string name="det_clock">時計</string>
+    <string name="det_vase">花瓶</string>
+    <string name="det_book">本</string>
+    <string name="det_bottle">ボトル</string>
+    <string name="det_wine_glass">グラス</string>
+    <string name="det_cup">カップ</string>
+    <string name="det_bowl">ボウル</string>
+    <string name="det_microwave">電子レンジ</string>
+    <string name="det_suitcase">スーツケース</string>
+    <string name="det_backpack">リュック</string>
+    <string name="det_umbrella">傘</string>
+    <plurals name="detect_add">
+        <item quantity="other">%d 個のアイテムを追加</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d か所が違って見えます</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">%d 件を適用</item>
+    </plurals>
 </resources>

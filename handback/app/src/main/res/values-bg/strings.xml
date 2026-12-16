@@ -429,4 +429,53 @@
     <string name="error_generic">Нещо се обърка. Нищо не е променено.</string>
     <string name="error_closed">Този проект е приключен. Отворете го отново, за да правите промени.</string>
     <string name="error_not_enough">Налични са само %1$d.</string>
+    <string name="detect_action">Намери предмети</string>
+    <string name="detect_title">Предмети, намерени на снимката</string>
+    <string name="detect_running">Търсене на предмети…</string>
+    <string name="detect_hint">Предложения от приложението. Проверете числата: предмети, скрити зад други, често се пропускат.</string>
+    <string name="detect_none">Не са намерени познати предмети. Докоснете снимката, за да отбележите сами.</string>
+    <string name="detect_unavailable">Автоматичното откриване не е налично на това устройство. Докоснете снимката, за да отбележите сами.</string>
+    <string name="suggest_title">Предложения от снимката „след“</string>
+    <string name="suggest_running">Сравняване на снимките…</string>
+    <string name="suggest_aligned">Снимките бяха подравнени автоматично. Зелено: видени предмети. Жълто: места, които изглеждат различно.</string>
+    <string name="suggest_not_aligned">Снимките не можаха да се подравнят автоматично. Направете снимката „след“ от същото място като еталонната.</string>
+    <string name="suggest_seen">около %1$d от %2$d са на място</string>
+    <string name="suggest_fewer">видими са само около %1$d от %2$d, %3$d са отбелязани като на място</string>
+    <string name="suggest_unchanged">изглежда непроменено</string>
+    <string name="suggest_changed">изглежда различно</string>
+    <string name="suggest_nothing">Няма предложения за тази снимка.</string>
+    <string name="suggest_disclaimer">Това са приблизителни оценки по снимките. Броят се променя само когато докоснете „Приложи“.</string>
+    <string name="compare_suggest">Предложения</string>
+    <string name="det_chair">Столове</string>
+    <string name="det_bench">Пейки</string>
+    <string name="det_couch">Дивани</string>
+    <string name="det_dining_table">Маси</string>
+    <string name="det_bed">Легла</string>
+    <string name="det_potted_plant">Растения</string>
+    <string name="det_tv">Телевизори</string>
+    <string name="det_laptop">Лаптопи</string>
+    <string name="det_keyboard">Клавиатури</string>
+    <string name="det_clock">Часовници</string>
+    <string name="det_vase">Вази</string>
+    <string name="det_book">Книги</string>
+    <string name="det_bottle">Бутилки</string>
+    <string name="det_wine_glass">Чаши</string>
+    <string name="det_cup">Чашки</string>
+    <string name="det_bowl">Купи</string>
+    <string name="det_microwave">Микровълнови</string>
+    <string name="det_suitcase">Куфари</string>
+    <string name="det_backpack">Раници</string>
+    <string name="det_umbrella">Чадъри</string>
+    <plurals name="detect_add">
+        <item quantity="one">Добави %d предмет</item>
+        <item quantity="other">Добави %d предмета</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d място изглежда различно</item>
+        <item quantity="other">%d места изглеждат различно</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Приложи %d</item>
+        <item quantity="other">Приложи %d</item>
+    </plurals>
 </resources>

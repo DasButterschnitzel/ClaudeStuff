@@ -427,4 +427,53 @@
     <string name="error_generic">Jokin meni vikaan. Mitään ei muutettu.</string>
     <string name="error_closed">Tämä työ on suljettu. Avaa se uudelleen tehdäksesi muutoksia.</string>
     <string name="error_not_enough">Vain %1$d saatavilla.</string>
+    <string name="detect_action">Etsi esineet</string>
+    <string name="detect_title">Kuvasta löydetyt esineet</string>
+    <string name="detect_running">Etsitään esineitä…</string>
+    <string name="detect_hint">Sovelluksen ehdotukset. Tarkista määrät: toisten taakse piilossa olevat asiat jäävät usein huomaamatta.</string>
+    <string name="detect_none">Tunnettuja esineitä ei löytynyt. Merkitse asiat itse napauttamalla kuvaa.</string>
+    <string name="detect_unavailable">Automaattinen tunnistus ei ole käytettävissä tällä laitteella. Merkitse asiat itse napauttamalla kuvaa.</string>
+    <string name="suggest_title">Ehdotukset jälkeen-kuvasta</string>
+    <string name="suggest_running">Verrataan kuvia…</string>
+    <string name="suggest_aligned">Kuvat kohdistettiin automaattisesti. Vihreä: nähdyt esineet. Keltainen: kohdat, jotka näyttävät erilaisilta.</string>
+    <string name="suggest_not_aligned">Kuvia ei voitu kohdistaa automaattisesti. Ota jälkeen-kuva samasta paikasta kuin vertailukuva.</string>
+    <string name="suggest_seen">noin %1$d/%2$d palannut</string>
+    <string name="suggest_fewer">näkyvissä vain noin %1$d/%2$d, %3$d merkitty palanneeksi</string>
+    <string name="suggest_unchanged">näyttää muuttumattomalta</string>
+    <string name="suggest_changed">näyttää erilaiselta</string>
+    <string name="suggest_nothing">Tälle kuvalle ei ole ehdotuksia.</string>
+    <string name="suggest_disclaimer">Nämä ovat kuvista tehtyjä arvioita. Määrät muuttuvat vasta, kun napautat Käytä.</string>
+    <string name="compare_suggest">Ehdotukset</string>
+    <string name="det_chair">Tuolit</string>
+    <string name="det_bench">Penkit</string>
+    <string name="det_couch">Sohvat</string>
+    <string name="det_dining_table">Pöydät</string>
+    <string name="det_bed">Sängyt</string>
+    <string name="det_potted_plant">Kasvit</string>
+    <string name="det_tv">Televisiot</string>
+    <string name="det_laptop">Kannettavat</string>
+    <string name="det_keyboard">Näppäimistöt</string>
+    <string name="det_clock">Kellot</string>
+    <string name="det_vase">Maljakot</string>
+    <string name="det_book">Kirjat</string>
+    <string name="det_bottle">Pullot</string>
+    <string name="det_wine_glass">Lasit</string>
+    <string name="det_cup">Kupit</string>
+    <string name="det_bowl">Kulhot</string>
+    <string name="det_microwave">Mikroaaltouunit</string>
+    <string name="det_suitcase">Matkalaukut</string>
+    <string name="det_backpack">Reput</string>
+    <string name="det_umbrella">Sateenvarjot</string>
+    <plurals name="detect_add">
+        <item quantity="one">Lisää %d esine</item>
+        <item quantity="other">Lisää %d esinettä</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d kohta näyttää erilaiselta</item>
+        <item quantity="other">%d kohtaa näyttää erilaiselta</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Käytä %d</item>
+        <item quantity="other">Käytä %d</item>
+    </plurals>
 </resources>

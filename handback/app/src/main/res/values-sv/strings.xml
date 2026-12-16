@@ -427,4 +427,53 @@
     <string name="error_generic">Något gick fel. Inget ändrades.</string>
     <string name="error_closed">Uppdraget är avslutat. Öppna det igen för att göra ändringar.</string>
     <string name="error_not_enough">Bara %1$d tillgängliga.</string>
+    <string name="detect_action">Hitta föremål</string>
+    <string name="detect_title">Föremål som hittades på fotot</string>
+    <string name="detect_running">Letar efter föremål…</string>
+    <string name="detect_hint">Förslag från appen. Kontrollera siffrorna: saker som göms bakom andra missas ofta.</string>
+    <string name="detect_none">Inga kända föremål hittades. Tryck på fotot för att markera saker själv.</string>
+    <string name="detect_unavailable">Automatisk igenkänning är inte tillgänglig på den här enheten. Tryck på fotot för att markera saker själv.</string>
+    <string name="suggest_title">Förslag från efterbilden</string>
+    <string name="suggest_running">Jämför fotona…</string>
+    <string name="suggest_aligned">Fotona justerades automatiskt. Grönt: föremål som setts. Gult: platser som ser annorlunda ut.</string>
+    <string name="suggest_not_aligned">Fotona kunde inte justeras automatiskt. Ta efterbilden från samma plats som referensbilden.</string>
+    <string name="suggest_seen">ungefär %1$d av %2$d är tillbaka</string>
+    <string name="suggest_fewer">bara ungefär %1$d av %2$d syns, %3$d markerade som tillbaka</string>
+    <string name="suggest_unchanged">ser oförändrat ut</string>
+    <string name="suggest_changed">ser annorlunda ut</string>
+    <string name="suggest_nothing">Inga förslag för det här fotot.</string>
+    <string name="suggest_disclaimer">Det här är uppskattningar från fotona. Antalen ändras bara när du trycker på Använd.</string>
+    <string name="compare_suggest">Förslag</string>
+    <string name="det_chair">Stolar</string>
+    <string name="det_bench">Bänkar</string>
+    <string name="det_couch">Soffor</string>
+    <string name="det_dining_table">Bord</string>
+    <string name="det_bed">Sängar</string>
+    <string name="det_potted_plant">Växter</string>
+    <string name="det_tv">TV-apparater</string>
+    <string name="det_laptop">Bärbara datorer</string>
+    <string name="det_keyboard">Tangentbord</string>
+    <string name="det_clock">Klockor</string>
+    <string name="det_vase">Vaser</string>
+    <string name="det_book">Böcker</string>
+    <string name="det_bottle">Flaskor</string>
+    <string name="det_wine_glass">Glas</string>
+    <string name="det_cup">Koppar</string>
+    <string name="det_bowl">Skålar</string>
+    <string name="det_microwave">Mikrovågsugnar</string>
+    <string name="det_suitcase">Resväskor</string>
+    <string name="det_backpack">Ryggsäckar</string>
+    <string name="det_umbrella">Paraplyer</string>
+    <plurals name="detect_add">
+        <item quantity="one">Lägg till %d föremål</item>
+        <item quantity="other">Lägg till %d föremål</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d plats ser annorlunda ut</item>
+        <item quantity="other">%d platser ser annorlunda ut</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Använd %d</item>
+        <item quantity="other">Använd %d</item>
+    </plurals>
 </resources>

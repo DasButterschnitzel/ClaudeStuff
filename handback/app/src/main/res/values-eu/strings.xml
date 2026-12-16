@@ -406,4 +406,53 @@
     <string name="error_generic">Arazo bat gertatu da. Ez da ezer aldatu.</string>
     <string name="error_closed">Lan hau itxita dago. Ireki berriro aldaketak egiteko.</string>
     <string name="error_not_enough">%1$d bakarrik daude erabilgarri.</string>
+    <string name="detect_action">Aurkitu elementuak</string>
+    <string name="detect_title">Argazkian aurkitutako elementuak</string>
+    <string name="detect_running">Elementuak bilatzen…</string>
+    <string name="detect_hint">Aplikazioaren iradokizunak. Egiaztatu zenbakiak: besteen atzean ezkutatutako gauzak maiz ez dira detektatzen.</string>
+    <string name="detect_none">Ez da elementu ezagunik aurkitu. Sakatu argazkia gauzak zuk markatzeko.</string>
+    <string name="detect_unavailable">Detekzio automatikoa ez dago erabilgarri gailu honetan. Sakatu argazkia gauzak zuk markatzeko.</string>
+    <string name="suggest_title">Ondoren-argazkiaren iradokizunak</string>
+    <string name="suggest_running">Argazkiak alderatzen…</string>
+    <string name="suggest_aligned">Argazkiak automatikoki lerrokatu dira. Berdea: ikusitako elementuak. Horia: desberdin ageri diren lekuak.</string>
+    <string name="suggest_not_aligned">Ezin izan dira argazkiak automatikoki lerrokatu. Atera ondoren-argazkia erreferentziaren leku berretik.</string>
+    <string name="suggest_seen">%2$d horietatik %1$d inguru itzuli dira</string>
+    <string name="suggest_fewer">%2$d horietatik %1$d inguru bakarrik ikusten dira, %3$d itzuli gisa markatuta</string>
+    <string name="suggest_unchanged">aldatu gabe dagoela dirudi</string>
+    <string name="suggest_changed">desberdina dela dirudi</string>
+    <string name="suggest_nothing">Ez dago iradokizunik argazki honetarako.</string>
+    <string name="suggest_disclaimer">Argazkietan oinarritutako kalkuluak dira. Zenbakiak Aplikatu sakatzean bakarrik aldatzen dira.</string>
+    <string name="compare_suggest">Iradokizunak</string>
+    <string name="det_chair">Aulkiak</string>
+    <string name="det_bench">Bankuak</string>
+    <string name="det_couch">Sofak</string>
+    <string name="det_dining_table">Mahaiak</string>
+    <string name="det_bed">Oheak</string>
+    <string name="det_potted_plant">Landareak</string>
+    <string name="det_tv">Telebistak</string>
+    <string name="det_laptop">Ordenagailu eramangarriak</string>
+    <string name="det_keyboard">Teklatuak</string>
+    <string name="det_clock">Erlojuak</string>
+    <string name="det_vase">Loreontziak</string>
+    <string name="det_book">Liburuak</string>
+    <string name="det_bottle">Botilak</string>
+    <string name="det_wine_glass">Edalontziak</string>
+    <string name="det_cup">Kikarak</string>
+    <string name="det_bowl">Ontziak</string>
+    <string name="det_microwave">Mikrouhinak</string>
+    <string name="det_suitcase">Maletak</string>
+    <string name="det_backpack">Motxilak</string>
+    <string name="det_umbrella">Aterkiak</string>
+    <plurals name="detect_add">
+        <item quantity="one">Gehitu elementu %d</item>
+        <item quantity="other">Gehitu %d elementu</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d toki desberdina dirudi</item>
+        <item quantity="other">%d toki desberdinak dirudite</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Aplikatu %d</item>
+        <item quantity="other">Aplikatu %d</item>
+    </plurals>
 </resources>

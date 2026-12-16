@@ -400,4 +400,50 @@
     <string name="error_generic">Đã xảy ra lỗi. Chưa có gì thay đổi.</string>
     <string name="error_closed">Công việc này đã đóng. Mở lại để thay đổi.</string>
     <string name="error_not_enough">Chỉ có %1$d.</string>
+    <string name="detect_action">Tìm đồ vật</string>
+    <string name="detect_title">Đồ vật tìm thấy trong ảnh</string>
+    <string name="detect_running">Đang tìm đồ vật…</string>
+    <string name="detect_hint">Gợi ý từ ứng dụng. Hãy kiểm tra số lượng: đồ vật bị che khuất sau đồ khác thường bị bỏ sót.</string>
+    <string name="detect_none">Không tìm thấy đồ vật quen thuộc nào. Chạm vào ảnh để tự đánh dấu.</string>
+    <string name="detect_unavailable">Thiết bị này không hỗ trợ tự động phát hiện. Chạm vào ảnh để tự đánh dấu.</string>
+    <string name="suggest_title">Gợi ý từ ảnh sau</string>
+    <string name="suggest_running">Đang so sánh ảnh…</string>
+    <string name="suggest_aligned">Ảnh đã được tự động căn chỉnh. Xanh lục: đồ vật đã thấy. Vàng: chỗ trông khác đi.</string>
+    <string name="suggest_not_aligned">Không thể tự động căn chỉnh ảnh. Hãy chụp ảnh sau từ cùng vị trí với ảnh tham chiếu.</string>
+    <string name="suggest_seen">khoảng %1$d trên %2$d đã về chỗ</string>
+    <string name="suggest_fewer">chỉ thấy khoảng %1$d trên %2$d, %3$d đã đánh dấu là về chỗ</string>
+    <string name="suggest_unchanged">trông không đổi</string>
+    <string name="suggest_changed">trông khác đi</string>
+    <string name="suggest_nothing">Không có gợi ý cho ảnh này.</string>
+    <string name="suggest_disclaimer">Đây là ước tính từ các ảnh. Số lượng chỉ thay đổi khi bạn chạm vào Áp dụng.</string>
+    <string name="compare_suggest">Gợi ý</string>
+    <string name="det_chair">Ghế</string>
+    <string name="det_bench">Ghế dài</string>
+    <string name="det_couch">Sofa</string>
+    <string name="det_dining_table">Bàn</string>
+    <string name="det_bed">Giường</string>
+    <string name="det_potted_plant">Cây</string>
+    <string name="det_tv">TV</string>
+    <string name="det_laptop">Laptop</string>
+    <string name="det_keyboard">Bàn phím</string>
+    <string name="det_clock">Đồng hồ</string>
+    <string name="det_vase">Bình hoa</string>
+    <string name="det_book">Sách</string>
+    <string name="det_bottle">Chai</string>
+    <string name="det_wine_glass">Ly</string>
+    <string name="det_cup">Cốc</string>
+    <string name="det_bowl">Bát</string>
+    <string name="det_microwave">Lò vi sóng</string>
+    <string name="det_suitcase">Vali</string>
+    <string name="det_backpack">Ba lô</string>
+    <string name="det_umbrella">Ô</string>
+    <plurals name="detect_add">
+        <item quantity="other">Thêm %d đồ vật</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d chỗ trông khác đi</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">Áp dụng %d</item>
+    </plurals>
 </resources>

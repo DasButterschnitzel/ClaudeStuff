@@ -429,4 +429,53 @@
     <string name="error_generic">Hiba történt. Semmi sem változott.</string>
     <string name="error_closed">Ez a munka le van zárva. Nyisd meg újra a módosításhoz.</string>
     <string name="error_not_enough">Csak %1$d érhető el.</string>
+    <string name="detect_action">Tárgyak megkeresése</string>
+    <string name="detect_title">A fotón talált tárgyak</string>
+    <string name="detect_running">Tárgyak keresése…</string>
+    <string name="detect_hint">Az alkalmazás javaslatai. Ellenőrizd a számokat: a mások mögé rejtett dolgok gyakran kimaradnak.</string>
+    <string name="detect_none">Nem található ismert tárgy. Koppints a fotóra, és jelöld meg a dolgokat magad.</string>
+    <string name="detect_unavailable">Az automatikus felismerés nem érhető el ezen az eszközön. Koppints a fotóra, és jelöld meg a dolgokat magad.</string>
+    <string name="suggest_title">Javaslatok az utána fotóból</string>
+    <string name="suggest_running">Fotók összehasonlítása…</string>
+    <string name="suggest_aligned">A fotók automatikusan igazítva lettek. Zöld: látott tárgyak. Sárga: eltérőnek tűnő helyek.</string>
+    <string name="suggest_not_aligned">A fotókat nem sikerült automatikusan igazítani. Az utána fotót ugyanarról a helyről készítsd, mint a referenciát.</string>
+    <string name="suggest_seen">kb. %1$d/%2$d visszakerült</string>
+    <string name="suggest_fewer">csak kb. %1$d/%2$d látható, %3$d visszakerültként megjelölve</string>
+    <string name="suggest_unchanged">változatlannak tűnik</string>
+    <string name="suggest_changed">másnak tűnik</string>
+    <string name="suggest_nothing">Ehhez a fotóhoz nincs javaslat.</string>
+    <string name="suggest_disclaimer">Ezek a fotókból becsült értékek. A számok csak akkor változnak, ha az Alkalmaz gombra koppintasz.</string>
+    <string name="compare_suggest">Javaslatok</string>
+    <string name="det_chair">Székek</string>
+    <string name="det_bench">Padok</string>
+    <string name="det_couch">Kanapék</string>
+    <string name="det_dining_table">Asztalok</string>
+    <string name="det_bed">Ágyak</string>
+    <string name="det_potted_plant">Növények</string>
+    <string name="det_tv">Tévék</string>
+    <string name="det_laptop">Laptopok</string>
+    <string name="det_keyboard">Billentyűzetek</string>
+    <string name="det_clock">Órák</string>
+    <string name="det_vase">Vázák</string>
+    <string name="det_book">Könyvek</string>
+    <string name="det_bottle">Palackok</string>
+    <string name="det_wine_glass">Poharak</string>
+    <string name="det_cup">Csészék</string>
+    <string name="det_bowl">Tálak</string>
+    <string name="det_microwave">Mikrók</string>
+    <string name="det_suitcase">Bőröndök</string>
+    <string name="det_backpack">Hátizsákok</string>
+    <string name="det_umbrella">Esernyők</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d tárgy hozzáadása</item>
+        <item quantity="other">%d tárgy hozzáadása</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d hely másnak tűnik</item>
+        <item quantity="other">%d hely másnak tűnik</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d alkalmazása</item>
+        <item quantity="other">%d alkalmazása</item>
+    </plurals>
 </resources>

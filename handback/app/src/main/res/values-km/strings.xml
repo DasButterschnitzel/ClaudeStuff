@@ -400,4 +400,50 @@
     <string name="error_generic">មានបញ្ហាអ្វីមួយ។ គ្មានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។</string>
     <string name="error_closed">ការងារនេះបានបិទហើយ។ បើកវាឡើងវិញដើម្បីធ្វើការផ្លាស់ប្ដូរ។</string>
     <string name="error_not_enough">មានតែ %1$d ប៉ុណ្ណោះ។</string>
+    <string name="detect_action">រកធាតុ</string>
+    <string name="detect_title">ធាតុដែលរកឃើញក្នុងរូបថត</string>
+    <string name="detect_running">កំពុងរកធាតុ…</string>
+    <string name="detect_hint">ការណែនាំពីកម្មវិធី។ សូមពិនិត្យចំនួន៖ របស់ដែលលាក់នៅខាងក្រោយរបស់ផ្សេងតែងត្រូវបានរំលង។</string>
+    <string name="detect_none">រកមិនឃើញធាតុដែលស្គាល់ទេ។ ចុចលើរូបថតដើម្បីសម្គាល់ដោយខ្លួនឯង។</string>
+    <string name="detect_unavailable">ការរកឃើញដោយស្វ័យប្រវត្តិមិនមានលើឧបករណ៍នេះទេ។ ចុចលើរូបថតដើម្បីសម្គាល់ដោយខ្លួនឯង។</string>
+    <string name="suggest_title">ការណែនាំពីរូបថតក្រោយ</string>
+    <string name="suggest_running">កំពុងប្រៀបធៀបរូបថត…</string>
+    <string name="suggest_aligned">រូបថតត្រូវបានតម្រឹមដោយស្វ័យប្រវត្តិ។ បៃតង៖ ធាតុដែលបានឃើញ។ លឿង៖ កន្លែងដែលមើលទៅខុសគ្នា។</string>
+    <string name="suggest_not_aligned">មិនអាចតម្រឹមរូបថតដោយស្វ័យប្រវត្តិបានទេ។ សូមថតរូបថតក្រោយពីកន្លែងដូចគ្នានឹងរូបថតយោង។</string>
+    <string name="suggest_seen">ប្រហែល %1$d ក្នុងចំណោម %2$d បានត្រឡប់មកវិញ</string>
+    <string name="suggest_fewer">មើលឃើញត្រឹមតែប្រហែល %1$d ក្នុងចំណោម %2$d ហើយបានសម្គាល់ថាត្រឡប់មកវិញ %3$d</string>
+    <string name="suggest_unchanged">មើលទៅមិនប្រែប្រួល</string>
+    <string name="suggest_changed">មើលទៅខុសគ្នា</string>
+    <string name="suggest_nothing">មិនមានការណែនាំសម្រាប់រូបថតនេះទេ។</string>
+    <string name="suggest_disclaimer">ទាំងនេះជាការប៉ាន់ស្មានពីរូបថត។ ចំនួនប្តូរតែនៅពេលអ្នកចុច អនុវត្ត ប៉ុណ្ណោះ។</string>
+    <string name="compare_suggest">ការណែនាំ</string>
+    <string name="det_chair">កៅអី</string>
+    <string name="det_bench">កៅអីវែង</string>
+    <string name="det_couch">សាឡុង</string>
+    <string name="det_dining_table">តុ</string>
+    <string name="det_bed">គ្រែ</string>
+    <string name="det_potted_plant">រុក្ខជាតិ</string>
+    <string name="det_tv">ទូរទស្សន៍</string>
+    <string name="det_laptop">កុំព្យូទ័រយួរដៃ</string>
+    <string name="det_keyboard">ក្តារចុច</string>
+    <string name="det_clock">នាឡិកា</string>
+    <string name="det_vase">ថូផ្កា</string>
+    <string name="det_book">សៀវភៅ</string>
+    <string name="det_bottle">ដប</string>
+    <string name="det_wine_glass">កែវ</string>
+    <string name="det_cup">ពែង</string>
+    <string name="det_bowl">ចាន</string>
+    <string name="det_microwave">ឡមីក្រូវ៉េវ</string>
+    <string name="det_suitcase">វ៉ាលីស</string>
+    <string name="det_backpack">កាបូបស្ពាយ</string>
+    <string name="det_umbrella">ឆត្រ</string>
+    <plurals name="detect_add">
+        <item quantity="other">បន្ថែមធាតុ %d</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d កន្លែងមើលទៅខុសគ្នា</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">អនុវត្ត %d</item>
+    </plurals>
 </resources>

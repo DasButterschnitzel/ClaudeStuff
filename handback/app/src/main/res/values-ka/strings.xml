@@ -428,4 +428,53 @@
     <string name="error_generic">რაღაც შეცდომა მოხდა. არაფერი შეცვლილა.</string>
     <string name="error_closed">ეს პროექტი დახურულია. ცვლილებებისთვის ხელახლა გახსენით.</string>
     <string name="error_not_enough">ხელმისაწვდომია მხოლოდ %1$d.</string>
+    <string name="detect_action">ნივთების პოვნა</string>
+    <string name="detect_title">ფოტოზე ნაპოვნი ნივთები</string>
+    <string name="detect_running">ნივთები იძებნება…</string>
+    <string name="detect_hint">აპის რჩევები. შეამოწმეთ რაოდენობა: სხვა ნივთების უკან დამალული ნივთები ხშირად გამორჩება.</string>
+    <string name="detect_none">ცნობილი ნივთები ვერ მოიძებნა. შეეხეთ ფოტოს, რომ თავად მონიშნოთ.</string>
+    <string name="detect_unavailable">ავტომატური ამოცნობა ამ მოწყობილობაზე მიუწვდომელია. შეეხეთ ფოტოს, რომ თავად მონიშნოთ.</string>
+    <string name="suggest_title">რჩევები „შემდეგ“ ფოტოდან</string>
+    <string name="suggest_running">ფოტოები შედარდება…</string>
+    <string name="suggest_aligned">ფოტოები ავტომატურად დაემთხვა. მწვანე: დანახული ნივთები. ყვითელი: განსხვავებულად გამოიყურება.</string>
+    <string name="suggest_not_aligned">ფოტოების ავტომატური დამთხვევა ვერ მოხერხდა. გადაიღეთ „შემდეგ“ ფოტო იმავე ადგილიდან, საიდანაც საორიენტაციო ფოტო.</string>
+    <string name="suggest_seen">დაახლოებით %1$d %2$d-დან დაბრუნებულია</string>
+    <string name="suggest_fewer">ჩანს მხოლოდ დაახლოებით %1$d %2$d-დან, %3$d დაბრუნებულად არის მონიშნული</string>
+    <string name="suggest_unchanged">უცვლელი ჩანს</string>
+    <string name="suggest_changed">განსხვავებული ჩანს</string>
+    <string name="suggest_nothing">ამ ფოტოსთვის რჩევები არ არის.</string>
+    <string name="suggest_disclaimer">ეს ფოტოებზე დაფუძნებული შეფასებებია. რაოდენობა იცვლება მხოლოდ „გამოყენებაზე“ შეხებისას.</string>
+    <string name="compare_suggest">რჩევები</string>
+    <string name="det_chair">სკამები</string>
+    <string name="det_bench">მერხები</string>
+    <string name="det_couch">დივნები</string>
+    <string name="det_dining_table">მაგიდები</string>
+    <string name="det_bed">საწოლები</string>
+    <string name="det_potted_plant">მცენარეები</string>
+    <string name="det_tv">ტელევიზორები</string>
+    <string name="det_laptop">ლეპტოპები</string>
+    <string name="det_keyboard">კლავიატურები</string>
+    <string name="det_clock">საათები</string>
+    <string name="det_vase">ვაზები</string>
+    <string name="det_book">წიგნები</string>
+    <string name="det_bottle">ბოთლები</string>
+    <string name="det_wine_glass">ჭიქები</string>
+    <string name="det_cup">ფინჯნები</string>
+    <string name="det_bowl">თასები</string>
+    <string name="det_microwave">მიკროტალღური ღუმელები</string>
+    <string name="det_suitcase">ჩემოდნები</string>
+    <string name="det_backpack">ზურგჩანთები</string>
+    <string name="det_umbrella">ქოლგები</string>
+    <plurals name="detect_add">
+        <item quantity="one">დაამატეთ %d ნივთი</item>
+        <item quantity="other">დაამატეთ %d ნივთი</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d ადგილი განსხვავებული ჩანს</item>
+        <item quantity="other">%d ადგილი განსხვავებული ჩანს</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">გამოიყენეთ %d</item>
+        <item quantity="other">გამოიყენეთ %d</item>
+    </plurals>
 </resources>

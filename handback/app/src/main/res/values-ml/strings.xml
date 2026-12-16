@@ -406,4 +406,53 @@
     <string name="error_generic">എന്തോ കുഴപ്പം സംഭവിച്ചു. ഒന്നും മാറ്റിയിട്ടില്ല.</string>
     <string name="error_closed">ഈ ജോലി അടച്ചിരിക്കുന്നു. മാറ്റങ്ങൾ വരുത്താൻ വീണ്ടും തുറക്കൂ.</string>
     <string name="error_not_enough">%1$d എണ്ണം മാത്രമേ ലഭ്യമുള്ളൂ.</string>
+    <string name="detect_action">ഇനങ്ങൾ കണ്ടെത്തുക</string>
+    <string name="detect_title">ഫോട്ടോയിൽ കണ്ടെത്തിയ ഇനങ്ങൾ</string>
+    <string name="detect_running">ഇനങ്ങൾക്കായി തിരയുന്നു…</string>
+    <string name="detect_hint">ആപ്പിന്റെ നിർദ്ദേശങ്ങൾ. എണ്ണം പരിശോധിക്കുക: മറ്റുള്ളവയുടെ പിന്നിൽ മറഞ്ഞിരിക്കുന്നവ പലപ്പോഴും വിട്ടുപോകും.</string>
+    <string name="detect_none">അറിയാവുന്ന ഇനങ്ങളൊന്നും കണ്ടെത്തിയില്ല. സ്വയം അടയാളപ്പെടുത്താൻ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="detect_unavailable">ഈ ഉപകരണത്തിൽ സ്വയമേവയുള്ള കണ്ടെത്തൽ ലഭ്യമല്ല. സ്വയം അടയാളപ്പെടുത്താൻ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="suggest_title">ശേഷമുള്ള ഫോട്ടോയിൽ നിന്നുള്ള നിർദ്ദേശങ്ങൾ</string>
+    <string name="suggest_running">ഫോട്ടോകൾ താരതമ്യം ചെയ്യുന്നു…</string>
+    <string name="suggest_aligned">ഫോട്ടോകൾ സ്വയമേവ ക്രമീകരിച്ചു. പച്ച: കണ്ട ഇനങ്ങൾ. മഞ്ഞ: വ്യത്യസ്തമായി തോന്നുന്ന സ്ഥലങ്ങൾ.</string>
+    <string name="suggest_not_aligned">ഫോട്ടോകൾ സ്വയമേവ ക്രമീകരിക്കാനായില്ല. റഫറൻസ് ഫോട്ടോ എടുത്ത അതേ സ്ഥലത്തുനിന്ന് ശേഷമുള്ള ഫോട്ടോ എടുക്കുക.</string>
+    <string name="suggest_seen">%2$d ൽ ഏകദേശം %1$d തിരിച്ചെത്തി</string>
+    <string name="suggest_fewer">%2$d ൽ ഏകദേശം %1$d മാത്രം കാണുന്നു, %3$d തിരിച്ചെത്തിയതായി അടയാളപ്പെടുത്തി</string>
+    <string name="suggest_unchanged">മാറ്റമില്ലെന്ന് തോന്നുന്നു</string>
+    <string name="suggest_changed">വ്യത്യസ്തമായി തോന്നുന്നു</string>
+    <string name="suggest_nothing">ഈ ഫോട്ടോയ്ക്ക് നിർദ്ദേശങ്ങളൊന്നുമില്ല.</string>
+    <string name="suggest_disclaimer">ഇവ ഫോട്ടോകളിൽ നിന്നുള്ള ഏകദേശ കണക്കുകളാണ്. പ്രയോഗിക്കുക ടാപ്പ് ചെയ്യുമ്പോൾ മാത്രമേ എണ്ണം മാറൂ.</string>
+    <string name="compare_suggest">നിർദ്ദേശങ്ങൾ</string>
+    <string name="det_chair">കസേരകൾ</string>
+    <string name="det_bench">ബെഞ്ചുകൾ</string>
+    <string name="det_couch">സോഫകൾ</string>
+    <string name="det_dining_table">മേശകൾ</string>
+    <string name="det_bed">കിടക്കകൾ</string>
+    <string name="det_potted_plant">ചെടികൾ</string>
+    <string name="det_tv">ടിവികൾ</string>
+    <string name="det_laptop">ലാപ്ടോപ്പുകൾ</string>
+    <string name="det_keyboard">കീബോർഡുകൾ</string>
+    <string name="det_clock">ക്ലോക്കുകൾ</string>
+    <string name="det_vase">പൂപ്പാത്രങ്ങൾ</string>
+    <string name="det_book">പുസ്തകങ്ങൾ</string>
+    <string name="det_bottle">കുപ്പികൾ</string>
+    <string name="det_wine_glass">ഗ്ലാസുകൾ</string>
+    <string name="det_cup">കപ്പുകൾ</string>
+    <string name="det_bowl">പാത്രങ്ങൾ</string>
+    <string name="det_microwave">മൈക്രോവേവുകൾ</string>
+    <string name="det_suitcase">സ്യൂട്ട്കേസുകൾ</string>
+    <string name="det_backpack">ബാക്ക്പാക്കുകൾ</string>
+    <string name="det_umbrella">കുടകൾ</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d ഇനം ചേർക്കുക</item>
+        <item quantity="other">%d ഇനങ്ങൾ ചേർക്കുക</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d സ്ഥലം വ്യത്യസ്തമായി തോന്നുന്നു</item>
+        <item quantity="other">%d സ്ഥലങ്ങൾ വ്യത്യസ്തമായി തോന്നുന്നു</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d പ്രയോഗിക്കുക</item>
+        <item quantity="other">%d പ്രയോഗിക്കുക</item>
+    </plurals>
 </resources>

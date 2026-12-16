@@ -428,4 +428,53 @@
     <string name="error_generic">Бир ката кетти. Эч нерсе өзгөргөн жок.</string>
     <string name="error_closed">Бул долбоор бүтүрүлгөн. Өзгөртүү үчүн аны кайра ачыңыз.</string>
     <string name="error_not_enough">%1$d гана жеткиликтүү.</string>
+    <string name="detect_action">Буюмдарды табуу</string>
+    <string name="detect_title">Сүрөттөн табылган буюмдар</string>
+    <string name="detect_running">Буюмдар изделүүдө…</string>
+    <string name="detect_hint">Колдонмонун сунуштары. Сандарды текшерип алыңыз: башка нерселердин артында калгандар көп учурда көрүнбөй калат.</string>
+    <string name="detect_none">Белгилүү буюмдар табылган жок. Өзүңүз белгилөө үчүн сүрөттү басыңыз.</string>
+    <string name="detect_unavailable">Бул түзмөктө автоматтык аныктоо жеткиликсиз. Өзүңүз белгилөө үчүн сүрөттү басыңыз.</string>
+    <string name="suggest_title">«Кийинки» сүрөттөн сунуштар</string>
+    <string name="suggest_running">Сүрөттөр салыштырылууда…</string>
+    <string name="suggest_aligned">Сүрөттөр автоматтык түрдө тегизделди. Жашыл: көрүнгөн буюмдар. Сары: башкача көрүнгөн жерлер.</string>
+    <string name="suggest_not_aligned">Сүрөттөрдү автоматтык түрдө тегиздей алган жокпуз. «Кийинки» сүрөттү эталон сүрөт тартылган жерден тартыңыз.</string>
+    <string name="suggest_seen">%2$d ичинен болжол менен %1$d ордуна коюлду</string>
+    <string name="suggest_fewer">%2$d ичинен болжол менен %1$d гана көрүнөт, %3$d ордуна коюлду деп белгиленди</string>
+    <string name="suggest_unchanged">өзгөрбөгөндөй көрүнөт</string>
+    <string name="suggest_changed">башкача көрүнөт</string>
+    <string name="suggest_nothing">Бул сүрөт үчүн сунуштар жок.</string>
+    <string name="suggest_disclaimer">Бул сүрөттөрдөн алынган болжолдор. Сандар «Колдонуу» баскычын басканда гана өзгөрөт.</string>
+    <string name="compare_suggest">Сунуштар</string>
+    <string name="det_chair">Отургучтар</string>
+    <string name="det_bench">Скамейкалар</string>
+    <string name="det_couch">Дивандар</string>
+    <string name="det_dining_table">Столдор</string>
+    <string name="det_bed">Керебеттер</string>
+    <string name="det_potted_plant">Өсүмдүктөр</string>
+    <string name="det_tv">Телевизорлар</string>
+    <string name="det_laptop">Ноутбуктар</string>
+    <string name="det_keyboard">Баскычтоптор</string>
+    <string name="det_clock">Сааттар</string>
+    <string name="det_vase">Вазалар</string>
+    <string name="det_book">Китептер</string>
+    <string name="det_bottle">Бөтөлкөлөр</string>
+    <string name="det_wine_glass">Стакандар</string>
+    <string name="det_cup">Чөйчөктөр</string>
+    <string name="det_bowl">Табактар</string>
+    <string name="det_microwave">Микротолкундуу мештер</string>
+    <string name="det_suitcase">Чемодандар</string>
+    <string name="det_backpack">Рюкзактар</string>
+    <string name="det_umbrella">Кол чатырлар</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d буюм кошуу</item>
+        <item quantity="other">%d буюм кошуу</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d жер башкача көрүнөт</item>
+        <item quantity="other">%d жер башкача көрүнөт</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d колдонуу</item>
+        <item quantity="other">%d колдонуу</item>
+    </plurals>
 </resources>

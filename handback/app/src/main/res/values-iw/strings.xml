@@ -412,4 +412,56 @@
     <string name="error_generic">משהו השתבש. שום דבר לא השתנה.</string>
     <string name="error_closed">המשימה הזו סגורה. כדי לבצע שינויים, יש לפתוח אותה מחדש.</string>
     <string name="error_not_enough">רק %1$d זמינים.</string>
+    <string name="detect_action">מצא פריטים</string>
+    <string name="detect_title">פריטים שנמצאו בתמונה</string>
+    <string name="detect_running">מחפש פריטים…</string>
+    <string name="detect_hint">הצעות מהאפליקציה. כדאי לבדוק את המספרים: דברים שמוסתרים מאחורי אחרים לרוב מתפספסים.</string>
+    <string name="detect_none">לא נמצאו פריטים מוכרים. הקש על התמונה כדי לסמן בעצמך.</string>
+    <string name="detect_unavailable">זיהוי אוטומטי אינו זמין במכשיר הזה. הקש על התמונה כדי לסמן בעצמך.</string>
+    <string name="suggest_title">הצעות מתמונת ה\"אחרי\"</string>
+    <string name="suggest_running">משווה תמונות…</string>
+    <string name="suggest_aligned">התמונות יושרו אוטומטית. ירוק: פריטים שנראו. צהוב: מקומות שנראים שונה.</string>
+    <string name="suggest_not_aligned">לא ניתן ליישר את התמונות אוטומטית. צלם את תמונת ה\"אחרי\" מאותו מקום כמו תמונת הייחוס.</string>
+    <string name="suggest_seen">כ-%1$d מתוך %2$d חזרו</string>
+    <string name="suggest_fewer">רק כ-%1$d מתוך %2$d נראים, %3$d סומנו כחזרו</string>
+    <string name="suggest_unchanged">נראה ללא שינוי</string>
+    <string name="suggest_changed">נראה שונה</string>
+    <string name="suggest_nothing">אין הצעות לתמונה הזו.</string>
+    <string name="suggest_disclaimer">אלה הערכות מהתמונות. המספרים משתנים רק כשמקישים על החל.</string>
+    <string name="compare_suggest">הצעות</string>
+    <string name="det_chair">כיסאות</string>
+    <string name="det_bench">ספסלים</string>
+    <string name="det_couch">ספות</string>
+    <string name="det_dining_table">שולחנות</string>
+    <string name="det_bed">מיטות</string>
+    <string name="det_potted_plant">צמחים</string>
+    <string name="det_tv">טלוויזיות</string>
+    <string name="det_laptop">מחשבים ניידים</string>
+    <string name="det_keyboard">מקלדות</string>
+    <string name="det_clock">שעונים</string>
+    <string name="det_vase">אגרטלים</string>
+    <string name="det_book">ספרים</string>
+    <string name="det_bottle">בקבוקים</string>
+    <string name="det_wine_glass">כוסות</string>
+    <string name="det_cup">ספלים</string>
+    <string name="det_bowl">קערות</string>
+    <string name="det_microwave">מיקרוגלים</string>
+    <string name="det_suitcase">מזוודות</string>
+    <string name="det_backpack">תרמילים</string>
+    <string name="det_umbrella">מטריות</string>
+    <plurals name="detect_add">
+        <item quantity="one">הוסף %d פריט</item>
+        <item quantity="two">הוסף %d פריטים</item>
+        <item quantity="other">הוסף %d פריטים</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d מקום נראה שונה</item>
+        <item quantity="two">%d מקומות נראים שונה</item>
+        <item quantity="other">%d מקומות נראים שונה</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">החל %d</item>
+        <item quantity="two">החל %d</item>
+        <item quantity="other">החל %d</item>
+    </plurals>
 </resources>

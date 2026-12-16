@@ -406,4 +406,53 @@
     <string name="error_generic">Diçka shkoi keq. Nuk ndryshoi asgjë.</string>
     <string name="error_closed">Kjo punë është mbyllur. Rihape për të bërë ndryshime.</string>
     <string name="error_not_enough">Vetëm %1$d të disponueshme.</string>
+    <string name="detect_action">Gjej sende</string>
+    <string name="detect_title">Sendet e gjetura në foto</string>
+    <string name="detect_running">Po kërkoj sende…</string>
+    <string name="detect_hint">Sugjerime nga aplikacioni. Kontrollo numrat: gjërat e fshehura pas të tjerave shpesh humbasin.</string>
+    <string name="detect_none">Nuk u gjet asnjë send i njohur. Prek foton për t\'i shënuar vetë.</string>
+    <string name="detect_unavailable">Zbulimi automatik nuk është i disponueshëm në këtë pajisje. Prek foton për t\'i shënuar vetë.</string>
+    <string name="suggest_title">Sugjerime nga fotoja pas</string>
+    <string name="suggest_running">Po krahasoj fotot…</string>
+    <string name="suggest_aligned">Fotot u rreshtuan automatikisht. E gjelbër: sende të parë. E verdhë: vende që duken ndryshe.</string>
+    <string name="suggest_not_aligned">Fotot nuk u rreshtuan dot automatikisht. Bëje foton pas nga i njëjti vend si referenca.</string>
+    <string name="suggest_seen">afërsisht %1$d nga %2$d janë kthyer</string>
+    <string name="suggest_fewer">vetëm afërsisht %1$d nga %2$d duken, %3$d të shënuara si kthyer</string>
+    <string name="suggest_unchanged">duket i pandryshuar</string>
+    <string name="suggest_changed">duket ndryshe</string>
+    <string name="suggest_nothing">Nuk ka sugjerime për këtë foto.</string>
+    <string name="suggest_disclaimer">Këto janë vlerësime nga fotot. Numrat ndryshojnë vetëm kur prek Zbato.</string>
+    <string name="compare_suggest">Sugjerime</string>
+    <string name="det_chair">Karrige</string>
+    <string name="det_bench">Stola</string>
+    <string name="det_couch">Divane</string>
+    <string name="det_dining_table">Tavolina</string>
+    <string name="det_bed">Shtretër</string>
+    <string name="det_potted_plant">Bimë</string>
+    <string name="det_tv">Televizorë</string>
+    <string name="det_laptop">Laptopë</string>
+    <string name="det_keyboard">Tastiera</string>
+    <string name="det_clock">Orë</string>
+    <string name="det_vase">Vaza</string>
+    <string name="det_book">Libra</string>
+    <string name="det_bottle">Shishe</string>
+    <string name="det_wine_glass">Gota</string>
+    <string name="det_cup">Filxhanë</string>
+    <string name="det_bowl">Tasa</string>
+    <string name="det_microwave">Mikrovalë</string>
+    <string name="det_suitcase">Valixhe</string>
+    <string name="det_backpack">Çanta shpine</string>
+    <string name="det_umbrella">Çadra</string>
+    <plurals name="detect_add">
+        <item quantity="one">Shto %d send</item>
+        <item quantity="other">Shto %d sende</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d vend duket ndryshe</item>
+        <item quantity="other">%d vende duken ndryshe</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Zbato %d</item>
+        <item quantity="other">Zbato %d</item>
+    </plurals>
 </resources>

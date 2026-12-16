@@ -435,4 +435,56 @@
     <string name="error_generic">A apărut o problemă. Nu s-a modificat nimic.</string>
     <string name="error_closed">Această lucrare este închisă. Redeschideți-o pentru a face modificări.</string>
     <string name="error_not_enough">Doar %1$d disponibile.</string>
+    <string name="detect_action">Găsește obiecte</string>
+    <string name="detect_title">Obiecte găsite în fotografie</string>
+    <string name="detect_running">Se caută obiecte…</string>
+    <string name="detect_hint">Sugestii din aplicație. Verifică numerele: lucrurile ascunse în spatele altora sunt adesea omise.</string>
+    <string name="detect_none">Nu s-a găsit niciun obiect cunoscut. Atinge fotografia pentru a marca singur lucrurile.</string>
+    <string name="detect_unavailable">Detectarea automată nu este disponibilă pe acest dispozitiv. Atinge fotografia pentru a marca singur lucrurile.</string>
+    <string name="suggest_title">Sugestii din fotografia de după</string>
+    <string name="suggest_running">Se compară fotografiile…</string>
+    <string name="suggest_aligned">Fotografiile au fost aliniate automat. Verde: obiecte văzute. Galben: locuri care par diferite.</string>
+    <string name="suggest_not_aligned">Fotografiile nu au putut fi aliniate automat. Fă fotografia de după din același loc ca fotografia de referință.</string>
+    <string name="suggest_seen">aproximativ %1$d din %2$d la loc</string>
+    <string name="suggest_fewer">doar aproximativ %1$d din %2$d vizibile, %3$d marcate ca la loc</string>
+    <string name="suggest_unchanged">pare neschimbat</string>
+    <string name="suggest_changed">pare diferit</string>
+    <string name="suggest_nothing">Nicio sugestie pentru această fotografie.</string>
+    <string name="suggest_disclaimer">Acestea sunt estimări din fotografii. Numerele se schimbă doar când atingi Aplică.</string>
+    <string name="compare_suggest">Sugestii</string>
+    <string name="det_chair">Scaune</string>
+    <string name="det_bench">Bănci</string>
+    <string name="det_couch">Canapele</string>
+    <string name="det_dining_table">Mese</string>
+    <string name="det_bed">Paturi</string>
+    <string name="det_potted_plant">Plante</string>
+    <string name="det_tv">Televizoare</string>
+    <string name="det_laptop">Laptopuri</string>
+    <string name="det_keyboard">Tastaturi</string>
+    <string name="det_clock">Ceasuri</string>
+    <string name="det_vase">Vaze</string>
+    <string name="det_book">Cărți</string>
+    <string name="det_bottle">Sticle</string>
+    <string name="det_wine_glass">Pahare</string>
+    <string name="det_cup">Căni</string>
+    <string name="det_bowl">Boluri</string>
+    <string name="det_microwave">Cuptoare cu microunde</string>
+    <string name="det_suitcase">Valize</string>
+    <string name="det_backpack">Rucsacuri</string>
+    <string name="det_umbrella">Umbrele</string>
+    <plurals name="detect_add">
+        <item quantity="one">Adaugă %d obiect</item>
+        <item quantity="few">Adaugă %d obiecte</item>
+        <item quantity="other">Adaugă %d de obiecte</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d loc pare diferit</item>
+        <item quantity="few">%d locuri par diferite</item>
+        <item quantity="other">%d de locuri par diferite</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Aplică %d</item>
+        <item quantity="few">Aplică %d</item>
+        <item quantity="other">Aplică %d</item>
+    </plurals>
 </resources>

@@ -421,4 +421,50 @@
     <string name="error_generic">發生錯誤，未做任何變更。</string>
     <string name="error_closed">這個任務已結案。重新開啟後才能變更。</string>
     <string name="error_not_enough">只有 %1$d 個可用。</string>
+    <string name="detect_action">尋找物品</string>
+    <string name="detect_title">照片中找到的物品</string>
+    <string name="detect_running">正在尋找物品…</string>
+    <string name="detect_hint">應用程式的建議。請核對數量：被其他東西擋住的物品常會漏掉。</string>
+    <string name="detect_none">找不到已知物品。點一下照片即可自行標記。</string>
+    <string name="detect_unavailable">此裝置不支援自動偵測。點一下照片即可自行標記。</string>
+    <string name="suggest_title">來自「之後」照片的建議</string>
+    <string name="suggest_running">正在比較照片…</string>
+    <string name="suggest_aligned">照片已自動對齊。綠色：已看到的物品。黃色：看起來不同的位置。</string>
+    <string name="suggest_not_aligned">無法自動對齊照片。請在與參考照片相同的位置拍攝「之後」的照片。</string>
+    <string name="suggest_seen">已放回約 %1$d 件（共 %2$d 件）</string>
+    <string name="suggest_fewer">只看到約 %1$d 件（共 %2$d 件），已標記 %3$d 件放回</string>
+    <string name="suggest_unchanged">看起來沒變</string>
+    <string name="suggest_changed">看起來不同</string>
+    <string name="suggest_nothing">這張照片沒有建議。</string>
+    <string name="suggest_disclaimer">這些只是根據照片的估算。只有點一下「套用」後，數量才會改變。</string>
+    <string name="compare_suggest">建議</string>
+    <string name="det_chair">椅子</string>
+    <string name="det_bench">長椅</string>
+    <string name="det_couch">沙發</string>
+    <string name="det_dining_table">桌子</string>
+    <string name="det_bed">床</string>
+    <string name="det_potted_plant">植物</string>
+    <string name="det_tv">電視</string>
+    <string name="det_laptop">筆記型電腦</string>
+    <string name="det_keyboard">鍵盤</string>
+    <string name="det_clock">時鐘</string>
+    <string name="det_vase">花瓶</string>
+    <string name="det_book">書</string>
+    <string name="det_bottle">瓶子</string>
+    <string name="det_wine_glass">玻璃杯</string>
+    <string name="det_cup">杯子</string>
+    <string name="det_bowl">碗</string>
+    <string name="det_microwave">微波爐</string>
+    <string name="det_suitcase">行李箱</string>
+    <string name="det_backpack">背包</string>
+    <string name="det_umbrella">雨傘</string>
+    <plurals name="detect_add">
+        <item quantity="other">新增 %d 件物品</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d 個位置看起來不同</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">套用 %d</item>
+    </plurals>
 </resources>

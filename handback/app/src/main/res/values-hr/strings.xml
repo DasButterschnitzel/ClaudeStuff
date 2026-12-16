@@ -435,4 +435,56 @@
     <string name="error_generic">Nešto nije u redu. Ništa nije promijenjeno.</string>
     <string name="error_closed">Ovaj je projekt zatvoren. Ponovno ga otvorite da biste unijeli promjene.</string>
     <string name="error_not_enough">Dostupno samo %1$d.</string>
+    <string name="detect_action">Pronađi stavke</string>
+    <string name="detect_title">Stavke pronađene na fotografiji</string>
+    <string name="detect_running">Traženje stavki…</string>
+    <string name="detect_hint">Prijedlozi aplikacije. Provjerite brojeve: stvari skrivene iza drugih često se previde.</string>
+    <string name="detect_none">Nije pronađena nijedna poznata stavka. Dodirnite fotografiju da sami označite stvari.</string>
+    <string name="detect_unavailable">Automatsko prepoznavanje nije dostupno na ovom uređaju. Dodirnite fotografiju da sami označite stvari.</string>
+    <string name="suggest_title">Prijedlozi iz fotografije „poslije”</string>
+    <string name="suggest_running">Usporedba fotografija…</string>
+    <string name="suggest_aligned">Fotografije su automatski poravnate. Zeleno: viđene stavke. Žuto: mjesta koja izgledaju drukčije.</string>
+    <string name="suggest_not_aligned">Fotografije nije bilo moguće automatski poravnati. Snimite fotografiju „poslije” s istog mjesta kao referentnu.</string>
+    <string name="suggest_seen">oko %1$d od %2$d vraćeno</string>
+    <string name="suggest_fewer">vidljivo je samo oko %1$d od %2$d, %3$d označeno kao vraćeno</string>
+    <string name="suggest_unchanged">izgleda nepromijenjeno</string>
+    <string name="suggest_changed">izgleda drukčije</string>
+    <string name="suggest_nothing">Nema prijedloga za ovu fotografiju.</string>
+    <string name="suggest_disclaimer">Ovo su procjene prema fotografijama. Brojevi se mijenjaju tek kad dodirnete Primijeni.</string>
+    <string name="compare_suggest">Prijedlozi</string>
+    <string name="det_chair">Stolice</string>
+    <string name="det_bench">Klupe</string>
+    <string name="det_couch">Kauči</string>
+    <string name="det_dining_table">Stolovi</string>
+    <string name="det_bed">Kreveti</string>
+    <string name="det_potted_plant">Biljke</string>
+    <string name="det_tv">TV-i</string>
+    <string name="det_laptop">Prijenosnici</string>
+    <string name="det_keyboard">Tipkovnice</string>
+    <string name="det_clock">Satovi</string>
+    <string name="det_vase">Vaze</string>
+    <string name="det_book">Knjige</string>
+    <string name="det_bottle">Boce</string>
+    <string name="det_wine_glass">Čaše</string>
+    <string name="det_cup">Šalice</string>
+    <string name="det_bowl">Zdjele</string>
+    <string name="det_microwave">Mikrovalne</string>
+    <string name="det_suitcase">Kovčezi</string>
+    <string name="det_backpack">Ruksaci</string>
+    <string name="det_umbrella">Kišobrani</string>
+    <plurals name="detect_add">
+        <item quantity="one">Dodaj %d stavku</item>
+        <item quantity="few">Dodaj %d stavke</item>
+        <item quantity="other">Dodaj %d stavki</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d mjesto izgleda drukčije</item>
+        <item quantity="few">%d mjesta izgledaju drukčije</item>
+        <item quantity="other">%d mjesta izgleda drukčije</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Primijeni %d</item>
+        <item quantity="few">Primijeni %d</item>
+        <item quantity="other">Primijeni %d</item>
+    </plurals>
 </resources>

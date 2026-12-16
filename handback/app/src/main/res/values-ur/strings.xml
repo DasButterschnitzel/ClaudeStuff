@@ -406,4 +406,53 @@
     <string name="error_generic">کچھ غلط ہو گیا۔ کچھ نہیں بدلا۔</string>
     <string name="error_closed">یہ پروجیکٹ بند ہے۔ تبدیلیاں کرنے کے لیے اسے دوبارہ کھولیں۔</string>
     <string name="error_not_enough">صرف %1$d دستیاب ہیں۔</string>
+    <string name="detect_action">آئٹمز تلاش کریں</string>
+    <string name="detect_title">تصویر میں ملنے والے آئٹمز</string>
+    <string name="detect_running">آئٹمز تلاش کیے جا رہے ہیں…</string>
+    <string name="detect_hint">ایپ کی تجاویز۔ تعداد چیک کریں: دوسری چیزوں کے پیچھے چھپی چیزیں اکثر رہ جاتی ہیں۔</string>
+    <string name="detect_none">کوئی معلوم آئٹم نہیں ملا۔ خود نشان لگانے کے لیے تصویر پر ٹیپ کریں۔</string>
+    <string name="detect_unavailable">اس آلے پر خودکار شناخت دستیاب نہیں ہے۔ خود نشان لگانے کے لیے تصویر پر ٹیپ کریں۔</string>
+    <string name="suggest_title">بعد کی تصویر سے تجاویز</string>
+    <string name="suggest_running">تصاویر کا موازنہ کیا جا رہا ہے…</string>
+    <string name="suggest_aligned">تصاویر خودکار طور پر ملا دی گئیں۔ سبز: نظر آنے والے آئٹمز۔ پیلا: مختلف نظر آنے والی جگہیں۔</string>
+    <string name="suggest_not_aligned">تصاویر خودکار طور پر ملائی نہیں جا سکیں۔ بعد کی تصویر اسی جگہ سے لیں جہاں سے حوالہ تصویر لی تھی۔</string>
+    <string name="suggest_seen">%2$d میں سے تقریباً %1$d واپس آ گئے</string>
+    <string name="suggest_fewer">%2$d میں سے صرف تقریباً %1$d نظر آ رہے ہیں، %3$d کو واپس آیا ہوا نشان زد کیا گیا</string>
+    <string name="suggest_unchanged">بدلا ہوا نہیں لگتا</string>
+    <string name="suggest_changed">مختلف لگتا ہے</string>
+    <string name="suggest_nothing">اس تصویر کے لیے کوئی تجویز نہیں۔</string>
+    <string name="suggest_disclaimer">یہ تصاویر سے لگائے گئے اندازے ہیں۔ تعداد صرف لاگو کریں پر ٹیپ کرنے سے بدلتی ہے۔</string>
+    <string name="compare_suggest">تجاویز</string>
+    <string name="det_chair">کرسیاں</string>
+    <string name="det_bench">بینچیں</string>
+    <string name="det_couch">صوفے</string>
+    <string name="det_dining_table">میزیں</string>
+    <string name="det_bed">بستر</string>
+    <string name="det_potted_plant">پودے</string>
+    <string name="det_tv">ٹی وی</string>
+    <string name="det_laptop">لیپ ٹاپ</string>
+    <string name="det_keyboard">کی بورڈ</string>
+    <string name="det_clock">گھڑیاں</string>
+    <string name="det_vase">گلدان</string>
+    <string name="det_book">کتابیں</string>
+    <string name="det_bottle">بوتلیں</string>
+    <string name="det_wine_glass">گلاس</string>
+    <string name="det_cup">کپ</string>
+    <string name="det_bowl">پیالے</string>
+    <string name="det_microwave">مائیکرو ویو</string>
+    <string name="det_suitcase">سوٹ کیس</string>
+    <string name="det_backpack">بیک پیک</string>
+    <string name="det_umbrella">چھتریاں</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d آئٹم شامل کریں</item>
+        <item quantity="other">%d آئٹمز شامل کریں</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d جگہ مختلف لگتی ہے</item>
+        <item quantity="other">%d جگہیں مختلف لگتی ہیں</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d لاگو کریں</item>
+        <item quantity="other">%d لاگو کریں</item>
+    </plurals>
 </resources>

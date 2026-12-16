@@ -428,4 +428,53 @@
     <string name="error_generic">Алдаа гарлаа. Юу ч өөрчлөгдөөгүй.</string>
     <string name="error_closed">Энэ төсөл хаагдсан. Өөрчлөхийн тулд дахин нээнэ үү.</string>
     <string name="error_not_enough">Зөвхөн %1$d байна.</string>
+    <string name="detect_action">Зүйлс олох</string>
+    <string name="detect_title">Зургаас олдсон зүйлс</string>
+    <string name="detect_running">Зүйлс хайж байна…</string>
+    <string name="detect_hint">Аппын санал болгосон зүйлс. Тоог шалгаарай: бусдын ард нуугдсан зүйлс ихэвчлэн алдагддаг.</string>
+    <string name="detect_none">Танигдсан зүйл олдсонгүй. Өөрөө тэмдэглэхийн тулд зураг дээр товшино уу.</string>
+    <string name="detect_unavailable">Энэ төхөөрөмж дээр автоматаар илрүүлэх боломжгүй. Өөрөө тэмдэглэхийн тулд зураг дээр товшино уу.</string>
+    <string name="suggest_title">«Дараах» зургийн санал</string>
+    <string name="suggest_running">Зургуудыг харьцуулж байна…</string>
+    <string name="suggest_aligned">Зургуудыг автоматаар тааруулсан. Ногоон: харагдсан зүйлс. Шар: өөр харагдаж буй газрууд.</string>
+    <string name="suggest_not_aligned">Зургуудыг автоматаар тааруулж чадсангүй. «Дараах» зургийг жишиг зурагтай ижил газраас авна уу.</string>
+    <string name="suggest_seen">%2$d-аас ойролцоогоор %1$d нь буцсан</string>
+    <string name="suggest_fewer">%2$d-аас ердөө ойролцоогоор %1$d нь харагдаж байна, %3$d нь буцсан гэж тэмдэглэсэн</string>
+    <string name="suggest_unchanged">өөрчлөгдөөгүй бололтой</string>
+    <string name="suggest_changed">өөр бололтой</string>
+    <string name="suggest_nothing">Энэ зурагт санал алга.</string>
+    <string name="suggest_disclaimer">Эдгээр нь зургаас гаргасан тооцоо юм. Тоо зөвхөн Ашиглах дээр товшсон үед өөрчлөгдөнө.</string>
+    <string name="compare_suggest">Саналууд</string>
+    <string name="det_chair">Сандлууд</string>
+    <string name="det_bench">Вандан сандлууд</string>
+    <string name="det_couch">Буйдангууд</string>
+    <string name="det_dining_table">Ширээнүүд</string>
+    <string name="det_bed">Ортууд</string>
+    <string name="det_potted_plant">Ургамлууд</string>
+    <string name="det_tv">Зурагтууд</string>
+    <string name="det_laptop">Зөөврийн компьютерууд</string>
+    <string name="det_keyboard">Гарууд</string>
+    <string name="det_clock">Цагнууд</string>
+    <string name="det_vase">Ваарууд</string>
+    <string name="det_book">Номууд</string>
+    <string name="det_bottle">Лонхнууд</string>
+    <string name="det_wine_glass">Хундаганууд</string>
+    <string name="det_cup">Аяганууд</string>
+    <string name="det_bowl">Шаазан аяганууд</string>
+    <string name="det_microwave">Богино долгионы зуухнууд</string>
+    <string name="det_suitcase">Чемоданууд</string>
+    <string name="det_backpack">Үүргэвчүүд</string>
+    <string name="det_umbrella">Шүхрүүд</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d зүйл нэмэх</item>
+        <item quantity="other">%d зүйл нэмэх</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d газар өөр бололтой</item>
+        <item quantity="other">%d газар өөр бололтой</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d ашиглах</item>
+        <item quantity="other">%d ашиглах</item>
+    </plurals>
 </resources>

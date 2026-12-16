@@ -406,4 +406,53 @@
     <string name="error_generic">යමක් වැරදුණා. කිසිවක් වෙනස් නොවීය.</string>
     <string name="error_closed">මේ වැඩය වසා ඇත. වෙනස්කම් කිරීමට එය නැවත විවෘත කරන්න.</string>
     <string name="error_not_enough">ඇත්තේ %1$d ක් පමණි.</string>
+    <string name="detect_action">අයිතම සොයන්න</string>
+    <string name="detect_title">ඡායාරූපයේ හමු වූ අයිතම</string>
+    <string name="detect_running">අයිතම සොයමින්…</string>
+    <string name="detect_hint">යෙදුමේ යෝජනා. ගණන් පරීක්ෂා කරන්න: වෙනත් දේවල් පිටුපස සැඟවුණු දේ බොහෝවිට මඟ හැරේ.</string>
+    <string name="detect_none">හඳුනාගත් අයිතමයක් හමු නොවීය. ඔබම ලකුණු කිරීමට ඡායාරූපය තට්ටු කරන්න.</string>
+    <string name="detect_unavailable">මෙම උපාංගයේ ස්වයංක්‍රීය හඳුනාගැනීම නොමැත. ඔබම ලකුණු කිරීමට ඡායාරූපය තට්ටු කරන්න.</string>
+    <string name="suggest_title">පසු ඡායාරූපයෙන් යෝජනා</string>
+    <string name="suggest_running">ඡායාරූප සසඳමින්…</string>
+    <string name="suggest_aligned">ඡායාරූප ස්වයංක්‍රීයව පෙළගැස්සුවා. කොළ: දුටු අයිතම. කහ: වෙනස්ව පෙනෙන ස්ථාන.</string>
+    <string name="suggest_not_aligned">ඡායාරූප ස්වයංක්‍රීයව පෙළගැස්විය නොහැකි විය. යොමු ඡායාරූපය ගත් ස්ථානයෙන්ම පසු ඡායාරූපය ගන්න.</string>
+    <string name="suggest_seen">%2$d න් ආසන්න වශයෙන් %1$d ක් ආපසු ඇත</string>
+    <string name="suggest_fewer">%2$d න් ආසන්න වශයෙන් %1$d ක් පමණක් පෙනේ, %3$d ක් ආපසු ඇති ලෙස සලකුණු කළා</string>
+    <string name="suggest_unchanged">වෙනසක් නැති බව පෙනේ</string>
+    <string name="suggest_changed">වෙනස් බව පෙනේ</string>
+    <string name="suggest_nothing">මෙම ඡායාරූපය සඳහා යෝජනා නැත.</string>
+    <string name="suggest_disclaimer">මේවා ඡායාරූප මත පදනම් වූ ඇස්තමේන්තු ය. ඔබ යොදන්න තට්ටු කළ විට පමණක් ගණන් වෙනස් වේ.</string>
+    <string name="compare_suggest">යෝජනා</string>
+    <string name="det_chair">පුටු</string>
+    <string name="det_bench">බංකු</string>
+    <string name="det_couch">සෝෆා</string>
+    <string name="det_dining_table">මේස</string>
+    <string name="det_bed">ඇඳන්</string>
+    <string name="det_potted_plant">පැළ</string>
+    <string name="det_tv">රූපවාහිනී</string>
+    <string name="det_laptop">ලැප්ටොප්</string>
+    <string name="det_keyboard">යතුරු පුවරු</string>
+    <string name="det_clock">ඔරලෝසු</string>
+    <string name="det_vase">මල් බඳුන්</string>
+    <string name="det_book">පොත්</string>
+    <string name="det_bottle">බෝතල්</string>
+    <string name="det_wine_glass">වීදුරු</string>
+    <string name="det_cup">කෝප්ප</string>
+    <string name="det_bowl">පිඟන්</string>
+    <string name="det_microwave">මයික්‍රෝවේව්</string>
+    <string name="det_suitcase">සූට්කේස්</string>
+    <string name="det_backpack">පිටුපස බෑග්</string>
+    <string name="det_umbrella">කුඩ</string>
+    <plurals name="detect_add">
+        <item quantity="one">අයිතම %d ක් එක් කරන්න</item>
+        <item quantity="other">අයිතම %d ක් එක් කරන්න</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">ස්ථාන %d ක් වෙනස්ව පෙනේ</item>
+        <item quantity="other">ස්ථාන %d ක් වෙනස්ව පෙනේ</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d යොදන්න</item>
+        <item quantity="other">%d යොදන්න</item>
+    </plurals>
 </resources>

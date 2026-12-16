@@ -421,4 +421,50 @@
     <string name="error_generic">Terjadi kesalahan. Tidak ada yang diubah.</string>
     <string name="error_closed">Kegiatan ini sudah ditutup. Buka kembali untuk membuat perubahan.</string>
     <string name="error_not_enough">Hanya %1$d yang tersedia.</string>
+    <string name="detect_action">Temukan barang</string>
+    <string name="detect_title">Barang yang ditemukan di foto</string>
+    <string name="detect_running">Mencari barang…</string>
+    <string name="detect_hint">Saran dari aplikasi. Periksa jumlahnya: barang yang tersembunyi di belakang barang lain sering terlewat.</string>
+    <string name="detect_none">Tidak ada barang dikenal yang ditemukan. Ketuk foto untuk menandai sendiri.</string>
+    <string name="detect_unavailable">Deteksi otomatis tidak tersedia di perangkat ini. Ketuk foto untuk menandai sendiri.</string>
+    <string name="suggest_title">Saran dari foto sesudah</string>
+    <string name="suggest_running">Membandingkan foto…</string>
+    <string name="suggest_aligned">Foto disejajarkan otomatis. Hijau: barang terlihat. Kuning: tempat yang tampak berbeda.</string>
+    <string name="suggest_not_aligned">Foto tidak bisa disejajarkan otomatis. Ambil foto sesudah dari tempat yang sama dengan foto acuan.</string>
+    <string name="suggest_seen">sekitar %1$d dari %2$d sudah kembali</string>
+    <string name="suggest_fewer">hanya sekitar %1$d dari %2$d terlihat, %3$d ditandai sudah kembali</string>
+    <string name="suggest_unchanged">tampak tidak berubah</string>
+    <string name="suggest_changed">tampak berbeda</string>
+    <string name="suggest_nothing">Tidak ada saran untuk foto ini.</string>
+    <string name="suggest_disclaimer">Ini adalah perkiraan dari foto. Jumlah baru berubah saat Anda mengetuk Terapkan.</string>
+    <string name="compare_suggest">Saran</string>
+    <string name="det_chair">Kursi</string>
+    <string name="det_bench">Bangku</string>
+    <string name="det_couch">Sofa</string>
+    <string name="det_dining_table">Meja</string>
+    <string name="det_bed">Tempat tidur</string>
+    <string name="det_potted_plant">Tanaman</string>
+    <string name="det_tv">TV</string>
+    <string name="det_laptop">Laptop</string>
+    <string name="det_keyboard">Keyboard</string>
+    <string name="det_clock">Jam</string>
+    <string name="det_vase">Vas</string>
+    <string name="det_book">Buku</string>
+    <string name="det_bottle">Botol</string>
+    <string name="det_wine_glass">Gelas</string>
+    <string name="det_cup">Cangkir</string>
+    <string name="det_bowl">Mangkuk</string>
+    <string name="det_microwave">Microwave</string>
+    <string name="det_suitcase">Koper</string>
+    <string name="det_backpack">Ransel</string>
+    <string name="det_umbrella">Payung</string>
+    <plurals name="detect_add">
+        <item quantity="other">Tambah %d barang</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d tempat tampak berbeda</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">Terapkan %d</item>
+    </plurals>
 </resources>

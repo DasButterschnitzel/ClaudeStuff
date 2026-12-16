@@ -435,4 +435,56 @@
     <string name="error_generic">Дошло је до грешке. Ништа није промењено.</string>
     <string name="error_closed">Овај пројекат је затворен. Поново га отворите да бисте унели измене.</string>
     <string name="error_not_enough">Доступно само %1$d.</string>
+    <string name="detect_action">Пронађи ставке</string>
+    <string name="detect_title">Ставке пронађене на фотографији</string>
+    <string name="detect_running">Тражење ставки…</string>
+    <string name="detect_hint">Предлози из апликације. Проверите бројеве: ствари скривене иза других често се превиде.</string>
+    <string name="detect_none">Нису пронађене познате ставке. Додирните фотографију да сами означите.</string>
+    <string name="detect_unavailable">Аутоматско откривање није доступно на овом уређају. Додирните фотографију да сами означите.</string>
+    <string name="suggest_title">Предлози са фотографије „после”</string>
+    <string name="suggest_running">Упоређивање фотографија…</string>
+    <string name="suggest_aligned">Фотографије су аутоматски поравнате. Зелено: виђене ставке. Жуто: места која изгледају другачије.</string>
+    <string name="suggest_not_aligned">Фотографије није могуће аутоматски поравнати. Усликајте фотографију „после” са истог места као и референтну.</string>
+    <string name="suggest_seen">око %1$d од %2$d враћено</string>
+    <string name="suggest_fewer">видљиво је само око %1$d од %2$d, %3$d означено као враћено</string>
+    <string name="suggest_unchanged">изгледа непромењено</string>
+    <string name="suggest_changed">изгледа другачије</string>
+    <string name="suggest_nothing">Нема предлога за ову фотографију.</string>
+    <string name="suggest_disclaimer">Ово су процене на основу фотографија. Бројеви се мењају тек када додирнете Примени.</string>
+    <string name="compare_suggest">Предлози</string>
+    <string name="det_chair">Столице</string>
+    <string name="det_bench">Клупе</string>
+    <string name="det_couch">Каучеви</string>
+    <string name="det_dining_table">Столови</string>
+    <string name="det_bed">Кревети</string>
+    <string name="det_potted_plant">Биљке</string>
+    <string name="det_tv">Телевизори</string>
+    <string name="det_laptop">Лаптопови</string>
+    <string name="det_keyboard">Тастатуре</string>
+    <string name="det_clock">Сатови</string>
+    <string name="det_vase">Вазе</string>
+    <string name="det_book">Књиге</string>
+    <string name="det_bottle">Флаше</string>
+    <string name="det_wine_glass">Чаше</string>
+    <string name="det_cup">Шољице</string>
+    <string name="det_bowl">Чиније</string>
+    <string name="det_microwave">Микроталасне</string>
+    <string name="det_suitcase">Кофери</string>
+    <string name="det_backpack">Ранци</string>
+    <string name="det_umbrella">Кишобрани</string>
+    <plurals name="detect_add">
+        <item quantity="one">Додај %d ставку</item>
+        <item quantity="few">Додај %d ставке</item>
+        <item quantity="other">Додај %d ставки</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d место изгледа другачије</item>
+        <item quantity="few">%d места изгледају другачије</item>
+        <item quantity="other">%d места изгледа другачије</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Примени %d</item>
+        <item quantity="few">Примени %d</item>
+        <item quantity="other">Примени %d</item>
+    </plurals>
 </resources>

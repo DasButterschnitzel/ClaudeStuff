@@ -406,4 +406,53 @@
     <string name="error_generic">ಏನೋ ತಪ್ಪಾಗಿದೆ. ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ.</string>
     <string name="error_closed">ಈ ಕೆಲಸವನ್ನು ಮುಚ್ಚಲಾಗಿದೆ. ಬದಲಾವಣೆ ಮಾಡಲು ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
     <string name="error_not_enough">%1$d ಮಾತ್ರ ಲಭ್ಯವಿದೆ.</string>
+    <string name="detect_action">ಐಟಂಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="detect_title">ಫೋಟೋದಲ್ಲಿ ಕಂಡುಬಂದ ಐಟಂಗಳು</string>
+    <string name="detect_running">ಐಟಂಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…</string>
+    <string name="detect_hint">ಆ್ಯಪ್‌ನ ಸಲಹೆಗಳು. ಸಂಖ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ: ಇತರ ವಸ್ತುಗಳ ಹಿಂದೆ ಅಡಗಿರುವುದು ಹೆಚ್ಚಾಗಿ ತಪ್ಪಿಹೋಗುತ್ತದೆ.</string>
+    <string name="detect_none">ಯಾವುದೇ ಪರಿಚಿತ ಐಟಂ ಕಂಡುಬಂದಿಲ್ಲ. ನೀವೇ ಗುರುತಿಸಲು ಫೋಟೋವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="detect_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತ ಪತ್ತೆ ಲಭ್ಯವಿಲ್ಲ. ನೀವೇ ಗುರುತಿಸಲು ಫೋಟೋವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="suggest_title">ನಂತರದ ಫೋಟೋದಿಂದ ಸಲಹೆಗಳು</string>
+    <string name="suggest_running">ಫೋಟೋಗಳನ್ನು ಹೋಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="suggest_aligned">ಫೋಟೋಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಜೋಡಿಸಲಾಗಿದೆ. ಹಸಿರು: ಕಂಡ ಐಟಂಗಳು. ಹಳದಿ: ಭಿನ್ನವಾಗಿ ಕಾಣುವ ಸ್ಥಳಗಳು.</string>
+    <string name="suggest_not_aligned">ಫೋಟೋಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಜೋಡಿಸಲಾಗಲಿಲ್ಲ. ಉಲ್ಲೇಖ ಫೋಟೋ ತೆಗೆದ ಅದೇ ಸ್ಥಳದಿಂದ ನಂತರದ ಫೋಟೋ ತೆಗೆಯಿರಿ.</string>
+    <string name="suggest_seen">%2$d ರಲ್ಲಿ ಸುಮಾರು %1$d ಹಿಂತಿರುಗಿವೆ</string>
+    <string name="suggest_fewer">%2$d ರಲ್ಲಿ ಸುಮಾರು %1$d ಮಾತ್ರ ಕಾಣಿಸುತ್ತಿವೆ, %3$d ಹಿಂತಿರುಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ</string>
+    <string name="suggest_unchanged">ಬದಲಾಗಿಲ್ಲ ಎನಿಸುತ್ತದೆ</string>
+    <string name="suggest_changed">ಭಿನ್ನವಾಗಿ ಕಾಣುತ್ತದೆ</string>
+    <string name="suggest_nothing">ಈ ಫೋಟೋಗೆ ಯಾವುದೇ ಸಲಹೆಗಳಿಲ್ಲ.</string>
+    <string name="suggest_disclaimer">ಇವು ಫೋಟೋಗಳ ಆಧಾರದ ಅಂದಾಜುಗಳು. ಅನ್ವಯಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ ಮಾತ್ರ ಸಂಖ್ಯೆಗಳು ಬದಲಾಗುತ್ತವೆ.</string>
+    <string name="compare_suggest">ಸಲಹೆಗಳು</string>
+    <string name="det_chair">ಕುರ್ಚಿಗಳು</string>
+    <string name="det_bench">ಬೆಂಚುಗಳು</string>
+    <string name="det_couch">ಸೋಫಾಗಳು</string>
+    <string name="det_dining_table">ಮೇಜುಗಳು</string>
+    <string name="det_bed">ಹಾಸಿಗೆಗಳು</string>
+    <string name="det_potted_plant">ಗಿಡಗಳು</string>
+    <string name="det_tv">ಟಿವಿಗಳು</string>
+    <string name="det_laptop">ಲ್ಯಾಪ್‌ಟಾಪ್‌ಗಳು</string>
+    <string name="det_keyboard">ಕೀಬೋರ್ಡ್‌ಗಳು</string>
+    <string name="det_clock">ಗಡಿಯಾರಗಳು</string>
+    <string name="det_vase">ಹೂದಾನಿಗಳು</string>
+    <string name="det_book">ಪುಸ್ತಕಗಳು</string>
+    <string name="det_bottle">ಬಾಟಲಿಗಳು</string>
+    <string name="det_wine_glass">ಗ್ಲಾಸ್‌ಗಳು</string>
+    <string name="det_cup">ಕಪ್‌ಗಳು</string>
+    <string name="det_bowl">ಬಟ್ಟಲುಗಳು</string>
+    <string name="det_microwave">ಮೈಕ್ರೋವೇವ್‌ಗಳು</string>
+    <string name="det_suitcase">ಸೂಟ್‌ಕೇಸ್‌ಗಳು</string>
+    <string name="det_backpack">ಬ್ಯಾಕ್‌ಪ್ಯಾಕ್‌ಗಳು</string>
+    <string name="det_umbrella">ಛತ್ರಿಗಳು</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d ಐಟಂ ಸೇರಿಸಿ</item>
+        <item quantity="other">%d ಐಟಂ ಸೇರಿಸಿ</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d ಸ್ಥಳ ಭಿನ್ನವಾಗಿ ಕಾಣುತ್ತದೆ</item>
+        <item quantity="other">%d ಸ್ಥಳಗಳು ಭಿನ್ನವಾಗಿ ಕಾಣುತ್ತವೆ</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d ಅನ್ವಯಿಸಿ</item>
+        <item quantity="other">%d ಅನ್ವಯಿಸಿ</item>
+    </plurals>
 </resources>

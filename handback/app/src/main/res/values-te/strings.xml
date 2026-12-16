@@ -451,4 +451,53 @@
     <string name="error_generic">ఏదో పొరపాటు జరిగింది. ఏమీ మారలేదు.</string>
     <string name="error_closed">ఈ పని మూసివేయబడింది. మార్పులు చేయడానికి దీన్ని మళ్లీ తెరవండి.</string>
     <string name="error_not_enough">%1$d మాత్రమే అందుబాటులో ఉన్నాయి.</string>
+    <string name="detect_action">ఐటెమ్‌లను కనుగొనండి</string>
+    <string name="detect_title">ఫోటోలో కనుగొన్న ఐటెమ్‌లు</string>
+    <string name="detect_running">ఐటెమ్‌ల కోసం వెతుకుతోంది…</string>
+    <string name="detect_hint">యాప్ సూచనలు. సంఖ్యలను తనిఖీ చేయండి: ఇతర వస్తువుల వెనుక దాగి ఉన్నవి తరచుగా తప్పిపోతాయి.</string>
+    <string name="detect_none">తెలిసిన ఐటెమ్‌లు ఏవీ కనుగొనబడలేదు. మీరే గుర్తించడానికి ఫోటోను ట్యాప్ చేయండి.</string>
+    <string name="detect_unavailable">ఈ పరికరంలో ఆటోమేటిక్ గుర్తింపు అందుబాటులో లేదు. మీరే గుర్తించడానికి ఫోటోను ట్యాప్ చేయండి.</string>
+    <string name="suggest_title">తర్వాతి ఫోటో నుండి సూచనలు</string>
+    <string name="suggest_running">ఫోటోలను పోలుస్తోంది…</string>
+    <string name="suggest_aligned">ఫోటోలు ఆటోమేటిక్‌గా సరిచేయబడ్డాయి. ఆకుపచ్చ: కనిపించిన ఐటెమ్‌లు. పసుపు: భిన్నంగా కనిపించే చోట్లు.</string>
+    <string name="suggest_not_aligned">ఫోటోలను ఆటోమేటిక్‌గా సరిచేయడం కుదరలేదు. రిఫరెన్స్ ఫోటో తీసిన అదే చోటు నుండి తర్వాతి ఫోటో తీయండి.</string>
+    <string name="suggest_seen">%2$d లో సుమారు %1$d తిరిగి వచ్చాయి</string>
+    <string name="suggest_fewer">%2$d లో సుమారు %1$d మాత్రమే కనిపిస్తున్నాయి, %3$d తిరిగి వచ్చినవిగా గుర్తించబడ్డాయి</string>
+    <string name="suggest_unchanged">మారినట్లు కనిపించడం లేదు</string>
+    <string name="suggest_changed">భిన్నంగా కనిపిస్తోంది</string>
+    <string name="suggest_nothing">ఈ ఫోటోకు సూచనలు లేవు.</string>
+    <string name="suggest_disclaimer">ఇవి ఫోటోల ఆధారంగా అంచనాలు. వర్తింపజేయి ను ట్యాప్ చేసినప్పుడు మాత్రమే సంఖ్యలు మారతాయి.</string>
+    <string name="compare_suggest">సూచనలు</string>
+    <string name="det_chair">కుర్చీలు</string>
+    <string name="det_bench">బెంచీలు</string>
+    <string name="det_couch">సోఫాలు</string>
+    <string name="det_dining_table">టేబుళ్లు</string>
+    <string name="det_bed">మంచాలు</string>
+    <string name="det_potted_plant">మొక్కలు</string>
+    <string name="det_tv">టీవీలు</string>
+    <string name="det_laptop">ల్యాప్‌టాప్‌లు</string>
+    <string name="det_keyboard">కీబోర్డులు</string>
+    <string name="det_clock">గడియారాలు</string>
+    <string name="det_vase">పూల కుండీలు</string>
+    <string name="det_book">పుస్తకాలు</string>
+    <string name="det_bottle">సీసాలు</string>
+    <string name="det_wine_glass">గ్లాసులు</string>
+    <string name="det_cup">కప్పులు</string>
+    <string name="det_bowl">గిన్నెలు</string>
+    <string name="det_microwave">మైక్రోవేవ్‌లు</string>
+    <string name="det_suitcase">సూట్‌కేసులు</string>
+    <string name="det_backpack">బ్యాక్‌ప్యాక్‌లు</string>
+    <string name="det_umbrella">గొడుగులు</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d ఐటెమ్‌ను జోడించండి</item>
+        <item quantity="other">%d ఐటెమ్‌లను జోడించండి</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d చోటు భిన్నంగా కనిపిస్తోంది</item>
+        <item quantity="other">%d చోట్లు భిన్నంగా కనిపిస్తున్నాయి</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d వర్తింపజేయి</item>
+        <item quantity="other">%d వర్తింపజేయి</item>
+    </plurals>
 </resources>

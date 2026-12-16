@@ -429,4 +429,53 @@
     <string name="error_generic">Produciuse un erro. Non se cambiou nada.</string>
     <string name="error_closed">Este proxecto está pechado. Reábreo para facer cambios.</string>
     <string name="error_not_enough">Dispoñibles: só %1$d.</string>
+    <string name="detect_action">Atopar elementos</string>
+    <string name="detect_title">Elementos atopados na foto</string>
+    <string name="detect_running">Buscando elementos…</string>
+    <string name="detect_hint">Suxestións da aplicación. Comproba os números: as cousas agochadas detrás doutras adoitan pasar desapercibidas.</string>
+    <string name="detect_none">Non se atopou ningún elemento coñecido. Toca a foto para marcar as cousas ti mesmo.</string>
+    <string name="detect_unavailable">A detección automática non está dispoñible neste dispositivo. Toca a foto para marcar as cousas ti mesmo.</string>
+    <string name="suggest_title">Suxestións da foto de despois</string>
+    <string name="suggest_running">Comparando as fotos…</string>
+    <string name="suggest_aligned">As fotos aliñáronse automaticamente. Verde: elementos vistos. Amarelo: lugares que parecen diferentes.</string>
+    <string name="suggest_not_aligned">Non se puideron aliñar as fotos automaticamente. Fai a foto de despois desde o mesmo sitio que a de referencia.</string>
+    <string name="suggest_seen">uns %1$d de %2$d de volta</string>
+    <string name="suggest_fewer">só uns %1$d de %2$d visibles, %3$d marcados como de volta</string>
+    <string name="suggest_unchanged">parece sen cambios</string>
+    <string name="suggest_changed">parece diferente</string>
+    <string name="suggest_nothing">Non hai suxestións para esta foto.</string>
+    <string name="suggest_disclaimer">Son estimacións a partir das fotos. As contas só cambian cando tocas Aplicar.</string>
+    <string name="compare_suggest">Suxestións</string>
+    <string name="det_chair">Cadeiras</string>
+    <string name="det_bench">Bancos</string>
+    <string name="det_couch">Sofás</string>
+    <string name="det_dining_table">Mesas</string>
+    <string name="det_bed">Camas</string>
+    <string name="det_potted_plant">Plantas</string>
+    <string name="det_tv">Televisores</string>
+    <string name="det_laptop">Portátiles</string>
+    <string name="det_keyboard">Teclados</string>
+    <string name="det_clock">Reloxos</string>
+    <string name="det_vase">Xarróns</string>
+    <string name="det_book">Libros</string>
+    <string name="det_bottle">Botellas</string>
+    <string name="det_wine_glass">Copas</string>
+    <string name="det_cup">Cuncas</string>
+    <string name="det_bowl">Cuncos</string>
+    <string name="det_microwave">Microondas</string>
+    <string name="det_suitcase">Maletas</string>
+    <string name="det_backpack">Mochilas</string>
+    <string name="det_umbrella">Paraugas</string>
+    <plurals name="detect_add">
+        <item quantity="one">Engadir %d elemento</item>
+        <item quantity="other">Engadir %d elementos</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d lugar parece diferente</item>
+        <item quantity="other">%d lugares parecen diferentes</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Aplicar %d</item>
+        <item quantity="other">Aplicar %d</item>
+    </plurals>
 </resources>

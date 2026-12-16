@@ -429,4 +429,53 @@
     <string name="error_generic">Iets het verkeerd gegaan. Niks is verander nie.</string>
     <string name="error_closed">Hierdie opdrag is afgesluit. Heropen dit om veranderinge te maak.</string>
     <string name="error_not_enough">Slegs %1$d beskikbaar.</string>
+    <string name="detect_action">Vind items</string>
+    <string name="detect_title">Items op die foto gevind</string>
+    <string name="detect_running">Soek tans items…</string>
+    <string name="detect_hint">Voorstelle van die toepassing. Kontroleer die getalle: dinge agter ander is dikwels gemis.</string>
+    <string name="detect_none">Geen bekende items gevind nie. Tik op die foto om self dinge te merk.</string>
+    <string name="detect_unavailable">Outomatiese opsporing is nie op hierdie toestel beskikbaar nie. Tik op die foto om self dinge te merk.</string>
+    <string name="suggest_title">Voorstelle uit die na-foto</string>
+    <string name="suggest_running">Vergelyk tans die foto\'s…</string>
+    <string name="suggest_aligned">Foto\'s is outomaties belyn. Groen: items gesien. Geel: plekke wat anders lyk.</string>
+    <string name="suggest_not_aligned">Kon nie die foto\'s outomaties belyn nie. Neem die na-foto vanaf dieselfde plek as die verwysing.</string>
+    <string name="suggest_seen">ongeveer %1$d van %2$d terug</string>
+    <string name="suggest_fewer">net ongeveer %1$d van %2$d sigbaar, %3$d as terug gemerk</string>
+    <string name="suggest_unchanged">lyk onveranderd</string>
+    <string name="suggest_changed">lyk anders</string>
+    <string name="suggest_nothing">Geen voorstelle vir hierdie foto nie.</string>
+    <string name="suggest_disclaimer">Dit is skattings uit die foto\'s. Getalle verander net wanneer jy op Pas toe tik.</string>
+    <string name="compare_suggest">Voorstelle</string>
+    <string name="det_chair">Stoele</string>
+    <string name="det_bench">Banke</string>
+    <string name="det_couch">Rusbanke</string>
+    <string name="det_dining_table">Tafels</string>
+    <string name="det_bed">Beddens</string>
+    <string name="det_potted_plant">Plante</string>
+    <string name="det_tv">TV\'s</string>
+    <string name="det_laptop">Skootrekenaars</string>
+    <string name="det_keyboard">Sleutelborde</string>
+    <string name="det_clock">Horlosies</string>
+    <string name="det_vase">Vase</string>
+    <string name="det_book">Boeke</string>
+    <string name="det_bottle">Bottels</string>
+    <string name="det_wine_glass">Glase</string>
+    <string name="det_cup">Koppies</string>
+    <string name="det_bowl">Bakke</string>
+    <string name="det_microwave">Mikrogolfoonde</string>
+    <string name="det_suitcase">Tasse</string>
+    <string name="det_backpack">Rugsakke</string>
+    <string name="det_umbrella">Sambrele</string>
+    <plurals name="detect_add">
+        <item quantity="one">Voeg %d item by</item>
+        <item quantity="other">Voeg %d items by</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d plek lyk anders</item>
+        <item quantity="other">%d plekke lyk anders</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Pas %d toe</item>
+        <item quantity="other">Pas %d toe</item>
+    </plurals>
 </resources>

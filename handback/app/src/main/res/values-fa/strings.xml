@@ -406,4 +406,53 @@
     <string name="error_generic">مشکلی پیش آمد. چیزی تغییر نکرد.</string>
     <string name="error_closed">این پروژه بسته است. برای ایجاد تغییر، دوباره آن را باز کنید.</string>
     <string name="error_not_enough">فقط %1$d عدد موجود است.</string>
+    <string name="detect_action">یافتن اقلام</string>
+    <string name="detect_title">اقلام پیداشده در عکس</string>
+    <string name="detect_running">در حال جستجوی اقلام…</string>
+    <string name="detect_hint">پیشنهادهای برنامه. تعدادها را بررسی کنید: چیزهایی که پشت بقیه پنهان‌اند اغلب از قلم می‌افتند.</string>
+    <string name="detect_none">مورد شناخته‌شده‌ای پیدا نشد. برای علامت‌زدن دستی روی عکس بزنید.</string>
+    <string name="detect_unavailable">تشخیص خودکار در این دستگاه در دسترس نیست. برای علامت‌زدن دستی روی عکس بزنید.</string>
+    <string name="suggest_title">پیشنهادها از عکس «بعد»</string>
+    <string name="suggest_running">در حال مقایسه عکس‌ها…</string>
+    <string name="suggest_aligned">عکس‌ها خودکار هم‌تراز شدند. سبز: اقلام دیده‌شده. زرد: جاهایی که متفاوت به نظر می‌رسند.</string>
+    <string name="suggest_not_aligned">عکس‌ها به‌طور خودکار هم‌تراز نشدند. عکس «بعد» را از همان جایی بگیرید که عکس مرجع را گرفته‌اید.</string>
+    <string name="suggest_seen">حدود %1$d از %2$d برگشته</string>
+    <string name="suggest_fewer">فقط حدود %1$d از %2$d دیده می‌شود، %3$d به‌عنوان برگشته علامت خورده</string>
+    <string name="suggest_unchanged">بدون تغییر به نظر می‌رسد</string>
+    <string name="suggest_changed">متفاوت به نظر می‌رسد</string>
+    <string name="suggest_nothing">برای این عکس پیشنهادی نیست.</string>
+    <string name="suggest_disclaimer">این‌ها برآورد از روی عکس‌هاست. تعدادها فقط وقتی روی «اعمال» بزنید تغییر می‌کنند.</string>
+    <string name="compare_suggest">پیشنهادها</string>
+    <string name="det_chair">صندلی‌ها</string>
+    <string name="det_bench">نیمکت‌ها</string>
+    <string name="det_couch">مبل‌ها</string>
+    <string name="det_dining_table">میزها</string>
+    <string name="det_bed">تخت‌ها</string>
+    <string name="det_potted_plant">گیاهان</string>
+    <string name="det_tv">تلویزیون‌ها</string>
+    <string name="det_laptop">لپ‌تاپ‌ها</string>
+    <string name="det_keyboard">صفحه‌کلیدها</string>
+    <string name="det_clock">ساعت‌ها</string>
+    <string name="det_vase">گلدان‌ها</string>
+    <string name="det_book">کتاب‌ها</string>
+    <string name="det_bottle">بطری‌ها</string>
+    <string name="det_wine_glass">لیوان‌ها</string>
+    <string name="det_cup">فنجان‌ها</string>
+    <string name="det_bowl">کاسه‌ها</string>
+    <string name="det_microwave">مایکروفرها</string>
+    <string name="det_suitcase">چمدان‌ها</string>
+    <string name="det_backpack">کوله‌پشتی‌ها</string>
+    <string name="det_umbrella">چترها</string>
+    <plurals name="detect_add">
+        <item quantity="one">افزودن %d مورد</item>
+        <item quantity="other">افزودن %d مورد</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d جا متفاوت به نظر می‌رسد</item>
+        <item quantity="other">%d جا متفاوت به نظر می‌رسد</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">اعمال %d</item>
+        <item quantity="other">اعمال %d</item>
+    </plurals>
 </resources>

@@ -433,4 +433,56 @@
     <string name="error_generic">Radās kļūda. Nekas netika mainīts.</string>
     <string name="error_closed">Šis darbs ir slēgts. Atveriet to atkārtoti, lai veiktu izmaiņas.</string>
     <string name="error_not_enough">Pieejami tikai %1$d.</string>
+    <string name="detect_action">Atrast priekšmetus</string>
+    <string name="detect_title">Fotoattēlā atrastie priekšmeti</string>
+    <string name="detect_running">Meklē priekšmetus…</string>
+    <string name="detect_hint">Lietotnes ieteikumi. Pārbaudiet skaitu: aiz citām lietām paslēpti priekšmeti bieži paliek nepamanīti.</string>
+    <string name="detect_none">Zināmi priekšmeti netika atrasti. Pieskarieties fotoattēlam, lai atzīmētu paši.</string>
+    <string name="detect_unavailable">Automātiskā noteikšana šajā ierīcē nav pieejama. Pieskarieties fotoattēlam, lai atzīmētu paši.</string>
+    <string name="suggest_title">Ieteikumi no foto „pēc”</string>
+    <string name="suggest_running">Salīdzina fotoattēlus…</string>
+    <string name="suggest_aligned">Fotoattēli tika izlīdzināti automātiski. Zaļš: redzētie priekšmeti. Dzeltens: vietas, kas izskatās citādi.</string>
+    <string name="suggest_not_aligned">Fotoattēlus neizdevās izlīdzināt automātiski. Uzņemiet foto „pēc” no tās pašas vietas kā references foto.</string>
+    <string name="suggest_seen">aptuveni %1$d no %2$d atpakaļ vietā</string>
+    <string name="suggest_fewer">redzami tikai aptuveni %1$d no %2$d, %3$d atzīmēti kā atpakaļ vietā</string>
+    <string name="suggest_unchanged">izskatās nemainīts</string>
+    <string name="suggest_changed">izskatās citādi</string>
+    <string name="suggest_nothing">Šim fotoattēlam nav ieteikumu.</string>
+    <string name="suggest_disclaimer">Tie ir aprēķini pēc fotoattēliem. Skaits mainās tikai tad, kad pieskaraties Lietot.</string>
+    <string name="compare_suggest">Ieteikumi</string>
+    <string name="det_chair">Krēsli</string>
+    <string name="det_bench">Soli</string>
+    <string name="det_couch">Dīvāni</string>
+    <string name="det_dining_table">Galdi</string>
+    <string name="det_bed">Gultas</string>
+    <string name="det_potted_plant">Augi</string>
+    <string name="det_tv">Televizori</string>
+    <string name="det_laptop">Klēpjdatori</string>
+    <string name="det_keyboard">Tastatūras</string>
+    <string name="det_clock">Pulksteņi</string>
+    <string name="det_vase">Vāzes</string>
+    <string name="det_book">Grāmatas</string>
+    <string name="det_bottle">Pudeles</string>
+    <string name="det_wine_glass">Glāzes</string>
+    <string name="det_cup">Krūzes</string>
+    <string name="det_bowl">Bļodas</string>
+    <string name="det_microwave">Mikroviļņu krāsnis</string>
+    <string name="det_suitcase">Koferi</string>
+    <string name="det_backpack">Mugursomas</string>
+    <string name="det_umbrella">Lietussargi</string>
+    <plurals name="detect_add">
+        <item quantity="zero">Pievienot %d priekšmetu</item>
+        <item quantity="one">Pievienot %d priekšmetu</item>
+        <item quantity="other">Pievienot %d priekšmetus</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="zero">%d vietu izskatās citādi</item>
+        <item quantity="one">%d vieta izskatās citādi</item>
+        <item quantity="other">%d vietas izskatās citādi</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="zero">Lietot %d</item>
+        <item quantity="one">Lietot %d</item>
+        <item quantity="other">Lietot %d</item>
+    </plurals>
 </resources>

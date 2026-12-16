@@ -428,4 +428,53 @@
     <string name="error_generic">Nəsə alınmadı. Heç nə dəyişmədi.</string>
     <string name="error_closed">Bu layihə bağlıdır. Dəyişiklik etmək üçün onu yenidən açın.</string>
     <string name="error_not_enough">Yalnız %1$d ədəd mövcuddur.</string>
+    <string name="detect_action">Əşyaları tap</string>
+    <string name="detect_title">Fotoda tapılan əşyalar</string>
+    <string name="detect_running">Əşyalar axtarılır…</string>
+    <string name="detect_hint">Tətbiqdən təkliflər. Rəqəmləri yoxlayın: başqalarının arxasında gizlənən əşyalar tez-tez qaçırılır.</string>
+    <string name="detect_none">Tanınan əşya tapılmadı. Özünüz işarələmək üçün fotoya toxunun.</string>
+    <string name="detect_unavailable">Avtomatik aşkarlama bu cihazda mövcud deyil. Özünüz işarələmək üçün fotoya toxunun.</string>
+    <string name="suggest_title">Sonrakı fotodan təkliflər</string>
+    <string name="suggest_running">Fotolar müqayisə olunur…</string>
+    <string name="suggest_aligned">Fotolar avtomatik uyğunlaşdırıldı. Yaşıl: görünən əşyalar. Sarı: fərqli görünən yerlər.</string>
+    <string name="suggest_not_aligned">Fotoları avtomatik uyğunlaşdırmaq alınmadı. Sonrakı fotonu istinad fotosu ilə eyni yerdən çəkin.</string>
+    <string name="suggest_seen">təxminən %2$d-dən %1$d qayıdıb</string>
+    <string name="suggest_fewer">yalnız təxminən %2$d-dən %1$d görünür, %3$d qayıdıb kimi qeyd edilib</string>
+    <string name="suggest_unchanged">dəyişməyib kimi görünür</string>
+    <string name="suggest_changed">fərqli görünür</string>
+    <string name="suggest_nothing">Bu foto üçün təklif yoxdur.</string>
+    <string name="suggest_disclaimer">Bunlar fotolar əsasında təxminlərdir. Say yalnız Tətbiq et düyməsinə toxunduqda dəyişir.</string>
+    <string name="compare_suggest">Təkliflər</string>
+    <string name="det_chair">Stullar</string>
+    <string name="det_bench">Skamyalar</string>
+    <string name="det_couch">Divanlar</string>
+    <string name="det_dining_table">Masalar</string>
+    <string name="det_bed">Çarpayılar</string>
+    <string name="det_potted_plant">Bitkilər</string>
+    <string name="det_tv">Televizorlar</string>
+    <string name="det_laptop">Noutbuklar</string>
+    <string name="det_keyboard">Klaviaturalar</string>
+    <string name="det_clock">Saatlar</string>
+    <string name="det_vase">Vazalar</string>
+    <string name="det_book">Kitablar</string>
+    <string name="det_bottle">Butulkalar</string>
+    <string name="det_wine_glass">Qədəhlər</string>
+    <string name="det_cup">Fincanlar</string>
+    <string name="det_bowl">Kasalar</string>
+    <string name="det_microwave">Mikrodalğalı sobalar</string>
+    <string name="det_suitcase">Çemodanlar</string>
+    <string name="det_backpack">Bel çantaları</string>
+    <string name="det_umbrella">Çətirlər</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d əşya əlavə et</item>
+        <item quantity="other">%d əşya əlavə et</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d yer fərqli görünür</item>
+        <item quantity="other">%d yer fərqli görünür</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d tətbiq et</item>
+        <item quantity="other">%d tətbiq et</item>
+    </plurals>
 </resources>

@@ -400,4 +400,50 @@
     <string name="error_generic">เกิดข้อผิดพลาด ไม่มีอะไรเปลี่ยนแปลง</string>
     <string name="error_closed">งานนี้ปิดแล้ว เปิดอีกครั้งเพื่อแก้ไข</string>
     <string name="error_not_enough">มีเพียง %1$d</string>
+    <string name="detect_action">ค้นหาสิ่งของ</string>
+    <string name="detect_title">สิ่งของที่พบในรูป</string>
+    <string name="detect_running">กำลังค้นหาสิ่งของ…</string>
+    <string name="detect_hint">คำแนะนำจากแอป โปรดตรวจสอบจำนวน: ของที่ซ่อนอยู่หลังสิ่งอื่นมักตกหล่น</string>
+    <string name="detect_none">ไม่พบสิ่งของที่รู้จัก แตะที่รูปเพื่อทำเครื่องหมายด้วยตัวเอง</string>
+    <string name="detect_unavailable">อุปกรณ์นี้ไม่รองรับการตรวจจับอัตโนมัติ แตะที่รูปเพื่อทำเครื่องหมายด้วยตัวเอง</string>
+    <string name="suggest_title">คำแนะนำจากรูป “หลัง”</string>
+    <string name="suggest_running">กำลังเปรียบเทียบรูป…</string>
+    <string name="suggest_aligned">จัดแนวรูปให้อัตโนมัติแล้ว สีเขียว: สิ่งของที่เห็น สีเหลือง: จุดที่ดูต่างไป</string>
+    <string name="suggest_not_aligned">จัดแนวรูปอัตโนมัติไม่ได้ ถ่ายรูป “หลัง” จากจุดเดียวกับรูปอ้างอิง</string>
+    <string name="suggest_seen">ประมาณ %1$d จาก %2$d กลับมาแล้ว</string>
+    <string name="suggest_fewer">เห็นเพียงประมาณ %1$d จาก %2$d และทำเครื่องหมายว่ากลับมาแล้ว %3$d</string>
+    <string name="suggest_unchanged">ดูเหมือนไม่เปลี่ยนแปลง</string>
+    <string name="suggest_changed">ดูต่างไป</string>
+    <string name="suggest_nothing">ไม่มีคำแนะนำสำหรับรูปนี้</string>
+    <string name="suggest_disclaimer">นี่เป็นค่าประมาณจากรูป จำนวนจะเปลี่ยนก็ต่อเมื่อคุณแตะ ใช้ เท่านั้น</string>
+    <string name="compare_suggest">คำแนะนำ</string>
+    <string name="det_chair">เก้าอี้</string>
+    <string name="det_bench">ม้านั่ง</string>
+    <string name="det_couch">โซฟา</string>
+    <string name="det_dining_table">โต๊ะ</string>
+    <string name="det_bed">เตียง</string>
+    <string name="det_potted_plant">ต้นไม้</string>
+    <string name="det_tv">ทีวี</string>
+    <string name="det_laptop">แล็ปท็อป</string>
+    <string name="det_keyboard">คีย์บอร์ด</string>
+    <string name="det_clock">นาฬิกา</string>
+    <string name="det_vase">แจกัน</string>
+    <string name="det_book">หนังสือ</string>
+    <string name="det_bottle">ขวด</string>
+    <string name="det_wine_glass">แก้ว</string>
+    <string name="det_cup">ถ้วย</string>
+    <string name="det_bowl">ชาม</string>
+    <string name="det_microwave">ไมโครเวฟ</string>
+    <string name="det_suitcase">กระเป๋าเดินทาง</string>
+    <string name="det_backpack">เป้</string>
+    <string name="det_umbrella">ร่ม</string>
+    <plurals name="detect_add">
+        <item quantity="other">เพิ่ม %d รายการ</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">%d จุดดูต่างไป</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">ใช้ %d</item>
+    </plurals>
 </resources>

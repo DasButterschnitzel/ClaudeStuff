@@ -429,4 +429,53 @@
     <string name="error_generic">የሆነ ችግር ተፈጥሯል። ምንም አልተቀየረም።</string>
     <string name="error_closed">ይህ ሥራ ተዘግቷል። ለውጦችን ለማድረግ እንደገና ይክፈቱት።</string>
     <string name="error_not_enough">የሚገኙት %1$d ብቻ ናቸው።</string>
+    <string name="detect_action">ዕቃዎችን ፈልግ</string>
+    <string name="detect_title">በፎቶው ላይ የተገኙ ዕቃዎች</string>
+    <string name="detect_running">ዕቃዎችን በመፈለግ ላይ…</string>
+    <string name="detect_hint">ከመተግበሪያው የቀረቡ ጥቆማዎች። ቁጥሮቹን ያረጋግጡ፦ ከሌሎች ጀርባ የተደበቁ ነገሮች ብዙ ጊዜ ይታለፋሉ።</string>
+    <string name="detect_none">የሚታወቅ ዕቃ አልተገኘም። ነገሮችን ራስዎ ለመምረጥ ፎቶውን ይንኩ።</string>
+    <string name="detect_unavailable">በዚህ መሣሪያ ላይ ራስ-ሰር ፍለጋ አይገኝም። ነገሮችን ራስዎ ለመምረጥ ፎቶውን ይንኩ።</string>
+    <string name="suggest_title">ከኋላ ፎቶ የቀረቡ ጥቆማዎች</string>
+    <string name="suggest_running">ፎቶዎችን በማወዳደር ላይ…</string>
+    <string name="suggest_aligned">ፎቶዎቹ በራስ-ሰር ተስተካክለዋል። አረንጓዴ፦ የታዩ ዕቃዎች። ቢጫ፦ የተለዩ የሚመስሉ ቦታዎች።</string>
+    <string name="suggest_not_aligned">ፎቶዎቹን በራስ-ሰር ማስተካከል አልተቻለም። የኋላውን ፎቶ ከማጣቀሻው ፎቶ በተመሳሳይ ቦታ ያንሱ።</string>
+    <string name="suggest_seen">ከ%2$d ውስጥ ወደ %1$d ገደማ ተመልሰዋል</string>
+    <string name="suggest_fewer">ከ%2$d ውስጥ %1$d ገደማ ብቻ ይታያሉ፣ %3$d እንደተመለሱ ተመልክተዋል</string>
+    <string name="suggest_unchanged">ያልተለወጠ ይመስላል</string>
+    <string name="suggest_changed">የተለየ ይመስላል</string>
+    <string name="suggest_nothing">ለዚህ ፎቶ ምንም ጥቆማ የለም።</string>
+    <string name="suggest_disclaimer">እነዚህ ከፎቶዎቹ የተገመቱ ናቸው። ቁጥሮች የሚቀየሩት ተግብር ሲነኩ ብቻ ነው።</string>
+    <string name="compare_suggest">ጥቆማዎች</string>
+    <string name="det_chair">ወንበሮች</string>
+    <string name="det_bench">አግዳሚ ወንበሮች</string>
+    <string name="det_couch">ሶፋዎች</string>
+    <string name="det_dining_table">ጠረጴዛዎች</string>
+    <string name="det_bed">አልጋዎች</string>
+    <string name="det_potted_plant">ተክሎች</string>
+    <string name="det_tv">ቴሌቪዥኖች</string>
+    <string name="det_laptop">ላፕቶፖች</string>
+    <string name="det_keyboard">የቁልፍ ሰሌዳዎች</string>
+    <string name="det_clock">ሰዓቶች</string>
+    <string name="det_vase">የአበባ ማስቀመጫዎች</string>
+    <string name="det_book">መጻሕፍት</string>
+    <string name="det_bottle">ጠርሙሶች</string>
+    <string name="det_wine_glass">ብርጭቆዎች</string>
+    <string name="det_cup">ስኒዎች</string>
+    <string name="det_bowl">ሳህኖች</string>
+    <string name="det_microwave">ማይክሮዌቭ ምድጃዎች</string>
+    <string name="det_suitcase">ሻንጣዎች</string>
+    <string name="det_backpack">የጀርባ ቦርሳዎች</string>
+    <string name="det_umbrella">ጃንጥላዎች</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d ዕቃ ጨምር</item>
+        <item quantity="other">%d ዕቃዎች ጨምር</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d ቦታ የተለየ ይመስላል</item>
+        <item quantity="other">%d ቦታዎች የተለዩ ይመስላሉ</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d ተግብር</item>
+        <item quantity="other">%d ተግብር</item>
+    </plurals>
 </resources>

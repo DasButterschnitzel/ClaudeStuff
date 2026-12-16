@@ -427,4 +427,53 @@
     <string name="error_generic">Nagkaproblema. Walang binago.</string>
     <string name="error_closed">Sarado na ang trabahong ito. Buksan itong muli para gumawa ng mga pagbabago.</string>
     <string name="error_not_enough">%1$d lang ang available.</string>
+    <string name="detect_action">Maghanap ng mga item</string>
+    <string name="detect_title">Mga item na nahanap sa larawan</string>
+    <string name="detect_running">Naghahanap ng mga item…</string>
+    <string name="detect_hint">Mga mungkahi ng app. Suriin ang mga bilang: madalas na hindi napapansin ang mga bagay na nakatago sa likod ng iba.</string>
+    <string name="detect_none">Walang nakitang kilalang item. I-tap ang larawan para markahan mismo ang mga bagay.</string>
+    <string name="detect_unavailable">Hindi available ang awtomatikong pag-detect sa device na ito. I-tap ang larawan para markahan mismo ang mga bagay.</string>
+    <string name="suggest_title">Mga mungkahi mula sa larawan pagkatapos</string>
+    <string name="suggest_running">Inihahambing ang mga larawan…</string>
+    <string name="suggest_aligned">Awtomatikong naihanay ang mga larawan. Berde: mga nakitang item. Dilaw: mga lugar na magkaiba ang itsura.</string>
+    <string name="suggest_not_aligned">Hindi awtomatikong naihanay ang mga larawan. Kunin ang larawan pagkatapos mula sa parehong lugar ng reference.</string>
+    <string name="suggest_seen">humigit-kumulang %1$d sa %2$d ang nakabalik</string>
+    <string name="suggest_fewer">humigit-kumulang %1$d lang sa %2$d ang nakikita, %3$d ang namarkahang nakabalik</string>
+    <string name="suggest_unchanged">mukhang walang pagbabago</string>
+    <string name="suggest_changed">mukhang magkaiba</string>
+    <string name="suggest_nothing">Walang mungkahi para sa larawang ito.</string>
+    <string name="suggest_disclaimer">Mga pagtataya ito mula sa mga larawan. Magbabago lang ang mga bilang kapag nag-tap ka ng Ilapat.</string>
+    <string name="compare_suggest">Mga mungkahi</string>
+    <string name="det_chair">Mga upuan</string>
+    <string name="det_bench">Mga bangko</string>
+    <string name="det_couch">Mga sofa</string>
+    <string name="det_dining_table">Mga mesa</string>
+    <string name="det_bed">Mga kama</string>
+    <string name="det_potted_plant">Mga halaman</string>
+    <string name="det_tv">Mga TV</string>
+    <string name="det_laptop">Mga laptop</string>
+    <string name="det_keyboard">Mga keyboard</string>
+    <string name="det_clock">Mga orasan</string>
+    <string name="det_vase">Mga plorera</string>
+    <string name="det_book">Mga libro</string>
+    <string name="det_bottle">Mga bote</string>
+    <string name="det_wine_glass">Mga baso</string>
+    <string name="det_cup">Mga tasa</string>
+    <string name="det_bowl">Mga mangkok</string>
+    <string name="det_microwave">Mga microwave</string>
+    <string name="det_suitcase">Mga maleta</string>
+    <string name="det_backpack">Mga backpack</string>
+    <string name="det_umbrella">Mga payong</string>
+    <plurals name="detect_add">
+        <item quantity="one">Magdagdag ng %d item</item>
+        <item quantity="other">Magdagdag ng %d item</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d lugar ang magkaiba ang itsura</item>
+        <item quantity="other">%d lugar ang magkaiba ang itsura</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Ilapat ang %d</item>
+        <item quantity="other">Ilapat ang %d</item>
+    </plurals>
 </resources>

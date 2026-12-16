@@ -400,4 +400,50 @@
     <string name="error_generic">တစ်ခုခု မှားသွားသည်။ ဘာမှ မပြောင်းလဲပါ။</string>
     <string name="error_closed">ဤအလုပ် ပိတ်ပြီးပါပြီ။ ပြောင်းလဲရန် ပြန်ဖွင့်ပါ။</string>
     <string name="error_not_enough">%1$d ခုသာ ရှိသည်။</string>
+    <string name="detect_action">ပစ္စည်းများ ရှာမည်</string>
+    <string name="detect_title">ဓာတ်ပုံတွင် တွေ့ရှိသော ပစ္စည်းများ</string>
+    <string name="detect_running">ပစ္စည်းများ ရှာနေသည်…</string>
+    <string name="detect_hint">အက်ပ်၏ အကြံပြုချက်များ။ နံပါတ်များကို စစ်ဆေးပါ- တခြားအရာများနောက်ကွယ်တွင် ပုန်းနေသောအရာများကို မကြာခဏ လွတ်သွားတတ်သည်။</string>
+    <string name="detect_none">သိရှိထားသော ပစ္စည်း မတွေ့ပါ။ ကိုယ်တိုင်အမှတ်အသားပြုရန် ဓာတ်ပုံကို ထိပါ။</string>
+    <string name="detect_unavailable">ဤစက်တွင် အလိုအလျောက် ရှာဖွေခြင်း မရနိုင်ပါ။ ကိုယ်တိုင်အမှတ်အသားပြုရန် ဓာတ်ပုံကို ထိပါ။</string>
+    <string name="suggest_title">နောက်ပိုင်းဓာတ်ပုံမှ အကြံပြုချက်များ</string>
+    <string name="suggest_running">ဓာတ်ပုံများကို နှိုင်းယှဉ်နေသည်…</string>
+    <string name="suggest_aligned">ဓာတ်ပုံများကို အလိုအလျောက် ချိန်ညှိပြီးပါပြီ။ အစိမ်း- တွေ့ရသောပစ္စည်းများ။ အဝါ- ကွာခြားနေပုံရသော နေရာများ။</string>
+    <string name="suggest_not_aligned">ဓာတ်ပုံများကို အလိုအလျောက် မချိန်ညှိနိုင်ပါ။ နောက်ပိုင်းဓာတ်ပုံကို ရည်ညွှန်းဓာတ်ပုံနှင့် နေရာတူတူမှ ရိုက်ပါ။</string>
+    <string name="suggest_seen">%2$d ခုအနက် %1$d ခုခန့် ပြန်ရောက်ပြီ</string>
+    <string name="suggest_fewer">%2$d ခုအနက် %1$d ခုခန့်သာ မြင်ရပြီး %3$d ခုကို ပြန်ရောက်ပြီဟု မှတ်ထားသည်</string>
+    <string name="suggest_unchanged">မပြောင်းလဲဟု ထင်ရသည်</string>
+    <string name="suggest_changed">ကွာခြားသည်ဟု ထင်ရသည်</string>
+    <string name="suggest_nothing">ဤဓာတ်ပုံအတွက် အကြံပြုချက် မရှိပါ။</string>
+    <string name="suggest_disclaimer">ဤအရာများသည် ဓာတ်ပုံများမှ ခန့်မှန်းချက်များ ဖြစ်သည်။ အသုံးပြုမည် ကို နှိပ်မှသာ အရေအတွက် ပြောင်းလဲမည်။</string>
+    <string name="compare_suggest">အကြံပြုချက်များ</string>
+    <string name="det_chair">ကုလားထိုင်များ</string>
+    <string name="det_bench">ခုံရှည်များ</string>
+    <string name="det_couch">ဆိုဖာများ</string>
+    <string name="det_dining_table">စားပွဲများ</string>
+    <string name="det_bed">ကုတင်များ</string>
+    <string name="det_potted_plant">အပင်များ</string>
+    <string name="det_tv">တီဗီများ</string>
+    <string name="det_laptop">လက်ပ်တော့များ</string>
+    <string name="det_keyboard">ကီးဘုတ်များ</string>
+    <string name="det_clock">နာရီများ</string>
+    <string name="det_vase">ပန်းအိုးများ</string>
+    <string name="det_book">စာအုပ်များ</string>
+    <string name="det_bottle">ပုလင်းများ</string>
+    <string name="det_wine_glass">ဖန်ခွက်များ</string>
+    <string name="det_cup">ခွက်များ</string>
+    <string name="det_bowl">ပန်းကန်လုံးများ</string>
+    <string name="det_microwave">မိုက်ခရိုဝေ့ဗ်များ</string>
+    <string name="det_suitcase">ခရီးဆောင်သေတ္တာများ</string>
+    <string name="det_backpack">ကျောပိုးအိတ်များ</string>
+    <string name="det_umbrella">ထီးများ</string>
+    <plurals name="detect_add">
+        <item quantity="other">ပစ္စည်း %d ခု ထည့်မည်</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">နေရာ %d ခု ကွာခြားပုံရသည်</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">%d အသုံးပြုမည်</item>
+    </plurals>
 </resources>

@@ -429,4 +429,53 @@
     <string name="error_generic">Hitilafu fulani imetokea. Hakuna kilichobadilishwa.</string>
     <string name="error_closed">Kazi hii imefungwa. Ifungue tena ili kufanya mabadiliko.</string>
     <string name="error_not_enough">Vinavyopatikana ni %1$d tu.</string>
+    <string name="detect_action">Tafuta vitu</string>
+    <string name="detect_title">Vitu vilivyopatikana kwenye picha</string>
+    <string name="detect_running">Inatafuta vitu…</string>
+    <string name="detect_hint">Mapendekezo ya programu. Angalia idadi: vitu vilivyofichwa nyuma ya vingine mara nyingi hukosekana.</string>
+    <string name="detect_none">Hakuna vitu vinavyojulikana vilivyopatikana. Gusa picha ili kuweka alama mwenyewe.</string>
+    <string name="detect_unavailable">Utambuzi wa kiotomatiki haupatikani kwenye kifaa hiki. Gusa picha ili kuweka alama mwenyewe.</string>
+    <string name="suggest_title">Mapendekezo kutoka kwa picha ya baada</string>
+    <string name="suggest_running">Inalinganisha picha…</string>
+    <string name="suggest_aligned">Picha zimepangiliwa kiotomatiki. Kijani: vitu vilivyoonekana. Njano: maeneo yanayoonekana tofauti.</string>
+    <string name="suggest_not_aligned">Picha hazikuweza kupangiliwa kiotomatiki. Piga picha ya baada kutoka mahali pale pale pa picha ya marejeo.</string>
+    <string name="suggest_seen">takriban %1$d kati ya %2$d vimerudi</string>
+    <string name="suggest_fewer">takriban %1$d tu kati ya %2$d vinaonekana, %3$d vimewekwa alama kuwa vimerudi</string>
+    <string name="suggest_unchanged">inaonekana haijabadilika</string>
+    <string name="suggest_changed">inaonekana tofauti</string>
+    <string name="suggest_nothing">Hakuna mapendekezo ya picha hii.</string>
+    <string name="suggest_disclaimer">Haya ni makadirio kutoka kwenye picha. Idadi hubadilika tu unapogusa Tekeleza.</string>
+    <string name="compare_suggest">Mapendekezo</string>
+    <string name="det_chair">Viti</string>
+    <string name="det_bench">Benchi</string>
+    <string name="det_couch">Makochi</string>
+    <string name="det_dining_table">Meza</string>
+    <string name="det_bed">Vitanda</string>
+    <string name="det_potted_plant">Mimea</string>
+    <string name="det_tv">Televisheni</string>
+    <string name="det_laptop">Kompyuta mpakato</string>
+    <string name="det_keyboard">Kibodi</string>
+    <string name="det_clock">Saa</string>
+    <string name="det_vase">Vazi</string>
+    <string name="det_book">Vitabu</string>
+    <string name="det_bottle">Chupa</string>
+    <string name="det_wine_glass">Glasi</string>
+    <string name="det_cup">Vikombe</string>
+    <string name="det_bowl">Bakuli</string>
+    <string name="det_microwave">Microwave</string>
+    <string name="det_suitcase">Masanduku</string>
+    <string name="det_backpack">Mikoba ya mgongoni</string>
+    <string name="det_umbrella">Miavuli</string>
+    <plurals name="detect_add">
+        <item quantity="one">Ongeza kitu %d</item>
+        <item quantity="other">Ongeza vitu %d</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">Eneo %d linaonekana tofauti</item>
+        <item quantity="other">Maeneo %d yanaonekana tofauti</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Tekeleza %d</item>
+        <item quantity="other">Tekeleza %d</item>
+    </plurals>
 </resources>

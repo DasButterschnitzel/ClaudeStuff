@@ -421,4 +421,50 @@
     <string name="error_generic">문제가 발생했습니다. 변경된 내용은 없습니다.</string>
     <string name="error_closed">이 작업은 마감되었습니다. 변경하려면 다시 여세요.</string>
     <string name="error_not_enough">%1$d개만 사용할 수 있습니다.</string>
+    <string name="detect_action">항목 찾기</string>
+    <string name="detect_title">사진에서 찾은 항목</string>
+    <string name="detect_running">항목을 찾는 중…</string>
+    <string name="detect_hint">앱의 추천입니다. 개수를 확인하세요. 다른 물건 뒤에 가려진 것은 놓치기 쉽습니다.</string>
+    <string name="detect_none">알려진 항목을 찾지 못했습니다. 사진을 탭해 직접 표시하세요.</string>
+    <string name="detect_unavailable">이 기기에서는 자동 감지를 사용할 수 없습니다. 사진을 탭해 직접 표시하세요.</string>
+    <string name="suggest_title">이후 사진의 추천</string>
+    <string name="suggest_running">사진을 비교하는 중…</string>
+    <string name="suggest_aligned">사진을 자동으로 정렬했습니다. 초록색: 확인된 항목. 노란색: 달라 보이는 곳.</string>
+    <string name="suggest_not_aligned">사진을 자동으로 정렬하지 못했습니다. 기준 사진과 같은 위치에서 이후 사진을 찍어 주세요.</string>
+    <string name="suggest_seen">%2$d개 중 약 %1$d개 원위치</string>
+    <string name="suggest_fewer">%2$d개 중 약 %1$d개만 보임, %3$d개를 원위치로 표시함</string>
+    <string name="suggest_unchanged">변화 없어 보임</string>
+    <string name="suggest_changed">달라 보임</string>
+    <string name="suggest_nothing">이 사진에 대한 추천이 없습니다.</string>
+    <string name="suggest_disclaimer">사진을 바탕으로 한 추정치입니다. 개수는 적용을 탭할 때만 바뀝니다.</string>
+    <string name="compare_suggest">추천</string>
+    <string name="det_chair">의자</string>
+    <string name="det_bench">벤치</string>
+    <string name="det_couch">소파</string>
+    <string name="det_dining_table">테이블</string>
+    <string name="det_bed">침대</string>
+    <string name="det_potted_plant">화분</string>
+    <string name="det_tv">TV</string>
+    <string name="det_laptop">노트북</string>
+    <string name="det_keyboard">키보드</string>
+    <string name="det_clock">시계</string>
+    <string name="det_vase">꽃병</string>
+    <string name="det_book">책</string>
+    <string name="det_bottle">병</string>
+    <string name="det_wine_glass">유리잔</string>
+    <string name="det_cup">컵</string>
+    <string name="det_bowl">그릇</string>
+    <string name="det_microwave">전자레인지</string>
+    <string name="det_suitcase">여행 가방</string>
+    <string name="det_backpack">배낭</string>
+    <string name="det_umbrella">우산</string>
+    <plurals name="detect_add">
+        <item quantity="other">항목 %d개 추가</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="other">달라 보이는 곳 %d곳</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="other">%d개 적용</item>
+    </plurals>
 </resources>

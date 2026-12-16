@@ -428,4 +428,53 @@
     <string name="error_generic">Ինչ-որ բան սխալ գնաց։ Ոչինչ չի փոխվել։</string>
     <string name="error_closed">Այս նախագիծը փակված է։ Վերաբացեք այն՝ փոփոխություններ անելու համար։</string>
     <string name="error_not_enough">Հասանելի է միայն %1$d։</string>
+    <string name="detect_action">Գտնել իրեր</string>
+    <string name="detect_title">Լուսանկարում գտնված իրեր</string>
+    <string name="detect_running">Իրեր են որոնվում…</string>
+    <string name="detect_hint">Հավելվածի առաջարկներ։ Ստուգեք թվերը․ ուրիշների հետևում թաքնված իրերը հաճախ բաց են թողնվում։</string>
+    <string name="detect_none">Հայտնի իրեր չեն գտնվել։ Հպեք լուսանկարին՝ ինքներդ նշելու համար։</string>
+    <string name="detect_unavailable">Ավտոմատ հայտնաբերումն այս սարքում հասանելի չէ։ Հպեք լուսանկարին՝ ինքներդ նշելու համար։</string>
+    <string name="suggest_title">Առաջարկներ «հետո» լուսանկարից</string>
+    <string name="suggest_running">Լուսանկարները համեմատվում են…</string>
+    <string name="suggest_aligned">Լուսանկարները ավտոմատ համահարթեցվեցին։ Կանաչ՝ տեսնված իրեր։ Դեղին՝ տարբեր թվացող տեղեր։</string>
+    <string name="suggest_not_aligned">Չհաջողվեց լուսանկարները ավտոմատ համահարթեցնել։ Արեք «հետո» լուսանկարը նույն տեղից, ինչ հղումայինը։</string>
+    <string name="suggest_seen">մոտ %1$d-ը %2$d-ից վերադարձել է</string>
+    <string name="suggest_fewer">տեսանելի է մոտ %1$d-ը %2$d-ից, %3$d-ը նշված է որպես վերադարձված</string>
+    <string name="suggest_unchanged">անփոփոխ է թվում</string>
+    <string name="suggest_changed">տարբեր է թվում</string>
+    <string name="suggest_nothing">Այս լուսանկարի համար առաջարկներ չկան։</string>
+    <string name="suggest_disclaimer">Սրանք լուսանկարների հիման վրա գնահատականներ են։ Քանակները փոխվում են միայն «Կիրառել»-ին հպելիս։</string>
+    <string name="compare_suggest">Առաջարկներ</string>
+    <string name="det_chair">Աթոռներ</string>
+    <string name="det_bench">Նստարաններ</string>
+    <string name="det_couch">Բազմոցներ</string>
+    <string name="det_dining_table">Սեղաններ</string>
+    <string name="det_bed">Մահճակալներ</string>
+    <string name="det_potted_plant">Բույսեր</string>
+    <string name="det_tv">Հեռուստացույցներ</string>
+    <string name="det_laptop">Նոթբուքեր</string>
+    <string name="det_keyboard">Ստեղնաշարեր</string>
+    <string name="det_clock">Ժամացույցներ</string>
+    <string name="det_vase">Ծաղկամաններ</string>
+    <string name="det_book">Գրքեր</string>
+    <string name="det_bottle">Շշեր</string>
+    <string name="det_wine_glass">Բաժակներ</string>
+    <string name="det_cup">Գավաթներ</string>
+    <string name="det_bowl">Ամաններ</string>
+    <string name="det_microwave">Միկրոալիքային վառարաններ</string>
+    <string name="det_suitcase">Ճամպրուկներ</string>
+    <string name="det_backpack">Ուսապարկեր</string>
+    <string name="det_umbrella">Հովանոցներ</string>
+    <plurals name="detect_add">
+        <item quantity="one">Ավելացնել %d իր</item>
+        <item quantity="other">Ավելացնել %d իր</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d տեղ տարբեր է թվում</item>
+        <item quantity="other">%d տեղ տարբեր են թվում</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Կիրառել %d</item>
+        <item quantity="other">Կիրառել %d</item>
+    </plurals>
 </resources>

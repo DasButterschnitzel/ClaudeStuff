@@ -427,4 +427,53 @@
     <string name="error_generic">Midagi läks valesti. Midagi ei muudetud.</string>
     <string name="error_closed">See töö on suletud. Muudatuste tegemiseks ava see uuesti.</string>
     <string name="error_not_enough">Saadaval ainult %1$d.</string>
+    <string name="detect_action">Leia esemed</string>
+    <string name="detect_title">Fotolt leitud esemed</string>
+    <string name="detect_running">Esemeid otsitakse…</string>
+    <string name="detect_hint">Rakenduse soovitused. Kontrolli arve: teiste taha peidetud asjad jäävad sageli märkamata.</string>
+    <string name="detect_none">Tuntud esemeid ei leitud. Puuduta fotot, et ise asju märkida.</string>
+    <string name="detect_unavailable">Automaatne tuvastus pole selles seadmes saadaval. Puuduta fotot, et ise asju märkida.</string>
+    <string name="suggest_title">Soovitused pärast-fotolt</string>
+    <string name="suggest_running">Fotosid võrreldakse…</string>
+    <string name="suggest_aligned">Fotod joondati automaatselt. Roheline: nähtud esemed. Kollane: kohad, mis näevad erinevad välja.</string>
+    <string name="suggest_not_aligned">Fotosid ei õnnestunud automaatselt joondada. Tee pärast-foto samast kohast kui võrdlusfoto.</string>
+    <string name="suggest_seen">umbes %1$d/%2$d tagasi</string>
+    <string name="suggest_fewer">nähtav on vaid umbes %1$d/%2$d, %3$d märgitud tagasi</string>
+    <string name="suggest_unchanged">paistab muutumatu</string>
+    <string name="suggest_changed">paistab erinev</string>
+    <string name="suggest_nothing">Sellele fotole soovitusi pole.</string>
+    <string name="suggest_disclaimer">Need on fotode põhjal tehtud hinnangud. Arvud muutuvad alles siis, kui puudutad nuppu Rakenda.</string>
+    <string name="compare_suggest">Soovitused</string>
+    <string name="det_chair">Toolid</string>
+    <string name="det_bench">Pingid</string>
+    <string name="det_couch">Diivanid</string>
+    <string name="det_dining_table">Lauad</string>
+    <string name="det_bed">Voodid</string>
+    <string name="det_potted_plant">Taimed</string>
+    <string name="det_tv">Telerid</string>
+    <string name="det_laptop">Sülearvutid</string>
+    <string name="det_keyboard">Klaviatuurid</string>
+    <string name="det_clock">Kellad</string>
+    <string name="det_vase">Vaasid</string>
+    <string name="det_book">Raamatud</string>
+    <string name="det_bottle">Pudelid</string>
+    <string name="det_wine_glass">Klaasid</string>
+    <string name="det_cup">Tassid</string>
+    <string name="det_bowl">Kausid</string>
+    <string name="det_microwave">Mikrolaineahjud</string>
+    <string name="det_suitcase">Kohvrid</string>
+    <string name="det_backpack">Seljakotid</string>
+    <string name="det_umbrella">Vihmavarjud</string>
+    <plurals name="detect_add">
+        <item quantity="one">Lisa %d ese</item>
+        <item quantity="other">Lisa %d eset</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d koht paistab erinev</item>
+        <item quantity="other">%d kohta paistavad erinevad</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Rakenda %d</item>
+        <item quantity="other">Rakenda %d</item>
+    </plurals>
 </resources>

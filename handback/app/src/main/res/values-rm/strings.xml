@@ -429,4 +429,53 @@
     <string name="error_generic">Insatge è ì mal. Nagut n’è vegnì midà.</string>
     <string name="error_closed">Questa incarica è terminada. Reavra ella per far midadas.</string>
     <string name="error_not_enough">Mo %1$d disponibels.</string>
+    <string name="detect_action">Chattar objects</string>
+    <string name="detect_title">Objects chattads sin la fotografia</string>
+    <string name="detect_running">Tschertgar objects…</string>
+    <string name="detect_hint">Propostas da l\'app. Controllai ils dumbers: chaussas zuppadas davos autras vegnan savens emblidadas.</string>
+    <string name="detect_none">Chattà nagins objects enconuschents. Tutgai la fotografia per marcar sezs las chaussas.</string>
+    <string name="detect_unavailable">La recugnunschientscha automatica n\'è betg disponibla sin quest apparat. Tutgai la fotografia per marcar sezs las chaussas.</string>
+    <string name="suggest_title">Propostas da la fotografia suenter</string>
+    <string name="suggest_running">Cumparegliar las fotografias…</string>
+    <string name="suggest_aligned">Las fotografias èn vegnidas alineadas automaticamain. Verd: objects vis. Mellen: lieus che paran different.</string>
+    <string name="suggest_not_aligned">Las fotografias n\'han betg pudì vegnir alineadas automaticamain. Fai la fotografia suenter dal medem lieu sco la fotografia da referenza.</string>
+    <string name="suggest_seen">var %1$d da %2$d turnads</string>
+    <string name="suggest_fewer">be var %1$d da %2$d visibels, %3$d marcads sco turnads</string>
+    <string name="suggest_unchanged">para nunmidà</string>
+    <string name="suggest_changed">para different</string>
+    <string name="suggest_nothing">Naginas propostas per questa fotografia.</string>
+    <string name="suggest_disclaimer">Quai èn stimaziuns or da las fotografias. Ils dumbers sa midan mo sche ti tutgas Applitgar.</string>
+    <string name="compare_suggest">Propostas</string>
+    <string name="det_chair">Sutgas</string>
+    <string name="det_bench">Bancs</string>
+    <string name="det_couch">Sofas</string>
+    <string name="det_dining_table">Maisas</string>
+    <string name="det_bed">Letgs</string>
+    <string name="det_potted_plant">Plantas</string>
+    <string name="det_tv">Televisurs</string>
+    <string name="det_laptop">Laptops</string>
+    <string name="det_keyboard">Tastaturas</string>
+    <string name="det_clock">Uras</string>
+    <string name="det_vase">Vasas</string>
+    <string name="det_book">Cudeschs</string>
+    <string name="det_bottle">Buttiglias</string>
+    <string name="det_wine_glass">Vaiders</string>
+    <string name="det_cup">Tazzas</string>
+    <string name="det_bowl">Bols</string>
+    <string name="det_microwave">Microondas</string>
+    <string name="det_suitcase">Valischs</string>
+    <string name="det_backpack">Satgs</string>
+    <string name="det_umbrella">Parapluis</string>
+    <plurals name="detect_add">
+        <item quantity="one">Agiuntar %d object</item>
+        <item quantity="other">Agiuntar %d objects</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d lieu para different</item>
+        <item quantity="other">%d lieus paran different</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">Applitgar %d</item>
+        <item quantity="other">Applitgar %d</item>
+    </plurals>
 </resources>

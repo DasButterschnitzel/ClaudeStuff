@@ -451,4 +451,53 @@
     <string name="error_generic">केही गडबड भयो। केही पनि परिवर्तन भएन।</string>
     <string name="error_closed">यो काम बन्द छ। परिवर्तन गर्न यसलाई फेरि खोल्नुहोस्।</string>
     <string name="error_not_enough">%1$d वटा मात्र उपलब्ध छन्।</string>
+    <string name="detect_action">वस्तुहरू खोज्नुहोस्</string>
+    <string name="detect_title">फोटोमा भेटिएका वस्तुहरू</string>
+    <string name="detect_running">वस्तुहरू खोज्दै…</string>
+    <string name="detect_hint">एपका सुझावहरू। सङ्ख्या जाँच गर्नुहोस्: अरूका पछाडि लुकेका चीजहरू प्रायः छुट्छन्।</string>
+    <string name="detect_none">कुनै चिनिएको वस्तु भेटिएन। आफैँ चिन्ह लगाउन फोटोमा ट्याप गर्नुहोस्।</string>
+    <string name="detect_unavailable">यो डिभाइसमा स्वचालित पहिचान उपलब्ध छैन। आफैँ चिन्ह लगाउन फोटोमा ट्याप गर्नुहोस्।</string>
+    <string name="suggest_title">पछिको फोटोबाट सुझावहरू</string>
+    <string name="suggest_running">फोटोहरू तुलना गर्दै…</string>
+    <string name="suggest_aligned">फोटोहरू स्वतः मिलाइयो। हरियो: देखिएका वस्तुहरू। पहेँलो: फरक देखिने ठाउँहरू।</string>
+    <string name="suggest_not_aligned">फोटोहरू स्वतः मिलाउन सकिएन। सन्दर्भ फोटो खिचेकै ठाउँबाट पछिको फोटो खिच्नुहोस्।</string>
+    <string name="suggest_seen">%2$d मध्ये करिब %1$d फर्किए</string>
+    <string name="suggest_fewer">%2$d मध्ये करिब %1$d मात्र देखिन्छन्, %3$d फर्किएको भनी चिन्ह लगाइयो</string>
+    <string name="suggest_unchanged">परिवर्तन नभएजस्तो देखिन्छ</string>
+    <string name="suggest_changed">फरक देखिन्छ</string>
+    <string name="suggest_nothing">यो फोटोका लागि कुनै सुझाव छैन।</string>
+    <string name="suggest_disclaimer">यी फोटोहरूमा आधारित अनुमान हुन्। लागू गर्नुहोस् मा ट्याप गर्दा मात्र सङ्ख्या बदलिन्छ।</string>
+    <string name="compare_suggest">सुझावहरू</string>
+    <string name="det_chair">कुर्सीहरू</string>
+    <string name="det_bench">बेन्चहरू</string>
+    <string name="det_couch">सोफाहरू</string>
+    <string name="det_dining_table">टेबलहरू</string>
+    <string name="det_bed">ओछ्यानहरू</string>
+    <string name="det_potted_plant">बिरुवाहरू</string>
+    <string name="det_tv">टिभीहरू</string>
+    <string name="det_laptop">ल्यापटपहरू</string>
+    <string name="det_keyboard">किबोर्डहरू</string>
+    <string name="det_clock">घडीहरू</string>
+    <string name="det_vase">फूलदानीहरू</string>
+    <string name="det_book">किताबहरू</string>
+    <string name="det_bottle">बोतलहरू</string>
+    <string name="det_wine_glass">गिलासहरू</string>
+    <string name="det_cup">कपहरू</string>
+    <string name="det_bowl">कचौराहरू</string>
+    <string name="det_microwave">माइक्रोवेभहरू</string>
+    <string name="det_suitcase">सुटकेसहरू</string>
+    <string name="det_backpack">ब्याकप्याकहरू</string>
+    <string name="det_umbrella">छाताहरू</string>
+    <plurals name="detect_add">
+        <item quantity="one">%d वस्तु थप्नुहोस्</item>
+        <item quantity="other">%d वस्तु थप्नुहोस्</item>
+    </plurals>
+    <plurals name="suggest_changes">
+        <item quantity="one">%d ठाउँ फरक देखिन्छ</item>
+        <item quantity="other">%d ठाउँ फरक देखिन्छन्</item>
+    </plurals>
+    <plurals name="suggest_apply">
+        <item quantity="one">%d लागू गर्नुहोस्</item>
+        <item quantity="other">%d लागू गर्नुहोस्</item>
+    </plurals>
 </resources>
