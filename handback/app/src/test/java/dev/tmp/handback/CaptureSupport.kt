@@ -19,6 +19,54 @@ import org.robolectric.shadows.ShadowStatFs
 /** Shared by the store and accessibility captures: the same real job state, reached through the engine. */
 object CaptureSupport {
 
+    private val SPACED = setOf(
+        Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK, Character.UnicodeScript.ARMENIAN,
+        Character.UnicodeScript.GEORGIAN, Character.UnicodeScript.ARABIC, Character.UnicodeScript.HEBREW, Character.UnicodeScript.HANGUL,
+        Character.UnicodeScript.DEVANAGARI, Character.UnicodeScript.BENGALI, Character.UnicodeScript.GURMUKHI, Character.UnicodeScript.GUJARATI,
+        Character.UnicodeScript.TAMIL, Character.UnicodeScript.TELUGU, Character.UnicodeScript.KANNADA, Character.UnicodeScript.MALAYALAM,
+        Character.UnicodeScript.SINHALA, Character.UnicodeScript.ETHIOPIC,
+    )
+
+    /** A letter, or a combining mark / vowel sign that belongs to the letter before it. */
+    private fun wordChar(c: Char) = c.isLetter() || Character.getType(c).let { it == Character.NON_SPACING_MARK.toInt() || it == Character.COMBINING_SPACING_MARK.toInt() } || c == '\u200D' || c == '\u200C'
+
+    /** Line breaks inside a word, for scripts that separate words with spaces (no hyphenation is enabled in the app). */
+    fun brokenWords(r: androidx.compose.ui.text.TextLayoutResult): List<String> {
+        val raw = r.layoutInput.text.text
+        return (0 until r.lineCount - 1).mapNotNull { i ->
+            val end = r.getLineEnd(i)
+            if (end in 1 until raw.length && wordChar(raw[end - 1]) && wordChar(raw[end]) &&
+                raw.substring(maxOf(0, end - 3), minOf(raw.length, end + 3)).any { it.isLetter() && Character.UnicodeScript.of(it.code) in SPACED })
+                raw.substring(maxOf(0, end - 8), minOf(raw.length, end + 8)).replace('\n', ' ')
+            else null
+        }
+    }
+
+    /**
+     * Text layout problems on the current screen (unmerged semantics tree, on-screen nodes only): words broken across
+     * lines and lines wider than their box without an ellipsis.
+     */
+    fun textIssues(compose: androidx.compose.ui.test.junit4.ComposeTestRule, width: Int, height: Int): List<String> {
+        val win = androidx.compose.ui.geometry.Rect(0f, 0f, width.toFloat(), height.toFloat())
+        val out = mutableListOf<String>()
+        fun visit(n: androidx.compose.ui.semantics.SemanticsNode) {
+            val c = n.config
+            if (c.contains(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) && !n.boundsInWindow.isEmpty && n.boundsInWindow.overlaps(win)) {
+                val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                c[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+                results.firstOrNull()?.let { r ->
+                    brokenWords(r).forEach { out += "WordBroken: $it" }
+                    val ell = r.lineCount > 0 && r.isLineEllipsized(r.lineCount - 1)
+                    if (!ell && (0 until r.lineCount).any { r.getLineRight(it) - r.getLineLeft(it) > r.size.width + 1f })
+                        out += "TextClipped: ${r.layoutInput.text.text.take(40)}"
+                }
+            }
+            n.children.forEach { visit(it) }
+        }
+        compose.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().forEach { visit(it) }
+        return out
+    }
+
     /** The "4 left" moment: 9 of 12 chairs and the table back, one sign missing, the key task still open. */
     fun seed(ctx: Context, graph: AppGraph): Pair<String, JobState> = runBlocking {
         ShadowStatFs.registerStats(ctx.filesDir, 1_000_000, 900_000, 900_000)

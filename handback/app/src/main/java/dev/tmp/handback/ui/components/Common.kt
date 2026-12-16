@@ -347,7 +347,28 @@ data class Choice(val label: String, val icon: androidx.compose.ui.graphics.vect
 @Composable
 fun ChoiceRow(choices: List<Choice>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, fill: Boolean = false) {
     val large = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
-    if (large) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val style = MaterialTheme.typography.labelLarge
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val bounded = constraints.hasBoundedWidth
+        val maxPx = constraints.maxWidth
+        // A segment holds its label beside a check/icon (18 dp + 8 dp gap) inside 12 dp padding on each side.
+        val segmentsFit = remember(choices, style, maxPx, bounded) {
+            !bounded || choices.all { c ->
+                val avail = with(density) { (maxPx / choices.size).toFloat() - 50.dp.toPx() }
+                avail > 0 && measurer.measure(c.label, style, maxLines = 2, constraints = androidx.compose.ui.unit.Constraints(maxWidth = avail.toInt().coerceAtLeast(1)))
+                    .let { r -> linesFit(r, avail) && breaksBetweenWords(c.label, r) }
+            }
+        }
+        ChoiceRowContent(choices, selected, onSelect, chips = large || !segmentsFit, fill = fill)
+    }
+}
+
+@Composable
+private fun ChoiceRowContent(choices: List<Choice>, selected: Int, onSelect: (Int) -> Unit, chips: Boolean, fill: Boolean) {
+    val modifier = Modifier
+    if (chips) {
         androidx.compose.foundation.layout.FlowRow(
             modifier.semantics { selectableGroup() },
             horizontalArrangement = Arrangement.spacedBy(8.dp),

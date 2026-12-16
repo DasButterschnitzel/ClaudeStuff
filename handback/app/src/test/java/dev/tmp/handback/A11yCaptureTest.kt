@@ -150,15 +150,8 @@ class A11yCaptureTest(private val name: String, private val qualifiers: String, 
                     }
                     // A line that ends between two letters of the same word (no hyphenation is enabled in the app).
                     // Only for scripts that separate words with spaces; CJK, Thai, Lao, Khmer, Myanmar break anywhere.
-                    val raw = r.layoutInput.text.text
-                    val spaced = setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK,
-                        Character.UnicodeScript.ARMENIAN, Character.UnicodeScript.GEORGIAN, Character.UnicodeScript.ARABIC, Character.UnicodeScript.HEBREW)
-                    val broken = (0 until r.lineCount - 1).mapNotNull { i ->
-                        val end = r.getLineEnd(i)
-                        if (end in 1 until raw.length && raw[end - 1].isLetter() && raw[end].isLetter() &&
-                            Character.UnicodeScript.of(raw[end - 1].code) in spaced) raw.substring(maxOf(0, end - 8), minOf(raw.length, end + 8)) else null
-                    }
-                    if (broken.isNotEmpty()) finding("ERROR", "WordBroken", "line break inside a word: ${broken.joinToString(" | ") { it.replace('\n', ' ') }}", n)
+                    val broken = CaptureSupport.brokenWords(r)
+                    if (broken.isNotEmpty()) finding("ERROR", "WordBroken", "line break inside a word: ${broken.joinToString(" | ")}", n)
                     val sp = r.layoutInput.style.fontSize.let { if (it.isSp) it.value else 14f }
                     val bold = (r.layoutInput.style.fontWeight?.weight ?: 400) >= 700
                     val large = sp >= 18f || (bold && sp >= 14f)

@@ -49,7 +49,9 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | 5 | 22:24 | 85af817 | 81 app languages / 86 store locales (LLM), synthetic room, promo pipeline, release drafts | PASS (l10n check 0 errors) |
 | 6 | 23:50 | df94c94 | Locale digits, reopen button, per-script text in store art, gates, gallery, accessibility captures | PASS (gates: 0 FAIL) |
 | 7 | 2026-12-16 | 2a9551b | Lint clean (LocalContext reads, en overrides), accessibility fixes (badge contrast, switch label, wrapping chips/choices, one-line nav labels, Home at 200 %), word-break check | PASS (lint 0 errors; a11y 0 ERROR outside the reviewed ar-XB exceptions) |
-| 8 | (this commit) | see git log | Re-captured 86 locales with the fixed UI, feature graphics, promo finals, gates, gallery | see `release/gates.json` |
+| 8 | 2026-12-16 | fc4ddd2 | Nav labels: one line, or two lines broken between words; NavLabelTest over all app languages; ml tab label shortened | PASS (NavLabelTest, l10n check) |
+| 9 | 2026-12-16 | a75ca98 | Angles keep their creation order (was a code-point sort that put "From the door" first in 55 locales) | PASS (domain tests) |
+| 10 | (this commit) | see git log | Re-captured 86 locales, feature graphics, promo finals, gates, gallery | see `release/gates.json` |
 
 ## Where things are
 | What | Path | In Git? |
@@ -69,6 +71,8 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 ## Known open items (found by review, not yet verifiable here)
 - Digits in plurals under Robolectric: in bn the `left_count` / `missing_count` plurals render with Latin digits while other strings use Bengali digits. The JVM formats bn with Bengali digits and the framework uses the same configuration locale for both paths, so this is most likely a Robolectric artifact. Check on a device (bn, mr, ne, my, ar, fa).
 - At 200 % font in German the four bottom-navigation labels shrink to the minimum size and still end in "…" (reported as INFO). TalkBack reads the full label. A device test should confirm this is acceptable or the labels need shorter wording.
+- web3d smoke test 4b ("chairs still animating right after rev 2") depends on timing: it failed once while screenshot post-processing and promo renders ran in parallel, and passes on an idle machine. Run `verify` without parallel load.
+- The Malayalam tab label `tab_mark` was shortened from the verb to the noun so it fits; like every translation it needs native review.
 - The accessibility checks are automated (Compose semantics + pixels under Robolectric); they are not a TalkBack or Switch Access test.
 - The store copy (captions, alt text) writes counts with Latin digits in every language; the app uses the locale's digits. Native reviewers should decide per language.
 

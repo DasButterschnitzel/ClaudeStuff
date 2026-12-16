@@ -100,6 +100,8 @@ class StoreCaptureTest(private val play: String) {
             var bmp: Bitmap? = null
             scenario.onActivity { activity -> bmp = pixelCopy(activity) }
             File(outDir, "$name.png").outputStream().use { bmp!!.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            // Text layout check of the same frame; shots.py gathers these into evidence/store/text-checks.json.
+            File(outDir, "$name.text.txt").writeText(CaptureSupport.textIssues(compose, bmp!!.width, bmp!!.height).joinToString("\n"))
         } finally {
             scenario.close()
         }

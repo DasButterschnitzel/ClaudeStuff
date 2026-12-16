@@ -111,6 +111,14 @@ gate("store_screenshots", "store", "PASS" if not shots_missing else "FAIL", ["st
      f"{len(plays) - len(shots_missing)}/{len(plays)} locales have 6 phone (1080x1920) + 4 tablet screenshots rendered from the real Compose UI "
      "via Robolectric native graphics (not device captures)" + (f"; incomplete: {shots_missing[:10]}{'...' if len(shots_missing) > 10 else ''}" if shots_missing else ""))
 
+tc = load("evidence/store/text-checks.json") or {}
+tc_missing = [p for p in plays if p not in tc or tc[p]["unchecked"] or tc[p]["captures"] < 10]
+tc_bad = {p: sum(len(v) for v in tc[p]["issues"].values()) for p in plays if p in tc and tc[p]["issues"]}
+gate("store_text_layout", "store", "PASS" if not tc_missing and not tc_bad else "FAIL", "evidence/store/text-checks.json",
+     f"{len(plays) - len(tc_missing)}/{len(plays)} locales: every store and promo capture checked on the Compose semantics tree for words "
+     "broken across lines and lines wider than their box; " + (f"issues in {len(tc_bad)} locale(s): {dict(list(tc_bad.items())[:8])}" if tc_bad else "0 issues")
+     + (f"; not checked: {tc_missing[:8]}" if tc_missing else "") + ". Robolectric fonts, not a device.")
+
 pf = {r["play"]: r for r in (load("evidence/store/promo-final.json") or [])}
 promo_bad = []
 for p in plays:

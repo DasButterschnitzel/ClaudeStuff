@@ -51,6 +51,27 @@ def main():
         if entry:
             manifest[play] = entry
     manifest_path.write_text(json.dumps(dict(sorted(manifest.items())), indent=1) + "\n")
+
+    # Text layout findings recorded by StoreCaptureTest next to each raw capture (words broken across lines,
+    # lines wider than their box). Every capture of the locale must have been checked.
+    checks_path = ROOT / "evidence" / "store" / "text-checks.json"
+    checks = json.loads(checks_path.read_text()) if checks_path.exists() else {}
+    for play in wanted:
+        shots = sorted((RAW / play).glob("*.png"))
+        found, unchecked = {}, []
+        for png in shots:
+            t = png.with_suffix(".text.txt")
+            if not t.exists():
+                unchecked.append(png.stem)
+                continue
+            lines = [x for x in t.read_text(encoding="utf-8").splitlines() if x.strip()]
+            if lines:
+                found[png.stem] = lines
+        checks[play] = {"captures": len(shots), "unchecked": unchecked, "issues": found}
+        for k, v in found.items():
+            for line in v:
+                print(f"TEXT {play} {k}: {line}")
+    checks_path.write_text(json.dumps(dict(sorted(checks.items())), indent=1, ensure_ascii=False) + "\n")
     print(f"screenshots: {sum(len(v) for k, v in manifest.items() if k in wanted)} files for {len(wanted)} locale(s)")
     for p in problems:
         print("FAIL", p)
