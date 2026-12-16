@@ -53,7 +53,8 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 | 9 | 2026-12-16 | a75ca98 | Angles keep their creation order (was a code-point sort that put "From the door" first in 55 locales) | PASS (domain tests) |
 | 10 | 2026-12-16 | ef77500 | Choice rows fall back to chips when a segment label would split a word; text-layout check on every store capture | PASS (de-DE capture, 0 issues) |
 | 11 | 2026-12-16 | (see git log) | Item rows move a wide action below the name (ka, el, hy split words beside a 148 dp button); RTL width check downgraded to INFO | PASS (8-locale capture, 0 issues) |
-| 12 | (this commit) | see git log | Re-captured 86 locales, promo finals, gates, gallery | see `release/gates.json` |
+| 12 | 2026-12-16 | (see git log) | Re-captured 86 locales, 86 promo finals, gates, gallery | 13 PASS, 1 FAIL (store_text_layout: ko-KR, ta-IN) |
+| 13 | (this commit) | see git log | Text check no longer counts Hangul breaks between syllables (Android default, like CSS word-break: normal); ta `status_open` shortened to நடைபெறுகிறது; ko-KR and ta-IN re-captured, ta-IN promo re-rendered | see `release/gates.json` |
 
 ## Where things are
 | What | Path | In Git? |
@@ -75,6 +76,7 @@ Upgrade path once `downloads.gradle.org` is reachable: Gradle 9.9.4 → AGP 9.5.
 - At 200 % font in German the four bottom-navigation labels shrink to the minimum size and still end in "…" (reported as INFO). TalkBack reads the full label. A device test should confirm this is acceptable or the labels need shorter wording.
 - Under Robolectric the position of RTL lines comes back in 128 px steps (line bounds and character boxes alike), while the pixels show the text whole. RTL text widths are therefore not checked here (INFO `RtlWidthUnverified`); words broken across lines are still checked for RTL because that uses character offsets. Check Arabic, Hebrew, Persian and Urdu chips on a device.
 - web3d smoke test 4b ("chairs still animating right after rev 2") depends on timing: it failed once while screenshot post-processing and promo renders ran in parallel, and passes on an idle machine. Run `verify` without parallel load.
+- Korean wraps between Hangul syllables (Android default). Native reviewers may prefer word-level wrapping (`LineBreak.WordBreak.Phrase`, API 33+); not checked on a device.
 - The Malayalam tab label `tab_mark` was shortened from the verb to the noun so it fits; like every translation it needs native review.
 - The accessibility checks are automated (Compose semantics + pixels under Robolectric); they are not a TalkBack or Switch Access test.
 - The store copy (captions, alt text) writes counts with Latin digits in every language; the app uses the locale's digits. Native reviewers should decide per language.

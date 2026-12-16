@@ -19,9 +19,11 @@ import org.robolectric.shadows.ShadowStatFs
 /** Shared by the store and accessibility captures: the same real job state, reached through the engine. */
 object CaptureSupport {
 
+    // Hangul is not listed: Android (like CSS word-break: normal) breaks Korean between syllables by default,
+    // so a break inside an eojeol is the platform's normal line breaking, not a layout fault.
     private val SPACED = setOf(
         Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK, Character.UnicodeScript.ARMENIAN,
-        Character.UnicodeScript.GEORGIAN, Character.UnicodeScript.ARABIC, Character.UnicodeScript.HEBREW, Character.UnicodeScript.HANGUL,
+        Character.UnicodeScript.GEORGIAN, Character.UnicodeScript.ARABIC, Character.UnicodeScript.HEBREW,
         Character.UnicodeScript.DEVANAGARI, Character.UnicodeScript.BENGALI, Character.UnicodeScript.GURMUKHI, Character.UnicodeScript.GUJARATI,
         Character.UnicodeScript.TAMIL, Character.UnicodeScript.TELUGU, Character.UnicodeScript.KANNADA, Character.UnicodeScript.MALAYALAM,
         Character.UnicodeScript.SINHALA, Character.UnicodeScript.ETHIOPIC,

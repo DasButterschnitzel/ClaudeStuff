@@ -1,5 +1,50 @@
 {
+ "af": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "am": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
  "ar": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "az-AZ": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "be": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "bg": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "bn-BD": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ca": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "cs-CZ": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "da-DK": {
   "captures": 15,
   "unchecked": [],
   "issues": {}
@@ -14,7 +59,127 @@
   "unchecked": [],
   "issues": {}
  },
+ "en-AU": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "en-CA": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "en-GB": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "en-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "en-SG": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
  "en-US": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "en-ZA": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "es-419": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "es-ES": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "es-US": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "et": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "eu-ES": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fa": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fa-AE": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fa-AF": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fa-IR": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fi-FI": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fil": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fr-CA": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "fr-FR": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "gl-ES": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "gu": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "hi-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "hr": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "hu-HU": {
   "captures": 15,
   "unchecked": [],
   "issues": {}
@@ -24,7 +189,27 @@
   "unchecked": [],
   "issues": {}
  },
+ "id": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "is-IS": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "it-IT": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
  "iw-IL": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ja-JP": {
   "captures": 15,
   "unchecked": [],
   "issues": {}
@@ -34,7 +219,249 @@
   "unchecked": [],
   "issues": {}
  },
+ "kk": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "km-KH": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "kn-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ko-KR": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {
+   "phone-01": [
+    "WordBroken: 에게 열쇠 돌려주기 @192,1277,629,1421",
+    "WordBroken: 고 판단하는 일은 없습니다. @48,1564,1032,1666"
+   ],
+   "phone-06": [
+    "WordBroken: 어느 휴대전화에서나 읽을 수  @96,1120,984,1242",
+    "WordBroken:  1개 찾지 못함        @96,1266,984,1680",
+    "WordBroken: 직접 입력한 것이며, 사진은  @96,1266,984,1680"
+   ],
+   "promo-01": [
+    "WordBroken: 에게 열쇠 돌려주기 @192,1277,629,1421",
+    "WordBroken: 고 판단하는 일은 없습니다. @48,1564,1032,1666"
+   ],
+   "promo-02": [
+    "WordBroken: 에게 열쇠 돌려주기 @192,886,629,1030",
+    "WordBroken: 고 판단하는 일은 없습니다. @48,1173,1032,1275"
+   ],
+   "promo-03": [
+    "WordBroken: 을 것이 없습니다 @48,216,888,448",
+    "WordBroken: 고 판단하는 일은 없습니다. @48,1084,1032,1186"
+   ],
+   "promo-05": [
+    "WordBroken: 습니다. 변경하려면 다시 여세 @48,227,668,349",
+    "WordBroken: 어느 휴대전화에서나 읽을 수  @96,1250,984,1372",
+    "WordBroken: 직접 입력한 것이며, 사진은  @96,1396,984,1680"
+   ],
+   "tablet-01": [
+    "WordBroken: 게 열쇠 돌려주기 @288,850,600,946"
+   ],
+   "tablet-03": [
+    "WordBroken:  호스트에게 열쇠 돌려주기 @56,904,248,972"
+   ]
+  }
+ },
+ "ky-KG": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "lo-LA": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "lt": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "lv": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "mk-MK": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
  "ml-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "mn-MN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "mr-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ms": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ms-MY": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "my-MM": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ne-NP": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "nl-NL": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "no-NO": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "pa": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "pl-PL": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "pt-BR": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "pt-PT": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "rm": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ro": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ru-RU": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "si-LK": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "sk": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "sl": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "sq": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "sr": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "sv-SE": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "sw": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ta-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {
+   "phone-06": [
+    "WordBroken: ிருக்கிறது @48,240,1032,432"
+   ]
+  }
+ },
+ "te-IN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "th": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "tr-TR": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "uk": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "ur": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "vi": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "zh-CN": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "zh-HK": {
+  "captures": 15,
+  "unchecked": [],
+  "issues": {}
+ },
+ "zh-TW": {
   "captures": 15,
   "unchecked": [],
   "issues": {}

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T05:06:45Z",
+ "generated_utc": "2026-12-16T06:48:50Z",
  "product": "Handback (working title), applicationId dev.tmp.handback (temporary)",
  "release_ready": false,
  "release_ready_reason": "Blocked by signing identity, publisher namespace, device testing, native review, name decision and authorization.",
@@ -88,7 +88,7 @@
    "area": "store",
    "status": "FAIL",
    "evidence": "evidence/store/text-checks.json",
-   "note": "8/86 locales: every store and promo capture checked on the Compose semantics tree for words broken across lines and LTR lines wider than their box (RTL widths are not measurable under Robolectric); 0 issues; not checked: ['af', 'sq', 'am', 'az-AZ', 'bn-BD', 'eu-ES', 'be', 'bg']. Robolectric fonts, not a device."
+   "note": "86/86 locales: every store and promo capture checked on the Compose semantics tree for words broken across lines and LTR lines wider than their box (RTL widths are not measurable under Robolectric); issues in 2 locale(s): {'ko-KR': 16, 'ta-IN': 1}. Robolectric fonts, not a device."
   },
   {
    "id": "store_promo_video",

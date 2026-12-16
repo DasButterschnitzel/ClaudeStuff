@@ -48,7 +48,7 @@
     </plurals>
 
     <string name="status_empty">இன்னும் எதுவும் சேர்க்கப்படவில்லை</string>
-    <string name="status_open">நடந்துகொண்டிருக்கிறது</string>
+    <string name="status_open">நடைபெறுகிறது</string>
     <string name="status_ready">மூடத் தயார்</string>
     <string name="status_ready_exceptions">விதிவிலக்குகளுடன் மூடத் தயார்</string>
     <string name="status_closed_all">எல்லாம் திரும்ப வைக்கப்பட்டது</string>
