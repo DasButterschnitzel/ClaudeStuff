@@ -150,7 +150,8 @@ data class JobState(
 ) {
     val liveRooms: List<Room> get() = rooms.values.filter { !it.removed }.sortedBy { it.order }
     fun zonesOf(roomId: String): List<Zone> = zones.values.filter { it.roomId == roomId && !it.removed }.sortedBy { it.order }
-    fun viewsOf(roomId: String): List<RefView> = views.values.filter { it.roomId == roomId && !it.removed }.sortedBy { it.label }
+    /** Angles of a room in the order they were added (state is rebuilt from the event log, so the order is stable). */
+    fun viewsOf(roomId: String): List<RefView> = views.values.filter { it.roomId == roomId && !it.removed }
     val liveItems: List<Item> get() = items.values.filter { !it.removed }.sortedBy { it.number }
     fun anchorsOf(itemId: String): List<Anchor> = anchors.values.filter { it.itemId == itemId && !it.removed }
     fun anchorsOnView(viewId: String): List<Anchor> = anchors.values.filter { it.viewId == viewId && !it.removed }

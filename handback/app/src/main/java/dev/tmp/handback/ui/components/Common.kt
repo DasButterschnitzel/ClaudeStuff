@@ -332,7 +332,7 @@ fun fitLabel(
         if (linesFit(measure(st, 1), maxPx)) return LabelFit(st, 1, true)
         val two = measure(st, 2)
         if (linesFit(two, maxPx) && breaksBetweenWords(text, two)) return LabelFit(st, 2, true)
-        if (size - 0.5f < minSp) return LabelFit(st, 2, false)
+        if (size - 0.5f < minSp) return LabelFit(st, 1, false) // never break inside a word: one line with an ellipsis
         size -= 0.5f
     }
 }
