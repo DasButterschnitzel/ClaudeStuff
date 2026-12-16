@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista para recolocar dun salón social cun número 4 grande pendente e os obxectos que quedan agrupados por lugar.",
+    "02": "Foto dun salón con marcas amarelas numeradas; as cadeiras pregables están marcadas desde dous ángulos distintos como un só obxecto.",
+    "03": "Pantalla do obxecto cadeiras pregables que mostra 9 de 12 no seu sitio, cun botón de máis un e un botón de todo no seu sitio.",
+    "04": "Fotos do antes e do despois do salón comparadas cunha liña de cortina que se pode arrastrar.",
+    "05": "Un letreiro indicador marcado como non atopado co motivo, separado dos obxectos devoltos.",
+    "06": "Pantalla de entrega cunha lista de comprobación para imprimir, un resumo en texto e un ficheiro do proxecto para quen axuda."
+  },
+  "tablet": {
+    "01": "Deseño de tableta coa lista para recolocar a un lado e a foto do obxecto seleccionado ao outro.",
+    "02": "Tableta que mostra unha foto do antes e unha foto do despois unha xunto á outra.",
+    "03": "Vista xeral de cada lugar con fichas numeradas para o que queda e unha bandexa para o que está feito.",
+    "04": "Pantalla de entrega na tableta con lista de comprobación, resumo e opcións de privacidade."
+  },
+  "feature": "Marca amarela numerada que volve ao seu sitio punteado, xunto ás palabras Cada cousa no seu sitio.",
+  "icon": "Marca amarela redonda co número 1 xunto a un círculo punteado sobre fondo escuro."
+}

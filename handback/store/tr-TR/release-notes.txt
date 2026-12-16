@@ -1,0 +1,1 @@
+İlk sürüm: Fotoğraflarınızda her şeyin yerini işaretleyin, canlı sayımla yerine koyun, önceyi ve sonrayı karşılaştırın ve bir kontrol listesi teslim edin. Tamamen çevrimdışı çalışır.

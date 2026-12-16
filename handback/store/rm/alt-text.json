@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Glista da metter enavos per ina sala cumunala cun in grond numer 4 restan e cun ils objects restants gruppads tenor lieu.",
+    "02": "Foto dad ina sala cun marcas mellnas numeradas; las sutgas pliablas èn marcadas da duas vistas differentas sco in object.",
+    "03": "Visur d’object per sutgas pliablas che mussa 9 da 12 enavos, cun in buttun plus in ed in buttun tut enavos.",
+    "04": "Fotos avant e suenter da la sala, cumparegliadas cun ina lingia che sa lascha spustar.",
+    "05": "Ina tavla d’indicaziun marcada sco mancanta cun la motivaziun, separada dals objects mess enavos.",
+    "06": "Visur da consegna cun ina glista da controlla stampabla, ina resumaziun en text ed ina datoteca d’incarica per in agidant."
+  },
+  "tablet": {
+    "01": "Disposiziun per tablet cun la glista da metter enavos sin ina vart e la foto da l’object tschernì sin l’autra.",
+    "02": "Tablet che mussa ina foto avant ed ina foto suenter ina sper l’autra.",
+    "03": "Survista da mintga lieu cun gettuns numerads per quai che resta ed in plat per quai ch’è fatg.",
+    "04": "Visur da consegna sin il tablet cun glista da controlla, resumaziun ed opziuns da protecziun da datas."
+  },
+  "feature": "Marca mellna numerada che turna a ses lieu marcà cun ina lingia interrutta, sper ils pleds Mintga chaussa a ses lieu.",
+  "icon": "Marca radunda mellna cun il numer 1 sper in circul cun lingia interrutta sin in fund stgir."
+}

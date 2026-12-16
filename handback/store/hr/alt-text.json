@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Popis za vraćanje za društveni dom s velikim brojem 4 i preostalim predmetima grupiranima po mjestu.",
+    "02": "Fotografija dvorane sa žutim numeriranim oznakama; sklopive stolice označene su iz dva različita pogleda kao jedan predmet.",
+    "03": "Zaslon predmeta za sklopive stolice: 9 od 12 vraćeno, s gumbom plus jedan i gumbom sve vraćeno.",
+    "04": "Fotografije dvorane prije i poslije uspoređene pomičnom razdjelnom crtom.",
+    "05": "Putokaz označen kao nedostajući s razlogom, odvojen od vraćenih predmeta.",
+    "06": "Zaslon predaje s kontrolnim popisom za ispis, tekstnim sažetkom i datotekom projekta za pomagača."
+  },
+  "tablet": {
+    "01": "Raspored na tabletu s popisom za vraćanje s jedne strane i fotografijom odabranog predmeta s druge.",
+    "02": "Tablet koji prikazuje fotografiju prije i fotografiju poslije jednu uz drugu.",
+    "03": "Pregled svakog mjesta s numeriranim žetonima za ono što je preostalo i ladicom za gotovo.",
+    "04": "Zaslon predaje na tabletu s kontrolnim popisom, sažetkom i mogućnostima privatnosti."
+  },
+  "feature": "Žuta numerirana oznaka vraća se na svoje iscrtkano mjesto pokraj natpisa Vrati stvari na mjesto.",
+  "icon": "Žuta okrugla oznaka s brojem 1 pokraj iscrtkanog kruga na tamnoj pozadini."
+}

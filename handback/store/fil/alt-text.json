@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Listahan ng ibabalik para sa isang bulwagan ng komunidad na may malaking numerong 4 natitira, at ang iba pang gamit ay nakapangkat ayon sa lugar.",
+    "02": "Larawan ng bulwagan na may mga dilaw na may numerong marka; minarkahan ang mga natitiklop na upuan mula sa dalawang magkaibang anggulo bilang iisang gamit.",
+    "03": "Screen ng gamit para sa mga natitiklop na upuan na nagpapakita ng 9 sa 12 naibalik, may button na plus one at button na naibalik lahat.",
+    "04": "Mga larawan ng bulwagan bago at pagkatapos na inihahambing gamit ang wipe line na puwedeng i-drag.",
+    "05": "Isang karatulang direksiyon na minarkahang nawawala kasama ang dahilan, hiwalay sa mga naibalik na gamit.",
+    "06": "Screen ng pag-aabot na may checklist na puwedeng i-print, buod sa teksto at file ng trabaho para sa kasamang tumutulong."
+  },
+  "tablet": {
+    "01": "Layout sa tablet na nasa isang gilid ang listahan ng ibabalik at nasa kabila ang larawan ng napiling gamit.",
+    "02": "Tablet na nagpapakita nang magkatabi ng larawan bago at larawan pagkatapos.",
+    "03": "Pangkalahatang-tanaw ng bawat lugar na may mga may numerong token para sa natitira at isang tray para sa mga tapos na.",
+    "04": "Screen ng pag-aabot sa tablet na may checklist, buod at mga opsyon sa privacy."
+  },
+  "feature": "Dilaw na may numerong marka na bumabalik sa lugar nitong may putol-putol na guhit, katabi ng mga salitang Ibalik sa lugar.",
+  "icon": "Dilaw na bilog na marka na may numerong 1 sa tabi ng bilog na putol-putol ang guhit, sa madilim na background."
+}

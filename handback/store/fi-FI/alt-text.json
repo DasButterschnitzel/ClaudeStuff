@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Seurantalon paikoilleen laitettavien tavaroiden luettelo, jossa iso numero 4 jäljellä ja loput esineet ryhmiteltyinä paikan mukaan.",
+    "02": "Kuva salista, jossa on keltaiset numeroidut merkit; taittotuolit on merkitty kahdesta eri kuvakulmasta yhdeksi esineeksi.",
+    "03": "Taittotuolien esinenäkymä, jossa 9 / 12 palautettu sekä plus yksi -painike ja kaikki takaisin -painike.",
+    "04": "Salin ennen- ja jälkeen-kuvat vertailtuina vedettävällä pyyhkäisyviivalla.",
+    "05": "Puuttuvaksi merkitty opaste syineen, erillään palautetuista esineistä.",
+    "06": "Luovutusnäkymä, jossa tulostettava tarkistuslista, tekstiyhteenveto ja työtiedosto avustajalle."
+  },
+  "tablet": {
+    "01": "Tablettiasettelu, jossa paikoilleen laitettavien luettelo on toisella puolella ja valitun esineen kuva toisella.",
+    "02": "Tabletti, jossa ennen-kuva ja jälkeen-kuva näkyvät rinnakkain.",
+    "03": "Yleiskuva jokaisesta paikasta: numeroidut nappulat jäljellä oleville ja tarjotin valmiille.",
+    "04": "Tabletin luovutusnäkymä, jossa tarkistuslista, yhteenveto ja yksityisyysvalinnat."
+  },
+  "feature": "Keltainen numeroitu merkki palaamassa katkoviivalla merkittyyn paikkaansa sanojen Tavarat paikoilleen vieressä.",
+  "icon": "Keltainen pyöreä merkki, jossa numero 1, katkoviivaympyrän vieressä tummalla taustalla."
+}

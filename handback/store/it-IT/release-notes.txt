@@ -1,0 +1,1 @@
+Prima versione: segna sulle tue foto dove va ogni cosa, rimettila a posto con il conteggio in tempo reale, confronta prima e dopo e consegna una checklist. Funziona completamente offline.

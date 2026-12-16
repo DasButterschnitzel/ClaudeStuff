@@ -1,0 +1,1 @@
+Første version: markér på dine billeder, hvor tingene hører til, sæt dem på plads med løbende optælling, sammenlign før og efter, og overdrag en tjekliste. Virker helt offline.

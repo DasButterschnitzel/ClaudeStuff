@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Elenco da rimettere a posto per una sala civica, con un grande numero 4 rimanenti e gli oggetti rimanenti raggruppati per posto.",
+    "02": "Foto di una sala con indicatori gialli numerati; le sedie pieghevoli sono segnate da due inquadrature diverse come un unico oggetto.",
+    "03": "Schermata dell’oggetto per le sedie pieghevoli che mostra 9 di 12 a posto, con un pulsante più uno e un pulsante tutto a posto.",
+    "04": "Foto del prima e del dopo della sala confrontate con una linea a tendina trascinabile.",
+    "05": "Un cartello direzionale segnato come mancante con il motivo, tenuto separato dagli oggetti rimessi a posto.",
+    "06": "Schermata di consegna con una checklist stampabile, un riepilogo di testo e un file dell’incarico per chi aiuta."
+  },
+  "tablet": {
+    "01": "Layout per tablet con l’elenco da rimettere a posto da un lato e la foto dell’oggetto selezionato dall’altro.",
+    "02": "Tablet che mostra una foto del prima e una foto del dopo affiancate.",
+    "03": "Panoramica di ogni posto con gettoni numerati per ciò che resta e un vassoio per ciò che è fatto.",
+    "04": "Schermata di consegna su tablet con checklist, riepilogo e opzioni per la privacy."
+  },
+  "feature": "Indicatore giallo numerato che torna al suo posto tratteggiato, accanto alle parole Rimetti tutto a posto.",
+  "icon": "Indicatore giallo rotondo con il numero 1 accanto a un cerchio tratteggiato su sfondo scuro."
+}

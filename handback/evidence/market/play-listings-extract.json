@@ -1,0 +1,1647 @@
+{
+"app.roomventory": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Roomventory: Home Inventory",
+"Bartik LLC",
+"USK ab 0 Jahren",
+"50+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "08.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Personenbezogene Daten, Fotos und Videos und 3 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Roomventory: Home Inventory",
+"Bartik LLC",
+"PEGI 3",
+"50+",
+"Téléchargements"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Informations personnelles, Photos et vidéos et 3 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Roomventory: Home Inventory",
+"Bartik LLC",
+"Everyone",
+"50+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 8, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Personal info, Photos and videos and 3 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "Snap a room. Every item listed automatically.\n\nTake a few photos of a room, or use photos you already have, and Roomventory lists what's in it: the sofa and the lamps, the towels, pans and wine glasses, with quantities and the brand when it can read it. No typing. Room by room, the whole home.\n\nFor your move, your home inventory and insurance records, or your rental: copy a room to your next place, see an estimated budget, and shop the list store by store.\n\nFOR SHORT- AND MID-TERM RENTAL HOSTS\n• Copy your best unit to the next one, or to several at once, with the quantities multiplied.\n• Compare places: see what Unit 3 is missing or short of next to Unit 1, and add it to its list in one go.\n• Check host essentials: linens per bed, towels per guest, safety and kitchen basics a photo can miss.\n• Supplies with keep levels: your cleaner counts, and whatever is low goes on the restock list. Restock all your places from one list.\n• Turnover check: your cleaner snaps the same spots each turno"
+}
+},
+"com.appculus.android.apps.snag.snaglist.snagid": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"SnagID - Site-Audit",
+"Appculus – Audit, Inspection, Checklists & Utility",
+"3,8",
+"175 Rezensionen",
+"USK ab 0 Jahren",
+"10.000+",
+"Downloads"
+],
+"price_meta": "5,49 €",
+"buy_label": [
+"Für 5,49 € kaufen"
+],
+"updated": "27.09.2025",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Bewertungen und Rezensionen",
+"Bewertungen und Rezensionen sind verifiziert"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"SnagID - Audit de site",
+"Appculus – Audit, Inspection, Checklists & Utility",
+"PEGI 3",
+"10 k+",
+"Téléchargements"
+],
+"price_meta": "5,99 €",
+"buy_label": [
+"Acheter pour 5,99 €"
+],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Nouveautés"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"SnagID - Snagging & Inspection",
+"Appculus – Audit, Inspection, Checklists & Utility",
+"3.7",
+"175 reviews",
+"Everyone",
+"10K+",
+"Downloads"
+],
+"price_meta": "$4.99",
+"buy_label": [],
+"updated": "Sep 27, 2025",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"Ratings and reviews",
+"Ratings and reviews are verified"
+],
+"description_excerpt": "🛠️ SnagID - Site Auditing & Snagging Made Simple\nThe Ultimate Mobile App for Site Audits, Punch Lists, Snag Lists and Site Inspections\n\nSnagID transforms site auditing and snagging with a comprehensive mobile app designed to generate detailed site audit reports, punchlists, and snaglists in PDF or XLS formats. Trusted by businesses worldwide, SnagID simplifies auditing, making it faster and easier than ever to record issues, take photos, assign tasks, and share customizable reports.\n\nWhether you're performing safety inspections, snagging issues, creating punch lists, snag lists or providing quotations, SnagID helps businesses improve productivity by streamlining audits and inspections.\n\n🔑 Key Features:\n◆ Create Projects: Add project photos, drawings, and organize them into specific locations like floors.\n◆ Log Snags & Issues: Record defects, observations, or snags directly to projects or locations.\n◆ Detailed Snag Tracking: Add photos, titles, assignments, status, dates, and comments t"
+}
+},
+"com.boluga.condition": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Property Inspection: Condition",
+"Boluga",
+"In-App-Käufe",
+"USK ab 12 Jahren",
+"5+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "17.11.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, Personenbezogene Daten und 3 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Property Inspection: Condition",
+"Boluga",
+"Achats via l'appli",
+"Accord parental",
+"5+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Informations personnelles et 3 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Property Inspection: Condition",
+"Boluga",
+"In-app purchases",
+"Teen",
+"5+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Nov 17, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, Personal info and 3 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "Condition is a property inspection and inventory app. It records the state of a property, room by room and element by element, and turns the record into a report that stands up: every photograph carries its capture time, every grade is defined, and the cover prints a hash so a copy can be checked against the original.\n\nUse it for tenancy inventories, check-in and check-out reports, rental inspections at move-in and move-out, interim property inspections, schedules of condition and dilapidations surveys.\n\nBUILT FOR\n• Inventory clerks: check-in inventories with cleanliness, keys and meters, then a check-out that compares against the check-in.\n• Surveyors: schedules of condition attached to leases, dilapidations comparisons with liability and cost, party-wall records with scale references.\n• Letting agents and landlords: a clear record at the start, a fair comparison at the end.\n\nTHE WALK\n• Templates for residential inventories, commercial schedules of condition, interim inspections and p"
+}
+},
+"com.embedded_factory.property_360": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Property360 – Inspektion",
+"Embedded Factory",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"5.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "13.10.2025",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, Personenbezogene Daten und 5 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Property360, État des lieux",
+"Embedded Factory",
+"Achats via l'appli",
+"4,8",
+"26 avis",
+"PEGI 3",
+"5 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Informations personnelles et 5 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Property360, Rental Inspection",
+"Embedded Factory",
+"In-app purchases",
+"4.2",
+"26 reviews",
+"Everyone",
+"5K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Oct 13, 2025",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, Personal info and 5 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "PROPERTY360 – RENTAL INSPECTION MADE EASY & FUNCTIONAL\nLooking for a way to make your property inspections faster?\nWant to easily review the property inspection reports with the tenants or property owners? \nProperty360 is your new go-to app for intuitive property inspections and reporting. \nPerfect for real estate agents, property managers, and property owners, it streamlines the inspection process and creates accurate, comprehensive home inspection reports, all while allowing you to easily share the reports with the tenants, and keep all your reports in one secure place.\n\nINTUITIVE PROPERTY INSPECTION IN 4 STEPS\n📄 Simplify your inspection process with our intuitive four-step workflow. Perform essential checks, capture detailed photos of each room, and complete your report—all from your smartphone or tablet. \n\nHere are the 4 steps to make fast and successful property inspection reports with Property360: \n1. Enter the details for the tenant/renter or reference person.\n2. Do basic checks"
+}
+},
+"com.google.android.apps.photos": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Google Fotos",
+"Google LLC",
+"4,3",
+"54,3 Mio. Rezensionen",
+"USK ab 0 Jahren",
+"10 Mrd.+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "08.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, Personenbezogene Daten und 8 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Google Photos",
+"Google LLC",
+"4,3",
+"54,3 M avis",
+"PEGI 3",
+"10 Md+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Informations personnelles et 8 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Google Photos",
+"Google LLC",
+"4.4",
+"54.3M reviews",
+"Everyone",
+"10B+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 8, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, Personal info and 8 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "Google Photos is the home for all your photos and videos. Easily store, search, and edit your memories with the help of Google AI.\n\nUP TO 15 GB OF CLOUD STORAGE TO KEEP YOUR MEMORIES SAFE: \nEvery Google account gets up to 15 GB of storage*, 3X more than many other cloud storage services.\nYour photos and videos are protected by Google’s advanced security infrastructure while in storage or when you share them.\nAccess your photos across devices with backup on.\n\nFIND THE PHOTOS YOU’RE LOOKING FOR: \nSearch for the photo you’re looking for in a natural, descriptive way, like “Show me the best photo from each national park I’ve visited,” “What was the first photo I took of Rufus?” or “Trips with Grace over the years.”\n\nEASY TO USE AI-POWERED EDITING TOOLS:\nRemove unwanted distractions with Magic Eraser. \nFix out-of-focus blurry pictures with Unblur. \nImprove lighting and harsh shadows with Portrait Light.\nEdit images in a tap with AI Enhance.\nMake complex edits just by asking with Ask Photos."
+}
+},
+"com.google.android.keep": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Google Keep – Notizen & Listen",
+"Google LLC",
+"4,5",
+"2,7 Mio. Rezensionen",
+"USK ab 0 Jahren",
+"1 Mrd.+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "14.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, Personenbezogene Daten und 6 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Google Keep – Notes et listes",
+"Google LLC",
+"4,6",
+"2,7 M avis",
+"PEGI 3",
+"1 Md+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Informations personnelles et 6 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Google Keep - Notes and lists",
+"Google LLC",
+"4.7",
+"2.7M reviews",
+"Everyone",
+"1B+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 14, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, Personal info and 6 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "Quickly capture and share your thoughts, manage your to-dos, and stay organized. Google Keep has all of the functionality you need, with advanced security and privacy measures to keep your information safe.\n\nCapture what’s on your mind\n• Inspiration strikes anywhere. Jot down a quick note, snap a photo of something you want to remember, or speak a voice memo on the go. \n• Take advantage of widgets on your phone and tablet and add tiles and complications to your Wear OS device to quickly capture your thoughts.\n\nShare ideas with friends and family\n• Manage your grocery list or plan your next trip by sharing your Keep notes with others and collaborating.\n\nFind what you need, fast\n• Color and add labels to notes to quickly organize and get on with your life. If you need to find something you saved, a simple search will turn it up.\n• Pin notes to your phone or tablet homescreen with widgets and add shortcuts to your notes with tiles on a Wear OS device.\n\nThe right note at the right time\n• N"
+}
+},
+"com.lancerdog.before_after_maker": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Mikurabe | Before After Photo",
+"Shibapp LLC",
+"Enthält Werbung",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"10.000+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "01.10.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, App-Aktivitäten und 2 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Daten können nicht gelöscht werden"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Mikurabe | Before After Photo",
+"Shibapp LLC",
+"Contient des annonces",
+"Achats via l'appli",
+"PEGI 3",
+"10 k+",
+"Téléchargements"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Activité dans l'application et 2 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Impossible de supprimer les données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Mikurabe | Before After Photo",
+"Shibapp LLC",
+"Contains ads",
+"In-app purchases",
+"4.6",
+"548 reviews",
+"Everyone",
+"10K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Oct 1, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, App activity and 2 others",
+"Data is encrypted in transit",
+"Data can’t be deleted"
+],
+"description_excerpt": "Create stunning before & after photos and videos in seconds.\n\nMikurabe is the easiest way to turn 2 photos into eye-catching comparison images. With our new Slider Video feature, you can also create dynamic videos where Before smoothly transitions into After — perfect for Instagram, TikTok, and beyond.\n\nWhether you're tracking weight loss, showing off a makeover, documenting a renovation, or sharing a DIY transformation, Mikurabe makes it effortless.\n\n— FEATURES —\n\n■ Before/After Photo Maker (Free)\n- Pick 2 photos to create a comparison instantly\n- Adjust position and size with intuitive drag & pinch\n- Apply beautiful templates with one tap\n- Customize text, color, and frames freely\n- Add arrows and stickers to highlight changes\n- Save your favorite settings as reusable templates\n\n■ Slider Comparison Video (Pro)\n- Animated videos where Before slides into After\n- Multiple animation styles: horizontal slide, vertical slide, fade, wipe, and more\n- Export as MP4, ready for any social media"
+}
+},
+"com.lensoft.photonotes": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Fotonotizen Plus",
+"Lensoft",
+"In-App-Käufe",
+"3,1",
+"464 Rezensionen",
+"USK ab 0 Jahren",
+"100.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "04.10.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Bewertungen und Rezensionen",
+"Bewertungen und Rezensionen sind verifiziert"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Notes photographiques plus",
+"Lensoft",
+"Achats via l'appli",
+"4,0",
+"464 avis",
+"PEGI 3",
+"100 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Notes et avis"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Photo Notes Plus",
+"Lensoft",
+"In-app purchases",
+"4.4",
+"464 reviews",
+"Everyone",
+"100K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Oct 4, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"Ratings and reviews",
+"Ratings and reviews are verified"
+],
+"description_excerpt": "This free app allows creating notes with photos in categories. Features:\n\n- Take photos from the camera\n- Photos will not appear in the Gallery\n- Multiple categories\n- Multiple notes per category\n- Multiple photos per note\n- Export and import categories\n- Share notes\n- Save notes as PDF\n- Google Drive backup and restore\n\nWith the simple and intuitive user interface, you can organize your ideas and memories. Photos you took will be saved in the app, so you won't clutter up your photo folder! Take a photo, write a note about this photo.\n\nAdditional functions:\n\n- Pick images from the Gallery\n- Change sort mode for each category\n- Change colour\n- Resize and rotate images\n- Search in categories and notes\n- Share photos\n- Save photos to phone directories"
+}
+},
+"com.nockee.app": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"nockee - État des lieux",
+"nockee SARL",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"10.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "10.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Personenbezogene Daten, Fotos und Videos und 3 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"nockee - État des lieux",
+"nockee SARL",
+"Achats via l'appli",
+"4,9",
+"213 avis",
+"PEGI 3",
+"10 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Informations personnelles, Photos et vidéos et 3 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+],
+"description_excerpt": "nockee, c'est l'application indispensable du propriétaire bailleur pour réaliser ses états de lieux, directement depuis son smartphone.\n\nAvec cette app, les propriétaires peuvent :\n- Créer un état des lieux (et cela fonctionne même quand vous n'avez pas de réseau !)\n- Décrire l'état du mobilier, pièce par pièce\n- Prendre des photos du mobilier et les intégrer directement à l'état des lieux : vous évitez ainsi tout litige avec vos locataires\n- Prévisualiser l'état des lieux au format PDF à tout moment\n- Faire signer électroniquement l'état des lieux aux locataires\n- Envoyer automatiquement l'état des lieux finalisé au format PDF aux locataires\n- Sauvegarder l'état des lieux dans le cloud sécurisé\n- Pré-remplir l'état des lieux de sortie en repartant de l'état des lieux d'entrée et ainsi gagner du temps.\n\nL'état des lieux finalisé est ensuite stocké sur le cloud sécurisé, rendant celui-ci disponible à tout moment au propriétaire et au locataire. \nVous retrouverez ainsi tous vos états des"
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"nockee - État des lieux",
+"nockee SARL",
+"In-app purchases",
+"Everyone",
+"10K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 10, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Personal info, Photos and videos and 3 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+]
+}
+},
+"com.organize.data": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Picture Notes - Visual Notepad",
+"Nebulae GCV",
+"In-App-Käufe",
+"3,7",
+"309 Rezensionen",
+"USK ab 0 Jahren",
+"50.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "22.11.2026",
+"data_safety_lines": [
+"Diese App kann die folgenden Datentypen an Dritte weitergeben",
+"App-Aktivitäten, App-Informationen und -Leistung und Geräte- oder andere IDs",
+"Diese App kann die folgenden Datentypen erheben",
+"Personenbezogene Daten, Fotos und Videos und 4 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Picture Notes - Visual Notepad",
+"Nebulae GCV",
+"Achats via l'appli",
+"PEGI 3",
+"50 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Cette appli peut partager ces types de données avec des tiers",
+"Activité dans l'application, Infos et performance des applis et ID de l'appareil ou autres ID",
+"Cette appli peut recueillir ces types de données",
+"Informations personnelles, Photos et vidéos et 4 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Picture Notes - Visual Notepad",
+"Nebulae GCV",
+"In-app purchases",
+"4.3",
+"309 reviews",
+"Everyone",
+"50K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Nov 22, 2026",
+"data_safety_lines": [
+"This app may share these data types with third parties",
+"App activity, App info and performance, and Device or other IDs",
+"This app may collect these data types",
+"Personal info, Photos and videos and 4 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "Are you tired of cluttered photo albums and scattered notes? Introducing Picture Notes, the ultimate solution for organizing and grouping all your photos, videos, recordings, and PDFs. With Picture Notes, you'll be able to easily find those \"hard to find screenshots\" and stay organized in a fun and user-friendly way.\n\nOur app is designed for easy navigation, making it simple to understand and use. You can create folders, add photos, audio recordings, videos, and files to your notes, and even use emojis to make your organization experience more enjoyable.\n\nWITH PICTURE NOTES, YOU CAN:\n\n😌 Organize and group all your media in one place\n🤯 Create photo notes, record memos, video notes, and add files\n🧐 Search all notes with keywords & phrases to find notes quickly\n😮 Filter notes by category and media type\n🤗 Share and edit notes with friends and family\n😍 Add notes to your favorites\n😴 Set up reminders and notifications\n🤓 Write as much as you want with unlimited characters\n😲 Add multiple photos"
+}
+},
+"com.ototo.watasiha.photodo": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Photo Checklist - Visual To Do",
+"NoMi",
+"Enthält Werbung",
+"USK ab 0 Jahren",
+"1.000+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "14.11.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, App-Aktivitäten und Geräte- oder andere IDs",
+"Daten werden bei der Übertragung verschlüsselt",
+"Daten können nicht gelöscht werden"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Photo Checklist - Visual To Do",
+"NoMi",
+"Contient des annonces",
+"PEGI 3",
+"1 k+",
+"Téléchargements"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Activité dans l'application et ID de l'appareil ou autres ID",
+"Les données sont chiffrées lors de leur transfert",
+"Impossible de supprimer les données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Photo Checklist - Visual To Do",
+"NoMi",
+"Contains ads",
+"Everyone",
+"1K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Nov 14, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, App activity, and Device or other IDs",
+"Data is encrypted in transit",
+"Data can’t be deleted"
+],
+"description_excerpt": "**Photo Checklist is a visual checklist app that helps you see items at a glance.**  \nUse photos and short notes to manage shopping lists, packing lists, household routines, and everyday tasks more clearly.\n\nIf a plain to-do list feels too abstract, this app makes it easier.  \nInstead of checking text only, you can attach a photo to each item and confirm what you need visually.\n\n### What you can do\n\n- Add a **photo** to each item\n    \n- Add a **memo** to each item\n    \n- Toggle **checked / unchecked** easily\n    \n- Create **multiple lists**\n    \n- **Rename, delete, and reorder** your lists\n    \n- **Reorder items** by dragging\n    \n- Use **grid view** for fast visual checking\n    \n- Use **split view** to see the image and memo side by side\n    \n- **Rotate or remove** item images\n    \n- Open images in **full screen**\n    \n- Track progress with **checked / total**\n    \n- **Uncheck all** when you want to start over\n    \n\n### Great for\n\n- **Shopping lists**  \n    Quickly recognize what to b"
+}
+},
+"com.sanva.roomkeep": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Roomkeep: Room Inventory",
+"三娃软件开发",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"0+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "07.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Neuerungen",
+"优化房间物品整理与检索体验，提升数据同步与应用运行稳定性，修复已知问题。"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Roomkeep: Room Inventory",
+"三娃软件开发",
+"Achats via l'appli",
+"PEGI 3",
+"0+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Nouveautés"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Roomkeep: Room Inventory",
+"三娃软件开发",
+"In-app purchases",
+"Everyone",
+"0+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 7, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"What’s new",
+"Improved room inventory organization, smoother item search and updates, and stability fixes."
+],
+"description_excerpt": "Roomkeep: Room Inventory is a modern, privacy-first utility thoughtfully designed to help you stay organized and focused.\n\nKEY FEATURES\n· Intuitive Experience: Fast, streamlined workflows for everyday tasks.\n· Privacy First: Transparent data practices, encrypted storage, and no tracking.\n· Smart Notifications: Subtle, customized reminders that keep you on track.\n· Easy Export: Export your data anytime in standard open formats.\n\nWHY Roomkeep: Room Inventory\n· Designed for clarity and focus with zero clutter.\n· Modern, delightful user interface.\n· Completely ad-free and reliable.\n\nSUPPORT & CONTACT\nEmail: support@sanva.top\nWebsite: https://roomkeep.sanva.top"
+}
+},
+"com.snagbricks": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"SnagBricks - Site Auditing",
+"Appculus – Audit, Inspection, Checklists & Utility",
+"4,1",
+"1140 Rezensionen",
+"USK ab 0 Jahren",
+"10.000+",
+"Downloads"
+],
+"price_meta": "5,49 €",
+"buy_label": [
+"Für 5,49 € kaufen"
+],
+"updated": "03.02.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Bewertungen und Rezensionen",
+"Bewertungen und Rezensionen sind verifiziert"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"SnagBricks - Audit de site",
+"Appculus – Audit, Inspection, Checklists & Utility",
+"4,6",
+"1,14 k avis",
+"PEGI 3",
+"10 k+",
+"Téléchargements"
+],
+"price_meta": "5,99 €",
+"buy_label": [
+"Acheter pour 5,99 €"
+],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Notes et avis"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"SnagBricks - Site Auditing",
+"Appculus – Audit, Inspection, Checklists & Utility",
+"4.4",
+"1.14K reviews",
+"Everyone",
+"10K+",
+"Downloads"
+],
+"price_meta": "$4.99",
+"buy_label": [],
+"updated": "Feb 3, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"Ratings and reviews",
+"Ratings and reviews are verified"
+],
+"description_excerpt": "SnagBricks – Snag List & Punch List Site Audit App\n\nSnagBricks is your all-in-one Site Audit and Site Report app, designed to manage snag lists, punch lists, and complete site auditing tasks with ease. \n\nEffortlessly track defects, log site issues, and create detailed snaglist and inspection reports using one powerful platform.\n\nPerfect for site supervision, compliance checks, and construction monitoring, SnagBricks helps you stay organized and keeps your projects on track.\n\nWhether you're handling a small repair or a large construction project, SnagBricks simplifies snagging, punchlist creation, and site inspections. Create, manage, and export reports that include annotated photos, comments, tags, priorities, and much more.\n\n✅ Key Features:\n◆ Organize projects by location (e.g., Floor 1, Floor 2, etc.).\n◆ Add snags, defects, punch items, and observations with full details.\n◆ Capture up to 8 photos per issue for comprehensive snaglists and punchlists.\n◆ Annotate photos with markup tool"
+}
+},
+"com.tuanfadbg.trackprogress.beforeafterimage": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Fotofortschritt:Vorher-Nachher",
+"FA developer",
+"Enthält Werbung",
+"In-App-Käufe",
+"3,7",
+"718 Rezensionen",
+"USK ab 0 Jahren",
+"100.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "22.08.2025",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Bewertungen und Rezensionen",
+"Bewertungen und Rezensionen sind verifiziert"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Progression de la photo",
+"FA developer",
+"Contient des annonces",
+"Achats via l'appli",
+"4,4",
+"718 avis",
+"PEGI 3",
+"100 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Notes et avis"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Photo Progress: Before - After",
+"FA developer",
+"Contains ads",
+"In-app purchases",
+"4.1",
+"718 reviews",
+"Everyone",
+"100K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Aug 22, 2025",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"Ratings and reviews",
+"Ratings and reviews are verified"
+],
+"description_excerpt": "Track progress: Before and After Images: helps you track progress, save photos to compare changes of anything you care about, or simply an app to save your secret images using a password.\n\nMain feature:\nTrack progress: Track your body's changes, your pet's growth, flowers...\n\nSecret Image: Storing secret images, the images are completely inaccessible from outside the app, so you can completely secure these pictures.\n\nBefore and After Image: compare any 2 images, zoom up to 30x so that you can see any pixels, export, share and edit the compared images.\n\nPrivate: Using a password, fingerprint, face, or iris to unlock the application, no one can access it but you.\n\nImport images from the Photo Gallery, external storage, google driver...\n\nSave photos back to the gallery, share anytime you want.\n\nExport images to help you backup data.\n\nThank you for using my application."
+}
+},
+"com.vibesoftllc.roombyroom": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Room by Room: Home Inventory",
+"Vibesoft LLC",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"1+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "29.11.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Neuerungen",
+"First release on Android."
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Room by Room: Home Inventory",
+"Vibesoft LLC",
+"Achats via l'appli",
+"PEGI 3",
+"1+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Nouveautés"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Room by Room: Home Inventory",
+"Vibesoft LLC",
+"In-app purchases",
+"Everyone",
+"1+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Nov 29, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"What’s new",
+"First release on Android."
+],
+"description_excerpt": "Room by Room is a household inventory built for one moment: the day you have to prove what you owned. Photographs, purchase prices, replacement estimates, serial numbers and receipts, organised by room — and a PDF export written for the stranger who will read it, your insurance adjuster.\n\nTHE EXPORT IS THE POINT\n\nAn inventory nobody can read is not documentation. The PDF Room by Room produces is built to be printed, stapled, scanned and emailed:\n\n• A cover page with the owner, property, policy number, the total, and a plain-English explanation of how to read the document\n• Value by room and by category, then every item with its photographs, serial number, prices and warranty date\n• Which number was counted, on every line — a replacement estimate and an old receipt are different claims about different money, and the document says which one fed the total\n• Items with no value recorded are counted and disclosed, never quietly totalled as zero\n• \"Page 4 of 7\" on every page, and an owner at"
+}
+},
+"com.weserveai.photoinventory": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Photo Inventory, Barcode GPS",
+"WESERVEAI LLC",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"100+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "23.08.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Als unangemessen melden",
+"USK ab 0 Jahren"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Photo Inventory, Barcode GPS",
+"WESERVEAI LLC",
+"Achats via l'appli",
+"PEGI 3",
+"100+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Signaler comme inapproprié"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Photo Inventory, Barcode GPS",
+"WESERVEAI LLC",
+"In-app purchases",
+"Everyone",
+"100+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Aug 23, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"Flag as inappropriate",
+"Everyone"
+],
+"description_excerpt": "Organize anything with photos, barcodes, GPS, and notes—all in one powerful inventory app.\nThis app lets you capture up to 10 photos per item, add notes, scan or generate barcodes, tag GPS locations, and organize everything into custom lists. Whether you’re a shopkeeper, collector, gardener, traveler, or homeowner, you can catalog anything quickly and find it instantly.\nOrganize Anything\n- Create unlimited lists for any purpose\n- Add up to 10 photos per item\n- Write detailed notes and descriptions\n- Sort, filter, and search your items easily\nBarcode Tools\n- Scan barcodes to instantly pull up items\n- Generate barcodes for new items\n- Link barcodes to photos and notes\n- Perfect for retail, stockrooms, and collections\nGPS & Location Tagging\n- Save the exact location of each item\n- Map where plants, tools, or assets are located\n- Ideal for gardeners, field workers, and outdoor inventories\nBackup & Restore\n- Keep your data safe with easy backup\n- Restore your inventory anytime\n- Works offli"
+}
+},
+"com.winterso.markup.annotable": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"iMarkup: Foto: Text & Zeichnen",
+"Winterso Team",
+"Enthält Werbung",
+"In-App-Käufe",
+"4,5",
+"15.400 Rezensionen",
+"USK ab 0 Jahren",
+"1 Mio.+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "11.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"App-Informationen und -Leistung und Geräte- oder andere IDs",
+"Daten werden bei der Übertragung verschlüsselt",
+"Bewertungen und Rezensionen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"iMarkup: Marquer sur la photo",
+"Winterso Team",
+"Contient des annonces",
+"Achats via l'appli",
+"4,5",
+"15,4 k avis",
+"PEGI 3",
+"1 M+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Infos et performance des applis et ID de l'appareil ou autres ID",
+"Les données sont chiffrées lors de leur transfert",
+"Voir les détails"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"iMarkup: Text, Draw on photos",
+"Winterso Team",
+"Contains ads",
+"In-app purchases",
+"4.4",
+"15.4K reviews",
+"Everyone",
+"1M+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 11, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"App info and performance and Device or other IDs",
+"Data is encrypted in transit",
+"Ratings and reviews"
+],
+"description_excerpt": "iMarkup is a free, easy-to-use and powerful photo markup tool. iMarkup provides a variety of annotation features such as crop, add text, pixelated image, draw arrow, rect, circle and more. Lets you easily edit and markup your photos and quickly share them with your friends!\n\n━━━━━━━━━━━━━━━━━\n✨ Why iMarkup?\n━━━━━━━━━━━━━━━━━\n\n🔹 Compact — Less than 10MB install size\n🔹 Totally Free — No usage restrictions\n🔹 High Quality — Lossless save, PNG format supported\n🔹 Feature Rich — A variety of image annotation tools\n🔹 Flexible Storage — Save photos to external SD card\n\n► Key Features\n\n🖌️ Photo Markup\n   • Crop and rotate: rectangle, round, star, triangle and more shapes\n   • Spotlight: highlight key info with the Spotlight tool\n   • Blur: pixelate areas you don't want to show\n   • Magnifier: zoom into your selected section\n   • Emoji stickers: make pictures lively and interesting\n   • Custom text: color, background, shadow, stroke, style, size\n   • Annotation tools: arrows, rectangles, circles,"
+}
+},
+"de.scalan.movingbox": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"UMZUGSKARTONS & Home‑Inventory",
+"SCALAN Internet solutions",
+"Enthält Werbung",
+"In-App-Käufe",
+"4,4",
+"204 Rezensionen",
+"USK ab 0 Jahren",
+"10.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "11.11.2026",
+"data_safety_lines": [
+"Diese App kann die folgenden Datentypen an Dritte weitergeben",
+"Personenbezogene Daten",
+"Diese App kann die folgenden Datentypen erheben",
+"Finanzdaten, Dateien und Dokumente und App-Aktivitäten",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"MOVINGBOXES & Inventaire",
+"SCALAN Internet solutions",
+"Contient des annonces",
+"Achats via l'appli",
+"PEGI 3",
+"10 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Cette appli peut partager ces types de données avec des tiers",
+"Informations personnelles",
+"Cette appli peut recueillir ces types de données",
+"Informations financières, Fichiers et documents et Activité dans l'application",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"MOVINGBOXES & Home Inventory",
+"SCALAN Internet solutions",
+"Contains ads",
+"In-app purchases",
+"4.2",
+"204 reviews",
+"Everyone",
+"10K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Nov 11, 2026",
+"data_safety_lines": [
+"This app may share these data types with third parties",
+"Personal info",
+"This app may collect these data types",
+"Financial info, Files and docs, and App activity",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "MOVINGBOXES – Moving & Home Inventory\n\nAre you about to move and want order instead of chaos?\nOr are you looking for an easy way to organize your home long‑term and keep everything under control?\n\n\nMOVINGBOXES is the smart solution for both: organize your move and find everything again anytime afterwards.\n\n\nThe app not only supports you during your move, but also remains your digital home inventory.\nOrder for your move and beyond.\n\nWith MOVINGBOXES you manage moving boxes, rooms and household items clearly in one place.\nWhether packing, on moving day or months later in your new home – you always know where your belongings are.\n\n\nBox and inventory management\n\n*** Create moving boxes, rooms or storage locations\n*** Capture contents or photos\n*** Find any item in seconds using full‑text search\n*** Keep track of basement, attic or garage as well\n\n\nAI‑powered recognition\n\n*** Automatically recognize items from photos\n*** Helps you capture your inventory faster\n*** Saves time when adding box"
+}
+},
+"de.wohnungscheck.app": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Übergabe-App: WohnungsCheck",
+"Wohnungscheck",
+"In-App-Käufe",
+"4,3",
+"6 Rezensionen",
+"USK ab 0 Jahren",
+"100+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "25.11.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Bewertungen und Rezensionen",
+"Bewertungen und Rezensionen sind verifiziert"
+],
+"description_excerpt": "Streit um die Kaution? Schäden, die bei der Wohnungsübergabe nicht dokumentiert wurden? WohnungsCheck erstellt professionelle Übergabeprotokolle - mit Fotos und digitalen Unterschriften, jedes Protokoll mit Zeitstempel. Alle Daten bleiben lokal auf Ihrem Gerät, offline nutzbar, ohne Account, ohne Cloud.\n\n🏠 FÜR VERMIETER & HAUSVERWALTUNGEN & MAKLER Ob einzelne Wohnung oder Mehrfamilienhaus: WohnungsCheck dokumentiert jeden Einzug und Auszug lückenlos. Mängel fotografieren, Zustand festhalten, unterschreiben lassen - fertig. Länderspezifische PDF-Vorlagen für Deutschland, Österreich und die Schweiz. Auch für Immobilienkäufe.\n\n👤 AUCH FÜR MIETER Dokumentieren Sie den Zustand beim Einzug mit Fotos im Einzugsprotokoll. Beim Auszug haben Sie den Nachweis - und schützen Ihre Mietkaution.\n\n🔒 ALLES LOKAL - KEINE CLOUD, KEIN ACCOUNT Ihre Mieterdaten gehören nicht auf fremde Server. WohnungsCheck speichert alles ausschließlich lokal auf Ihrem Gerät. DSGVO-konform, ohne Registrierung, offline nutzb"
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"État des lieux - Constat",
+"Wohnungscheck",
+"Achats via l'appli",
+"PEGI 3",
+"100+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Nouveautés"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Übergabe-App: WohnungsCheck",
+"Wohnungscheck",
+"Everyone",
+"100+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "Nov 25, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"What’s new",
+"Flag as inappropriate"
+]
+}
+},
+"hu.rsc.photo.before.after": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Vorher Nachher Foto – Then&Now",
+"Red Staff Corp.",
+"Enthält Werbung",
+"USK ab 0 Jahren",
+"1.000+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "28.11.2026",
+"data_safety_lines": [
+"Diese App kann die folgenden Datentypen an Dritte weitergeben",
+"Geräte- oder andere IDs",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Daten werden bei der Übertragung verschlüsselt",
+"Daten können nicht gelöscht werden"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Photo Avant Après – Then & Now",
+"Red Staff Corp.",
+"Contient des annonces",
+"PEGI 3",
+"1 k+",
+"Téléchargements"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Cette appli peut partager ces types de données avec des tiers",
+"ID de l'appareil ou autres ID",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Les données sont chiffrées lors de leur transfert",
+"Impossible de supprimer les données"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Then & Now Before After Camera",
+"Red Staff Corp.",
+"Contains ads",
+"Everyone",
+"1K+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Nov 28, 2026",
+"data_safety_lines": [
+"This app may share these data types with third parties",
+"Device or other IDs",
+"No data collected",
+"about how developers declare collection",
+"Data is encrypted in transit",
+"Data can’t be deleted"
+],
+"description_excerpt": "Then & Now Camera helps you take perfect before and after photos. Your old photo appears as a transparent ghost overlay on the live camera, so you can match the angle, position and framing exactly – and recreate any photo from the same spot.\n\nRecreate old family photos, track your fitness progress, document a home renovation, or build a timelapse series that shows how something changes day by day.\n\nHOW IT WORKS\n1. Pick your \"then\" photo – choose it from the gallery or shoot it now.\n2. Line it up – the old photo shows as a see-through ghost on the camera. Adjust the opacity, move and zoom it until it matches.\n3. Take the \"now\" shot.\n4. Compare – get a side-by-side before and after image, ready to share.\n\nFEATURES\n• Photo overlay camera: your old photo as a transparent ghost on the live view – like a transparent camera\n• Align photos perfectly: same angle, same position, same framing every time\n• Adjustable overlay opacity, position and zoom\n• Side-by-side before and after image in one t"
+}
+},
+"jp.co.wasabiapps.myinventory": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"My Inventory – Home Tracker",
+"Wasabi Applications (わさびアプリ)",
+"USK ab 0 Jahren",
+"1.000+",
+"Downloads"
+],
+"price_meta": "2,99 €",
+"buy_label": [
+"Für 2,99 € kaufen"
+],
+"updated": "19.08.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Neuerungen",
+"Updated internal libraries to improve stability."
+]
+}
+},
+"com.khcrbxqkyyof.handbackhqiqkr": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Handback",
+"Caldera Notch Consortium",
+"USK ab 0 Jahren",
+"0+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "09.09.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Keine Daten erhoben",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Datenerhebung machen",
+"Neuerungen",
+"Open Beta!"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Handback",
+"Caldera Notch Consortium",
+"PEGI 3",
+"0+",
+"Téléchargements"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Aucune donnée collectée",
+"sur la manière dont les développeurs déclarent la collecte",
+"Voir les détails",
+"Nouveautés"
+]
+},
+"GB": {
+"storefront": "GB",
+"header_text": [
+"Handback",
+"Caldera Notch Consortium",
+"PEGI 3",
+"0+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "9 Sept 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"What's new",
+"Open Beta!"
+],
+"description_excerpt": "Handback is a private offline register for physical things that move between people. Record the\nitem, the person, and whether you lent it out or borrowed it in, then close the handoff when the\nitem returns.\n\nThe split OUT and IN register keeps each open handoff easy to scan. Open a record to review its\ndirection and handoff date, edit the details, or mark it handed back. Returned records remain in a\nseparate archive until you reopen or delete them.\n\nFeatures:\n- Record lent and borrowed physical items\n- Save the person, handoff date, optional return-by date, and note\n- Search open records and filter by direction\n- Mark a handoff returned and review the returned archive\n- Reopen, edit, or permanently delete local records\n- Local persistence across app restarts\n- Light and dark theme support"
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Handback",
+"Caldera Notch Consortium",
+"Everyone",
+"0+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "Sep 9, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"No data collected",
+"about how developers declare collection",
+"What’s new",
+"Open Beta!"
+]
+}
+},
+"com.radsoftinc.handback": {
+"DE": {
+"storefront": "DE",
+"header_text": [
+"Handback",
+"Rad Soft",
+"In-App-Käufe",
+"USK ab 0 Jahren",
+"10+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "14.12.2026",
+"data_safety_lines": [
+"Keine Daten werden mit Drittunternehmen oder -organisationen geteilt",
+"Weitere Informationen dazu, wie Entwickler Angaben zur Weitergabe von Daten machen",
+"Diese App kann die folgenden Datentypen erheben",
+"Standort, Personenbezogene Daten und 5 weitere",
+"Daten werden bei der Übertragung verschlüsselt",
+"Du kannst das Löschen der Daten beantragen"
+]
+},
+"FR": {
+"storefront": "FR",
+"header_text": [
+"Handback",
+"Rad Soft",
+"Achats via l'appli",
+"PEGI 3",
+"10+",
+"Téléchargements"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": null,
+"data_safety_lines": [
+"Aucune donnée partagée avec des tiers",
+"sur la manière dont les développeurs déclarent le partage",
+"Cette appli peut recueillir ces types de données",
+"Position, Informations personnelles et 5 autres",
+"Les données sont chiffrées lors de leur transfert",
+"Vous pouvez demander la suppression des données"
+]
+},
+"GB": {
+"storefront": "GB",
+"header_text": [
+"Handback",
+"Rad Soft",
+"In-app purchases",
+"PEGI 3",
+"10+",
+"Downloads"
+],
+"price_meta": null,
+"buy_label": [],
+"updated": "14 Dec 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, Personal info and 5 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+]
+},
+"US": {
+"storefront": "US",
+"header_text": [
+"Handback",
+"Rad Soft",
+"In-app purchases",
+"Everyone",
+"10+",
+"Downloads"
+],
+"price_meta": "0",
+"buy_label": [],
+"updated": "Dec 14, 2026",
+"data_safety_lines": [
+"No data shared with third parties",
+"about how developers declare sharing",
+"This app may collect these data types",
+"Location, Personal info and 5 others",
+"Data is encrypted in transit",
+"You can request that data be deleted"
+],
+"description_excerpt": "Couriers deliver to the wrong door more often than anyone admits. Handback helps neighbors return those packages privately, without either person exposing personal details.\n\nFOUND A PACKAGE THAT ISN'T YOURS?\n\nPhotograph the shipping label and package. Handback reads the delivery details and privately matches the parcel to a verified neighbor. You never learn who they are, and they never learn who you are. No account is needed to help return a package.\n\nMISSING ONE OF YOUR OWN?\n\nCreate an account, add your home address, and verify it. If a neighbor reports a package addressed to you, it appears in Updates and Handback can notify you. You can also check a tracking number or your delivery address to see whether a package has already been reported.\n\nHAND IT OVER SAFELY\n\nThe finder proposes a public drop spot or porch pickup and a time window. The recipient receives a private pickup code, and both people confirm when the return is complete.\n\nSHARE HANDBACK\n\nShare Handback from Home or Accou"
+}
+}
+}

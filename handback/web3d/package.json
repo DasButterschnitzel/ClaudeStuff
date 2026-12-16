@@ -1,0 +1,22 @@
+{
+  "name": "handback-web3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Handback WebGL2 tabletop overview (bundled into the Android app as web3d/)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node build.mjs && node test/unit.mjs && node test/smoke.mjs",
+    "frames": "node test/frames.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Liste over det som skal på plass i et grendehus, med et stort tall 4 igjen og de gjenværende gjenstandene gruppert etter sted.",
+    "02": "Bilde av en sal med gule nummererte markeringer; klappstolene er markert fra to ulike vinkler som én gjenstand.",
+    "03": "Gjenstandsskjerm for klappstoler som viser 9 av 12 tilbake, med en pluss én-knapp og en alle tilbake-knapp.",
+    "04": "Før- og etter-bilder av salen sammenlignet med en skyvelinje som kan dras.",
+    "05": "Et henvisningsskilt merket som manglende med begrunnelsen, holdt atskilt fra gjenstandene som er satt på plass.",
+    "06": "Overleveringsskjerm med en utskrivbar sjekkliste, et tekstsammendrag og en oppdragsfil til en hjelper."
+  },
+  "tablet": {
+    "01": "Nettbrettoppsett med listen over det som skal på plass på den ene siden og bildet av den valgte gjenstanden på den andre.",
+    "02": "Nettbrett som viser et før-bilde og et etter-bilde side om side.",
+    "03": "Oversikt over hvert sted med nummererte brikker for det som er igjen, og et brett for det som er ferdig.",
+    "04": "Overleveringsskjerm på nettbrett med sjekkliste, sammendrag og personvernvalg."
+  },
+  "feature": "Gul nummerert markering som vender tilbake til sin stiplede plass, ved siden av ordene Sett ting på plass.",
+  "icon": "Gul rund markering med tallet 1 ved siden av en stiplet sirkel på mørk bakgrunn."
+}

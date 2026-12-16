@@ -1,0 +1,741 @@
+{
+  "tool": "web3d/test/smoke.mjs",
+  "date": "2026-12-16T08:28:36.230Z",
+  "environment": {
+    "chromium": "158.0.8127.88",
+    "node": "v22.23.5",
+    "gpu": "headless Chromium, ANGLE on SwiftShader (software); not device hardware",
+    "notes": [
+      {
+        "gl": {
+          "webgl2": true,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "samples": 4
+        }
+      },
+      {
+        "rtlPositions": {
+          "chairs": {
+            "inTray": false,
+            "form": "stack",
+            "moving": false,
+            "x": 0.65,
+            "y": 0.05,
+            "z": -5.33
+          },
+          "signs": {
+            "inTray": false,
+            "form": "standing",
+            "moving": false,
+            "x": 0.65,
+            "y": 0.05,
+            "z": -2.179999999999999
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "passed": 49,
+    "failed": 0,
+    "total": 49,
+    "wallMs": 33893
+  },
+  "timings": {
+    "readyAfterNavigationMs": 199,
+    "readyPageTimeMs": 131.9,
+    "firstRenderedFrameMs": 173.8,
+    "slideAnimationWallMs": 126,
+    "stressFirstRenderedFrameMs": 230.7
+  },
+  "frameBudgetOnFunctionalPage": {
+    "observed": {
+      "v": 1,
+      "type": "fault",
+      "rev": 2,
+      "code": "frame_budget"
+    },
+    "why": "SwiftShader (software) frames at 1080x1920 take ~70-120 ms; samples from the reset tween and the rev-2 slide exceeded 8/30, so the page switched to reduced tier as specified"
+  },
+  "bundle": {
+    "index.html": {
+      "bytes": 746,
+      "sha256": "79ffff730ba912846d96ec827443c056eec6f4beee3d6dc4c91a15a90ae95202"
+    },
+    "overview.css": {
+      "bytes": 334,
+      "sha256": "15a2c7985300d8f1e698f80db6af7a073e997c3ab2025a9b2ed5b8eb7881cf1a"
+    },
+    "overview.js": {
+      "bytes": 610341,
+      "sha256": "59efc41c555e8f74af192fa663f0e18c6c1d1a3e862bc3df106bfc3099e4d42f"
+    }
+  },
+  "bundleGzipBytes": {
+    "overview.js": 159056
+  },
+  "reproducibleBuild": {
+    "matched": true,
+    "secondBuild": {
+      "index.html": "79ffff730ba912846d96ec827443c056eec6f4beee3d6dc4c91a15a90ae95202",
+      "overview.css": "15a2c7985300d8f1e698f80db6af7a073e997c3ab2025a9b2ed5b8eb7881cf1a",
+      "overview.js": "59efc41c555e8f74af192fa663f0e18c6c1d1a3e862bc3df106bfc3099e4d42f"
+    }
+  },
+  "screenshots": {
+    "flow:ltr-rev1": {
+      "saved": false,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 118043,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 166.06,
+      "variance": 5107.62,
+      "colors": 130
+    },
+    "flow:after-return-rev2": {
+      "saved": false,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 115245,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 166.43,
+      "variance": 5072.94,
+      "colors": 117
+    },
+    "flow:rtl-rev5": {
+      "saved": false,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 96462,
+      "tier": "reduced",
+      "samples": 42625,
+      "mean": 166.27,
+      "variance": 5106.34,
+      "colors": 116
+    },
+    "flow:dark-rev6": {
+      "saved": false,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 105907,
+      "tier": "reduced",
+      "samples": 42625,
+      "mean": 55.02,
+      "variance": 3012,
+      "colors": 104
+    },
+    "scene-tablet.png": {
+      "saved": true,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 104025,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 178.01,
+      "variance": 4650.24,
+      "colors": 124
+    },
+    "stress:240-tokens": {
+      "saved": false,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 688288,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 158.51,
+      "variance": 4709.98,
+      "colors": 232
+    },
+    "scene-ltr.png": {
+      "saved": true,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 118043,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 166.06,
+      "variance": 5107.62,
+      "colors": 130
+    },
+    "after-return.png": {
+      "saved": true,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 115245,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 166.43,
+      "variance": 5072.94,
+      "colors": 117
+    },
+    "scene-rtl.png": {
+      "saved": true,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 108928,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 166.27,
+      "variance": 5107.58,
+      "colors": 126
+    },
+    "scene-dark.png": {
+      "saved": true,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 118592,
+      "tier": "full",
+      "samples": 42625,
+      "mean": 55.02,
+      "variance": 3013.44,
+      "colors": 115
+    }
+  },
+  "assertions": [
+    {
+      "name": "build is reproducible: a second build produces byte-identical dist files",
+      "pass": true,
+      "detail": {
+        "index.html": "79ffff730ba912846d96ec827443c056eec6f4beee3d6dc4c91a15a90ae95202",
+        "overview.css": "15a2c7985300d8f1e698f80db6af7a073e997c3ab2025a9b2ed5b8eb7881cf1a",
+        "overview.js": "59efc41c555e8f74af192fa663f0e18c6c1d1a3e862bc3df106bfc3099e4d42f"
+      }
+    },
+    {
+      "name": "dist contains exactly index.html, overview.css, overview.js",
+      "pass": true,
+      "detail": [
+        "index.html",
+        "overview.css",
+        "overview.js"
+      ]
+    },
+    {
+      "name": "1 ready arrives once with exact keys {v,type,rev} and rev 0",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"ready\",\"rev\":0}"
+    },
+    {
+      "name": "2a rendered rev 1 with tokens 4 and exact keys",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"rendered\",\"rev\":1,\"tokens\":4}"
+    },
+    {
+      "name": "2b canvas is not blank (luminance variance, colour count)",
+      "pass": true,
+      "detail": {
+        "saved": false,
+        "width": 1080,
+        "height": 1920,
+        "bytes": 118043,
+        "tier": "full",
+        "samples": 42625,
+        "mean": 166.06,
+        "variance": 5107.62,
+        "colors": 130
+      }
+    },
+    {
+      "name": "2c chairs token is drawn in brand yellow at its projected position",
+      "pass": true,
+      "detail": {
+        "pos": {
+          "x": 459.8964372895904,
+          "y": 307.05438796574316
+        },
+        "yellowShare": 1
+      }
+    },
+    {
+      "name": "2d day background is the warm light tone",
+      "pass": true,
+      "detail": [
+        230,
+        225,
+        213
+      ]
+    },
+    {
+      "name": "3 click at projected chairs position -> select chairs, rev 1, exact keys",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"select\",\"rev\":1,\"token\":\"3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c01\"}"
+    },
+    {
+      "name": "3b tap on empty background and a drag gesture post nothing",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "4a rendered rev 2 with tokens 4",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"rendered\",\"rev\":2,\"tokens\":4}"
+    },
+    {
+      "name": "4b chairs was animating right after rev 2 (slide in progress)",
+      "pass": true,
+      "detail": {
+        "inTray": true,
+        "form": "flat",
+        "moving": true,
+        "x": -0.8,
+        "y": 0.02,
+        "z": 4.020000000000001
+      }
+    },
+    {
+      "name": "4c chairs ends in the completed tray, lying flat, next to the other done token",
+      "pass": true,
+      "detail": {
+        "chairs": {
+          "inTray": true,
+          "form": "flat",
+          "moving": false,
+          "x": -0.8,
+          "y": 0.02,
+          "z": 4.020000000000001
+        },
+        "table": {
+          "inTray": true,
+          "form": "flat",
+          "moving": false,
+          "x": 0.17999999999999994,
+          "y": 0.02,
+          "z": 4.020000000000001
+        }
+      }
+    },
+    {
+      "name": "4d chairs is visible in the tray on screen",
+      "pass": true,
+      "detail": {
+        "x": 415.2101989421264,
+        "y": 1363.0400021296825
+      }
+    },
+    {
+      "name": "5a 48 malformed/oversized/stale/unknown messages: no outbound message at all (no fault)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "5b no page error and state unchanged (rev 2)",
+      "pass": true,
+      "detail": {
+        "pageErrors": [],
+        "rev": 2
+      }
+    },
+    {
+      "name": "5c markup-like names render as text (rendered rev 3, no request, no error)",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"rendered\",\"rev\":3,\"tokens\":4}"
+    },
+    {
+      "name": "9 reducedMotion: key token is in the tray on the very first frame, nothing animating",
+      "pass": true,
+      "detail": {
+        "key": {
+          "inTray": true,
+          "form": "flat",
+          "moving": false,
+          "x": -0.8,
+          "y": 0.02,
+          "z": 5.000000000000002
+        },
+        "animating": false
+      }
+    },
+    {
+      "name": "8a RTL scene with Arabic/Hebrew names renders without errors",
+      "pass": true,
+      "detail": {
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "8b RTL fills from the right: chairs slot moves from the left to the right side of its plate (geometry not mirrored)",
+      "pass": true,
+      "detail": {
+        "ltr": -0.65,
+        "rtl": 0.65
+      }
+    },
+    {
+      "name": "dark: evening background and felt are dark, tokens still drawn",
+      "pass": true,
+      "detail": {
+        "bg": [
+          13,
+          21,
+          23
+        ],
+        "stats": {
+          "saved": false,
+          "width": 1080,
+          "height": 1920,
+          "bytes": 105907,
+          "tier": "reduced",
+          "samples": 42625,
+          "mean": 55.02,
+          "variance": 3012,
+          "colors": 104
+        }
+      }
+    },
+    {
+      "name": "6a WEBGL_lose_context -> fault context_lost (rev 6, exact keys)",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"fault\",\"rev\":6,\"code\":\"context_lost\"}"
+    },
+    {
+      "name": "6b after restoreContext the scene is rebuilt and rendered again (rendered rev 6, not blank)",
+      "pass": true,
+      "detail": {
+        "samples": 42625,
+        "mean": 55.02,
+        "variance": 3012,
+        "colors": 104
+      }
+    },
+    {
+      "name": "6c page keeps accepting scenes after the restore",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"rendered\",\"rev\":7,\"tokens\":4}"
+    },
+    {
+      "name": "6d second context loss -> fault context_lost again, no second restore (stays lost, no rendered)",
+      "pass": true,
+      "detail": {
+        "after": [
+          "{\"v\":1,\"type\":\"fault\",\"rev\":7,\"code\":\"context_lost\"}"
+        ],
+        "lost": true
+      }
+    },
+    {
+      "name": "all outbound messages have exactly the allowed keys and are <= 512 bytes",
+      "pass": true,
+      "detail": {
+        "count": 13,
+        "maxBytes": 78
+      }
+    },
+    {
+      "name": "ready was posted exactly once",
+      "pass": true
+    },
+    {
+      "name": "7 no network request other than the intercepted origin (and only the 3 dist files)",
+      "pass": true,
+      "detail": {
+        "requests": [
+          "https://appassets.androidplatform.net/web3d/index.html",
+          "https://appassets.androidplatform.net/web3d/overview.css",
+          "https://appassets.androidplatform.net/web3d/overview.js"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "name": "no page errors and no console errors (phone)",
+      "pass": true,
+      "detail": {
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    {
+      "name": "tablet 1920x1080: rendered rev 1 (Thai/Chinese/Japanese names), not blank",
+      "pass": true,
+      "detail": {
+        "saved": true,
+        "width": 1920,
+        "height": 1080,
+        "bytes": 104025,
+        "tier": "full",
+        "samples": 42625,
+        "mean": 178.01,
+        "variance": 4650.24,
+        "colors": 124
+      }
+    },
+    {
+      "name": "tablet RTL: zone grid fills right-to-left (3rd zone moves from the right to the left)",
+      "pass": true,
+      "detail": {
+        "ltr": 2.9600000000000004,
+        "rtl": -2.9600000000000004
+      }
+    },
+    {
+      "name": "render on demand: zero frames drawn during 700 ms of idle",
+      "pass": true,
+      "detail": {
+        "before": 3,
+        "after": 3
+      }
+    },
+    {
+      "name": "hidden page does no rendering work; the pending revision renders when visible again",
+      "pass": true,
+      "detail": {
+        "whileHidden": [],
+        "framesWhileHidden": 0
+      }
+    },
+    {
+      "name": "tier reduced is applied",
+      "pass": true,
+      "detail": {
+        "rev": 4,
+        "animating": false,
+        "tier": "reduced",
+        "dark": false,
+        "lost": false,
+        "frames": 8,
+        "disposed": false,
+        "gpu": {
+          "geometries": 8,
+          "textures": 8
+        },
+        "view": {
+          "yawDeg": 0,
+          "zoom": 1,
+          "reveal": 0
+        }
+      }
+    },
+    {
+      "name": "pagehide disposes all geometries and textures (renderer.info.memory -> 0) and stops work",
+      "pass": true,
+      "detail": {
+        "before": {
+          "geometries": 8,
+          "textures": 8
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0
+        },
+        "outbound": []
+      }
+    },
+    {
+      "name": "tablet: no violations / page errors",
+      "pass": true,
+      "detail": {
+        "violations": [],
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    {
+      "name": "stress: 48 zones / 240 tokens (up to 10 discs each) render; 80 tokens slide to the tray without errors",
+      "pass": true,
+      "detail": {
+        "bytes": 42667,
+        "firstFrameMs": 230.7,
+        "tierAfter": "full",
+        "gpu": {
+          "geometries": 9,
+          "textures": 55
+        }
+      }
+    },
+    {
+      "name": "without window.HandbackBridge: no renderer is created (canvas untouched), no hook, no errors",
+      "pass": true,
+      "detail": {
+        "hook": "undefined",
+        "w": 300,
+        "h": 150
+      }
+    },
+    {
+      "name": "view commands: rotate 15 deg steps clamped to +/-35, zoom clamped, reveal toggles, reset restores (reducedMotion: instant)",
+      "pass": true,
+      "detail": {
+        "rotateLeft": {
+          "yawDeg": 15,
+          "zoom": 1,
+          "reveal": 0
+        },
+        "rotateLeftClamped": {
+          "yawDeg": 35,
+          "zoom": 1,
+          "reveal": 0
+        },
+        "rotateRightClamped": {
+          "yawDeg": -35,
+          "zoom": 1,
+          "reveal": 0
+        },
+        "zoomIn": {
+          "yawDeg": -35,
+          "zoom": 0.8,
+          "reveal": 0
+        },
+        "zoomInClamped": {
+          "yawDeg": -35,
+          "zoom": 0.45,
+          "reveal": 0
+        },
+        "zoomOutClamped": {
+          "yawDeg": -35,
+          "zoom": 1.5,
+          "reveal": 0
+        },
+        "reveal": {
+          "yawDeg": -35,
+          "zoom": 1.5,
+          "reveal": 1
+        },
+        "revealAgain": {
+          "yawDeg": -35,
+          "zoom": 1.5,
+          "reveal": 0
+        },
+        "reset": {
+          "yawDeg": 0,
+          "zoom": 1,
+          "reveal": 0
+        }
+      }
+    },
+    {
+      "name": "touch: one-finger drag right turns the table (yaw < 0), large drags clamp at -35 deg; pinch-out zooms in; gestures post nothing",
+      "pass": true,
+      "detail": {
+        "afterDrag": {
+          "yawDeg": -22.28,
+          "zoom": 1,
+          "reveal": 0
+        },
+        "afterBigDrag": {
+          "yawDeg": -35,
+          "zoom": 1,
+          "reveal": 0
+        },
+        "afterPinch": {
+          "yawDeg": 0,
+          "zoom": 0.45,
+          "reveal": 0
+        },
+        "posted": 0
+      }
+    },
+    {
+      "name": "touch tap on the task tile selects it",
+      "pass": true,
+      "detail": "{\"v\":1,\"type\":\"select\",\"rev\":1,\"token\":\"5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\"}"
+    },
+    {
+      "name": "camera/touch page: no violations / page errors",
+      "pass": true,
+      "detail": {
+        "v": [],
+        "e": []
+      }
+    },
+    {
+      "name": "getContext(\"webgl2\") === null -> fault webgl2_unavailable (rev 0) and nothing else",
+      "pass": true,
+      "detail": [
+        "{\"v\":1,\"type\":\"fault\",\"rev\":0,\"code\":\"webgl2_unavailable\"}"
+      ]
+    },
+    {
+      "name": "test hook is absent unless window.__HB_TEST__ is set",
+      "pass": true,
+      "detail": "undefined"
+    },
+    {
+      "name": "window error / unhandledrejection -> exactly one fault script_error",
+      "pass": true,
+      "detail": [
+        "{\"v\":1,\"type\":\"fault\",\"rev\":0,\"code\":\"script_error\"}"
+      ]
+    },
+    {
+      "name": "frame_budget: >8 of 30 animation frames over 50 ms -> exactly one fault frame_budget, tier switches to reduced",
+      "pass": true,
+      "detail": {
+        "tierBefore": "full",
+        "faults": [
+          {
+            "v": 1,
+            "type": "fault",
+            "rev": 1,
+            "code": "frame_budget"
+          }
+        ],
+        "after": "reduced"
+      }
+    },
+    {
+      "name": "frame_budget: page keeps rendering in reduced tier",
+      "pass": true
+    },
+    {
+      "name": "evidence scene-ltr.png / after-return.png captured cleanly",
+      "pass": true,
+      "detail": {
+        "ltr": {
+          "saved": true,
+          "width": 1080,
+          "height": 1920,
+          "bytes": 118043,
+          "tier": "full",
+          "samples": 42625,
+          "mean": 166.06,
+          "variance": 5107.62,
+          "colors": 130
+        },
+        "after": {
+          "saved": true,
+          "width": 1080,
+          "height": 1920,
+          "bytes": 115245,
+          "tier": "full",
+          "samples": 42625,
+          "mean": 166.43,
+          "variance": 5072.94,
+          "colors": 117
+        }
+      }
+    },
+    {
+      "name": "evidence scene-rtl.png captured cleanly (Arabic/Hebrew)",
+      "pass": true,
+      "detail": {
+        "saved": true,
+        "width": 1080,
+        "height": 1920,
+        "bytes": 108928,
+        "tier": "full",
+        "samples": 42625,
+        "mean": 166.27,
+        "variance": 5107.58,
+        "colors": 126
+      }
+    },
+    {
+      "name": "evidence scene-dark.png captured cleanly",
+      "pass": true,
+      "detail": {
+        "saved": true,
+        "width": 1080,
+        "height": 1920,
+        "bytes": 118592,
+        "tier": "full",
+        "samples": 42625,
+        "mean": 55.02,
+        "variance": 3013.44,
+        "colors": 115
+      }
+    }
+  ]
+}

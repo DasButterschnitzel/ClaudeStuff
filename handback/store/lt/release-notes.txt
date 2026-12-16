@@ -1,0 +1,1 @@
+Pirmoji versija: pažymėkite nuotraukose, kur turi būti daiktai, grąžinkite juos su tiesioginiu skaičiavimu, palyginkite prieš ir po ir perduokite kontrolinį sąrašą. Veikia visiškai neprisijungus.

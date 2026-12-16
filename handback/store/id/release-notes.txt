@@ -1,0 +1,1 @@
+Rilis pertama: tandai tempat setiap barang di foto Anda, kembalikan dengan hitungan langsung, bandingkan sebelum dan sesudah, lalu serahkan daftar periksa. Berfungsi sepenuhnya offline.

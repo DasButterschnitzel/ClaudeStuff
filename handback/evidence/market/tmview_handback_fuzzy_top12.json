@@ -1,0 +1,321 @@
+{
+"tradeMarks": [
+{
+"ST13": "FR500000004805097",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/FR500000004805097",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/FR500000004805097",
+"tmName": "HANDBACK",
+"tmOffice": "FR",
+"tmOfficeURL": "http://bases-marques.inpi.fr/trademark/data/FR500000004805097",
+"tProtection": [
+"FR"
+],
+"applicationNumber": "4805097",
+"registrationNumber": "4805097",
+"tradeMarkStatus": "Registered",
+"niceClass": [
+41,
+44
+],
+"applicantName": [
+"KINESPORT SARL"
+],
+"applicationDate": "2021-10-03T12:00:00.000Z",
+"tradeMarkType": "Figurative",
+"registrationDate": "2022-01-21T12:00:00.000Z",
+"viennaCodes": [
+"02.01.08",
+"02.09.14",
+"26.01.03",
+"26.01.14",
+"27.05.01",
+"27.05.21",
+"29.01.04",
+"29.01.07",
+"29.01.12"
+]
+},
+{
+"ST13": "US500000050092311",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/US500000050092311",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/US500000050092311",
+"tmName": "HANDBACK",
+"tmOffice": "US",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/US500000050092311",
+"tProtection": [
+"US"
+],
+"applicationNumber": "50092311",
+"tradeMarkStatus": "Filed",
+"niceClass": [
+45
+],
+"applicantName": [
+"Jay A Patidar"
+],
+"applicationDate": "2026-09-05T12:00:00.000Z",
+"tradeMarkType": "Word"
+},
+{
+"ST13": "US500000050161387",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/US500000050161387",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/US500000050161387",
+"tmName": "HANDBACK",
+"tmOffice": "US",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/US500000050161387",
+"tProtection": [
+"US"
+],
+"applicationNumber": "50161387",
+"tradeMarkStatus": "Filed",
+"niceClass": [
+9,
+42
+],
+"applicantName": [
+"Jay A Patidar"
+],
+"applicationDate": "2026-10-14T12:00:00.000Z",
+"tradeMarkType": "Word"
+},
+{
+"ST13": "US500000050092321",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/US500000050092321",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/US500000050092321",
+"tmName": "HANDBACK",
+"tmOffice": "US",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/US500000050092321",
+"tProtection": [
+"US"
+],
+"applicationNumber": "50092321",
+"tradeMarkStatus": "Filed",
+"niceClass": [
+9
+],
+"applicantName": [
+"Jay A Patidar"
+],
+"applicationDate": "2026-09-05T12:00:00.000Z",
+"tradeMarkType": "Word"
+},
+{
+"ST13": "TR502016000008264",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/TR502016000008264",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/TR502016000008264",
+"tmName": "handpack",
+"tmOffice": "TR",
+"tmOfficeURL": "http://online.turkpatent.gov.tr/trademark/data/TR502016000008264",
+"tProtection": [
+"TR"
+],
+"applicationNumber": "2016-08264",
+"registrationNumber": "2016 08264",
+"tradeMarkStatus": "Registered",
+"niceClass": [
+6,
+7,
+35
+],
+"applicantName": [
+"NURC\u0130VAN END\u00dcSTR\u0130YEL AMBALAJ S\u0130STEMLER\u0130 SANAY\u0130 VE DI\u015e T\u0130CARET L\u0130M\u0130TED \u015e\u0130RKET\u0130"
+],
+"applicationDate": "2016-02-01T12:00:00.000Z",
+"tradeMarkType": "Combined",
+"registrationDate": "2016-09-02T12:00:00.000Z",
+"oppositionPeriodStart": "2016-03-28T12:00:00.000Z",
+"oppositionPeriodEnd": "2016-06-28T12:00:00.000Z",
+"oppositionDeadLine": "2016-06-28T12:00:00.000Z"
+},
+{
+"ST13": "EM500000000461384",
+"tmName": "HARDBACK",
+"tmOffice": "EM",
+"tmOfficeURL": "https://euipo.europa.eu/trademark/data/EM500000000461384",
+"tProtection": [
+"DE",
+"BE",
+"FI",
+"PT",
+"BG",
+"DK",
+"LT",
+"LU",
+"HR",
+"LV",
+"FR",
+"HU",
+"SE",
+"SI",
+"BX",
+"SK",
+"IE",
+"EE",
+"MT",
+"EM",
+"GR",
+"IT",
+"ES",
+"AT",
+"CY",
+"CZ",
+"PL",
+"RO",
+"NL"
+],
+"applicationNumber": "000461384",
+"registrationNumber": "000461384",
+"tradeMarkStatus": "Expired",
+"niceClass": [
+12
+],
+"applicantName": [
+"Jaguar Land Rover Limited"
+],
+"applicationDate": "1997-02-07T12:00:00.000Z",
+"tradeMarkType": "Word",
+"registrationDate": "1999-05-27T12:00:00.000Z",
+"oppositionPeriodStart": "1998-10-05T12:00:00.000Z",
+"oppositionPeriodEnd": "1999-01-04T12:00:00.000Z",
+"oppositionDeadLine": "1999-01-04T12:00:00.000Z",
+"expirationDate": "2017-02-07T12:00:00.000Z"
+},
+{
+"ST13": "PT500000000343111",
+"tmName": "HANDBANK",
+"tmOffice": "PT",
+"tmOfficeURL": "https://b2b.ipregister.inpi.justica.gov.pt:8443/trademark/data/PT500000000343111",
+"tProtection": [
+"PT"
+],
+"applicationNumber": "050000343111",
+"registrationNumber": "343111",
+"tradeMarkStatus": "Ended",
+"niceClass": [
+36
+],
+"applicantName": [
+"BANCO ESP\u00cdRITO SANTO, S.A."
+],
+"applicationDate": "2000-01-28T12:00:00.000Z",
+"tradeMarkType": "Word"
+},
+{
+"ST13": "US500000085651697",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/US500000085651697",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/US500000085651697",
+"tmName": "HARDBACK",
+"tmOffice": "US",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/US500000085651697",
+"tProtection": [
+"US"
+],
+"applicationNumber": "85651697",
+"tradeMarkStatus": "Ended",
+"niceClass": [
+9
+],
+"applicantName": [
+"Exact Design, Inc."
+],
+"applicationDate": "2012-06-14T12:00:00.000Z",
+"tradeMarkType": "Word"
+},
+{
+"ST13": "CH501997000000891",
+"tmName": "HARDBACK",
+"tmOffice": "CH",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/CH501997000000891",
+"tProtection": [
+"CH"
+],
+"applicationNumber": "00891/1997",
+"registrationNumber": "444307",
+"tradeMarkStatus": "Ended",
+"niceClass": [
+12
+],
+"applicantName": [
+"JAGUAR LAND ROVER LIMITED"
+],
+"applicationDate": "1997-02-05T12:00:00.000Z",
+"tradeMarkType": "Word",
+"registrationDate": "1997-07-28T12:00:00.000Z",
+"expirationDate": "2017-02-05T12:00:00.000Z"
+},
+{
+"ST13": "CN500002228087008",
+"markImageURI": "https://www.tmdn.org/tmview/api/trademark/thumbnail/CN5000022280870",
+"detailImageURI": "https://www.tmdn.org/tmview/api/trademark/image/CN5000022280870",
+"tmName": "HANDPACK",
+"tmOffice": "CN",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/CN500002228087008",
+"tProtection": [
+"CN"
+],
+"applicationNumber": "22280870",
+"registrationNumber": "22280870",
+"tradeMarkStatus": "Registered",
+"niceClass": [
+8
+],
+"applicantName": [
+"\u6731\u5b5f\u6d69"
+],
+"applicationDate": "2016-12-16T12:00:00.000Z",
+"tradeMarkType": "Undefined",
+"registrationDate": "2018-01-28T12:00:00.000Z",
+"expirationDate": "2028-01-27T12:00:00.000Z"
+},
+{
+"ST13": "MY509700097003585",
+"tmName": "HARDBACK",
+"tmOffice": "MY",
+"tmOfficeURL": "http://www.asean-tmview.org/trademark/data/MY509700097003585",
+"tProtection": [
+"MY"
+],
+"applicationNumber": "97003585",
+"registrationNumber": "97003585",
+"tradeMarkStatus": "Registered",
+"niceClass": [
+12
+],
+"applicantName": [
+"Jaguar Land Rover Limited"
+],
+"applicationDate": "1997-03-21T12:00:00.000Z",
+"tradeMarkType": "Word",
+"registrationDate": "2008-05-16T12:00:00.000Z",
+"expirationDate": "2024-03-21T12:00:00.000Z"
+},
+{
+"ST13": "CA500000083570800",
+"tmName": "HARDBACK",
+"tmOffice": "CA",
+"tmOfficeURL": "https://www.tmdn.org/tmdsview-cdc/trademark/data/CA500000083570800",
+"tProtection": [
+"CA"
+],
+"applicationNumber": "835708-00",
+"tradeMarkStatus": "Ended",
+"niceClass": [
+12,
+27,
+30
+],
+"applicantName": [
+"ROVER GROUP LIMITED"
+],
+"applicationDate": "1997-02-05T12:00:00.000Z",
+"tradeMarkType": "Word",
+"oppositionPeriodStart": "1997-12-03T12:00:00.000Z",
+"oppositionPeriodEnd": "1998-02-03T12:00:00.000Z",
+"oppositionDeadLine": "1998-02-03T12:00:00.000Z"
+}
+],
+"page": 1,
+"totalPages": 1,
+"totalResults": 71,
+"_note": "trimmed to first 12 of 71 records"
+}

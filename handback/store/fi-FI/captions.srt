@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 laitettava paikoilleen
+
+2
+00:00:03,000 --> 00:00:09,000
+Kolme tuolia palautettu. Valmiit siirtyvät tarjottimelle.
+
+3
+00:00:09,000 --> 00:00:16,000
+Viimeinen tehtävä tehty. Puuttuva opaste löytyi.
+
+4
+00:00:16,000 --> 00:00:22,000
+Ennen ja jälkeen kohdistettuina. Valmis luovutettavaksi.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Tavarat paikoilleen.

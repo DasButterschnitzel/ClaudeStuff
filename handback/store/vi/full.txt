@@ -1,0 +1,27 @@
+Bạn mượn một hội trường, một phòng học hay một căn hộ nghỉ dưỡng trong một ngày? Placeback giúp bạn trả lại nơi đó đúng như lúc bạn nhận.
+
+Trước khi di chuyển bất cứ thứ gì, hãy chụp ảnh căn phòng. Chạm vào ghế, biển, bàn và ghi số lượng cùng nơi cần trả về. Thêm góc chụp thứ hai và liên kết cùng những chiếc ghế đó thay vì đếm hai lần.
+
+Đến lúc dọn dẹp, hãy mở “Trả đồ về chỗ cũ”. Danh sách chỉ hiện những gì còn lại, từng phòng một, với một con số lớn. Chạm +1 khi từng chiếc ghế về chỗ, hoặc “Đã về hết” cho cả một chồng. Chạm vào dòng bất kỳ để xem ảnh được phóng to đúng chỗ.
+
+Không tìm thấy thứ gì đó? Hãy đánh dấu là thiếu kèm lý do ngắn. Nó vẫn hiện ra cho đến khi bạn tìm thấy hoặc đóng công việc kèm ngoại lệ. Không có gì tự được tính là đã trả về: bạn là người quyết định, và mọi thao tác đều có thể hoàn tác.
+
+BẠN CÓ THỂ LÀM GÌ
+• Ghim món đồ trên ảnh của chính bạn, với dấu đánh số và số lượng chính xác
+• Ghi lại thay đổi tạm thời: thứ gì đang ở đâu, nằm trong hộp nào
+• Thêm việc cần làm không cần ảnh, như “Trả chìa khóa cho bên cho mượn”
+• So sánh ảnh trước và sau cạnh nhau, bằng thanh trượt hoặc hiệu ứng mờ dần
+• Bàn giao danh sách kiểm tra PDF để in, bản tóm tắt dạng chữ hoặc tệp công việc cho người giúp
+• Che đen khuôn mặt hoặc địa chỉ trước khi chia sẻ; dữ liệu vị trí luôn được xóa
+• Lưu địa điểm làm mẫu cho lần sau, với số đếm bắt đầu lại từ đầu
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+Placeback hoạt động ngoại tuyến. Ứng dụng không có quyền truy cập internet, không tài khoản, không quảng cáo, không phân tích và không theo dõi. Ảnh nằm trong bộ nhớ riêng của ứng dụng và không có gì rời khỏi điện thoại trừ khi bạn tự chia sẻ.
+
+MUA MỘT LẦN
+Trả tiền một lần. Không gói thuê bao, không mua hàng trong ứng dụng, không tín dụng.
+
+NÊN BIẾT
+So sánh ảnh giúp mắt bạn dễ nhìn hơn; đây không phải là kiểm tra tự động hay bằng chứng cho bất cứ điều gì. Tệp công việc được chia sẻ là bản chụp tại thời điểm đó: thay đổi trên hai điện thoại không được đồng bộ.
+
+Dành cho điện thoại và máy tính bảng, có chế độ sáng và tối, chữ lớn và hỗ trợ trình đọc màn hình.

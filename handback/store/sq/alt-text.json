@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Lista e kthimit për një sallë komuniteti me një numër të madh 4 mbeten dhe sendet e mbetura të grupuara sipas vendit.",
+    "02": "Foto e një salle me shenja të verdha të numëruara; karriget e palosshme janë shënuar nga dy kënde të ndryshme si një send.",
+    "03": "Ekrani i sendit për karriget e palosshme që tregon 9 nga 12 të kthyera, me një buton plus një dhe një buton të gjitha u kthyen.",
+    "04": "Fotot para dhe pas të sallës të krahasuara me një vijë rrëshqitëse që tërhiqet.",
+    "05": "Një tabelë orientuese e shënuar si mungesë me arsyen, e mbajtur veçmas nga sendet e kthyera.",
+    "06": "Ekrani i dorëzimit me një listë kontrolli për printim, një përmbledhje me tekst dhe një skedar pune për një ndihmës."
+  },
+  "tablet": {
+    "01": "Paraqitje tableti me listën e kthimit në njërën anë dhe foton e sendit të zgjedhur në anën tjetër.",
+    "02": "Tablet që tregon një foto para dhe një foto pas krah për krah.",
+    "03": "Përmbledhje e çdo vendi me shenja të numëruara për atë që mbetet dhe një tabaka për atë që është kryer.",
+    "04": "Ekrani i dorëzimit në tablet me listën e kontrollit, përmbledhjen dhe opsionet e privatësisë."
+  },
+  "feature": "Shenjë e verdhë e numëruar që kthehet në vendin e saj me vija të ndërprera, pranë fjalëve Kthe gjërat në vend.",
+  "icon": "Shenjë e verdhë e rrumbullakët me numrin 1 pranë një rrethi me vija të ndërprera mbi sfond të errët."
+}

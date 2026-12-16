@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Quedan 4 por recolocar
+
+2
+00:00:03,000 --> 00:00:09,000
+Tres sillas en su sitio. Lo hecho pasa a la bandeja.
+
+3
+00:00:09,000 --> 00:00:16,000
+Última tarea hecha. El cartel que faltaba aparece.
+
+4
+00:00:16,000 --> 00:00:22,000
+Antes y después, alineados. Listo para entregar.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Todo de vuelta a su sitio.

@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Visszapakolási lista egy közösségi teremhez, nagy „4 maradt” számmal és a hátralévő tárgyakkal helyek szerint csoportosítva.",
+    "02": "Egy terem fotója sárga, számozott jelölőkkel; az összecsukható székek két különböző nézőpontból egy tárgyként vannak megjelölve.",
+    "03": "Az összecsukható székek tárgyképernyője, amely 9/12 visszakerült darabot mutat, egy plusz egy gombbal és egy mind visszakerült gombbal.",
+    "04": "A terem előtte- és utána-fotója, húzható csúszkavonallal összehasonlítva.",
+    "05": "Hiányzónak jelölt útbaigazító tábla az indoklással, a visszakerült tárgyaktól elkülönítve.",
+    "06": "Átadási képernyő nyomtatható ellenőrzőlistával, szöveges összefoglalóval és segítőnek szóló munkafájllal."
+  },
+  "tablet": {
+    "01": "Táblagépes elrendezés, egyik oldalon a visszapakolási listával, a másikon a kiválasztott tárgy fotójával.",
+    "02": "Táblagép, amely egymás mellett mutat egy előtte- és egy utána-fotót.",
+    "03": "Áttekintés minden helyről, számozott korongokkal a hátralévő tárgyakhoz és egy tálcával a kész tárgyakhoz.",
+    "04": "Átadási képernyő táblagépen ellenőrzőlistával, összefoglalóval és adatvédelmi beállításokkal."
+  },
+  "feature": "Sárga, számozott jelölő, amely visszatér a szaggatott vonallal jelölt helyére, a Mindent vissza a helyére felirat mellett.",
+  "icon": "Sárga, kerek jelölő 1-es számmal egy szaggatott kör mellett, sötét háttéren."
+}

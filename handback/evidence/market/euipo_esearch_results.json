@@ -1,0 +1,135 @@
+{
+"handback": {
+"total": 0,
+"items": []
+},
+"hand back": {
+"total": 0,
+"items": []
+},
+"hardback (control)": {
+"total": 1,
+"items": [
+{
+"subsequentDesignationCurrentStatusCode": "",
+"distIndicator": "false",
+"representativeid": "15475",
+"internationalMarkCurrentStatusMilestone": "",
+"basis": "EUTM",
+"secondLanguage": "en",
+"nice": "12",
+"numberToShow": "000461384",
+"publisheddate": "1496876400000",
+"publishedsection": "C.1.3",
+"expirydate": "1486422000000",
+"type": "Word",
+"applicantCountry": "GB",
+"statusCode": "",
+"milestone": "23",
+"thumbnailurl": "",
+"name": "HARDBACK",
+"commonDescriptor": "CSD_14",
+"applicantname": "Jaguar Land Rover Limited",
+"imageurl": "",
+"internationalMarkCurrentStatus": "",
+"designationdate": "",
+"publishedurl": "/copla/bulletin/data/detail/ctm/T_012833144/2017_107",
+"applicantsreference": "T3652",
+"registrationdate": "927759600000",
+"status": "Registration expired",
+"applicantStatus": "Insert",
+"fastTrackIndicator": "false",
+"number": "000461384",
+"kindMark": "Individual",
+"firstLanguage": "nl",
+"publications": [
+{
+"datebulletin": "907542000000",
+"namebulletin": "1998/075",
+"sectionpub": "A.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/000461384/1998_075"
+},
+{
+"datebulletin": "932338800000",
+"namebulletin": "1999/056",
+"sectionpub": "B.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/000461384/1999_056"
+},
+{
+"datebulletin": "1173654000000",
+"namebulletin": "2007/010",
+"sectionpub": "D.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/000461384/2007_010"
+},
+{
+"datebulletin": "1186959600000",
+"namebulletin": "2007/042",
+"sectionpub": "C.2.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_001008195/2007_042"
+},
+{
+"datebulletin": "1216594800000",
+"namebulletin": "2008/029",
+"sectionpub": "C.2.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_003274944/2008_029"
+},
+{
+"datebulletin": "1257721200000",
+"namebulletin": "2009/043",
+"sectionpub": "C.2.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_004272400/2009_043"
+},
+{
+"datebulletin": "1351033200000",
+"namebulletin": "2012/203",
+"sectionpub": "C.2.2",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_006882685/2012_203"
+},
+{
+"datebulletin": "1362697200000",
+"namebulletin": "2013/048",
+"sectionpub": "C.1.1",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_007170718/2013_048"
+},
+{
+"datebulletin": "1436742000000",
+"namebulletin": "2015/128",
+"sectionpub": "C.1.3",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_009686067/2015_128"
+},
+{
+"datebulletin": "1453330800000",
+"namebulletin": "2016/013",
+"sectionpub": "C.1.3",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_010493479/2016_013"
+},
+{
+"datebulletin": "1453935600000",
+"namebulletin": "2016/018",
+"sectionpub": "C.1.3",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_010519851/2016_018"
+},
+{
+"datebulletin": "1458687600000",
+"namebulletin": "2016/056",
+"sectionpub": "C.1.3",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_010723933/2016_056"
+},
+{
+"datebulletin": "1496876400000",
+"namebulletin": "2017/107",
+"sectionpub": "C.1.3",
+"urlpub": "/copla/bulletin/data/detail/ctm/T_012833144/2017_107"
+}
+],
+"internationalMarkCurrentStatusCode": "",
+"filingdate": "855270000000",
+"subsequentDesignationCurrentStatus": "",
+"subsequentDesignationCurrentStatusMilestone": "",
+"controller": "trademark",
+"applicantid": "711016",
+"representativename": "TAYLOR WESSING LLP"
+}
+]
+}
+}

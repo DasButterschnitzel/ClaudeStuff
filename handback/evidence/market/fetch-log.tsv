@@ -1,0 +1,179 @@
+# All HTTP requests made for this check (date = UTC timestamp at request). status<TAB>url[<TAB>local raw file]<TAB>timestamp
+## Play search (market)
+200	https://play.google.com/store/search?q=Vorher%20Nachher%20Foto&c=apps&hl=de&gl=DE	search_DE_Vorher_Nachher_Foto.html	2026-12-15T06:42:19Z
+200	https://play.google.com/store/search?q=Raum%20Inventar&c=apps&hl=de&gl=DE	search_DE_Raum_Inventar.html	2026-12-15T06:42:20Z
+200	https://play.google.com/store/search?q=Inventar%20Fotos&c=apps&hl=de&gl=DE	search_DE_Inventar_Fotos.html	2026-12-15T06:42:22Z
+200	https://play.google.com/store/search?q=Inventar%20Checkliste%20Foto&c=apps&hl=de&gl=DE	search_DE_Inventar_Checkliste_Foto.html	2026-12-15T06:42:23Z
+200	https://play.google.com/store/search?q=Umzug%20Inventar&c=apps&hl=de&gl=DE	search_DE_Umzug_Inventar.html	2026-12-15T06:42:24Z
+200	https://play.google.com/store/search?q=Foto%20beschriften%20Checkliste&c=apps&hl=de&gl=DE	search_DE_Foto_beschriften_Checkliste.html	2026-12-15T06:42:26Z
+200	https://play.google.com/store/search?q=Event%20Aufbau%20Checkliste&c=apps&hl=de&gl=DE	search_DE_Event_Aufbau_Checkliste.html	2026-12-15T06:42:27Z
+200	https://play.google.com/store/search?q=%C3%9Cbergabeprotokoll&c=apps&hl=de&gl=DE	search_DE_Übergabeprotokoll.html	2026-12-15T06:42:28Z
+200	https://play.google.com/store/search?q=property%20inspection&c=apps&hl=de&gl=DE	search_DE_property_inspection.html	2026-12-15T06:42:30Z
+200	https://play.google.com/store/search?q=room%20inventory&c=apps&hl=de&gl=DE	search_DE_room_inventory.html	2026-12-15T06:42:31Z
+200	https://play.google.com/store/search?q=before%20after%20photo&c=apps&hl=de&gl=DE	search_DE_before_after_photo.html	2026-12-15T06:42:32Z
+200	https://play.google.com/store/search?q=before%20after%20photo&c=apps&hl=en&gl=US	search_US_before_after_photo.html	2026-12-15T06:42:34Z
+200	https://play.google.com/store/search?q=room%20inventory&c=apps&hl=en&gl=US	search_US_room_inventory.html	2026-12-15T06:42:35Z
+200	https://play.google.com/store/search?q=inventory%20checklist%20photo&c=apps&hl=en&gl=US	search_US_inventory_checklist_photo.html	2026-12-15T06:42:36Z
+200	https://play.google.com/store/search?q=move%20inventory&c=apps&hl=en&gl=US	search_US_move_inventory.html	2026-12-15T06:42:38Z
+200	https://play.google.com/store/search?q=photo%20annotation%20checklist&c=apps&hl=en&gl=US	search_US_photo_annotation_checklist.html	2026-12-15T06:42:39Z
+200	https://play.google.com/store/search?q=event%20setup%20checklist&c=apps&hl=en&gl=US	search_US_event_setup_checklist.html	2026-12-15T06:42:40Z
+200	https://play.google.com/store/search?q=property%20inspection&c=apps&hl=en&gl=US	search_US_property_inspection.html	2026-12-15T06:42:42Z
+200	https://play.google.com/store/search?q=photo%20avant%20apr%C3%A8s&c=apps&hl=fr&gl=FR	search_FR_photo_avant_après.html	2026-12-15T06:42:43Z
+200	https://play.google.com/store/search?q=inventaire%20pi%C3%A8ce&c=apps&hl=fr&gl=FR	search_FR_inventaire_pièce.html	2026-12-15T06:42:44Z
+200	https://play.google.com/store/search?q=inventaire%20photo&c=apps&hl=fr&gl=FR	search_FR_inventaire_photo.html	2026-12-15T06:42:46Z
+200	https://play.google.com/store/search?q=inventaire%20d%C3%A9m%C3%A9nagement&c=apps&hl=fr&gl=FR	search_FR_inventaire_déménagement.html	2026-12-15T06:42:47Z
+200	https://play.google.com/store/search?q=annotation%20photo%20checklist&c=apps&hl=fr&gl=FR	search_FR_annotation_photo_checklist.html	2026-12-15T06:42:48Z
+200	https://play.google.com/store/search?q=checklist%20installation%20%C3%A9v%C3%A9nement&c=apps&hl=fr&gl=FR	search_FR_checklist_installation_événement.html	2026-12-15T06:42:50Z
+200	https://play.google.com/store/search?q=%C3%A9tat%20des%20lieux&c=apps&hl=fr&gl=FR	search_FR_état_des_lieux.html	2026-12-15T06:42:51Z
+200	https://play.google.com/store/search?q=property%20inspection&c=apps&hl=fr&gl=FR	search_FR_property_inspection.html	2026-12-15T06:42:52Z
+200	https://play.google.com/store/search?q=venue%20walkthrough%20checklist&c=apps&hl=en&gl=US	search2_US_venue_walkthrough_checklist.html	2026-12-15T06:53:18Z
+200	https://play.google.com/store/search?q=furniture%20placement%20photo&c=apps&hl=en&gl=US	search2_US_furniture_placement_photo.html	2026-12-15T06:53:19Z
+200	https://play.google.com/store/search?q=put%20things%20back%20where%20they%20were&c=apps&hl=en&gl=US	search2_US_put_things_back_where_they_were.html	2026-12-15T06:53:20Z
+200	https://play.google.com/store/search?q=M%C3%B6bel%20zur%C3%BCckstellen&c=apps&hl=de&gl=DE	search2_DE_Möbel_zurückstellen.html	2026-12-15T06:53:21Z
+200	https://play.google.com/store/search?q=Raum%C3%BCbergabe%20Checkliste&c=apps&hl=de&gl=DE	search2_DE_Raumübergabe_Checkliste.html	2026-12-15T06:53:22Z
+200	https://play.google.com/store/search?q=remise%20en%20place%20mobilier&c=apps&hl=fr&gl=FR	search2_FR_remise_en_place_mobilier.html	2026-12-15T06:53:23Z
+200	https://play.google.com/store/search?q=plan%20de%20salle%20photo&c=apps&hl=fr&gl=FR	search2_FR_plan_de_salle_photo.html	2026-12-15T06:53:24Z
+## Play detail pages (market)
+200	https://play.google.com/store/apps/details?id=com.ototo.watasiha.photodo&hl=de&gl=DE	2026-12-15T06:43:50Z
+200	https://play.google.com/store/apps/details?id=com.ototo.watasiha.photodo&hl=en&gl=US	2026-12-15T06:43:51Z
+200	https://play.google.com/store/apps/details?id=com.ototo.watasiha.photodo&hl=fr&gl=FR	2026-12-15T06:43:52Z
+200	https://play.google.com/store/apps/details?id=com.lensoft.photonotes&hl=de&gl=DE	2026-12-15T06:43:53Z
+200	https://play.google.com/store/apps/details?id=com.lensoft.photonotes&hl=en&gl=US	2026-12-15T06:43:54Z
+200	https://play.google.com/store/apps/details?id=com.lensoft.photonotes&hl=fr&gl=FR	2026-12-15T06:43:55Z
+200	https://play.google.com/store/apps/details?id=com.organize.data&hl=de&gl=DE	2026-12-15T06:43:55Z
+200	https://play.google.com/store/apps/details?id=com.organize.data&hl=en&gl=US	2026-12-15T06:43:56Z
+200	https://play.google.com/store/apps/details?id=com.organize.data&hl=fr&gl=FR	2026-12-15T06:43:57Z
+200	https://play.google.com/store/apps/details?id=com.appculus.android.apps.snag.snaglist.snagid&hl=de&gl=DE	2026-12-15T06:43:58Z
+200	https://play.google.com/store/apps/details?id=com.appculus.android.apps.snag.snaglist.snagid&hl=en&gl=US	2026-12-15T06:43:59Z
+200	https://play.google.com/store/apps/details?id=com.appculus.android.apps.snag.snaglist.snagid&hl=fr&gl=FR	2026-12-15T06:44:00Z
+200	https://play.google.com/store/apps/details?id=com.snagbricks&hl=de&gl=DE	2026-12-15T06:44:01Z
+200	https://play.google.com/store/apps/details?id=com.snagbricks&hl=en&gl=US	2026-12-15T06:44:02Z
+200	https://play.google.com/store/apps/details?id=com.snagbricks&hl=fr&gl=FR	2026-12-15T06:44:03Z
+200	https://play.google.com/store/apps/details?id=de.wohnungscheck.app&hl=de&gl=DE	2026-12-15T06:44:04Z
+200	https://play.google.com/store/apps/details?id=de.wohnungscheck.app&hl=en&gl=US	2026-12-15T06:44:04Z
+200	https://play.google.com/store/apps/details?id=de.wohnungscheck.app&hl=fr&gl=FR	2026-12-15T06:44:05Z
+200	https://play.google.com/store/apps/details?id=com.embedded_factory.property_360&hl=de&gl=DE	2026-12-15T06:44:06Z
+200	https://play.google.com/store/apps/details?id=com.embedded_factory.property_360&hl=en&gl=US	2026-12-15T06:44:07Z
+200	https://play.google.com/store/apps/details?id=com.embedded_factory.property_360&hl=fr&gl=FR	2026-12-15T06:44:08Z
+200	https://play.google.com/store/apps/details?id=com.boluga.condition&hl=de&gl=DE	2026-12-15T06:44:09Z
+200	https://play.google.com/store/apps/details?id=com.boluga.condition&hl=en&gl=US	2026-12-15T06:44:10Z
+200	https://play.google.com/store/apps/details?id=com.boluga.condition&hl=fr&gl=FR	2026-12-15T06:44:10Z
+200	https://play.google.com/store/apps/details?id=com.vibesoftllc.roombyroom&hl=de&gl=DE	2026-12-15T06:44:11Z
+200	https://play.google.com/store/apps/details?id=com.vibesoftllc.roombyroom&hl=en&gl=US	2026-12-15T06:44:12Z
+200	https://play.google.com/store/apps/details?id=com.vibesoftllc.roombyroom&hl=fr&gl=FR	2026-12-15T06:44:13Z
+200	https://play.google.com/store/apps/details?id=com.sanva.roomkeep&hl=de&gl=DE	2026-12-15T06:44:14Z
+200	https://play.google.com/store/apps/details?id=com.sanva.roomkeep&hl=en&gl=US	2026-12-15T06:44:15Z
+200	https://play.google.com/store/apps/details?id=com.sanva.roomkeep&hl=fr&gl=FR	2026-12-15T06:44:15Z
+200	https://play.google.com/store/apps/details?id=app.roomventory&hl=de&gl=DE	2026-12-15T06:44:16Z
+200	https://play.google.com/store/apps/details?id=app.roomventory&hl=en&gl=US	2026-12-15T06:44:17Z
+200	https://play.google.com/store/apps/details?id=app.roomventory&hl=fr&gl=FR	2026-12-15T06:44:18Z
+200	https://play.google.com/store/apps/details?id=de.scalan.movingbox&hl=de&gl=DE	2026-12-15T06:44:19Z
+200	https://play.google.com/store/apps/details?id=de.scalan.movingbox&hl=en&gl=US	2026-12-15T06:44:20Z
+200	https://play.google.com/store/apps/details?id=de.scalan.movingbox&hl=fr&gl=FR	2026-12-15T06:44:21Z
+200	https://play.google.com/store/apps/details?id=com.tuanfadbg.trackprogress.beforeafterimage&hl=de&gl=DE	2026-12-15T06:44:21Z
+200	https://play.google.com/store/apps/details?id=com.tuanfadbg.trackprogress.beforeafterimage&hl=en&gl=US	2026-12-15T06:44:22Z
+200	https://play.google.com/store/apps/details?id=com.tuanfadbg.trackprogress.beforeafterimage&hl=fr&gl=FR	2026-12-15T06:44:23Z
+200	https://play.google.com/store/apps/details?id=com.nockee.app&hl=de&gl=DE	2026-12-15T06:44:24Z
+200	https://play.google.com/store/apps/details?id=com.nockee.app&hl=en&gl=US	2026-12-15T06:44:25Z
+200	https://play.google.com/store/apps/details?id=com.nockee.app&hl=fr&gl=FR	2026-12-15T06:44:26Z
+200	https://play.google.com/store/apps/details?id=com.weserveai.photoinventory&hl=de&gl=DE	2026-12-15T06:44:27Z
+200	https://play.google.com/store/apps/details?id=com.weserveai.photoinventory&hl=en&gl=US	2026-12-15T06:44:27Z
+200	https://play.google.com/store/apps/details?id=com.weserveai.photoinventory&hl=fr&gl=FR	2026-12-15T06:44:28Z
+200	https://play.google.com/store/apps/details?id=hu.rsc.photo.before.after&hl=de&gl=DE	2026-12-15T06:44:29Z
+200	https://play.google.com/store/apps/details?id=hu.rsc.photo.before.after&hl=en&gl=US	2026-12-15T06:44:30Z
+200	https://play.google.com/store/apps/details?id=hu.rsc.photo.before.after&hl=fr&gl=FR	2026-12-15T06:44:31Z
+200	https://play.google.com/store/apps/details?id=com.lancerdog.before_after_maker&hl=de&gl=DE	2026-12-15T06:44:32Z
+200	https://play.google.com/store/apps/details?id=com.lancerdog.before_after_maker&hl=en&gl=US	2026-12-15T06:44:33Z
+200	https://play.google.com/store/apps/details?id=com.lancerdog.before_after_maker&hl=fr&gl=FR	2026-12-15T06:44:34Z
+200	https://play.google.com/store/apps/details?id=com.winterso.markup.annotable&hl=de&gl=DE	2026-12-15T06:44:34Z
+200	https://play.google.com/store/apps/details?id=com.winterso.markup.annotable&hl=en&gl=US	2026-12-15T06:44:35Z
+200	https://play.google.com/store/apps/details?id=com.winterso.markup.annotable&hl=fr&gl=FR	2026-12-15T06:44:36Z
+200	https://play.google.com/store/apps/details?id=com.google.android.keep&hl=de&gl=DE	2026-12-15T06:44:37Z
+200	https://play.google.com/store/apps/details?id=com.google.android.keep&hl=en&gl=US	2026-12-15T06:44:38Z
+200	https://play.google.com/store/apps/details?id=com.google.android.keep&hl=fr&gl=FR	2026-12-15T06:44:39Z
+200	https://play.google.com/store/apps/details?id=com.google.android.apps.photos&hl=de&gl=DE	2026-12-15T06:44:40Z
+200	https://play.google.com/store/apps/details?id=com.google.android.apps.photos&hl=en&gl=US	2026-12-15T06:44:41Z
+200	https://play.google.com/store/apps/details?id=com.google.android.apps.photos&hl=fr&gl=FR	2026-12-15T06:44:42Z
+## Play name searches + Handback detail pages
+200	https://play.google.com/store/search?q=Handback&c=apps&hl=de&gl=DE	name_DE_Handback.html	2026-12-15T06:45:18Z
+200	https://play.google.com/store/search?q=Handback&c=apps&hl=en&gl=US	name_US_Handback.html	2026-12-15T06:45:19Z
+200	https://play.google.com/store/search?q=Handback&c=apps&hl=en_GB&gl=GB	name_GB_Handback.html	2026-12-15T06:45:20Z
+200	https://play.google.com/store/search?q=Handback&c=apps&hl=fr&gl=FR	name_FR_Handback.html	2026-12-15T06:45:21Z
+200	https://play.google.com/store/search?q=Hand%20back&c=apps&hl=de&gl=DE	name_DE_Hand_back.html	2026-12-15T06:45:22Z
+200	https://play.google.com/store/search?q=Hand%20back&c=apps&hl=en&gl=US	name_US_Hand_back.html	2026-12-15T06:45:24Z
+200	https://play.google.com/store/search?q=Hand%20back&c=apps&hl=en_GB&gl=GB	name_GB_Hand_back.html	2026-12-15T06:45:25Z
+200	https://play.google.com/store/search?q=Hand%20back&c=apps&hl=fr&gl=FR	name_FR_Hand_back.html	2026-12-15T06:45:26Z
+200	https://play.google.com/store/search?q=HandBack%20app&c=apps&hl=de&gl=DE	name_DE_HandBack_app.html	2026-12-15T06:45:27Z
+200	https://play.google.com/store/search?q=HandBack%20app&c=apps&hl=en&gl=US	name_US_HandBack_app.html	2026-12-15T06:45:28Z
+200	https://play.google.com/store/search?q=HandBack%20app&c=apps&hl=en_GB&gl=GB	name_GB_HandBack_app.html	2026-12-15T06:45:29Z
+200	https://play.google.com/store/search?q=HandBack%20app&c=apps&hl=fr&gl=FR	name_FR_HandBack_app.html	2026-12-15T06:45:30Z
+200	https://play.google.com/store/apps/details?id=com.radsoftinc.handback&hl=de&gl=DE	2026-12-15T06:45:40Z
+200	https://play.google.com/store/apps/details?id=com.radsoftinc.handback&hl=en&gl=US	2026-12-15T06:45:41Z
+200	https://play.google.com/store/apps/details?id=com.radsoftinc.handback&hl=en_GB&gl=GB	2026-12-15T06:45:42Z
+200	https://play.google.com/store/apps/details?id=com.radsoftinc.handback&hl=fr&gl=FR	2026-12-15T06:45:43Z
+200	https://play.google.com/store/apps/details?id=com.khcrbxqkyyof.handbackhqiqkr&hl=de&gl=DE	2026-12-15T06:45:44Z
+200	https://play.google.com/store/apps/details?id=com.khcrbxqkyyof.handbackhqiqkr&hl=en&gl=US	2026-12-15T06:45:45Z
+200	https://play.google.com/store/apps/details?id=com.khcrbxqkyyof.handbackhqiqkr&hl=en_GB&gl=GB	2026-12-15T06:45:46Z
+200	https://play.google.com/store/apps/details?id=com.khcrbxqkyyof.handbackhqiqkr&hl=fr&gl=FR	2026-12-15T06:45:47Z
+## Play alternative-title searches
+200	https://play.google.com/store/search?q=PutBack&c=apps&hl=de&gl=DE	2026-12-15T06:51:46Z
+200	https://play.google.com/store/search?q=PutBack&c=apps&hl=en&gl=US	2026-12-15T06:51:47Z
+200	https://play.google.com/store/search?q=PutBack&c=apps&hl=en_GB&gl=GB	2026-12-15T06:51:48Z
+200	https://play.google.com/store/search?q=PutBack&c=apps&hl=fr&gl=FR	2026-12-15T06:51:49Z
+200	https://play.google.com/store/search?q=AsFound&c=apps&hl=de&gl=DE	2026-12-15T06:51:49Z
+200	https://play.google.com/store/search?q=AsFound&c=apps&hl=en&gl=US	2026-12-15T06:51:50Z
+200	https://play.google.com/store/search?q=AsFound&c=apps&hl=en_GB&gl=GB	2026-12-15T06:51:51Z
+200	https://play.google.com/store/search?q=AsFound&c=apps&hl=fr&gl=FR	2026-12-15T06:51:52Z
+200	https://play.google.com/store/search?q=RoomReset&c=apps&hl=de&gl=DE	2026-12-15T06:51:53Z
+200	https://play.google.com/store/search?q=RoomReset&c=apps&hl=en&gl=US	2026-12-15T06:51:54Z
+200	https://play.google.com/store/search?q=RoomReset&c=apps&hl=en_GB&gl=GB	2026-12-15T06:51:55Z
+200	https://play.google.com/store/search?q=RoomReset&c=apps&hl=fr&gl=FR	2026-12-15T06:51:56Z
+200	https://play.google.com/store/search?q=Put%20back&c=apps&hl=de&gl=DE	2026-12-15T06:52:09Z
+200	https://play.google.com/store/search?q=Put%20back&c=apps&hl=en&gl=US	2026-12-15T06:52:10Z
+200	https://play.google.com/store/search?q=Put%20back&c=apps&hl=en_GB&gl=GB	2026-12-15T06:52:11Z
+200	https://play.google.com/store/search?q=Put%20back&c=apps&hl=fr&gl=FR	2026-12-15T06:52:12Z
+200	https://play.google.com/store/search?q=Restage&c=apps&hl=de&gl=DE	2026-12-15T06:52:13Z
+200	https://play.google.com/store/search?q=Restage&c=apps&hl=en&gl=US	2026-12-15T06:52:14Z
+200	https://play.google.com/store/search?q=Restage&c=apps&hl=en_GB&gl=GB	2026-12-15T06:52:15Z
+200	https://play.google.com/store/search?q=Restage&c=apps&hl=fr&gl=FR	2026-12-15T06:52:17Z
+200	https://play.google.com/store/search?q=AsItWas&c=apps&hl=de&gl=DE	2026-12-15T06:52:18Z
+200	https://play.google.com/store/search?q=AsItWas&c=apps&hl=en&gl=US	2026-12-15T06:52:19Z
+200	https://play.google.com/store/search?q=AsItWas&c=apps&hl=en_GB&gl=GB	2026-12-15T06:52:20Z
+200	https://play.google.com/store/search?q=AsItWas&c=apps&hl=fr&gl=FR	2026-12-15T06:52:21Z
+200	https://play.google.com/store/search?q=Roomback&c=apps&hl=de&gl=DE	2026-12-15T06:52:22Z
+200	https://play.google.com/store/search?q=Roomback&c=apps&hl=en&gl=US	2026-12-15T06:52:23Z
+200	https://play.google.com/store/search?q=Roomback&c=apps&hl=en_GB&gl=GB	2026-12-15T06:52:24Z
+200	https://play.google.com/store/search?q=Roomback&c=apps&hl=fr&gl=FR	2026-12-15T06:52:25Z
+200	https://play.google.com/store/search?q=Placeback&c=apps&hl=de&gl=DE	2026-12-15T06:52:35Z
+200	https://play.google.com/store/search?q=Placeback&c=apps&hl=en&gl=US	2026-12-15T06:52:36Z
+200	https://play.google.com/store/search?q=Placeback&c=apps&hl=en_GB&gl=GB	2026-12-15T06:52:37Z
+200	https://play.google.com/store/search?q=Placeback&c=apps&hl=fr&gl=FR	2026-12-15T06:52:38Z
+200	https://play.google.com/store/search?q=As%20It%20Was&c=apps&hl=de&gl=DE	2026-12-15T06:52:39Z
+200	https://play.google.com/store/search?q=As%20It%20Was&c=apps&hl=en&gl=US	2026-12-15T06:52:40Z
+200	https://play.google.com/store/search?q=As%20It%20Was&c=apps&hl=en_GB&gl=GB	2026-12-15T06:52:41Z
+200	https://play.google.com/store/search?q=As%20It%20Was&c=apps&hl=fr&gl=FR	2026-12-15T06:52:42Z
+## Trademark registries (method, url, status, note, UTC time)
+POST	https://www.tmdn.org/tmview/api/search/results?translate=true	200	body {"page":"1","pageSize":"100","criteria":"C","basicSearch":"handback"} -> 4 results	2026-12-15T06:48:52Z
+POST	https://www.tmdn.org/tmview/api/search/results?translate=true	200	body {...,"criteria":"C","basicSearch":"hand back"} -> 278 results (page 1 of 3 reviewed)	2026-12-15T06:48:53Z
+POST	https://www.tmdn.org/tmview/api/search/results?translate=true	200	body {...,"criteria":"F","basicSearch":"handback"} -> 71 results	2026-12-15T06:48:55Z
+GET	https://www.tmdn.org/tmview/api/trademark/detail/{ST13}?translate=false (4 HANDBACK records)	403	{"error":"Forbidden"} - goods/services text NOT retrieved	2026-12-15T06:49Z
+POST	https://euipo.europa.eu/copla/ctmsearch/json	200	form criterion_1=MarkVerbalElementText term_1=handback condition_1=CONTAINS -> total 0	2026-12-15T06:50:50Z
+POST	https://euipo.europa.eu/copla/ctmsearch/json	200	same, term_1=hardback (control) -> total 1 (000461384 HARDBACK, expired)	2026-12-15T06:51Z
+POST	https://euipo.europa.eu/copla/ctmsearch/json	200	same, term_1="hand back" -> total 0	2026-12-15T06:51Z
+GET	https://branddb.wipo.int/en/quicksearch	200	ALTCHA captcha challenge page; not bypassed	2026-12-15T06:51Z
+GET	https://api.branddb.wipo.int/search?...	000	blocked by session network proxy (403 connect_rejected)	2026-12-15T06:51Z
+GET	https://register.dpma.de/DPMAregister/marke/basis	200	search form loaded	2026-12-15T06:51Z
+POST	https://register.dpma.de/DPMAregister/marke/basis.kopf.form	200	marke=handback (DE+EM+IR ticked) -> redirected to /DPMAregister/uebersicht, no result list (search not completed)	2026-12-15T06:51:33Z
+GET	https://trademarks.ipo.gov.uk/ipo-tmtext	403	UKIPO search page refused	2026-12-15T06:46Z
+POST	https://www.tmdn.org/tmview/api/search/results?translate=true	200	criteria C: roomback -> 0; placeback -> 0; asitwas -> 1 (US class 16); "as it was" -> 10424 (page 1 scanned)	2026-12-15T06:52:52Z..06:52:58Z
+## RDAP
+GET	https://rdap.verisign.com/com/v1/domain/handback.com	200	registered	2026-12-15T06:46:10Z
+GET	https://pubapi.registry.google/rdap/domain/handback.app	200	registered	2026-12-15T06:46:10Z
+GET	https://rdap.denic.de/domain/handback.de	200	registered	2026-12-15T06:46:11Z
+GET	https://rdap.verisign.com/com/v1/domain/roomback.com	200	2026-12-15T06:53:04Z
+GET	https://pubapi.registry.google/rdap/domain/roomback.app	200	2026-12-15T06:53:04Z
+GET	https://rdap.denic.de/domain/roomback.de	404	2026-12-15T06:53:04Z
+GET	https://rdap.verisign.com/com/v1/domain/placeback.com	200	2026-12-15T06:53:05Z
+GET	https://pubapi.registry.google/rdap/domain/placeback.app	404	2026-12-15T06:53:05Z
+GET	https://rdap.denic.de/domain/placeback.de	404	2026-12-15T06:53:05Z
+GET	https://rdap.org/domain/handback.co	404	rdap.org answered 404 (inconclusive: may mean no RDAP bootstrap/lookup failure, not necessarily unregistered). Play listing com.radsoftinc.handback links https://handback.co/ and support@handback.co	2026-12-15T06:55:28Z

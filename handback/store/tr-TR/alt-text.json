@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Bir mahalle salonu için yerine koyma listesi; büyük bir 4 kaldı yazısı ve yere göre gruplanmış kalan eşyalar.",
+    "02": "Sarı numaralı işaretlerle bir salon fotoğrafı; katlanır sandalyeler iki farklı açıdan tek eşya olarak işaretlenmiş.",
+    "03": "Katlanır sandalyeler için eşya ekranı; 12’den 9’u yerinde, bir artı bir düğmesi ve bir hepsi yerinde düğmesi.",
+    "04": "Salonun önce ve sonra fotoğrafları, sürüklenebilir bir kaydırma çizgisiyle karşılaştırılıyor.",
+    "05": "Nedeniyle birlikte eksik olarak işaretlenmiş bir yön tabelası, yerine konan eşyalardan ayrı tutuluyor.",
+    "06": "Yazdırılabilir kontrol listesi, metin özeti ve yardımcı için iş dosyası içeren teslim ekranı."
+  },
+  "tablet": {
+    "01": "Bir tarafta yerine koyma listesi, diğer tarafta seçili eşyanın fotoğrafı olan tablet düzeni.",
+    "02": "Bir önce fotoğrafını ve bir sonra fotoğrafını yan yana gösteren tablet.",
+    "03": "Her yerin genel görünümü; kalanlar için numaralı pullar ve bitenler için bir tepsi.",
+    "04": "Kontrol listesi, özet ve gizlilik seçenekleri içeren tablet teslim ekranı."
+  },
+  "feature": "Kesikli çizgili yerine dönen sarı numaralı işaret, yanında Her şey yerli yerine sözleri.",
+  "icon": "Koyu arka plan üzerinde, kesikli bir dairenin yanında 1 numaralı sarı yuvarlak işaret."
+}

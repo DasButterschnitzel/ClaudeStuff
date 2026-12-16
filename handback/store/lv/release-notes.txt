@@ -1,0 +1,1 @@
+Pirmā versija: atzīmējiet fotoattēlos, kur kam jāatrodas, novietojiet lietas atpakaļ ar tūlītēju skaitīšanu, salīdziniet pirms un pēc un nododiet kontrolsarakstu. Darbojas pilnībā bezsaistē.

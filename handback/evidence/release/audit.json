@@ -1,0 +1,273 @@
+{
+  "mode": "all",
+  "results": [
+    {
+      "check": "No network permission in merged manifest (qa APK = release config + test key)",
+      "status": "PASS",
+      "evidence": {
+        "permissions": [
+          "dev.tmp.placeback.qa.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ]
+      }
+    },
+    {
+      "check": "No dangerous runtime permission",
+      "status": "PASS",
+      "evidence": {
+        "dangerous": []
+      }
+    },
+    {
+      "check": "No network permission in release bundle manifest (bundletool dump manifest)",
+      "status": "PASS",
+      "evidence": {
+        "uses-permission": [
+          "dev.tmp.placeback.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ]
+      }
+    },
+    {
+      "check": "targetSdk >= 36",
+      "status": "PASS",
+      "evidence": {
+        "targetSdkVersion": 36
+      }
+    },
+    {
+      "check": "No orientation lock",
+      "status": "PASS",
+      "evidence": {
+        "manifest_has_screenOrientation": false
+      }
+    },
+    {
+      "check": "Predictive back enabled",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "check": "Locale config present",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "check": "No HTTP client, ads, Firebase, billing or licensing classes in dex",
+      "status": "PASS",
+      "evidence": {
+        "found": [],
+        "note": "java.net.URL may still be referenced by the platform WebView loader; no HttpURLConnection use was found."
+      }
+    },
+    {
+      "check": "16KB ELF LOAD alignment (aab, 64-bit ABIs)",
+      "status": "PASS",
+      "evidence": {
+        "libraries": 12,
+        "misaligned": {}
+      }
+    },
+    {
+      "check": "16KB ELF LOAD alignment (qa-apk, 64-bit ABIs)",
+      "status": "PASS",
+      "evidence": {
+        "libraries": 12,
+        "misaligned": {}
+      }
+    },
+    {
+      "check": "16KB zip alignment of uncompressed .so (qa APK, zipalign -c -P 16)",
+      "status": "PASS",
+      "evidence": {
+        "zipalign_exit": 0,
+        "so_entries": [
+          " 1818624 lib/arm64-v8a/libandroidx.graphics.path.so (OK)",
+          " 1835008 lib/arm64-v8a/libdatastore_shared_counter.so (OK)",
+          " 1851392 lib/arm64-v8a/libtensorflowlite_jni.so (OK)",
+          " 6340608 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)",
+          " 6356992 lib/armeabi-v7a/libdatastore_shared_counter.so (OK)",
+          " 6373376 lib/armeabi-v7a/libtensorflowlite_jni.so (OK)",
+          " 9027584 lib/x86/libandroidx.graphics.path.so (OK)",
+          " 9043968 lib/x86/libdatastore_shared_counter.so (OK)",
+          " 9060352 lib/x86/libtensorflowlite_jni.so (OK)",
+          "15663104 lib/x86_64/libandroidx.graphics.path.so (OK)",
+          "15679488 lib/x86_64/libdatastore_shared_counter.so (OK)",
+          "15695872 lib/x86_64/libtensorflowlite_jni.so (OK)"
+        ]
+      }
+    },
+    {
+      "check": "qa APK: only allow-listed assets, no audio/video/project media",
+      "status": "PASS",
+      "evidence": {
+        "assets": [
+          "assets/dexopt/baseline.prof",
+          "assets/dexopt/baseline.profm",
+          "assets/example/hall-entrance.jpg",
+          "assets/example/hall-stage-after.jpg",
+          "assets/example/hall-stage-dusk.jpg",
+          "assets/example/hall-stage.jpg",
+          "assets/example/objects.json",
+          "assets/licenses.txt",
+          "assets/models/coco_labels.txt",
+          "assets/models/efficientdet_lite2.tflite",
+          "assets/web3d/index.html",
+          "assets/web3d/overview.css",
+          "assets/web3d/overview.js"
+        ],
+        "unexpected": [],
+        "media": []
+      }
+    },
+    {
+      "check": "release AAB: only allow-listed assets, no audio/video/project media",
+      "status": "PASS",
+      "evidence": {
+        "assets": [
+          "assets/example/hall-entrance.jpg",
+          "assets/example/hall-stage-after.jpg",
+          "assets/example/hall-stage-dusk.jpg",
+          "assets/example/hall-stage.jpg",
+          "assets/example/objects.json",
+          "assets/licenses.txt",
+          "assets/models/coco_labels.txt",
+          "assets/models/efficientdet_lite2.tflite",
+          "assets/web3d/index.html",
+          "assets/web3d/overview.css",
+          "assets/web3d/overview.js"
+        ],
+        "unexpected": [],
+        "media": []
+      }
+    },
+    {
+      "check": "Release bundle is unsigned (no upload identity available)",
+      "status": "PASS",
+      "evidence": {
+        "signature_files": [],
+        "signing_gate": "BLOCKED: no verified upload key in approved secret storage"
+      }
+    },
+    {
+      "check": "QA APK verifies with the local Android debug test key",
+      "status": "PASS",
+      "evidence": {
+        "apksigner": [
+          "Signer #1 certificate DN: C=US, O=Android, CN=Android Debug",
+          "Signer #1 certificate SHA-256 digest: ff4c920ddbbcd97401a78d15c3c1e16de8096dfaefbeddd9e72c177fe2a8ca83",
+          "Signer #1 certificate SHA-1 digest: 00779c685ef9cdff7f5ccb09b25f44bef8ac6c1f"
+        ]
+      }
+    },
+    {
+      "check": "No secrets or signed URLs in tracked/untracked files",
+      "status": "PASS",
+      "evidence": {
+        "files": []
+      }
+    },
+    {
+      "check": "No personal e-mail addresses in the tree",
+      "status": "PASS",
+      "evidence": {
+        "files": []
+      }
+    },
+    {
+      "check": "No keystores in the tree",
+      "status": "PASS",
+      "evidence": {
+        "files": []
+      }
+    },
+    {
+      "check": "No licensed or raw audio/video committed (store/*/promo.mp4 and review cuts are git-ignored)",
+      "status": "PASS",
+      "evidence": {
+        "media_files_visible_to_git": []
+      }
+    },
+    {
+      "check": "Runtime dependency inventory: AndroidX, Kotlin, Okio (via DataStore), LiteRT (on-device detector) and annotation libraries only",
+      "status": "PASS",
+      "evidence": {
+        "count": 141,
+        "groups": [
+          "androidx.activity",
+          "androidx.annotation",
+          "androidx.appcompat",
+          "androidx.arch.core",
+          "androidx.autofill",
+          "androidx.collection",
+          "androidx.compose",
+          "androidx.compose.animation",
+          "androidx.compose.foundation",
+          "androidx.compose.material",
+          "androidx.compose.material3",
+          "androidx.compose.runtime",
+          "androidx.compose.ui",
+          "androidx.concurrent",
+          "androidx.core",
+          "androidx.cursoradapter",
+          "androidx.customview",
+          "androidx.datastore",
+          "androidx.documentfile",
+          "androidx.drawerlayout",
+          "androidx.dynamicanimation",
+          "androidx.emoji2",
+          "androidx.exifinterface",
+          "androidx.fragment",
+          "androidx.graphics",
+          "androidx.interpolator",
+          "androidx.legacy",
+          "androidx.lifecycle",
+          "androidx.loader",
+          "androidx.localbroadcastmanager",
+          "androidx.navigationevent",
+          "androidx.print",
+          "androidx.profileinstaller",
+          "androidx.resourceinspection",
+          "androidx.savedstate",
+          "androidx.startup",
+          "androidx.tracing",
+          "androidx.transition",
+          "androidx.vectordrawable",
+          "androidx.versionedparcelable",
+          "androidx.viewpager",
+          "androidx.webkit",
+          "androidx.window",
+          "com.google.ai.edge.litert",
+          "com.google.guava",
+          "com.squareup.okio",
+          "org.jetbrains",
+          "org.jetbrains.kotlin",
+          "org.jetbrains.kotlinx",
+          "org.jspecify"
+        ],
+        "unexpected": [],
+        "file": "evidence/release/dependencies.txt"
+      }
+    },
+    {
+      "check": "Artifacts present with checksums",
+      "status": "PASS",
+      "evidence": {
+        "handback-debug.apk": {
+          "bytes": 45923287,
+          "sha256": "56cdf5a81fe6ea055079b24f4994ad8a575b56f3067fa678232e7bd665da2075"
+        },
+        "handback-from-bundle-TEST-SIGNED.apks": {
+          "bytes": 48811003,
+          "sha256": "a8dc2ef179b7942045beb3dcbaa0194d5b6cf4aee24d7ccfe75936a421d1f1bb"
+        },
+        "handback-qa-TEST-SIGNED.apk": {
+          "bytes": 33402766,
+          "sha256": "6bf9cf0bdde7c49057b1ef3772884d1316ffc2056971f3036fb6309c9c3b72be"
+        },
+        "handback-release-UNSIGNED.aab": {
+          "bytes": 21415042,
+          "sha256": "9504b33cda3a4f221431be297e83038eb3c614a69a212d15d0f3b90cf51019b3"
+        }
+      }
+    }
+  ]
+}

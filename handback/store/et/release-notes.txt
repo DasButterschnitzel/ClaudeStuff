@@ -1,0 +1,1 @@
+Esimene versioon: märgi fotodele, kuhu asjad kuuluvad, pane need tagasi jooksva loendusega, võrdle enne ja pärast ning anna üle kontrollnimekiri. Töötab täielikult võrguühenduseta.

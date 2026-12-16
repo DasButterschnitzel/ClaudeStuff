@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Seznam za vrnitev za večnamensko dvorano z veliko številko 4 in preostalimi predmeti, razvrščenimi po mestih.",
+    "02": "Fotografija dvorane z rumenimi oštevilčenimi oznakami; zložljivi stoli so označeni iz dveh različnih pogledov kot en predmet.",
+    "03": "Zaslon predmeta za zložljive stole: 9 od 12 vrnjenih, z gumbom plus ena in gumbom vse vrnjeno.",
+    "04": "Fotografiji dvorane pred in po, primerjani s premično ločilno črto.",
+    "05": "Smerokaz, označen kot manjkajoč, z razlogom, ločen od vrnjenih predmetov.",
+    "06": "Zaslon predaje z natisljivim kontrolnim seznamom, besedilnim povzetkom in datoteko projekta za pomočnika."
+  },
+  "tablet": {
+    "01": "Postavitev na tablici s seznamom za vrnitev na eni strani in fotografijo izbranega predmeta na drugi.",
+    "02": "Tablica, ki prikazuje fotografijo pred in fotografijo po drugo ob drugi.",
+    "03": "Pregled vseh mest z oštevilčenimi žetoni za tisto, kar ostaja, in pladnjem za opravljeno.",
+    "04": "Zaslon predaje na tablici s kontrolnim seznamom, povzetkom in možnostmi zasebnosti."
+  },
+  "feature": "Rumena oštevilčena oznaka se vrača na svoje črtkano mesto ob besedilu Vse nazaj na mesto.",
+  "icon": "Rumena okrogla oznaka s številko 1 ob črtkanem krogu na temnem ozadju."
+}

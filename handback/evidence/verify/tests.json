@@ -1,0 +1,91 @@
+{
+  "kind": "JVM unit + Robolectric (not on-device)",
+  "suites": [
+    {
+      "suite": "dev.tmp.handback.AssistTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 5.294
+    },
+    {
+      "suite": "dev.tmp.handback.CountTextTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.021
+    },
+    {
+      "suite": "dev.tmp.handback.NavLabelTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 5.081
+    },
+    {
+      "suite": "dev.tmp.handback.VerticalSliceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 1.834
+    },
+    {
+      "suite": "dev.tmp.handback.domain.ArchiveTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.149
+    },
+    {
+      "suite": "dev.tmp.handback.domain.BridgeAndPropertyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.181
+    },
+    {
+      "suite": "dev.tmp.handback.domain.DetectTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 4.616
+    },
+    {
+      "suite": "dev.tmp.handback.domain.GeometryTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.021
+    },
+    {
+      "suite": "dev.tmp.handback.domain.JobHAcceptanceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.013
+    },
+    {
+      "suite": "dev.tmp.handback.domain.PrivacyExportTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.592
+    }
+  ],
+  "total": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

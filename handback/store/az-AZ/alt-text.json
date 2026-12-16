@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "İcma zalı üçün «Hər şeyi yerinə qoy» siyahısı: böyük 4 rəqəmi və «qalıb» sözü, qalan əşyalar yerlərə görə qruplaşdırılıb.",
+    "02": "Sarı nömrəli işarələrlə zalın fotosu; qatlanan stullar iki fərqli rakursdan bir əşya kimi qeyd edilib.",
+    "03": "Qatlanan stullar ekranı: 12-dən 9-u qaytarılıb, «+1» və «Hamısı yerindədir» düymələri ilə.",
+    "04": "Zalın əvvəl və sonra fotoları sürüşdürülən sürgü ilə müqayisə edilir.",
+    "05": "İstiqamət lövhəsi səbəbi ilə tapılmadı kimi qeyd edilib, qaytarılmış əşyalardan ayrıca.",
+    "06": "Təhvil ekranı: çap üçün siyahı, mətn xülasəsi və köməkçi üçün layihə faylı."
+  },
+  "tablet": {
+    "01": "Planşet görünüşü: bir tərəfdə «Hər şeyi yerinə qoy» siyahısı, digər tərəfdə seçilmiş əşyanın fotosu.",
+    "02": "Planşet: əvvəl və sonra fotoları yan-yana.",
+    "03": "Hər yerin ümumi görünüşü: qalanlar üçün nömrəli fişkalar və hazır olanlar üçün zolaq.",
+    "04": "Planşetdə təhvil ekranı: siyahı, xülasə və məxfilik seçimləri ilə."
+  },
+  "feature": "Sarı nömrəli işarə «Hər şeyi yerinə qoy» sözlərinin yanında qırıq xətlə göstərilmiş yerinə qayıdır.",
+  "icon": "Tünd fonda qırıq xətli dairənin yanında 1 rəqəmli sarı dairəvi işarə."
+}

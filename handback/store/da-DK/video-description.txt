@@ -1,0 +1,1 @@
+24 sekunder med Placeback, en offline Android-app til at få et lånt lokale på plads igen. Markér på dine egne billeder, hvor tingene hører til, tæl dem tilbage med +1, hold manglende genstande synlige med en begrundelse, sammenlign før og efter, og overdrag en tjekliste. Alle skærmbilleder er optaget i appen med et opdigtet eksempelrum. Ingen konto, ingen reklamer, ingen sporing.

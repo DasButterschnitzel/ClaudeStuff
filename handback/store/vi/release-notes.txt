@@ -1,0 +1,1 @@
+Phiên bản đầu tiên: đánh dấu chỗ của từng món đồ trên ảnh, trả đồ về chỗ với số đếm cập nhật trực tiếp, so sánh trước và sau, và bàn giao danh sách kiểm tra. Hoạt động hoàn toàn ngoại tuyến.

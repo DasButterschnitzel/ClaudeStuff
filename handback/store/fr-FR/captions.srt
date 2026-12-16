@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 à remettre en place
+
+2
+00:00:03,000 --> 00:00:09,000
+Trois chaises en place. Ce qui est fait passe dans le plateau.
+
+3
+00:00:09,000 --> 00:00:16,000
+Dernière tâche faite. Le panneau manquant est retrouvé.
+
+4
+00:00:16,000 --> 00:00:22,000
+Avant et après, alignés. Prêt à transmettre.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Tout remettre en place.

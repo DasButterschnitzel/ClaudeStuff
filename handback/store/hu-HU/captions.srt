@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Még 4 visszapakolandó
+
+2
+00:00:03,000 --> 00:00:09,000
+Három szék visszakerült. A kész tárgyak a tálcára kerülnek.
+
+3
+00:00:09,000 --> 00:00:16,000
+Az utolsó teendő kész. A hiányzó tábla előkerült.
+
+4
+00:00:16,000 --> 00:00:22,000
+Előtte és utána, összeillesztve. Átadásra kész.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Mindent vissza a helyére.

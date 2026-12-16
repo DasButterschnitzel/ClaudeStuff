@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Terugsitlys vir ’n gemeenskapsaal met ’n groot getal 4 oor en die oorblywende items volgens plek gegroepeer.",
+    "02": "Foto van ’n saal met geel genommerde merkers; die voustoele is vanuit twee verskillende aansigte as een item gemerk.",
+    "03": "Itemskerm vir voustoele wat 9 van 12 terug wys, met ’n plus-een-knoppie en ’n alles-terug-knoppie.",
+    "04": "Voor- en ná-foto’s van die saal, vergelyk met ’n veelyn wat jy kan sleep.",
+    "05": "’n Rigtingbord wat as vermis gemerk is, met die rede, apart gehou van die teruggesitte items.",
+    "06": "Oorhandigingskerm met ’n drukbare kontrolelys, ’n teksopsomming en ’n opdraglêer vir ’n helper."
+  },
+  "tablet": {
+    "01": "Tabletuitleg met die terugsitlys aan die een kant en die foto van die gekose item aan die ander kant.",
+    "02": "Tablet wat ’n voor-foto en ’n ná-foto langs mekaar wys.",
+    "03": "Oorsig van elke plek met genommerde speelstukke vir wat oor is en ’n bak vir wat klaar is.",
+    "04": "Oorhandigingskerm op ’n tablet met kontrolelys, opsomming en privaatheidsopsies."
+  },
+  "feature": "Geel genommerde merker wat na sy gestippelde plek terugkeer, langs die woorde Sit dinge terug.",
+  "icon": "Geel ronde merker met die nommer 1 langs ’n gestippelde sirkel op ’n donker agtergrond."
+}

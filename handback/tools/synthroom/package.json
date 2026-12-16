@@ -1,0 +1,16 @@
+{
+  "name": "handback-synthroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic procedural renders of a synthetic empty event hall for the Handback example job.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

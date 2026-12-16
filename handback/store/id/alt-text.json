@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Daftar pengembalian untuk balai warga dengan angka besar 4 tersisa dan barang lainnya dikelompokkan per tempat.",
+    "02": "Foto aula dengan penanda kuning bernomor; kursi lipat ditandai dari dua sudut berbeda sebagai satu barang.",
+    "03": "Layar barang untuk kursi lipat yang menunjukkan 9 dari 12 kembali, dengan tombol tambah satu dan tombol semua kembali.",
+    "04": "Foto sebelum dan sesudah aula yang dibandingkan dengan garis geser yang bisa diseret.",
+    "05": "Papan petunjuk arah yang ditandai tidak ditemukan beserta alasannya, terpisah dari barang yang sudah dikembalikan.",
+    "06": "Layar serah terima dengan daftar periksa siap cetak, ringkasan teks, dan file kegiatan untuk rekan yang membantu."
+  },
+  "tablet": {
+    "01": "Tata letak tablet dengan daftar pengembalian di satu sisi dan foto barang yang dipilih di sisi lain.",
+    "02": "Tablet yang menampilkan foto sebelum dan foto sesudah secara berdampingan.",
+    "03": "Ringkasan setiap tempat dengan token bernomor untuk yang tersisa dan baki untuk yang sudah selesai.",
+    "04": "Layar serah terima di tablet dengan daftar periksa, ringkasan, dan opsi privasi."
+  },
+  "feature": "Penanda kuning bernomor kembali ke tempatnya yang bergaris putus-putus, di samping tulisan Kembalikan ke tempatnya.",
+  "icon": "Penanda bulat kuning dengan angka 1 di samping lingkaran putus-putus pada latar gelap."
+}

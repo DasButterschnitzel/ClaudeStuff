@@ -1,0 +1,18 @@
+{
+  "phone": {
+    "01": "Zurückräumen-Liste für einen Gemeindesaal mit einer großen 4 übrig und den restlichen Gegenständen nach Ort gruppiert.",
+    "02": "Foto eines Saals mit gelben, nummerierten Markierungen; die Klappstühle sind aus zwei Ansichten als ein Gegenstand markiert.",
+    "03": "Gegenstandsansicht für Klappstühle mit 9 von 12 zurück, einer Plus-eins-Schaltfläche und einer Alles-zurück-Schaltfläche.",
+    "04": "Vorher- und Nachher-Foto des Saals, verglichen mit einer verschiebbaren Wischlinie.",
+    "05": "Ein Wegweiser als fehlend markiert, mit Grund, getrennt von den zurückgeräumten Gegenständen.",
+    "06": "Übergabe-Ansicht mit druckbarer Checkliste, Textzusammenfassung und Auftragsdatei für Helfer."
+  },
+  "tablet": {
+    "01": "Tablet-Ansicht mit der Zurückräumen-Liste auf der einen Seite und dem Foto des gewählten Gegenstands auf der anderen.",
+    "02": "Tablet mit Vorher-Foto und Nachher-Foto nebeneinander.",
+    "03": "Übersicht über jeden Ort mit nummerierten Spielsteinen für das, was übrig ist, und einer Ablage für Erledigtes.",
+    "04": "Tablet-Übergabeansicht mit Checkliste, Zusammenfassung und Datenschutzoptionen."
+  },
+  "feature": "Gelbe, nummerierte Markierung, die an ihren gestrichelten Platz zurückkehrt, neben den Worten Alles zurück an seinen Platz.",
+  "icon": "Gelbe runde Markierung mit der Zahl 1 neben einem gestrichelten Kreis auf dunklem Hintergrund."
+}

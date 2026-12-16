@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="marker">#F4C84C</color>
+    <color name="ink">#172B30</color>
+    <color name="panel">#FBF7EE</color>
+    <color name="icon_background">#172B30</color>
+</resources>

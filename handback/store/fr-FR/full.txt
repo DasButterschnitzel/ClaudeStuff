@@ -1,0 +1,27 @@
+Vous avez emprunté une salle, une classe ou une location de vacances pour la journée ? Placeback vous aide à la laisser exactement comme vous l’avez trouvée.
+
+Avant de déplacer quoi que ce soit, prenez la pièce en photo. Appuyez sur les chaises, les panneaux, la table, puis indiquez combien il y en a et où ils doivent revenir. Ajoutez un deuxième angle et reliez les mêmes chaises au lieu de les compter deux fois.
+
+Au moment de ranger, ouvrez « Tout remettre en place ». La liste n’affiche que ce qui reste, pièce par pièce, avec un grand nombre. Appuyez sur +1 à chaque chaise remise, ou sur « Tout en place » pour une pile entière. Appuyez sur une ligne pour voir la photo agrandie au bon endroit.
+
+Un objet introuvable ? Marquez-le comme manquant avec une courte raison. Il reste visible jusqu’à ce que vous le retrouviez ou que vous clôturiez la mission avec des exceptions. Rien n’est jamais compté comme remis tout seul : c’est vous qui décidez, et tout peut être annulé.
+
+CE QUE VOUS POUVEZ FAIRE
+• Repérer les objets sur vos propres photos, avec des repères numérotés et des quantités exactes
+• Noter les changements temporaires : où se trouve un objet en ce moment, dans quel carton il est
+• Ajouter des tâches sans photo, comme « Rendre la clé au propriétaire »
+• Comparer les photos avant et après côte à côte, par balayage ou en fondu
+• Transmettre une liste de contrôle en PDF imprimable, un résumé texte ou un fichier de mission à une personne qui vous aide
+• Masquer les visages ou les adresses avant de partager ; les données de localisation sont toujours supprimées
+• Enregistrer un lieu comme modèle pour la prochaine fois, avec des compteurs remis à zéro
+
+CONFIDENTIALITÉ DÈS LA CONCEPTION
+Placeback fonctionne hors ligne. L’application n’a pas d’autorisation d’accès à Internet, pas de compte, pas de publicité, pas de statistiques d’utilisation et pas de suivi. Les photos restent dans le stockage privé de l’application et rien ne quitte votre téléphone, sauf si vous le partagez vous-même.
+
+UN SEUL ACHAT
+Vous payez une fois. Pas d’abonnement, pas d’achats intégrés, pas de crédits.
+
+BON À SAVOIR
+La comparaison des photos aide votre œil ; ce n’est ni une vérification automatique ni une preuve de quoi que ce soit. Les fichiers de mission partagés sont des instantanés : les modifications faites sur deux téléphones ne se synchronisent pas.
+
+Conçu pour les téléphones et les tablettes, en mode clair et sombre, avec grands caractères et lecteurs d’écran.

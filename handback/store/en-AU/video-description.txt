@@ -1,0 +1,1 @@
+A 24-second look at Placeback, an offline Android app for putting a borrowed space back in order. Mark where things belong on your own photos, count them back with +1, keep missing items visible with a reason, compare before and after, and hand over a checklist. All screens are recorded from the app with a synthetic example room. No account, no ads, no tracking.

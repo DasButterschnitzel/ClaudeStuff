@@ -1,0 +1,27 @@
+Bir salonu, sınıfı veya tatil dairesini bir günlüğüne ödünç mü aldınız? Placeback, orayı tam olarak bulduğunuz gibi bırakmanıza yardımcı olur.
+
+Bir şeyi yerinden oynatmadan önce odanın fotoğrafını çekin. Sandalyelere, tabelalara ve masaya dokunun; kaç tane olduklarını ve nereye döneceklerini belirtin. İkinci bir açı ekleyin ve aynı sandalyeleri iki kez saymak yerine bağlayın.
+
+Toplama zamanı geldiğinde “Her şeyi yerine koy”u açın. Liste oda oda yalnızca hâlâ kalanları, tek bir büyük sayıyla gösterir. Sandalyeler yerine döndükçe +1’e, bütün bir yığın için “Hepsi yerinde”ye dokunun. Herhangi bir satıra dokunduğunuzda fotoğraf doğru noktaya yakınlaştırılmış olarak açılır.
+
+Bir şey bulunamıyor mu? Kısa bir nedenle eksik olarak işaretleyin. Siz onu bulana veya işi istisnalarla kapatana kadar görünür kalır. Hiçbir şey kendiliğinden yerine konmuş sayılmaz: Karar sizindir ve her şey geri alınabilir.
+
+NELER YAPABİLİRSİNİZ
+• Kendi fotoğraflarınızda eşyaları numaralı işaretler ve tam sayılarla işaretleyin
+• Geçici değişiklikleri not edin: Bir şey şu an nerede, hangi kutuda
+• “Anahtarı mekân sahibine teslim et” gibi fotoğrafsız görevler ekleyin
+• Önce ve sonra fotoğraflarını yan yana, kaydırarak veya geçişle karşılaştırın
+• Yazdırılabilir bir PDF kontrol listesi, bir metin özeti veya yardımcı için bir iş dosyası teslim edin
+• Paylaşmadan önce yüzleri veya adresleri karartın; konum verileri her zaman kaldırılır
+• Bir mekânı bir sonraki sefer için sıfır sayımlarla şablon olarak kaydedin
+
+TASARIMDAN GİZLİ
+Placeback çevrimdışı çalışır. İnternet izni, hesabı, reklamı, analizi ve izlemesi yoktur. Fotoğraflar uygulamanın özel depolama alanında kalır ve siz kendiniz paylaşmadıkça hiçbir şey telefonunuzdan çıkmaz.
+
+TEK SEFERLİK SATIN ALMA
+Bir kez ödeyin. Abonelik yok, uygulama içi satın alma yok, kredi yok.
+
+BİLMENİZDE FAYDA VAR
+Fotoğrafları karşılaştırmak gözlerinize yardımcı olur; otomatik bir kontrol veya herhangi bir şeyin kanıtı değildir. Paylaşılan iş dosyaları anlık kopyalardır: İki telefondaki değişiklikler eşitlenmez.
+
+Telefonlar ve tabletler, açık ve koyu mod, büyük yazı ve ekran okuyucular için tasarlandı.

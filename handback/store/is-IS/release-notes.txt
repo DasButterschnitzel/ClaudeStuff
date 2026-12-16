@@ -1,0 +1,1 @@
+Fyrsta útgáfa: merktu á myndirnar hvar hlutirnir eiga heima, settu þá á sinn stað með lifandi talningu, berðu saman fyrir og eftir og afhentu gátlista. Virkar alveg án nettengingar.

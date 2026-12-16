@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Vēl 4 jānovieto atpakaļ
+
+2
+00:00:03,000 --> 00:00:09,000
+Trīs krēsli atpakaļ. Paveiktais pārvietojas uz paplāti.
+
+3
+00:00:09,000 --> 00:00:16,000
+Pēdējais uzdevums izpildīts. Trūkstošā zīme ir atrasta.
+
+4
+00:00:16,000 --> 00:00:22,000
+Pirms un pēc, salāgoti. Gatavs nodošanai.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Viss savās vietās.

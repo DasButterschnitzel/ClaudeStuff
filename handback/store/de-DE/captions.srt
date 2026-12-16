@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Noch 4 zurückzuräumen
+
+2
+00:00:03,000 --> 00:00:09,000
+Drei Stühle zurück. Erledigtes wandert in die Ablage.
+
+3
+00:00:09,000 --> 00:00:16,000
+Letzte Aufgabe erledigt. Der fehlende Wegweiser ist gefunden.
+
+4
+00:00:16,000 --> 00:00:22,000
+Vorher und nachher, ausgerichtet. Bereit zur Übergabe.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Alles zurück an seinen Platz.

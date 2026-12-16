@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 na vrátenie
+
+2
+00:00:03,000 --> 00:00:09,000
+Tri stoličky späť. Hotové položky idú do priehradky.
+
+3
+00:00:09,000 --> 00:00:16,000
+Posledná úloha hotová. Chýbajúca tabuľa sa našla.
+
+4
+00:00:16,000 --> 00:00:22,000
+Pred a po, zarovnané. Pripravené na odovzdanie.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Veci späť na miesto.

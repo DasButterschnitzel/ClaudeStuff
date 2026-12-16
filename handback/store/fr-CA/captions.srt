@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+4 à replacer
+
+2
+00:00:03,000 --> 00:00:09,000
+Trois chaises replacées. Ce qui est fait passe dans le plateau.
+
+3
+00:00:09,000 --> 00:00:16,000
+Dernière tâche faite. L’affiche manquante est retrouvée.
+
+4
+00:00:16,000 --> 00:00:22,000
+Avant et après, alignés. Prêt à transmettre.
+
+5
+00:00:22,000 --> 00:00:24,000
+Placeback. Tout replacer.
