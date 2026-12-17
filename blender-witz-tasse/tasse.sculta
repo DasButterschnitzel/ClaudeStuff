@@ -1,0 +1,40 @@
+# Produktfoto "Blender-Witz-Tasse", modelliert mit Sculta (Z-up, Meter)
+# Aufdruck: "ERST KAFFEE." / "DANN X AUF DEN" / "DEFAULT CUBE"
+# (X ist in Blender die Taste zum Loeschen, und der Default Cube ist das erste Opfer jeder Szene.)
+
+R = 0.042          # Aussenradius Tasse
+RI = 0.0378        # Innenradius
+TD = 0.0005        # Dicke des Aufdrucks (0,5 mm, wie ein dicker Siebdruck)
+RT = R + 0.0001    # Radius der Mittelebene des Aufdrucks (0,15 mm in der Wand verankert)
+TROT = -6          # Aufdruck leicht zur Kamera gedreht (Grad um Z)
+
+# Tassenkoerper als Drehprofil (r, z): Standring, Aussenwand, gerundeter Rand, Innenwand, Boden
+_body = revolve([(0, 0.0032), (0.031, 0.0032), (0.0335, 0.0), (0.0385, 0.0), (0.0405, 0.0012), (0.0416, 0.0035), (R, 0.008), (R, 0.0905), (0.0419, 0.0928), (0.0413, 0.0944), (0.0403, 0.0951), (0.0391, 0.0951), (0.0382, 0.0944), (RI, 0.0928), (RI, 0.013), (0.0368, 0.0095), (0.0345, 0.0078), (0.030, 0.0072), (0, 0.0072)], segs=128)
+
+# Henkel: elliptischer Bogen, leicht ovaler Querschnitt, Enden stecken in der Wand
+_handle = arc_tube(center=(0.0445, 0, 0.051), rx=0.024, rz=0.029, start=-100, end=100, r=0.0058, segs=64) | scale(1, 0.8, 1)
+
+# Henkelenden, die in den Innenraum ragen, wieder herausschneiden
+_cavity = cyl(0.0377, 0.075, segs=128, z0=0.0135)
+
+mug = _body | add(_handle) | cut(_cavity) | smooth(angle=40) | mat("glaze", color=(0.93, 0.92, 0.89), roughness=0.15)
+
+# Kaffee: Oberflaeche 12 mm unter dem Rand, Rand der Scheibe steckt in der Wand
+coffee = cyl(0.0379, 0.072, segs=128, z0=0.0105) | mat("coffee", color=(0.05, 0.025, 0.012), roughness=0.03)
+
+# Aufdruck: text3d liegt flach in XY (Hoehe y, Dicke z). bend(x) wickelt die Zeile auf den Radius RT,
+# rot(90,0,0) stellt sie aufrecht auf die Vorderseite (-Y), move hebt sie auf die Zeilenhoehe.
+# Bogenlaenge = Breite der Pixelschrift: ((n-1)*6 + r1 - 0.04) Zellen, Zelle = h/7
+# (n = Zeichen, r1 = rechteste gefuellte Spalte+1 des letzten Zeichens: 5 fuer Buchstaben, 3 fuer ".")
+# Der erste move zentriert die Bounding Box auf x=0, damit die Biegeachse genau auf der Tassenachse liegt.
+def line(txt, h, n, r1, zc) = text3d(txt, height=h, depth=TD) | move((5 - r1) / 2 * h / 7, 0, 0) | deform("bend", axis=x, angle=-((n - 1) * 6 + r1 - 0.04) * h / 7 / RT * 180 / pi, subdivs=24) | move(0, 0, RT - TD / 2) | rot(90, 0, 0) | move(0, 0, zc) | rot(0, 0, TROT)
+
+print_l1 = line("ERST KAFFEE.", 0.0075, 12, 3, 0.0585) | mat("print_orange", color=(0.93, 0.40, 0.05), roughness=0.3)
+print_l2 = line("DANN X AUF DEN", 0.0052, 14, 5, 0.0490) | mat("print_dark", color=(0.07, 0.07, 0.08), roughness=0.3)
+print_l3 = line("DEFAULT CUBE", 0.0052, 12, 5, 0.0412) | mat("print_dark", color=(0.07, 0.07, 0.08), roughness=0.3)
+
+# Der Default Cube hat ueberlebt und steht daneben (Blender-Grau, leicht gefast)
+cube = box(0.024, 0.024, 0.024, z0=0) | bevel(all, 0.0008, segs=3) | rot(0, 0, 28) | move(-0.088, -0.045, 0) | mat("default_cube", color=(0.8, 0.8, 0.8), roughness=0.5)
+
+# Tischplatte
+table = box(1.2, 0.9, 0.03, z0=-0.03) | move(0, 0.2, 0) | mat("wood", color=(0.45, 0.29, 0.17), roughness=0.4)
