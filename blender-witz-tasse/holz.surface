@@ -1,0 +1,6 @@
+warp = noise(rgb(x(pos) * 2, y(pos) * 18, z(pos) * 18)) * 22;
+ring = sin(y(pos) * 1100 + warp) * 0.5 + 0.5;
+pore = noise(rgb(x(pos) * 30, y(pos) * 1400, 0));
+t = 0.3 + ring * 0.35 + pore * 0.35;
+base = mix(rgb(0.13, 0.065, 0.03), rgb(0.36, 0.2, 0.1), t);
+rough = 0.55 - 0.2 * t;
