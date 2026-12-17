@@ -19,8 +19,8 @@ _cavity = cyl(0.0377, 0.075, segs=128, z0=0.0135)
 
 mug = _body | add(_handle) | cut(_cavity) | smooth(angle=40) | mat("glaze", color=(0.93, 0.92, 0.89), roughness=0.15)
 
-# Kaffee: Oberflaeche 12 mm unter dem Rand, Rand der Scheibe steckt in der Wand
-coffee = cyl(0.0379, 0.072, segs=128, z0=0.0105) | mat("coffee", color=(0.05, 0.025, 0.012), roughness=0.03)
+# Kaffee: Oberflaeche 7 mm unter dem Rand, Rand der Scheibe steckt in der Wand
+coffee = cyl(0.0379, 0.0775, segs=128, z0=0.0105) | mat("coffee", color=(0.05, 0.025, 0.012), roughness=0.03)
 
 # Aufdruck: text3d liegt flach in XY (Hoehe y, Dicke z). bend(x) wickelt die Zeile auf den Radius RT,
 # rot(90,0,0) stellt sie aufrecht auf die Vorderseite (-Y), move hebt sie auf die Zeilenhoehe.

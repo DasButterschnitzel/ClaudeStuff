@@ -29,9 +29,9 @@ for part in mug coffee print_l1 print_l2 print_l3 cube table; do
 done
 
 # 2) Jolteon: Path-Traced Produktfoto mit HDRI
-if [ "$MODE" = "final" ]; then RESX=2400; RESY=1600; SPP=512; else RESX=900; RESY=600; SPP=64; fi
-sed -e "s/RESX/$RESX/; s/RESY/$RESY/; s/SPP/$SPP/; s/ENVROT/${ENVROT:-200}/; s/KEYEV/${KEYEV:-1.5}/" szene.jolt > out/szene_render.jolt
+if [ "$MODE" = "final" ]; then RESX=2400; RESY=1600; SPP=384; else RESX=900; RESY=600; SPP=64; fi
+sed -e "s/RESX/$RESX/; s/RESY/$RESY/; s/SPP/$SPP/; s/ENVROT/${ENVROT:-290}/; s/KEYEV/${KEYEV:-0.8}/; s/EV,/${EV:--0.6},/" szene.jolt > out/szene_render.jolt
 cp holz.surface out/ 2>/dev/null || true
 sed -i 's#"out/#"#g; s#"hdri/#"../hdri/#' out/szene_render.jolt
-"$JOLTEON" eval out/szene_render.jolt --out "out/tasse_$MODE.png"
+"$JOLTEON" eval --no-strict out/szene_render.jolt --out "out/tasse_$MODE.png"
 echo "fertig: out/tasse_$MODE.png"
