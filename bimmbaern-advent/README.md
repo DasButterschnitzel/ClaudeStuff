@@ -27,7 +27,12 @@ node src/render.js --preview    # schnelle Vorschau nach out/preview
 Braucht Node mit Playwright/Chromium. Texte, Bären-Positionen und Kerzen stehen oben in
 `src/advent.html` (`WISH`, `LAYOUT`).
 
+Dazu `nikolaus` (Nikolaustag) und `weihnachten` („Frohes Fest“, Familienfoto mit zwölf Bären,
+eigene Szene in `src/weihnachten.html`): `node src/render.js weihnachten 9x16`
+
 ## Material
+
+- `assets/ganzkoerper/*.webp` – Ganzkörper-Bären fürs Weihnachtsmotiv, aufbereitet mit `src/figuren.py`
 
 - `assets/baer_*.png` – freigestellte Bärchen aus dem Drive-Ordner „Maskottchen“, mit einheitlicher Tuschekontur;
   die Narrenkappe des Elferrats-Bären ist auf die Wappenfarben umgefärbt (`src/cap_recolor.py`, `src/cutout.py`, `src/contour.py`)

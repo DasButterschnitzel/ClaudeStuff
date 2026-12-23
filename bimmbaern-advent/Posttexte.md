@@ -12,4 +12,7 @@ Wir wünschen euch einen gemütlichen 3. Advent! 🕯️🕯️🕯️
 **4. Advent – 20.12.2026**
 Wir wünschen euch einen frohen 4. Advent! 🕯️🕯️🕯️🕯️
 
+**Weihnachten – 24.12.2026**
+Wir wünschen euch allen ein frohes Fest! 🎄
+
 Hashtags: #Bimmbärn #TSCBimmbär #Dreieich #Advent
