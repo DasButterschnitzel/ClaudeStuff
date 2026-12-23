@@ -21,7 +21,7 @@ balls((-10,10),(-7.5,9),zb-(.85 if TALL else .32),.36,[cR,cY,cB,cW,cP,mat('bg',G
 def stand(n,px,py,hp,d=Dd-.3,flip=False,tilt=0,cut=1): bear(cam,n,cam.at(px,py,d),cam.size(hp,d),cut,FX[n],1,flip,tilt)
 FX=dict(prinz=.55,prinzessin=.5,lutz=.45,joerg=.6,elferrat=.4,garde=.52,weste=.47,ebbelwoi=.5,ballett=.3,showbaer=.5,showbaerin=.5,kasper=.45)
 top=dy-dh/2
-q=.95 if TALL else 1
+q=.79 if TALL else 1
 stand('garde',xs[0]+4,top+16,178*q); stand('weste',xs[2]-4,top+16,184*q); stand('kasper',xs[3]-10,top+14,214*q,tilt=6)
 fy=1352 if not TALL else 1868
 T_=(lambda a,b:a if TALL else b)
@@ -29,7 +29,7 @@ for n,px,py,hp,d,fl in ([('lutz',T_(80,92),fy-T_(178,150),430,13,True),('joerg',
     stand(n,px,py,hp*(1.12 if TALL else 1),d,fl,cut=(.72 if TALL else .80) if n[:5]=='prinz' else 1)
 bm_=mat('tb',(.02,.12,.75),.13)
 bm_=mat('board',(.012,.06,.42),.45,0,.1)
-if TALL: sign(cam,'Frohes',425,338,226,15.5,rot=5,wob=1.6,yaw=6); sign(cam,'Neues',640,498,226,15.1,rot=5,wob=1.6,yaw=6)
+if TALL: sign(cam,'Frohes',425,318,224,15.5,rot=5,wob=1.6,yaw=6); sign(cam,'Neues',640,474,224,15.1,rot=5,wob=1.6,yaw=6)
 else: sign(cam,'Frohes Neues',545,118,170,15.5,rot=4,wob=1.6,arc=4)
 by=1712 if TALL else 1262
 board(cam,585,by,7.0,810,112,2,bm_,.03); sign(cam,'von den Bimmbärn!',590,by-15,79,6.8,rot=2,gap=9,thick=.10,fat=.7)
