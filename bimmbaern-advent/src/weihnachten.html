@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bimmbärn Weihnachten</title>
+<style>
+  @font-face { font-family: "Berkshire"; src: url("../fonts/BerkshireSwash-Regular.ttf"); }
+  @font-face { font-family: "Yeseva"; src: url("../fonts/YesevaOne-Regular.ttf"); }
+  @font-face { font-family: "Cinzel"; src: url("../fonts/Cinzel.ttf"); font-weight: 400 900; }
+  @font-face { font-family: "PlayfairI"; src: url("../fonts/PlayfairItalic.ttf"); font-weight: 400 900; font-style: italic; }
+  html, body { margin: 0; background: #05081c; }
+  #stage { position: relative; overflow: hidden; width: 1080px; background: #080d2b; }
+  #stage > * { position: absolute; left: 0; top: 0; }
+  .fill { width: 100%; height: 100%; }
+  .bear { position: absolute; }
+  .bear img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+  .bear .lit { filter: drop-shadow(0 12px 12px rgba(70, 24, 0, .42)); }
+  .bear .shade { filter: brightness(0); opacity: .5; }
+  #logo { filter: drop-shadow(0 0 3px rgba(255, 236, 170, .95)) drop-shadow(0 0 20px rgba(255, 196, 90, .55)) drop-shadow(0 10px 10px rgba(0, 0, 0, .55)); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// Weihnachtsmotiv "Frohes Fest" – Familienfoto mit der ganzen Baerenbande (Hilfsfunktionen wie in advent.html)
+const FORMAT = new URLSearchParams(location.search).get('f') || '4x5';
+const TALL = FORMAT === '9x16', W = 1080, H = TALL ? 1920 : 1350, CX = W / 2;
+const INK = '#1e1412', WISH = 'euch allen ein';
+const stage = document.getElementById('stage'); stage.style.height = H + 'px';
+
+/* ---------- seeded random ---------- */
+function rngFactory(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = (rng, a, b) => a + (b - a) * rng();
+const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
+const f1 = v => Math.round(v * 100) / 100;
+const rad = d => d * Math.PI / 180;
+
+
+/* ---------- cast: ex/ey = Augenmitte relativ zur Bildgroesse ---------- */
+const FIG = {
+  prinz: [.59, .26], prinzessin: [.50, .20], lutz: [.455, .225], joerg: [.615, .205], elferrat: [.405, .25], garde: [.51, .295],
+  weste: [.42, .175], ebbelwoi: [.53, .17], ballett: [.43, .20], showbaer: [.60, .13], showbaerin: [.46, .18], nikolaus: [.55, .285],
+};
+/* [figur, x der Augen, y der Augen, Hoehe, gespiegelt] – Reihen von hinten nach vorn */
+const LAYOUT = {
+  '4x5': {
+    text: { ribbonY: 92, wishY: 206, bigY: 366, bigSize: 176 }, horizon: 800, glowY: 640, crest: { top: 1176, h: 160 },
+    rows: [
+      [['ebbelwoi', 190, 566, 440, 1], ['showbaer', 428, 540, 520], ['showbaerin', 640, 566, 480], ['nikolaus', 880, 580, 400]],
+      [['garde', 388, 738, 450], ['weste', 578, 726, 470], ['elferrat', 800, 742, 450], ['ballett', 142, 752, 440]],
+      [['lutz', 190, 930, 440, 1], ['joerg', 872, 926, 440, 1], ['prinzessin', 418, 912, 460], ['prinz', 650, 918, 480]],
+    ],
+  },
+  '9x16': {
+    text: { ribbonY: 256, wishY: 380, bigY: 556, bigSize: 186 }, horizon: 1076, glowY: 890, crest: { top: 1586, h: 190 },
+    rows: [
+      [['ebbelwoi', 190, 782, 500, 1], ['showbaer', 424, 746, 590], ['showbaerin', 646, 778, 540], ['nikolaus', 880, 796, 450]],
+      [['garde', 408, 992, 520], ['weste', 586, 976, 540], ['elferrat', 804, 996, 520], ['ballett', 142, 1012, 480]],
+      [['lutz', 196, 1236, 520, 1], ['joerg', 846, 1230, 520, 1], ['prinzessin', 410, 1212, 540], ['prinz', 640, 1222, 560]],
+    ],
+  },
+};
+const L = LAYOUT[FORMAT];
+/* ---------- helpers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function svgLayer(inner, extra = '') {
+  const d = document.createElement('div'); d.className = 'fill';
+  d.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;${extra}">${inner}</svg>`;
+  stage.appendChild(d); return d;
+}
+function divLayer(css) { const d = document.createElement('div'); d.className = 'fill'; d.style.cssText = css; stage.appendChild(d); return d; }
+function star4(x, y, r, fill, op = 1, rot = 0) {
+  const k = r * .17;
+  return `<path transform="translate(${f1(x)} ${f1(y)}) rotate(${rot})" d="M0 ${-r} Q${k} ${-k} ${r} 0 Q${k} ${k} 0 ${r} Q${-k} ${k} ${-r} 0 Q${-k} ${-k} 0 ${-r}Z" fill="${fill}" opacity="${op}"/>`;
+}
+function star5(x, y, r, rot = 0) {
+  let d = '';
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5 + rot, rr = i % 2 ? r * .46 : r; d += (i ? 'L' : 'M') + f1(x + Math.cos(a) * rr) + ' ' + f1(y + Math.sin(a) * rr); }
+  return d + 'Z';
+}
+const goldStar = (x, y, r, rot = 0) => `<path d="${star5(x, y, r, rot)}" fill="url(#gStar)" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/><path d="${star5(x - r * .12, y - r * .14, r * .34, rot)}" fill="#fff6c9" opacity=".75"/>`;
+
+/* shared paint servers (duplicated per svg layer through this string) */
+const DEFS = `
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff9d6"/><stop offset=".28" stop-color="#ffe682"/><stop offset=".52" stop-color="#ffc93c"/>
+    <stop offset=".55" stop-color="#e58d0c"/><stop offset=".80" stop-color="#f9b934"/><stop offset="1" stop-color="#b6600a"/>
+  </linearGradient>
+  <linearGradient id="goldFlat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#f1b63a"/></linearGradient>
+  <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffcf3f"/><stop offset=".51" stop-color="#f5ae1c"/><stop offset="1" stop-color="#d98a0c"/></linearGradient>
+  <radialGradient id="bRed" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#ff7a6e"/><stop offset=".40" stop-color="#e02a24"/><stop offset=".41" stop-color="#cc1f1e"/><stop offset=".78" stop-color="#b21517"/><stop offset=".79" stop-color="#8a0d12"/><stop offset="1" stop-color="#6f080e"/></radialGradient>
+  <radialGradient id="bGold" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#fff6b8"/><stop offset=".40" stop-color="#ffd44a"/><stop offset=".41" stop-color="#f9bc20"/><stop offset=".78" stop-color="#e79d10"/><stop offset=".79" stop-color="#b9650b"/><stop offset="1" stop-color="#9a4f06"/></radialGradient>
+  <radialGradient id="bBlue" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#8ea6ff"/><stop offset=".40" stop-color="#3556dc"/><stop offset=".41" stop-color="#2945cc"/><stop offset=".78" stop-color="#1d33a6"/><stop offset=".79" stop-color="#14237a"/><stop offset="1" stop-color="#0f1a60"/></radialGradient>
+  <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1f6ff"/><stop offset="1" stop-color="#bcd0f7"/></linearGradient>`;
+
+/* ---------- ornaments ---------- */
+const bauble = (x, y, r, g) => `<g><rect x="${f1(x - r * .2)}" y="${f1(y - r * 1.22)}" width="${f1(r * .4)}" height="${f1(r * .36)}" rx="2.5" fill="#f6c443" stroke="${INK}" stroke-width="3"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" stroke="${INK}" stroke-width="4.5"/>
+  <path d="M${f1(x - r * .78)} ${f1(y + r * .08)} Q${x} ${f1(y + r * .42)} ${f1(x + r * .78)} ${f1(y + r * .08)}" fill="none" stroke="#fff3c4" stroke-width="${f1(r * .09)}" opacity=".55" stroke-linecap="round"/>
+  <ellipse cx="${f1(x - r * .36)}" cy="${f1(y - r * .40)}" rx="${f1(r * .24)}" ry="${f1(r * .14)}" transform="rotate(-38 ${f1(x - r * .36)} ${f1(y - r * .40)})" fill="#fff" opacity=".92"/>
+  <circle cx="${f1(x + r * .42)}" cy="${f1(y + r * .46)}" r="${f1(r * .09)}" fill="#fff" opacity=".45"/></g>`;
+const berries = (x, y, r) => [[0, 0], [r * 1.55, r * .5], [r * .5, r * 1.55]].map(([dx, dy]) => `<circle cx="${f1(x + dx)}" cy="${f1(y + dy)}" r="${r}" fill="#dc2a25" stroke="${INK}" stroke-width="3"/><circle cx="${f1(x + dx - r * .3)}" cy="${f1(y + dy - r * .3)}" r="${f1(r * .27)}" fill="#fff" opacity=".9"/>`).join('');
+function orangeSlice(x, y, r, rot = 0) {
+  let s = `<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r}" fill="#e2701a" stroke="${INK}" stroke-width="4"/><circle r="${f1(r * .86)}" fill="#ffd27a"/>`;
+  for (let i = 0; i < 8; i++) { const a0 = rad(i * 45 + 5), a1 = rad(i * 45 + 40), rr = r * .78;
+    s += `<path d="M${f1(Math.cos((a0 + a1) / 2) * r * .13)} ${f1(Math.sin((a0 + a1) / 2) * r * .13)} L${f1(Math.cos(a0) * rr)} ${f1(Math.sin(a0) * rr)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(Math.cos(a1) * rr)} ${f1(Math.sin(a1) * rr)}Z" fill="${i % 2 ? '#f79a25' : '#f58a1a'}" stroke="#c2570f" stroke-width="1.6" stroke-linejoin="round"/>`; }
+  return s + `<path d="M${f1(-r * .62)} ${f1(-r * .42)} A${f1(r * .76)} ${f1(r * .76)} 0 0 1 ${f1(-r * .1)} ${f1(-r * .74)}" fill="none" stroke="#fff" stroke-width="${f1(r * .1)}" stroke-linecap="round" opacity=".7"/></g>`;
+}
+function pineCone(x, y, s = 1, rot = 0) {
+  let g = `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 -40 C24 -34 30 -6 22 16 C16 32 6 40 0 42 C-6 40 -16 32 -22 16 C-30 -6 -24 -34 0 -40Z" fill="#7b4a22" stroke="${INK}" stroke-width="${f1(4 / s)}" stroke-linejoin="round"/>`;
+  const rows = [[-26, 13], [-13, 20], [1, 22], [15, 19], [28, 12]];
+  rows.forEach(([yy, hw], ri) => { const n = ri % 2 ? 3 : 2; for (let i = 0; i < n; i++) { const cx = (i - (n - 1) / 2) * (hw * 2 / n); g += `<path d="M${f1(cx - hw / n)} ${yy - 5} Q${f1(cx)} ${yy + 11} ${f1(cx + hw / n)} ${yy - 5}" fill="#a9703a" stroke="#4a2a12" stroke-width="2.2" stroke-linejoin="round"/><path d="M${f1(cx - hw / n * .5)} ${yy - 3} Q${f1(cx)} ${yy + 3} ${f1(cx + hw / n * .5)} ${yy - 3}" fill="none" stroke="#e2b27a" stroke-width="1.6" opacity=".8"/>`; } });
+  return g + '</g>';
+}
+function snowBlob(x, y, w, seed) {
+  const rng = rngFactory(seed), n = Math.max(3, Math.round(w / 20)), id = 'sn' + seed; let c = [];
+  for (let i = 0; i < n; i++) { const t = i / (n - 1); c.push([x - w * .42 + w * .84 * t, y - Math.sin(t * Math.PI) * w * .07 + R(rng, -2, 2), w * (.09 + .10 * Math.sin(t * Math.PI)) * R(rng, .88, 1.12)]); }
+  const base = y + w * .05;
+  let s = `<clipPath id="${id}"><rect x="${f1(x - w)}" y="${f1(y - w)}" width="${f1(w * 2)}" height="${f1(w + w * .05)}"/></clipPath><g clip-path="url(#${id})">`;
+  s += c.map(([a, b, r]) => `<circle cx="${f1(a)}" cy="${f1(b)}" r="${f1(r + 2.6)}" fill="#3a55b0"/>`).join('');
+  s += c.map(([a, b, r]) => `<circle cx="${f1(a)}" cy="${f1(b)}" r="${f1(r)}" fill="url(#snowG)"/>`).join('') + '</g>';
+  s += `<path d="M${f1(x - w * .5)} ${f1(base)} L${f1(x + w * .5)} ${f1(base)}" stroke="#3a55b0" stroke-width="2.6" stroke-linecap="round"/>`;
+  return s + `<ellipse cx="${f1(x - w * .10)}" cy="${f1(y - w * .11)}" rx="${f1(w * .13)}" ry="${f1(w * .03)}" fill="#fff"/>`;
+}
+
+/* ================= FIR ================= */
+const GREEN_BACK = ['#0a2e20', '#0e3a28', '#11452f', '#0c3424'];
+const GREEN_MID = ['#145a39', '#1a6a42', '#1f7749', '#16603d'];
+const GREEN_FRONT = ['#1f7c4c', '#2a9058', '#35a163', '#238753', '#58ba76'];
+function twig(rng, x, y, ang, len, pal, scale = 1) {
+  let ink = '', fill = '';
+  const bend = R(rng, -.55, .55), step = 6.2 * scale, steps = Math.max(4, Math.floor(len / step));
+  let px = x, py = y; const stem = [`M${f1(px)} ${f1(py)}`];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, a = ang + bend * t * t;
+    px += Math.cos(a) * step; py -= Math.sin(a) * step; stem.push(`L${f1(px)} ${f1(py)}`);
+    const nl = (40 - 24 * t) * scale * R(rng, .78, 1.18), spread = 1.02 - .42 * t;
+    for (const side of [-1, 1]) {
+      const na = a + side * spread * R(rng, .86, 1.12);
+      const tx = px + Math.cos(na) * nl, ty = py - Math.sin(na) * nl;
+      const wx = Math.cos(na + Math.PI / 2) * 2.4 * scale, wy = -Math.sin(na + Math.PI / 2) * 2.4 * scale;
+      const mx = (px + tx) / 2, my = (py + ty) / 2, c = side * 3.2 * scale;
+      const d = `M${f1(px - wx)} ${f1(py - wy)}Q${f1(mx - wx + c)} ${f1(my - wy)} ${f1(tx)} ${f1(ty)}Q${f1(mx + wx + c)} ${f1(my + wy)} ${f1(px + wx)} ${f1(py + wy)}Z`;
+      ink += d; fill += `<path d="${d}" fill="${pick(rng, pal)}"/>`;
+    }
+  }
+  return { ink, stem: stem.join(''), fill, tip: [px, py] };
+}
+function twigSet(list, pal, rng, inkW = 5.5) {
+  let ink = '', fills = '', stems = '';
+  for (const [x, y, a, len, sc] of list) { const t = twig(rng, x, y, a, len, pal, sc); ink += t.ink; fills += t.fill; stems += t.stem; }
+  return `<path d="${ink}" fill="${INK}" stroke="${INK}" stroke-width="${inkW}" stroke-linejoin="round"/>${fills}<path d="${stems}" fill="none" stroke="#3b2a1c" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>`;
+}
+function bed(seed, yBase, pal, opts = {}) {
+  const rng = rngFactory(seed), n = opts.n || 30, scale = opts.scale || 1, list = [];
+  for (let i = 0; i < n; i++) {
+    const x = -60 + (W + 120) * (i + R(rng, .15, .85)) / n;
+    const y = yBase + R(rng, -14, 30) + (opts.arch ? opts.arch * Math.sin(Math.PI * x / W) : 0);
+    let a = x < W / 2 ? R(rng, 112, 196) : R(rng, -16, 68);
+    if (opts.flat) a = x < W / 2 ? R(rng, 146, 204) : R(rng, -24, 34); else if (rng() < .24) a = R(rng, 62, 118);
+    list.push([x, y, rad(a), R(rng, 96, 168) * scale, scale]);
+  }
+  return twigSet(list, pal, rng, opts.inkW || 5.5);
+}
+function ringTwigs(seed, pal, n, rOff, lenA, lenB, scale, inkW) {
+  const rng = rngFactory(seed), list = [];
+  for (let i = 0; i < n; i++) {
+    const th = (i + R(rng, .1, .9)) / n * Math.PI * 2, rr = (RG.R + RG.r) / 2 + R(rng, -rOff, rOff);
+    const x = CX + Math.cos(th) * rr, y = RG.cy + Math.sin(th) * rr;
+    const dir = rng() < .78 ? 1 : -1;                    // mostly clockwise, some against the grain
+    const tang = Math.atan2(-Math.cos(th) * dir, -Math.sin(th) * dir) + R(rng, -.55, .55);   // tangent in (cos, -sin) convention
+    list.push([x, y, tang, R(rng, lenA, lenB) * scale, scale]);
+  }
+  return twigSet(list, pal, rng, inkW);
+}
+
+
+/* ================= FIR TREES ================= */
+const FROST = ['#ffffff', '#eaf2ff', '#d5e4ff', '#f6faff'];
+function firTree(seed, x, base, h, w, back) {
+  const rng = rngFactory(seed), tiers = Math.round(h / (back ? 40 : 34)), sc = back ? .62 : .78;
+  let out = `<path d="M${x - w * .05} ${base + 12} L${x - w * .03} ${base - h * .3} L${x + w * .03} ${base - h * .3} L${x + w * .05} ${base + 12}Z" fill="#4a2c16" stroke="${INK}" stroke-width="4"/>`;
+  out += `<path d="M${x} ${base - h * .97} L${x + w * .40} ${base - 14} L${x - w * .40} ${base - 14}Z" fill="#082519"/>`;
+  for (let i = 0; i < tiers; i++) {
+    const t = i / (tiers - 1), y = base - h * .07 - t * h * .90, half = (1 - t) * w * .5 + 8, list = [], frost = [];
+    const n = Math.max(2, Math.round(half / 15));
+    for (let k = 0; k <= n; k++) {
+      const u = k / n * 2 - 1, a = rad(-90 + u * 66 + R(rng, -7, 7)), len = (34 + half * .34 * Math.abs(u) + 12) * R(rng, .85, 1.15);
+      const sx = x + u * half * .62, sy = y - (1 - Math.abs(u)) * 5;
+      list.push([sx, sy, a, len, sc]);
+      if (rng() < (back ? .5 : .42)) frost.push([sx, sy - 7, a, len * .62, sc * .72]);
+    }
+    out += twigSet(list, back ? GREEN_BACK : (i % 2 ? GREEN_MID : GREEN_FRONT), rng, back ? 4 : 5) + twigSet(frost, FROST, rng, 0);
+  }
+  return out;
+}
+function treeDeco(seed, x, base, h, w) {
+  const rng = rngFactory(seed), cols = ['bRed', 'bGold', 'bBlue']; let out = '';
+  for (let i = 0; i < 13; i++) { const t = .08 + .76 * i / 12, half = (1 - t) * w * .40, u = ((i * .618) % 1) * 2 - 1; out += bauble(f1(x + u * half), f1(base - h * t), f1(R(rng, 11, 15)), cols[i % 3]); }
+  return out + goldStar(x, base - h - 6, 30, 0);
+}
+function gift(x, y, w, h, col, dark, rib, rot = 0) {
+  const b = w * .15;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round">
+    <rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="${col}"/><rect x="${w * .2}" y="${-h}" width="${w * .3}" height="${h}" fill="${dark}" stroke="none"/>
+    <rect x="${-b / 2}" y="${-h}" width="${b}" height="${h}" fill="${rib}"/><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="none"/>
+    <rect x="${-w / 2 - 6}" y="${-h - 4}" width="${w + 12}" height="${h * .24}" rx="4" fill="${col}"/><rect x="${-b / 2}" y="${-h - 4}" width="${b}" height="${h * .24}" fill="${rib}"/>
+    <path d="M0 ${-h - 4} C${-w * .16} ${-h - w * .34} ${-w * .44} ${-h - w * .26} ${-w * .30} ${-h - w * .07} Q${-w * .16} ${-h + 2} 0 ${-h - 4} C${w * .16} ${-h - w * .34} ${w * .44} ${-h - w * .26} ${w * .30} ${-h - w * .07} Q${w * .16} ${-h + 2} 0 ${-h - 4}Z" fill="${rib}"/>
+    <circle cx="0" cy="${-h - 6}" r="${w * .07}" fill="${rib}"/><path d="M${-w * .40} ${-h * .62} V${-h * .14}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/></g>`;
+}
+
+/* ================= BACKGROUND ================= */
+(function background() {
+  const gy = L.glowY / H * 100, hz = L.horizon;
+  divLayer(`background:radial-gradient(ellipse 100% ${TALL ? 58 : 74}% at 50% ${gy}%, #3454c6 0%, #1e3390 34%, #0f1b58 66%, #070b2c 100%)`);
+  const rays = divLayer(`background:repeating-conic-gradient(from 2deg at 50% ${gy}%, rgba(170,196,255,.13) 0deg 5deg, transparent 5deg 10deg)`);
+  rays.style.maskImage = `radial-gradient(circle 860px at 50% ${gy}%, #000 30%, rgba(0,0,0,.5) 62%, transparent 100%)`;
+  const ht = divLayer(`background:radial-gradient(circle, rgba(140,170,255,.30) 0 2.3px, transparent 2.9px) 0 0 / 15px 15px, radial-gradient(circle, rgba(140,170,255,.30) 0 2.3px, transparent 2.9px) 7.5px 7.5px / 15px 15px`);
+  ht.style.maskImage = 'radial-gradient(ellipse 72% 62% at 50% 50%, transparent 60%, rgba(0,0,0,.9) 100%)';
+  const rng = rngFactory(2412); let s = '';
+  for (let i = 0; i < 120; i++) s += `<circle cx="${f1(R(rng, 0, W))}" cy="${f1(R(rng, 0, hz))}" r="${f1(R(rng, 1.2, 4))}" fill="#fff" opacity="${f1(R(rng, .25, .8))}"/>`;
+  for (let i = 0; i < 16; i++) s += star4(i % 2 ? R(rng, 40, 150) : R(rng, 930, 1040), R(rng, TALL ? 150 : 40, TALL ? 620 : 420), R(rng, 6, 16), '#ffe9a6', R(rng, .5, 1));
+  svgLayer(s);
+  // golden halo behind the group
+  divLayer(`background:radial-gradient(ellipse 560px ${TALL ? 440 : 370}px at 50% ${gy}%, rgba(255,226,150,.95) 0%, rgba(255,196,96,.72) 42%, rgba(255,160,64,.28) 72%, transparent 100%)`);
+  // snowy hill
+  svgLayer(`<defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d8"/><stop offset=".22" stop-color="#e9f0ff"/><stop offset="1" stop-color="#9db8ee"/></linearGradient></defs>
+    <path d="M-20 ${hz + 34} Q${CX} ${hz - 46} ${W + 20} ${hz + 34} L${W + 20} ${H + 20} L-20 ${H + 20}Z" fill="url(#hill)" stroke="#35509f" stroke-width="4"/>`);
+  // two decorated trees framing the group
+  const th = TALL ? 620 : 450, tw = TALL ? 330 : 250, tb = hz + (TALL ? 110 : 80);
+  svgLayer(`<defs>${DEFS}</defs>` + [[TALL ? 34 : 30, 1], [TALL ? 1046 : 1050, 2]].map(([x, k]) => firTree(80 + k, x, tb, th, tw) + treeDeco(90 + k, x, tb, th, tw)).join(''), 'filter:drop-shadow(0 8px 10px rgba(10,16,60,.4))');
+})();
+
+/* ================= LETTERING ================= */
+(function header() {
+  const T = L.text;
+  let s = `<defs>${DEFS}
+    <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7383c"/><stop offset=".55" stop-color="#cb1f2a"/><stop offset=".56" stop-color="#b21825"/><stop offset="1" stop-color="#9d1220"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".16" stop-color="#fff" stop-opacity=".75"/><stop offset=".40" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>`;
+
+  // arched ribbon
+  const ry = T.ribbonY, hw = 372, sag = 34, bw = 70;
+  const arc = (dy = 0, inset = 0) => `M${CX - hw + inset} ${ry + sag + dy} Q${CX} ${ry - sag + dy} ${CX + hw - inset} ${ry + sag + dy}`;
+  for (const dir of [-1, 1]) {
+    const ex = CX + dir * hw, ey = ry + sag, rot = dir * 10.5;
+    s += `<g transform="translate(${ex} ${ey}) rotate(${rot})">
+      <path d="M${-dir * 40} ${-bw / 2 + 16} L${dir * 66} ${-bw / 2 + 16} L${dir * 40} 16 L${dir * 66} ${bw / 2 + 16} L${-dir * 40} ${bw / 2 + 16}Z" fill="#8f1220" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M${-dir * 40} ${bw / 2} L${-dir * 40} ${bw / 2 + 16} L${-dir * 4} ${bw / 2}Z" fill="#560912" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></g>`;
+  }
+  s += `<path d="${arc()}" fill="none" stroke="${INK}" stroke-width="${bw + 9}" stroke-linecap="butt"/>`;
+  s += `<path d="${arc()}" fill="none" stroke="#cb1f2a" stroke-width="${bw}"/>`;
+  s += `<path d="${arc(-bw * .25)}" fill="none" stroke="#e7383c" stroke-width="${bw * .5}"/>`;
+  s += `<path d="${arc(bw * .30)}" fill="none" stroke="#b21825" stroke-width="${bw * .38}" opacity=".9"/>`;
+  s += `<path d="${arc(-bw / 2 + 8, 6)}" fill="none" stroke="#ffd98a" stroke-width="2" opacity=".9"/><path d="${arc(bw / 2 - 8, 6)}" fill="none" stroke="#ffd98a" stroke-width="2" opacity=".9"/>`;
+  s += `<path id="ribArc" d="${arc(12)}" fill="none"/>`;
+  s += `<text font-family="Cinzel" font-weight="800" font-size="35" letter-spacing="4.6" fill="#fff5d6" stroke="${INK}" stroke-width="5.5" paint-order="stroke" stroke-linejoin="round"><textPath href="#ribArc" startOffset="50%" text-anchor="middle">DIE BIMMBÄRN WÜNSCHEN</textPath></text>`;
+
+  // wish line with flourishes
+  const wy = T.wishY, wfs = TALL ? 68 : 62;
+  s += `<text id="wish" x="${CX}" y="${wy}" text-anchor="middle" font-family="PlayfairI" font-style="italic" font-weight="700" font-size="${wfs}" fill="#fff6e2" stroke="${INK}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${WISH}</text>`;
+
+  // big golden word
+  const fs = T.bigSize, by = T.bigY;
+  const big = 'Frohes Fest';
+  const attrs = `x="${CX}" text-anchor="middle" font-family="Berkshire" font-size="${fs}"`;
+  s += `<text ${attrs} y="${by + 15}" dx="10" fill="${INK}" stroke="${INK}" stroke-width="30" stroke-linejoin="round" opacity=".55">${big}</text>`;
+  s += `<text ${attrs} y="${by + 12}" dx="8" fill="#7c0f1b" stroke="${INK}" stroke-width="27" stroke-linejoin="round" paint-order="stroke">${big}</text>`;
+  s += `<text ${attrs} y="${by + 12}" dx="8" fill="#8a1220" stroke="#8a1220" stroke-width="18" stroke-linejoin="round">${big}</text>`;
+  s += `<text ${attrs} y="${by}" fill="url(#gold)" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">${big}</text>`;
+  s += `<text ${attrs} y="${by}" fill="url(#gold)" stroke="#fff6cf" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">${big}</text>`;
+  s += `<text ${attrs} y="${by}" fill="url(#gloss)">${big}</text>`;
+  s += star4(CX - 462, by - fs * .84, 20, '#fffbe0') + star4(CX + 474, by - fs * .74, 17, '#fffbe0') + star4(CX + 82, by - fs * .82, 12, '#fffbe0') + star4(CX - 474, by - fs * .22, 10, '#fffbe0');
+  const layer = svgLayer(s);
+  // flourish lines left and right of the wish line, fitted to its measured width
+  const bb = layer.querySelector('#wish').getBBox(), g = document.createElementNS(NS, 'g');
+  let fl = '';
+  for (const dir of [-1, 1]) {
+    const x1 = CX + dir * (bb.width / 2 + 30), x2 = CX + dir * Math.min(bb.width / 2 + 190, 470), yy = wy - wfs * .28;
+    if (Math.abs(x2 - x1) > 50) fl += `<path d="M${x1} ${yy} L${x2} ${yy}" stroke="#f6c860" stroke-width="3" stroke-linecap="round"/>` + star4(x2 + dir * 18, yy, 11, '#ffe9a6') + star4(x1 - dir * 2, yy, 6, '#ffe9a6');
+  }
+  g.innerHTML = fl; layer.querySelector('svg').appendChild(g);
+})();
+
+
+/* ================= THE WHOLE GANG ================= */
+L.rows.forEach((row, ri) => {
+  const wrap = document.createElement('div'); wrap.className = 'fill row';
+  for (const [k, x, y, h, flip] of row) {
+    const im = new Image(); im.src = `../assets/ganzkoerper/${k}.webp`; const [ex, ey] = FIG[k];
+    im.onload = () => { const w = im.naturalWidth * h / im.naturalHeight, fx = flip ? 1 - ex : ex;
+      im.style.cssText = `position:absolute;left:${x - w * fx}px;top:${y - h * ey}px;width:${w}px;height:${h}px;${flip ? 'transform:scaleX(-1);' : ''}`; };
+    wrap.appendChild(im);
+  }
+  wrap.style.filter = `${['brightness(.93)', 'brightness(.97)', ''][ri]} drop-shadow(0 5px 7px rgba(30,16,10,.55))`;
+  stage.appendChild(wrap);
+});
+
+/* ================= FOREGROUND ================= */
+(function foreground() {
+  const K = L.crest, cw = K.h * 883 / 1261, y0 = H - (TALL ? 262 : 74);
+  let s = `<defs>${DEFS}</defs><path d="M-20 ${y0 + 6} Q200 ${y0 - 34} 420 ${y0 + 10} T${W * .72} ${y0 + 4} T${W + 20} ${y0 - 8} L${W + 20} ${H + 20} L-20 ${H + 20}Z" fill="url(#snowG)" stroke="#35509f" stroke-width="4"/>`;
+  const b = H - (TALL ? 146 : 18), g = TALL ? 1.25 : 1;
+  s += gift(76 * g, b - 6, 104 * g, 80 * g, '#d9231f', '#a3141b', '#ffcf3f', -5) + gift(188 * g, b + 6, 88 * g, 62 * g, '#2945cc', '#17298a', '#f4f7ff', 4);
+  s += gift(W - 72 * g, b - 4, 100 * g, 84 * g, '#1f7c4c', '#13553a', '#ffcf3f', 5) + gift(W - 182 * g, b + 6, 92 * g, 60 * g, '#f5ae1c', '#c97a08', '#c81e2a', -4);
+  // fir sprigs as a nest for the crest
+  const rng = rngFactory(77), cy = K.top + K.h * .74, list = [];
+  for (const d of [-1, 1]) for (let i = 0; i < 8; i++) list.push([CX + d * cw * .30, cy + R(rng, -12, 22), rad(d > 0 ? R(rng, -34, 40) : R(rng, 140, 214)), R(rng, 80, 132) * g, .8 * g]);
+  s += twigSet(list, GREEN_FRONT, rng, 5);
+  for (const d of [-1, 1]) s += bauble(CX + d * (cw / 2 + 24 * g), cy + 22 * g, 17 * g, d < 0 ? 'bRed' : 'bGold') + bauble(CX + d * (cw / 2 + 60 * g), cy + 30 * g, 13 * g, 'bBlue') + berries(CX + d * (cw / 2 + 42 * g) - 6, cy - 10 * g, 7 * g);
+  svgLayer(s, 'filter:drop-shadow(0 -4px 8px rgba(20,30,80,.3))');
+  const logo = new Image(); logo.id = 'logo'; logo.src = '../assets/wappen_comic.png';
+  logo.style.cssText = `position:absolute;left:${CX - cw / 2}px;top:${K.top}px;width:${cw}px;height:${K.h}px`; stage.appendChild(logo);
+  // near snow, kept off the faces
+  const sr = rngFactory(25); let sn = '<defs><filter id="nb" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs><g filter="url(#nb)">';
+  for (let i = 0; i < 26; i++) { const x = R(sr, 0, W), y = R(sr, 0, H); if (y > L.rows[0][1][2] - 110 && y < L.rows[2][2][2] + 90) continue; sn += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(R(sr, 5, 11))}" fill="#fff" opacity="${f1(R(sr, .3, .6))}"/>`; }
+  svgLayer(sn + '</g>');
+  const m = 26, fy = L.horizon - 60;
+  svgLayer(`<defs><linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#e9a826"/><stop offset="1" stop-color="#fff0b0"/></linearGradient><linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="${TALL ? .27 : .24}" stop-color="#fff"/><stop offset="${TALL ? .31 : .30}" stop-color="#000"/></linearGradient><mask id="fm"><rect width="${W}" height="${H}" fill="url(#ff)"/></mask></defs>
+    <g mask="url(#fm)" fill="none"><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${H - 2 * m}" rx="14" stroke="url(#fr)" stroke-width="3.2"/><rect x="${m + 11}" y="${m + 11}" width="${W - 2 * m - 22}" height="${H - 2 * m - 22}" rx="8" stroke="#f1b63a" stroke-width="1.3" opacity=".7"/></g>`);
+  svgLayer(`<defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.25"/></filter></defs><rect width="${W}" height="${H}" filter="url(#grain)"/>`, 'mix-blend-mode:soft-light;opacity:.3');
+})();
+
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))).then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>
