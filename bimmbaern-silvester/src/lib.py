@@ -183,9 +183,30 @@ def tube(center, normal, R, r, cols, twist=0, n=72, m=24):
     for i in range(n):
         for j in range(m): f.append((i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+(j+1)%m,i*m+(j+1)%m)); idx.append(int(i/n*seg)%k)
     return mesh('tube',v,f,cols,idx)
+def trough_lift(sl,V,t,N,gap=.09):
+    # smallest move along N that frees every ring point from the half-pipe (walls, floor and rails)
+    if not hasattr(sl,'F'):
+        g=np.linspace(0,sl.n-1,(sl.n-1)*4+1); I=lambda A:np.stack([np.interp(g,np.arange(sl.n),A[:,c]) for c in range(3)],1); sl.F=(I(sl.C),I(sl.T),I(sl.R),I(sl.N))
+    C,T,R,M=sl.F; i0=int(min(1,max(0,t))*(len(C)-1)); a,b=max(0,i0-70),min(len(C),i0+71); h=sl.half; k=.72*h; rx,rz=h*math.sin(1.45),k*(1-math.cos(1.45)); lift=0
+    for _ in range(4):
+        P=V+np.array(N)*lift; d=((P[:,None]-C[None,a:b])**2).sum(2); j=a+d.argmin(1); q=P-C[j]; ok=j>=0; x=np.abs((q*R[j]).sum(1)); z=(q*M[j]).sum(1)
+        need=np.where(x<rx-.14,k*(1-np.sqrt(np.clip(1-(x/h)**2,0,1))),np.where(x<h*1.12,rz+.15,-9)); e=np.where(ok,need+gap-z,-9).max()
+        if e<=0 and _==0: lift+=max(e,-1.2)
+        elif e>1e-3: lift+=e
+        else: break
+    return lift
+RINGS=[]
 def rider(cam, sl, t, name, h, cut, ax=.5, x=0, flip=False, tilt=0, cols=None, R=None, twist=0, lift=0, shade=1, ay=None):
-    p,T,Rr,N=sl.pos(t,x); up=(N*.75+Vector((0,0,1))*.45-cam.fwd*.18).normalized(); R=R or h*.30; r=R*.42; c=p+N*(r*.95+lift)
-    tube(c,up,R,r,cols,twist); bear(cam,name,c+up*r*.25-cam.fwd*R*.05,h,cut,ax,ay or cut-.03,flip,tilt,shade); return c
+    p,T,Rr,N=sl.pos(t,x); up=(N*.94+Vector((0,0,1))*.10-cam.fwd*.05).normalized(); R=R or h*.30; r=R*.42; c=p+N*r
+    o=tube(c,up,R,r,cols,twist); V=np.array([v.co for v in o.data.vertices]); d=N*(trough_lift(sl,V,t,N)+lift); o.location=d; c=c+d; o.name='ring_'+name; RINGS.append(o)
+    bear(cam,name,c+up*r*.25-cam.fwd*R*.05,h,cut,ax,ay or cut-.03,flip,tilt,shade); return c
+def clipcheck():
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update(); dep=bpy.context.evaluated_depsgraph_get()
+    def tr(o):
+        e=o.evaluated_get(dep); m=e.to_mesh(); t=BVHTree.FromPolygons([o.matrix_world@v.co for v in m.vertices],[tuple(p.vertices) for p in m.polygons]); e.to_mesh_clear(); return t
+    sol=[(o.name,tr(o)) for o in S.objects if o.type in('MESH','CURVE') and (o.name.startswith(('slide','rail')) or any(m and m.name.startswith('foil') for m in o.data.materials))]; rg=[(o.name,tr(o)) for o in RINGS]
+    print('CLIP',[n for n,_ in sol],{n:[m for m,q in sol+rg[i+1:] if t.overlap(q)] for i,(n,t) in enumerate(rg)})
 def confetti(cam, n, box, size, cols, seed=1, avoid=None):
     rng=random.Random(seed)
     for ci,c in enumerate(cols):

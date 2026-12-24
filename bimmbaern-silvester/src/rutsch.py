@@ -12,7 +12,7 @@ else: cam=Cam((0,-13.5,7.2),(0,6,3.15),50,W,H,3.2,17)
 backdrop(cam,D+f'/work/night_{F}.png')
 area((-9,-10,16),(0,4,3),7,1300,(1,.90,.76)); area((12,-4,9),(0,6,3),5,1100,(1,.62,.70)); area((-12,14,10),(0,8,4),6,1500,(.35,.5,1)); area((0,20,16),(0,8,3),8,1200,(1,.7,.35))
 P=[(3.0,40,14.5),(7.0,31,11.6),(1.5,22.5,8.6),(-5.6,15.5,5.7),(-3.6,8.6,3.5),(2.7,4.2,1.9),(3.2,-1.2,.35),(-1.2,-5.4,-1.0),(-5.4,-10,-2.4)]
-sl=Slide(P,half=1.95); sl.lights(.8)
+sl=Slide(P,half=2.2); sl.lights(.8)
 for t in (.30,.42,.55,.66):      # candy-stripe pillars
     p,_,_,N=sl.pos(t); 
     for q in range(14):
@@ -20,17 +20,17 @@ for t in (.30,.42,.55,.66):      # candy-stripe pillars
 cfm=lambda i:[mat('c2',(.85,.02,.03),.3),mat('c1',(1,.55,.06),.25,.6),mat('c5',(1,.15,.45),.3)][i%3]
 R_=mat('tr',(.80,.015,.02),.13); Y_=mat('ty',(1,.50,.02),.13); B_=mat('tb',(.02,.12,.75),.13); W_=mat('tw',(1,.90,.78),.13); K_=mat('tp',(1,.12,.38),.13); T_=mat('tt',(0,.48,.50),.13)
 if TALL:
-    rider(cam,sl,.878,'ballett',4.5,.975,.38,x=-.25,tilt=8,cols=[K_,W_],R=1.45,twist=.3)
+    rider(cam,sl,.878,'ballett',4.5,.975,.38,tilt=8,cols=[K_,W_],R=1.01,twist=.3)
     ts=(.765,.675,.590,.505,.420,.335)
 else:
-    rider(cam,sl,.894,'ballett',4.5,.975,.38,x=-.25,tilt=8,cols=[K_,W_],R=1.45,twist=.3)
+    rider(cam,sl,.894,'ballett',4.5,.975,.38,tilt=8,cols=[K_,W_],R=1.01,twist=.3)
     ts=(.765,.675,.590,.512,.446,.345)
-rider(cam,sl,ts[0],'prinz',4.5,.90,.55,ay=.72,x=.25,tilt=-7,cols=[B_,W_],R=1.32)
-rider(cam,sl,ts[1],'prinzessin',4.4,.64,.47,x=-.2,tilt=8,cols=[Y_,W_],R=1.32,twist=.2)
-rider(cam,sl,ts[2],'elferrat',4.7,.62,.38,x=0,tilt=-6,cols=[R_,W_],R=1.35)
-rider(cam,sl,ts[3],'garde',4.9,.62,.5,x=0,tilt=6,cols=[B_,Y_],R=1.4)
-rider(cam,sl,ts[4],'ebbelwoi',5.0,.62,.48,x=0,tilt=-5,flip=True,cols=[T_,W_],R=1.45)
-rider(cam,sl,ts[5],'weste',5.2,.54,.45,x=0,tilt=6,cols=[R_,Y_],R=1.4)
+rider(cam,sl,ts[0],'prinz',4.5,.90,.55,ay=.72,tilt=-7,cols=[B_,W_],R=0.92)
+rider(cam,sl,ts[1],'prinzessin',4.4,.64,.47,tilt=8,cols=[Y_,W_],R=0.92,twist=.2)
+rider(cam,sl,ts[2],'elferrat',4.7,.62,.38,tilt=-6,cols=[R_,W_],R=0.94)
+rider(cam,sl,ts[3],'garde',4.9,.62,.5,tilt=6,cols=[B_,Y_],R=0.98)
+rider(cam,sl,ts[4],'ebbelwoi',5.0,.62,.48,tilt=-5,flip=True,cols=[T_,W_],R=1.01)
+rider(cam,sl,ts[5],'weste',5.2,.54,.45,tilt=6,cols=[R_,Y_],R=0.98)
 if TALL:
     sign(cam,'Guten',440,372,268,15,rot=6,wob=1.6,yaw=8); sign(cam,'Rutsch!',560,588,268,14.6,rot=6,wob=1.6,yaw=8)
     rk=(205,1040,12,330,62); duo=[('showbaer',815,1960,7.4,560),('showbaerin',985,1970,7.0,545)]
@@ -46,4 +46,4 @@ for q in ((985,520,20,60),(330,560,24,100)): streamer(cam,q[0],q[1]*(1.3 if TALL
 cf=[mat('c1',(1,.55,.06),.25,.6),mat('c2',(.85,.02,.03),.3),mat('c3',(.05,.22,.95),.3),mat('c4',(1,.9,.8),.3),mat('c5',(1,.15,.45),.3),mat('c6',(0,.65,.62),.3)]
 confetti(cam,420 if TALL else 330,((-60,W+60),(-40,H+40),(9,34)),.15,cf,3,lambda x,y,d:(d<17 and y>H*.42 and 60<x<1040) or (d<30 and 120<x<960 and H*(.35 if TALL else .29)<y<H*(.56 if TALL else .53)))
 confetti(cam,42,((-40,W+40),(-40,H+40),(3.4,6)),.10,cf,8,lambda x,y,d:150<x<960 or y<H*.36)
-render(D+f'/work/r1_{F}.png'); lib.S.view_settings.view_transform='Standard'
+clipcheck(); render(D+f'/work/r1_{F}.png'); lib.S.view_settings.view_transform='Standard'
